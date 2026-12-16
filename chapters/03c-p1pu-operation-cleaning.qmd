@@ -1,4 +1,4 @@
-# Operasi, Interlock Keselamatan & *Acid Cleaning* (`P1PU`)
+# Operasi, Interlock Keselamatan & Acid Cleaning (P1PU)
 
 Keandalan sistem elektroklorinasi **SEACLOR® (`P1PU`)** tidak hanya ditentukan oleh desain sel elektroliser, tetapi sangat bergantung pada disiplin prosedur *start-up/shut-down*, aktivasi interlock keselamatan hidrogen (`H₂`), pelaksanaan ***in-situ acid cleaning*** katoda secara berkala, serta ***service water flushing*** rutin pada pipa distribusi *normal dosing*. Bab ini merangkum prosedur operasional, proteksi keselamatan, pembersihan, dan matriks troubleshooting sistem `P1PU`.
 

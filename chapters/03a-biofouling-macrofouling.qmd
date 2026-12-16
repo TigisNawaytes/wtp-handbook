@@ -1,4 +1,4 @@
-# Mikroorganisme, *Biofouling* & *Macrofouling* Air Laut
+# Mikroorganisme, Biofouling & Macrofouling Air Laut
 
 Air laut pesisir Cirebon yang bersuhu hangat (`30–34 °C`, aktual musiman `24,8–31,4 °C`), dangkal, dan kaya nutrien dari muara Sungai Kanci serta Sungai Citemu merupakan lingkungan yang sangat mendukung pertumbuhan kehidupan biologis—baik skala mikroskopis (**mikroorganisme / *microfouling***) maupun skala makroskopis (**biota laut / *macrofouling***). Memahami jenis organisme, siklus hidup, serta mekanisme pertahanannya menjadi dasar ilmiah sebelum merancang strategi injeksi klorinasi di **Bab 4** dan **Bab 5**.
 

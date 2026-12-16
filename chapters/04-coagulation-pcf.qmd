@@ -1,4 +1,4 @@
-# Koagulasi *In-Line*, *Static Mixer* & *Pre-Coagulation Filter* (PCF)
+# Koagulasi In-Line, Static Mixer & Pre-Coagulation Filter (PCF)
 
 Partikel halus penyebab kekeruhan (*turbidity*) dan koloid berukuran `0,1–100 µm` dalam air laut tidak dapat mengendap secara gravitasi maupun tertahan seluruhnya oleh pori media pasir biasa karena saling tolak-menolak akibat muatan permukaan negatifnya `[EPRI 1019635, Sec. 4.1, hal. 4-1..4-2]`. Tahap **Koagulasi *In-Line*** pada WTP CPS (`P1GB`) berfungsi mendestabilisasi koloid tersebut menggunakan injeksi **Ferric Chloride (`FeCl₃`)** dan **Polymer (*coagulant aid*)** melalui *Static Mixer* tepat sebelum air memasuki *Dual Media Filter* (DMF), sehingga padatan halus menggumpal menjadi *microfloc* yang efektif tertahan oleh bed media filter.
 

@@ -1,4 +1,4 @@
-# Sistem Elektroklorinasi SEACLOR® (`P1PU`) & Manajemen Injeksi
+# Sistem Elektroklorinasi SEACLOR® (P1PU) & Manajemen Injeksi
 
 Untuk mengendalikan *microfouling* dan *macrofouling* yang telah dipetakan pada **Bab 3**, PLTU Cirebon Unit 1 (1 × 660 MW) mengoperasikan fasilitas produksi hipoklorit *on-site* dari air laut (**Hypochlorination System — KKS `P1PU`**, sub-supplier Severn Trent De Nora LLC). Bab ini memadukan dasar kimia klorinasi (**EPRI 1019635**), spesifikasi desain **SEACLOR® (`P1PU`)**, manajemen injeksi ***Normal Dosing* vs *Shock Dosing***, serta pembelajaran modifikasi lapangan CPS (2020–2024).
 
