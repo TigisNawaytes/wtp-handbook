@@ -1,0 +1,53 @@
+# Kata Pengantar {.unnumbered}
+
+Buku **WTP Technical & Operational Handbook (CPS `P1GB`)** ini disusun sebagai panduan terpadu yang menjembatani tiga kebutuhan di PLTU Cirebon Power Services (1 × 660 MW):
+
+1. **Basis Desain & Operasi Plant** (*O&M Manual* `T07119-CQ02-P1GB-120001` & *Technical Data Sheet* `T07119-YT01-P1GB-120001 Rev.1B`, vendor VA Tech WABAG) — menjawab **"apa peralatannya dan bagaimana mengoperasikannya di plant kita"**.
+2. **Standar & Pedoman Industri** (*EPRI 1019635 — Guidelines for Makeup Water Treatment, December 2010*) — menjawab **"mengapa proses dan batas kontrolnya dirancang demikian, serta apa best practice industrinya"**.
+3. **Realitas & Pengalaman Lapangan CPS** — mendokumentasikan selisih (*gap*) antara dokumen desain, aktual PLC/lapangan, dan rekomendasi EPRI, sekaligus menjadi panduan *troubleshooting* praktis.
+
+## Lingkup Pembaca
+
+Buku ini disusun untuk mendukung kebutuhan teknis lintas fungsi di lingkungan pembangkit:
+
+- **Engineer & Chemist**: referensi evaluasi kinerja sistem, penyelarasan parameter operasi terhadap standar industri, dan pengambilan keputusan teknis berbasis referensi terverifikasi.
+- **Operator Senior**: rujukan cepat setpoint, interlock, urutan operasi (*sequence*), serta panduan *troubleshooting* di lapangan.
+- **Personel Baru & Peserta Praktik Lapangan**: setiap bab diawali pengantar konseptual fungsi unit proses dan dilengkapi [Lampiran Glosarium Istilah Teknis](appendices/app-d-glossary.qmd).
+
+## Hierarki Acuan & Konvensi Callout
+
+Dalam penerapan operasional, dokumen desain plant dan standar industri saling melengkapi:
+
+> **TDS & O&M Manual As-Built Plant (`P1GB`)** menjadi acuan utama spesifikasi peralatan dan batas operasi harian, sedangkan **EPRI 1019635** memberikan landasan teori, target kemurnian industri yang lebih ketat, serta pengayaan metode pemantauan. Seluruh poin penyelarasan antar dokumen dicatat secara transparan sebagai bahan evaluasi engineering.
+
+Setiap bab menggunakan empat kotak penanda (*callout*) agar pembaca langsung mengenali sumber informasi:
+
+::: {.callout-note title="Plant Design Basis — CPS P1GB"}
+Menampilkan angka desain, tag KKS, kapasitas peralatan, setpoint PLC, dan prosedur resmi dari **TDS Rev.1B** atau **O&M Manual WTP**.
+:::
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635"}
+Menampilkan prinsip proses, target kemurnian industri, dan rekomendasi *best practice* dari **EPRI 1019635** lengkap dengan sitasi bab, tabel, dan halaman.
+:::
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis"}
+Menyoroti poin penyelarasan antara spesifikasi TDS, O&M Manual, kondisi aktual lapangan, dan target EPRI sebagai bahan pengayaan atau verifikasi teknis.
+:::
+
+::: {.callout-caution title="Peringatan Operasi & Interlock"}
+Menandai batas proteksi kritis, risiko kerusakan membran/resin/pompa, atau kondisi trip yang harus dihindari saat operasi.
+:::
+
+## Alur Proses Besar WTP CPS (`P1GB`)
+
+```{mermaid}
+flowchart LR
+    SW["Air Laut<br/>(Intake)"] --> PCF["PCF<br/>(24 unit)"]
+    PCF --> DMF["DMF<br/>(4 × 33.3%)"]
+    DMF --> PSF["PSF<br/>(4 × 33.3%)"]
+    PSF --> FWB["Filtered Water<br/>Basin (1.024 m³)"]
+    FWB --> SWRO["SWRO<br/>(3 Train)"]
+    SWRO --> BWRO["BWRO<br/>(2 Train)"]
+    BWRO --> MBP["MBP<br/>(2 × 50%)"]
+    MBP --> DEMIN["Demin Water<br/>Storage → Boiler"]
+```

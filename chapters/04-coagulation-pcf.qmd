@@ -1,0 +1,86 @@
+# Koagulasi *In-Line*, *Static Mixer* & *Pre-Coagulation Filter* (PCF)
+
+Partikel halus penyebab kekeruhan (*turbidity*) dan koloid berukuran `0,1–100 µm` dalam air laut tidak dapat mengendap secara gravitasi maupun tertahan seluruhnya oleh pori media pasir biasa karena saling tolak-menolak akibat muatan permukaan negatifnya `[EPRI 1019635, Sec. 4.1, hal. 4-1..4-2]`. Tahap **Koagulasi *In-Line*** pada WTP CPS (`P1GB`) berfungsi mendestabilisasi koloid tersebut menggunakan injeksi **Ferric Chloride (`FeCl₃`)** dan **Polymer (*coagulant aid*)** melalui *Static Mixer* tepat sebelum air memasuki *Dual Media Filter* (DMF), sehingga padatan halus menggumpal menjadi *microfloc* yang efektif tertahan oleh bed media filter.
+
+---
+
+## Posisi dalam Alur Proses Pre-Treatment (`P1GB`)
+
+```mermaid
+flowchart LR
+    SWSP["Sea Water Supply Pumps<br/>P1GBK02/03AP001<br/>285 m³/h"] --> SM["Static Mixer<br/>NB 200 (FRP)"]
+    FE["FeCl₃ Dosing (10%)<br/>Design 12 ppm<br/>P1GBN54AP001/002"] --> SM
+    POLY["Polymer Dosing (0,1%)<br/>Design 0,5 ppm<br/>P1GBN62AP001/002"] --> SM
+    SM --> DMF["Dual Media Filter (DMF)<br/>4 × 33,3% (Bab 7)"]
+    DMF --> PSF["Pressure Sand Filter (PSF)<br/>4 × 33,3% (Bab 7)"]
+```
+
+---
+
+## Prinsip Koagulasi & *In-Line Coagulation* — Standar EPRI 1019635
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 4.1, hal. 4-1..4-6)"}
+1. **Stabilitas Koloid & *Zeta Potential***: Partikel koloid (`0,1–100 µm`) tetap tersuspensi karena gaya tolak elektrostatik (diukur melalui ***Zeta Potential*** dalam mV) dan lapisan hidrasi. Ketika koagulan menurunkan *Zeta Potential* mendekati nol, gaya tarik *Van der Waals* dan gerak *Brownian* mengambil alih sehingga partikel dapat saling bergabung `[EPRI Sec. 4.1, hal. 4-1..4-2]`.
+2. **Koagulan Garam Besi (`FeCl₃`) vs Rentang pH**: Koagulan anorganik seperti `FeCl₃` bersifat garam asam (menurunkan pH dan mengonsumsi alkalinitas). Keunggulan koagulan besi adalah **rentang pH kerjanya sangat luas (`pH 5,0–11,0`)** dibanding alum (`pH 6,0–7,0`), sehingga sangat sesuai untuk pH alami air laut Cirebon (`7,51–7,66`) `[EPRI Sec. 4.1, hal. 4-4]`.
+3. **Peran *Polymer (Coagulant Aid)***: Polielektrolit organik berbobot molekul tinggi (hingga `20.000.000`) bekerja melalui mekanisme **penjembatanan (*bridging*)** antar *pin-floc* yang telah terdestabilisasi, membentuk flok lebih kohesif, memperluas rentang pH kerja, dan menekan *carryover* `[EPRI Sec. 4.1, hal. 4-4..4-5]`.
+4. **Kekhasan *In-Line Coagulation* (`EPRI hal. 4-6`)**: Berbeda dari klarifikasi konvensional (*rapid mix → flocculation basin → clarifier*), pada *in-line coagulation* bahan kimia diinjeksikan tepat di hulu filter menggunakan ***in-line static mixer*** agar terjadi dispersi cepat (*rapid dispersion*). Tanpa bak sedimentasi penyangga, pembentukan flok yang kuat terhadap *shear* dan akurasi dosis menjadi sangat krusial untuk mencegah *breakthrough* koloid maupun *post-flocculation* di hilir.
+:::
+
+---
+
+## Plant Design Basis — Sistem Koagulan, Polymer & *Static Mixer* (`P1GB`)
+
+::: {.callout-note title="Plant Design Basis — CPS P1GB (TDS Rev.1B, hal. 3–5; O&M Vol.1, hal. 12–14)"}
+Seluruh rangkaian injeksi koagulasi *in-line* WTP `P1GB` dirancang untuk mengolah laju aliran desain air laut **270–285 m³/h** dengan dosis desain **`12 ppm FeCl₃`** (dari larutan 10%) dan **`0,5 ppm Polymer`** (dari larutan 0,1%), yang dikalibrasi secara berkala melalui uji ***Jar Test*** di laboratorium `[TDS Rev.1B, hal. 5; O&M hal. 12–14]`.
+:::
+
+### Spesifikasi Peralatan & Tag KKS (`TDS Rev.1B, hal. 3–5; O&M hal. 12–14`)
+
+| Peralatan | Tag KKS (`O&M hal. 12–13`) | Konfigurasi & Spesifikasi Desain (`TDS Rev.1B, hal. 3–5`) |
+|---|---|---|
+| **Static Mixer** | — | `1 × 100%`, kapasitas **285 m³/h**, diameter **NB 200**, material **FRP (Bisphenol Resin)** |
+| **Coagulant Storage Tank (`FeCl₃`)** | `P1GBN49BB001` | `1 × 100%`, **30,39 m³** (*retention* 30 hari, `D 3,0 × H 4,3 + 0,2 m`, FRP Bisphenol); konsentrasi suplai **`38–42%`** |
+| **Coagulant Unloading/Transfer Pumps** | `P1GBN50AP001/002` | `2 × 100%`, Chemtrol Ind., sentrifugal **10 m³/h**, head `15 mwc`, `1,5 kW`, casing/impeller FRP Vinyl Ester, shaft SS316 |
+| **Coagulant Dosing Tank** | `P1GBN53BB001` | `1 × 100%`, **2 m³** (*retention* min. 1 hari, `1,4 × 1,3 + 0,3 m`, FRP Bisphenol); agitator 4-blade axial turbine `140 rpm` (`0,75 kW`, CSRL); konsentrasi kerja **`10%`** |
+| **Coagulant Dosing Pumps** | `P1GBN54AP001/002` | `2 × 100%`, Positive Diaphragm, **`40 L/h`**, discharge `6 kg/cm²a`, `0,37 kW`, liquid end PVC, diaphragm PTFE; dosis desain **`12 ppm`** |
+| **Polymer Dissolving Tank** | `P1GBN59BB001` | `1 × 100%`, **3,31 m³** (*retention* 1 hari, `1,8 × 1,3 + 0,3 m`, FRP Bisphenol); agitator 4-blade `100 rpm` (`0,75 kW`, SS316); konsentrasi **`0,1%`** |
+| **Polymer Dosing Tank** | `P1GBN61BB001` | `1 × 100%`, **3,31 m³** (*retention* 1 hari, `1,8 × 1,3 + 0,3 m`, FRP Bisphenol); agitator `100 rpm` (`0,75 kW`, SS316); konsentrasi **`0,1%`** |
+| **Polymer Dosing Pumps** | `P1GBN62AP001/002` | `2 × 100%`, Positive Diaphragm, **`210 L/h`**, discharge `6 kg/cm²a`, `0,37 kW`, liquid end SS316, diaphragm PTFE; *auto stroke controller* proporsional terhadap *flow transmitter* header filter; dosis desain **`0,5 ppm`** |
+
+### Prosedur Standar *Jar Test* Optimasi Dosis (`O&M Vol.1, hal. 13–14`)
+
+Penetapan dosis optimal `FeCl₃` dan *polymer* (khususnya saat perubahan musim/kekeruhan air laut) dilakukan melalui *jar test* 6-paddle `[O&M hal. 13–14]`:
+
+1. Ukur parameter dasar air baku: **pH, suhu, turbidity, hardness, dan alkalinity**.
+2. Tuangkan **500 mL** sampel air laut tercampur merata ke masing-masing 6 gelas beaker (`1.000 mL`).
+3. Jalankan pengaduk dan tambahkan variasi dosis koagulan/polymer (rentang uji polymer **`0,1–0,6 ppm`**).
+4. Lakukan ***flash mixing* pada `80–100 rpm` selama 1 menit**, dilanjutkan ***slow mix* selama `30–60 detik`**.
+5. Amati dan catat: kecepatan & ukuran pembentukan flok, laju pengendapan, kejernihan supernatan, serta **turbidity supernatan**.
+
+---
+
+## Status *Pre-Coagulation Filter* (PCF — *Pore Control Fiber*)
+
+::: {.callout-warning title="Catatan Penyelarasan & Kondisi Aktual Plant — Status PCF (ALIGN-09)"}
+Pada arsitektur awal pre-treatment, unit **PCF (*Pore Control Fiber*, 24 unit)** ditempatkan di hulu DMF sebagai penyaring awal padatan tersuspensi (kapasitas desain menerima kekeruhan `< 150 NTU`). Namun pada kondisi operasional aktual PLTU Cirebon, **PCF tidak beroperasi sejak 2021** akibat berbagai kendala operasional serta keterbatasan kapasitas terhadap lonjakan kekeruhan pesisir Cirebon (`> 1.000 NTU`) `[CPS Training: WTP High Turbidity.pptx, Slides 4, 8]`.
+
+Implikasinya, seluruh beban penyisihan padatan air laut saat ini bertumpu langsung pada rangkaian ***In-Line Coagulation* (`FeCl₃` + Polymer → *Static Mixer*) → DMF → PSF**, sehingga ketepatan dosis koagulasi dan efektivitas *backwash* DMF (**Bab 7**) menjadi faktor penentu utama kestabilan operasi WTP. Rektifikasi PCF (`~Rp 3 Miliar`, untuk `100–150 NTU`) dievaluasi sebagai tindakan pendukung bersamaan dengan rektifikasi DMF dan rekomendasi ***Emergency SUF* (`1 × 100 m³/h`, `> 500 NTU`)** `[WTP High Turbidity.pptx, Slide 8]`.
+:::
+
+---
+
+## Panduan Troubleshooting Koagulasi *In-Line* & *Static Mixer*
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **Turbidity outlet DMF/PSF naik (`> 2 NTU`) atau SDI > 4 saat air baku keruh** | *Underdosing* `FeCl₃`/polymer, konsentrasi larutan *dosing tank* meleset, atau *mixing* kurang merata | Cek stroke/aliran pompa `P1GBN54AP001/002` & `P1GBN62AP001/002`, cek agitator tangki, dan lakukan *jar test* ulang | Sesuaikan dosis berdasarkan *jar test* terbaru; pastikan pengenceran `FeCl₃` = 10% dan polymer = 0,1% sesuai spesifikasi. |
+| **ΔP *SWRO Cartridge Filter* naik cepat disertai endapan kecokelatan / gel** | ***Overdosing* `FeCl₃` atau polymer** memicu *post-flocculation* dan *iron/polymer carryover* menembus DMF/PSF ke FWB | Uji kadar *Total Iron* & kekeruhan di FWB serta inspeksi fisik *cartridge filter* (warna karat = Fe; licin/gel = polymer) | Turunkan dosis secara bertahap lewat *jar test*; hindari kelebihan polymer kationik/anionik yang berisiko menyumbat membran SWRO secara permanen. |
+| **Flok pecah / tidak terbentuk meski dosis sesuai *jar test*** | Gangguan *automatic stroke controller* (sinyal *flow transmitter*), *air-lock* pompa diafragma, atau injektor tersumbat | Cek pembacaan aktual *flow* injeksi (*calibration column*) dan sinyal 4–20 mA dari *flow transmitter* header filter | *Venting* pompa diafragma, bersihkan *check valve* / titik injeksi sebelum *static mixer*, dan kalibrasi ulang *stroke* pompa. |
+
+---
+
+## Referensi Bab
+- `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`), hal. 3–5 (*Static Mixer, Coagulant & Polymer Dosing Systems*).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, Sec. 1.3–1.4 (*Coagulant & Polymer Dosing, Jar Test Procedure*, hal. 9, 12–14).
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 4 (*Clarification and Chemical Softening — Coagulation, Flocculation, In-Line Coagulation*, hal. 4-1..4-6).
+- `CPS Training — WTP High Turbidity` — *Increasing of Sea Water Turbidity — WTP Upgrade Requirement*, Slides 4, 7–8.

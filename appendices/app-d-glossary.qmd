@@ -1,0 +1,46 @@
+# Glosarium Istilah Teknis WTP
+
+Daftar definisi ringkas istilah teknis yang digunakan dalam buku ini, mencakup terminologi operasi Water Treatment Plant (`P1GB`) dan kimia siklus pembangkit.
+
+| Istilah | Kepanjangan / Padanan | Penjelasan Sederhana |
+|---|---|---|
+| **AOC** | *Assimilable Organic Carbon* | Fraksi karbon organik terlarut yang mudah dikonsumsi bakteri; kadar AOC < 10–15 ppb umumnya tidak mendukung *biofouling*. |
+| **AVT** | *All-Volatile Treatment* | Metode pengolahan kimia air boiler menggunakan bahan kimia yang mudah menguap (seperti amonia) sehingga tidak meninggalkan padatan terlarut. |
+| **Biofouling** | Penyumbatan biologis | Penempelan dan pertumbuhan lapisan lendir mikroorganisme (*biofilm*) pada media filter, pipa, atau permukaan membran RO. |
+| **Blowdown** | Pembuangan sebagian air boiler | Membuang sebagian kecil air dari drum boiler untuk mengeluarkan garam/pengotor yang menumpuk agar tidak mengendap. |
+| **BWRO** | *Brackish Water Reverse Osmosis* | Tahap RO kedua (Pass 2) yang mengolah air payau (*permeate* SWRO, TDS < 500 mg/L) menjadi air tawar berkemurnian tinggi (TDS < 15 mg/L). |
+| **Carryover** | Terbawanya air/pengotor ke uap | Kondisi ketika tetesan air boiler atau pengotor terlarut ikut terbawa aliran uap menuju superheater dan turbin. |
+| **Cation Conductivity** | Konduktivitas kation (terdegasifikasi/asam) | Pengukuran konduktivitas setelah sampel dilewatkan resin kation H⁺; sangat sensitif mendeteksi kebocoran anion korosif (`Cl⁻`, `SO₄²⁻`) dan asam organik. |
+| **Chlorine Demand** | Kebutuhan klorin air baku | Jumlah klorin yang bereaksi dengan zat organik, amonia, atau reduktor dalam air sebelum terbentuk *free residual chlorine*. |
+| **CLDC** | *Continuous Low Dose Chlorination* | Strategi injeksi klorin dosis rendah secara kontinyu (`0,2–0,4 mg/L` total residual oxidants) untuk mencegah penempelan larva kerang hijau (*Perna viridis*) dan *biofilm* tanpa melebihi batas buangan. |
+| **COD / BOD₅** | *Chemical / Biochemical Oxygen Demand* | Ukuran kadar senyawa organik dalam air berdasarkan kebutuhan oksigen untuk oksidasi kimia (COD) atau biologis selama 5 hari (BOD₅). |
+| **CPP** | *Condensate Polishing Plant* (`P1LD`) | Unit penukar ion di siklus kondensat yang memoles kembali air kondensat turbin sebelum kembali ke boiler. |
+| **Demin Water** | *Demineralized Water* | Air bebas mineral/ion dengan konduktivitas < 0,1 µS/cm yang digunakan sebagai *makeup water* boiler. |
+| **DMF** | *Dual Media Filter* | Filter bertekanan berisi dua lapisan media (antrasit di atas, pasir silika di bawah) untuk menyaring padatan tersuspensi air laut. |
+| **DO** | *Dissolved Oxygen* | Kadar oksigen terlarut dalam air; kadar tinggi saat pengisian dingin (*cold fill*) memicu korosi *pitting* dan *corrosion fatigue*. |
+| **DSA®** | *Dimensionally Stable Anode* | Anoda titanium dengan lapisan khusus pada sel elektroliser SEACLOR® (`P1PU`) untuk menurunkan potensial elektrolisis dan mencegah korosi titanium. |
+| **ERD** | *Energy Recovery Device* | Alat pemulih energi (di CPS berupa *Hydraulic Turbocharger*) yang memanfaatkan tekanan tinggi aliran *reject* SWRO untuk membantu menaikkan tekanan *feed* SWRO. |
+| **Fouling** | Penyumbatan permukaan membran/media | Menempelnya koloid, lumpur, organik, atau mikroorganisme pada permukaan membran RO atau media filter sehingga ΔP naik dan aliran turun. |
+| **HOCl / OCl⁻** | Asam Hipoklorit / Ion Hipoklorit | Dua bentuk klorin bebas dalam air; `HOCl` memiliki daya biosida 80–100× lebih kuat dibanding `OCl⁻` dan proporsinya meningkat pada pH lebih rendah. |
+| **In-Line Coagulation** | Koagulasi langsung sebelum filter | Skema pre-treatment di mana koagulan (`FeCl₃`) dan polymer diinjeksikan melalui *static mixer* langsung ke hulu media filter (DMF) tanpa bak flokulasi atau *clarifier* terpisah. |
+| **Jar Test** | Uji koagulasi skala laboratorium | Pengujian 6 gelas beaker (*flash mix* 80–100 rpm + *slow mix* 30–60 dtk) untuk menentukan dosis optimal koagulan dan polymer terhadap kekeruhan air baku aktual. |
+| **KKS** | *Kraftwerk-Kennzeichensystem* | Sistem kode penamaan standar peralatan PLTU (mis. `P1GB` = WTP Unit 1, `AP001` = Pompa, `BB001` = Tangki/Vessel). |
+| **LEL** | *Lower Explosive Limit* | Konsentrasi minimum gas mudah terbakar di udara yang dapat menyala (untuk gas hidrogen `H₂`, LEL = **4,0% volume**). |
+| **Makeup Water** | Air penambah siklus | Air demin berkemurnian tinggi yang ditambahkan ke siklus uap-air untuk mengganti kehilangan air/uap selama operasi. |
+| **MBP** | *Mixed Bed Polisher* | Bejana penukar ion berisi campuran resin kation dan anion sebagai tahap pemoles akhir untuk mencapai konduktivitas < 0,1 µS/cm. |
+| **ORP** | *Oxidation-Reduction Potential* (mV) | Potensial oksidasi-reduksi air yang dipakai untuk memantau keberadaan oksidan (seperti sisa klorin) secara kontinyu sebelum membran SWRO. |
+| **OT** | *Oxygenated Treatment* | Rezim kimia *feedwater* dengan oksigen terkontrol pada air super-murni (*cation conductivity* < 0,15 µS/cm) untuk membentuk lapisan protektif oksida besi. |
+| **Permeate** | Air produk RO | Air yang berhasil menembus membran RO dengan kadar garam sangat rendah. |
+| **Post-Flocculation** | Flokulasi susulan di hilir | Terbentuknya endapan flok susulan di tangki *Filtered Water Basin*, *cartridge filter*, atau membran RO akibat *overdosing* koagulan (`FeCl₃`) atau pencampuran yang kurang sempurna. |
+| **PSF** | *Pressure Sand Filter* | Filter bertekanan berisi pasir tergradasi sebagai tahap filtrasi pemoles setelah DMF sebelum masuk *Filtered Water Basin*. |
+| **Recovery** | Perolehan air produk (%) | Persentase air umpan (*feed*) yang berhasil menjadi air produk (*permeate*): `Recovery = (Q_permeate / Q_feed) × 100%`. |
+| **Reject / Brine** | Air buangan pekat RO | Aliran air yang tidak menembus membran RO dan membawa konsentrasi garam tinggi. |
+| **Scaling** | Pembentukan kerak mineral | Pengendapan garam sukar larut (seperti CaCO₃, CaSO₄, SiO₂) pada permukaan membran RO atau pipa boiler akibat melewati batas kelarutan. |
+| **SDI** | *Silt Density Index* | Indeks empiris potensi penyumbatan (*fouling*) koloid/partikel halus pada membran RO (target umpan SWRO CPS: **SDI < 4**). |
+| **Specific Conductivity** | Konduktivitas spesifik (µS/cm pada 25 °C) | Kemampuan air menghantarkan listrik akibat total ion terlarut; semakin murni air, semakin rendah konduktivitasnya (target demin < 0,1 µS/cm). |
+| **SWRO** | *Seawater Reverse Osmosis* | Tahap RO pertama (Pass 1) bertekanan tinggi untuk memisahkan garam air laut (~35.000 mg/L TDS → < 500 mg/L). |
+| **TDS** | *Total Dissolved Solids* (atau *Technical Data Sheet*) | Dalam kimia air: total padatan/garam terlarut (mg/L). Dalam dokumen proyek: lembar spesifikasi teknis peralatan (`TDS Rev.1B`). |
+| **THM** | *Trihalomethanes* | Produk samping disinfeksi (*disinfection byproducts*) hasil reaksi klorin dengan senyawa organik alami; dapat terurai di boiler melepaskan ion `Cl⁻`/`Br⁻`. |
+| **TOC** | *Total Organic Carbon* | Total kandungan karbon organik dalam air (ppb atau mg/L); sumber asam organik & CO₂ saat terurai di boiler. |
+| **Turbidity** | Kekeruhan (NTU) | Ukuran kekeruhan air akibat partikel tersuspensi (target outlet PSF CPS: **< 2 NTU**). |
+| **Zeta Potential** | Potensial Zeta (mV) | Ukuran besarnya muatan listrik pada batas lapisan ganda koloid; semakin mendekati nol, koloid semakin mudah menggumpal saat proses koagulasi. |

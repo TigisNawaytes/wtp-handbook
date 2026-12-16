@@ -1,0 +1,110 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "WTP Technical & Operational Handbook"
+  subtitle: "Sintesis O&M Manual CPS (P1GB), Technical Data Sheet & EPRI 1019635 Makeup Water Guidelines"
+  author: "Sigit Setyawan — Chemist Engineer, Cirebon Power Services"
+  date: today
+  date-format: "DD MMMM YYYY"
+  favicon: assets/wtp-logo.svg
+  reader-mode: true
+  page-navigation: true
+  search:
+    location: sidebar
+    type: textbox
+  sidebar:
+    style: docked
+    logo: assets/wtp-logo.svg
+    collapse-level: 2
+    pinned: true
+  page-footer:
+    border: true
+    left: "WTP Technical & Operational Handbook — CPS P1GB (1 × 660 MW)"
+    right: "Acuan: O&M Manual • TDS Rev.1B • EPRI 1019635"
+  chapters:
+    - index.qmd
+    - part: "BAB I — Fondasi & Karakteristik Air Baku"
+      chapters:
+        - chapters/01-overview-makeup-limits.qmd
+        - chapters/02-seawater-characteristics.qmd
+    - part: "BAB II — Sistem Hipoklorinasi & Kontrol Biologis (P1PU)"
+      chapters:
+        - chapters/03a-biofouling-macrofouling.qmd
+        - chapters/03b-electrochlorination-dosing.qmd
+        - chapters/03c-p1pu-operation-cleaning.qmd
+    - part: "BAB III — Pre-Treatment (P1GB)"
+      chapters:
+        - chapters/04-coagulation-pcf.qmd
+        - chapters/05-granular-media-dmf-psf.qmd
+        - chapters/06-basin-dechlor-cartridge.qmd
+    - part: "BAB IV — Desalinasi & Demineralisasi (P1GB)"
+      chapters:
+        - chapters/07-swro.qmd
+        - chapters/08-bwro-degas.qmd
+        - chapters/09-mbp-regeneration.qmd
+    - part: "BAB V — Penyimpanan, Monitoring & Troubleshooting"
+      chapters:
+        - chapters/10-demin-storage.qmd
+        - chapters/11-performance-monitoring.qmd
+        - chapters/12-troubleshooting-gap-register.qmd
+  appendices:
+    - appendices/app-a-kks-equipment.qmd
+    - appendices/app-b-chemicals-media.qmd
+    - appendices/app-c-quick-ref-card.qmd
+    - appendices/app-d-glossary.qmd
+
+lang: id
+language:
+  title-block-author-single: "Penyusun"
+  title-block-published: "Diperbarui"
+  toc-title-document: "Daftar Isi Bab"
+  section-title-appendices: "Lampiran"
+  search-text-placeholder: "Cari bab, KKS, topik..."
+
+format:
+  html:
+    theme:
+      light:
+        - cosmo
+        - styles/custom.scss
+        - styles/book-components.scss
+      dark:
+        - cosmo
+        - styles/custom-dark.scss
+        - styles/book-components.scss
+    grid:
+      sidebar-width: 300px
+      body-width: 860px
+      margin-width: 250px
+      gutter-width: 2.25rem
+    toc: true
+    toc-depth: 3
+    toc-expand: 2
+    number-sections: true
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    code-fold: true
+    code-copy: hover
+    include-after-body: assets/book-enhancements.html
+    mermaid:
+      theme: neutral
+  typst:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.2cm
+    mainfont: "Ubuntu"
+    monofont: "JetBrainsMono NF"
+    fontsize: 9.8pt
+    section-numbering: 1.1.1
+    linkcolor: "#1b5e91"
+  docx:
+    toc: true
+    toc-depth: 2
+    number-sections: true

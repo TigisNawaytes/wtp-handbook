@@ -1,0 +1,10 @@
+# Performance Monitoring, Normalisasi Data & KPI WTP
+
+::: {.callout-note title="Status Bab — Draft Kerangka (Fase 0)"}
+Bab ini masih berupa kerangka awal. Sumber rujukan utama:
+
+- **Plant Basis**: O&M Sampling + Data SQLite cps-wtp-analysis
+- **Standar EPRI**: EPRI 1019635 Ch. 17
+:::
+
+> *Ikuti struktur 6 bagian di `_templates/chapter-template.qmd` saat mengisi bab ini.*

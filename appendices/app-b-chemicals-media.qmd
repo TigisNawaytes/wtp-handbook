@@ -1,0 +1,5 @@
+# Spesifikasi Bahan Kimia, Media Filter & Material Konstruksi
+
+Ringkasan bahan kimia (koagulan, SBS, antiscalant, HCl, NaOH, CIP), spesifikasi media/resin, dan material konstruksi dari `TDS Rev.1B` & `EPRI 1019635 Appendix A–B`.
+
+*(Akan dilengkapi secara bertahap seiring penyelesaian setiap bab.)*

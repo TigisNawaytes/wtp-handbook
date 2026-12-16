@@ -1,0 +1,68 @@
+# [Judul Unit Proses — mis. Granular Media Filtration (DMF & PSF)]
+
+*(Paragraf pengantar formal & konseptual: fungsi unit ini dalam rangkaian WTP, kontaminan yang disisihkan, dan peran protektifnya terhadap unit hilir.)*
+
+## Posisi dalam Alur Proses & Target Kualitas
+
+```{mermaid}
+flowchart LR
+    IN["Inlet<br/>(Unit Hulu)"] --> UNIT["Unit Ini<br/>(KKS / Jumlah)"]
+    UNIT --> OUT["Outlet<br/>(Unit Hilir)"]
+    UNIT -.-> WW["Backwash / Reject<br/>(ke WWTP/Sump)"]
+```
+
+| Parameter Kualitas | Inlet (Design) | Outlet (Target Plant) | Batas EPRI 1019635 |
+|---|---|---|---|
+| *(Parameter 1)* | — | — | — |
+
+## Plant Design Basis (O&M Manual & TDS `P1GB`)
+
+::: {.callout-note title="Plant Design Basis — CPS P1GB"}
+Ringkasan konfigurasi utama unit dari `TDS Rev.1B` dan `O&M Manual Vol.1`.
+:::
+
+### Spesifikasi Utama & Peralatan Pendukung
+
+| Parameter / Equipment | Spesifikasi | Sumber |
+|---|---|---|
+| Quantity / Konfigurasi | — | `TDS Rev.1B` |
+| Kapasitas | — | `TDS Rev.1B` |
+
+## Prinsip Proses & Pedoman Standar EPRI 1019635
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635"}
+Penjelasan mekanisme proses, parameter desain kritis, dan rekomendasi *best practice* dari EPRI 1019635 beserta sitasi `Sec. X.Y / Table X-Y`.
+:::
+
+## Penyelarasan Plant Basis dan Standar EPRI
+
+| Aspek / Parameter | Plant Basis (TDS / O&M) | Rekomendasi EPRI 1019635 | Catatan Penyelarasan |
+|---|---|---|---|
+| *(Aspek 1)* | — | — | ✅ Selaras / ℹ️ Pengayaan / Verifikasi |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis"}
+Uraikan secara objektif perbedaan parameter atau pengayaan standar (mis. batas EPRI lebih ketat atau perlu verifikasi terhadap kondisi aktual PLC/lapangan), lalu rekap di Bab 12.
+:::
+
+## Prosedur Operasi Kunci & Interlock
+
+### Mode Normal & Sequence (Backwash / CIP / Regenerasi)
+
+| Step | Aksi | Durasi / Kriteria | Sumber |
+|---|---|---|---|
+| 1 | — | — | `O&M hal. XX` |
+
+::: {.callout-caution title="Peringatan Operasi & Interlock"}
+Batas alarm, trip, atau larangan operasi kritis (mis. maksimum 1 vessel backwash bersamaan, batas ΔP, batas klorin bebas).
+:::
+
+## Panduan Troubleshooting Lapangan
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| *(Gejala 1)* | — | — | — |
+
+## Referensi Bab
+- `TDS Rev.1B` (`T07119-YT01-P1GB-120001`), ...
+- `O&M Manual WTP Vol.1` (`T07119-CQ02-P1GB-120001`), ...
+- `EPRI 1019635 (2010)`, ...

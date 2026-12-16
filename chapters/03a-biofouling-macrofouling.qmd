@@ -1,0 +1,98 @@
+# Mikroorganisme, *Biofouling* & *Macrofouling* Air Laut
+
+Air laut pesisir Cirebon yang bersuhu hangat (`30–34 °C`, aktual musiman `24,8–31,4 °C`), dangkal, dan kaya nutrien dari muara Sungai Kanci serta Sungai Citemu merupakan lingkungan yang sangat mendukung pertumbuhan kehidupan biologis—baik skala mikroskopis (**mikroorganisme / *microfouling***) maupun skala makroskopis (**biota laut / *macrofouling***). Memahami jenis organisme, siklus hidup, serta mekanisme pertahanannya menjadi dasar ilmiah sebelum merancang strategi injeksi klorinasi di **Bab 4** dan **Bab 5**.
+
+---
+
+## Klasifikasi Pengotor Biologis pada Sistem Air Laut PLTU
+
+Secara operasional, gangguan biologis pada sistem air pendingin dan Water Treatment Plant (`P1GB`) dibagi menjadi dua kelompok utama:
+
+| Kategori | Organisme Dominan | Area Terdampak di PLTU Cirebon | Mekanisme Gangguan |
+|---|---|---|---|
+| ***Microfouling*** (Mikroorganisme) | Bakteri pembentuk *slime/biofilm* (*gram-positive* berspora & *gram-negative*), alga, mikrofungi | Perpipaan *intake*, media filter DMF & PSF, *Filtered Water Basin* (FWB), *cartridge filter*, membran SWRO/BWRO, resin MBP | Membentuk lapisan lendir (*biofilm*) yang menaikkan ΔP, memperburuk *heat transfer*, menyumbat pori membran RO, dan memicu korosi bawah-deposit (*MIC*). |
+| ***Macrofouling*** (Biota Makro) | **Kerang hijau (*Perna viridis*)**, teritip (*barnacles*), dan biota bentik lainnya | Kanal *intake*, *trash rake*, *travelling screen*, *bar screen CWP*, *cooling tower basin*, *spray nozzle*, dan *tube* kondensor | Menempel kuat pada permukaan beton/pipa menggunakan benang *byssus*, menyumbat aliran air pendingin & *tube* kondensor hingga menyebabkan *forced derating* unit. |
+
+---
+
+## *Microfouling* & Tujuan Kontrol Biologis — Standar EPRI 1019635
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 3.1 & 3.2, hal. 3-1..3-6)"}
+EPRI membedakan dua lapisan sasaran pengendalian biologis (menggunakan istilah *biological control* — menonaktifkan kemampuan reproduksi organisme, bukan sterilisasi total):
+
+1. **Kontrol Biologis Primer**: menekan pembentukan *bacterial slime* dan alga di jalur *intake*, perpipaan, filter media (DMF/PSF), serta tangki penampung (*Filtered Water Basin*).
+2. **Kontrol Biologis Sekunder**: mencegah *biofouling* pada peralatan hilir berluas permukaan besar (membran SWRO/BWRO dan resin penukar ion MBP). Studi *Ning & Shen* dalam EPRI melaporkan bahwa mayoritas sampel *foulant* membran mengandung **50%–100% bahan organik** yang didominasi biomassa `[EPRI 1019635, Sec. 3.1, hal. 3-2]`.
+3. **Faktor Pemicu Utama**:
+   - **Suhu air > 25 °C** secara nyata mempercepat laju pertumbuhan mikroorganisme dan *biofouling* resin/membran `[EPRI Sec. 3.1, hal. 3-2]`.
+   - **Nutrisi organik (*Assimilable Organic Carbon* / AOC)**: kadar AOC di bawah **10–15 ppb** tidak lagi mampu mendukung *biofouling* `[EPRI Sec. 3.1, hal. 3-2]`.
+   - **Karakter bakteri**: bakteri *gram-negative* dapat bertahan pada air bernutrisi rendah namun mati pada suhu **≥ 60 °C**, sedangkan spora *gram-positive* bertahan > 100 °C tetapi membutuhkan kadar organik lebih tinggi `[EPRI Sec. 3.1, hal. 3-3]`.
+4. **Tujuan Oksidasi (`EPRI Sec. 3.2`)**: selain kontrol biologis, oksidan digunakan untuk mengoksidasi `Fe²⁺`, `Mn²⁺`, dan `H₂S`. Karena kadar `Fe` total (`0,13–0,15 mg/L`), `Mn` (`< 0,02 mg/L`), dan `S²⁻` (`< 0,03 mg/L`) air laut Cirebon tergolong rendah (**Bab 2**), peran utama oksidan di CPS difokuskan pada **kontrol biologis**.
+:::
+
+### Perbandingan Potensial Oksidan Umum (`EPRI Table 3-1, hal. 3-5`)
+
+| Sumber Oksidan | Potensial Elektroda Standar ($E^\circ$, V) | Catatan Aplikasi pada WTP |
+|---|---:|---|
+| Ozone (`O₃`) | 2,075 | Oksidan sangat kuat, cepat bereaksi dengan organik (*humic/fulvic*), namun tidak meninggalkan residu jangka panjang |
+| Hydrogen Peroxide (`H₂O₂`) | 1,763 | Efektif untuk sulfida, tetapi lambat untuk Fe dan tidak mengoksidasi Mn pada pH 5,5–8,5 `[Table 3-2]` |
+| Permanganate (`MnO₄⁻`) | 1,63 | Sangat cepat mengoksidasi Fe & Mn, jarang dipakai untuk air laut skala besar |
+| **Free Chlorine (`HOCl`/`OCl⁻`)** | **1,36 – 1,49** | **Paling umum di PLTU** (gas Cl₂, `NaOCl`, atau elektroklorinasi air laut); efektif sebagai biosida primer |
+| Chlorine Dioxide (`ClO₂`) | 1,184 | Pembentukan THM lebih rendah dibanding klorin, namun menghasilkan *chlorite/chlorate* |
+| Monochloramine (`NH₂Cl`) | 0,75 | Oksidan lemah, tidak efektif mengoksidasi Fe/Mn, membutuhkan waktu kontak lebih lama |
+
+---
+
+## *Macrofouling* Air Laut: Biologi & Ekologi Kerang Hijau (*Perna viridis*)
+
+Pada PLTU pesisir di kawasan Indo-Pasifik, **kerang hijau Asia (*Perna viridis*)** merupakan spesies *macrofouling* paling dominan (mencapai > 70% biomassa *biofouling* pada studi pembangkit pesisir) `[CPS Macrofouling Study, Slide 2, 13; CPS Improvement Paper, hal. 4]`. Keberhasilan kolonisasi *P. viridis* di jalur *intake* disebabkan oleh:
+
+- **Siklus hidup & pertumbuhan cepat**: fase embrio/larva awal **7–8 jam** → fase *settlement* (*pediveliger*) **10–15 hari** → ukuran **6–10 mm** dalam **2–3 bulan** → dewasa **~83 mm** dalam **1 tahun** `[CPS Macrofouling Study, Slide 4]`.
+- **Kemampuan menempel kuat**: memiliki benang *byssus* yang memungkinkan pertumbuhan berlapis di ruang terbatas serta mampu berpindah dan menempel ulang (*reattach*) meski sempat terlepas `[CPS Improvement Paper, hal. 5]`.
+
+### Kesesuaian Habitat *Perna viridis* vs Kondisi Aktual *Intake* CPS
+
+Perbandingan parameter ekologi *P. viridis* dengan kondisi aktual area *intake* PLTU Cirebon menjelaskan tingginya tekanan *macrofouling* di lokasi plant `[CPS Macrofouling Study, Slides 6–9, 21–27]`:
+
+| Parameter Lingkungan | Rentang Optimum *P. viridis* (Literatur) | Kondisi Aktual Area *Intake* CPS | Kesesuaian Habitat |
+|---|---|---|---|
+| **Suhu Air Laut** | Hidup `15–32,5 °C`; **optimum reproduksi `29–32 °C`** | `24,8–31,37 °C` (desain `30–34 °C`; Juli–Agustus turun ke `24,8–26 °C`) | Sangat ideal hampir sepanjang tahun |
+| **Salinitas** | Habitat optimum **`2,7–3,3%`** (toleransi `0,4–4%`) | **`2,89–3,55%`** | Sangat ideal |
+| **pH Air Laut** | Optimum **`7,6–8,2`** (toleransi `6,5–8,7`) | **`7,51–7,66`** | Ideal |
+| **Kecepatan Aliran** | Optimum `0,1–0,3 m/s`; larva masih mampu menempel hingga **`3,5 m/s`** | Kecepatan pipa *make-up* **`1,33 m/s`** (`3.375 m³/h`, DN 1000 mm) | Masih dalam batas *settlement* larva |
+| **Kedalaman & Substrat** | Optimum **`1–4 m`** pada **sedimen berlumpur** | Hasil inspeksi penyelam: kedalaman *intake* **`4,5 m`** dengan sedimen lumpur aktif | Sangat ideal bagi kolonisasi |
+| **TSS & Turbidity** | Toleransi TSS hingga `< 1.000 mg/L` | Kondisi normal TSS `< 50 mg/L`, turbidity `< 20 NTU` *(musim puncak > 1.000 NTU)* | Ideal saat kondisi normal |
+| **Faktor Eksternal** | — | Maraknya **budidaya kerang hijau nelayan** di sekitar area *intake* | Sumber pasokan larva (*propagules*) kontinyu |
+
+### Respons Fisiologis *Perna viridis* terhadap Klorin
+
+::: {.callout-note title="Mekanisme Pertahanan Kerang Hijau & Dasar Strategi CLDC (CPS Macrofouling Study, Slides 10–20)"}
+Studi *Rajagopal et al. (1996, 2002)* dan *Murthy et al. (2011)* yang dikaji CPS menunjukkan mengapa **klorinasi intermiten atau dosis rendah sesekali tidak efektif membasmi kerang dewasa**:
+
+1. **Penutupan Cangkang (*Valve Closure*) & Metabolisme Anaerob**: Begitu mendeteksi klorin sangat rendah (`< 0,15 ppm`, bahkan `0,03–0,04 ppm` pada spesies bivalvia sejenis), kerang segera menutup cangkangnya dan bertahan menggunakan metabolisme anaerobik sehingga kebal terhadap paparan klorin jangka pendek `[Slide 10, 19]`.
+2. **Ekskresi Amonia**: Kerang mengekskresikan amonia yang bereaksi dengan klorin bebas membentuk *monochloramine* (biosida yang jauh lebih lemah) `[Slide 10]`.
+3. **Penurunan Aktivitas Sub-Lethal**: Kenaikan residu klorin menurunkan konsumsi oksigen, laju filtrasi, produksi benang *byssus*, dan menghentikan produksi feses pada **`0,47 ppm`** `[Slides 15–18]`.
+4. **Sinergi Suhu & Klorin**: Pada residu klorin `0,5 mg/L`, pencapaian 95% mortalitas membutuhkan **1 hari pada suhu `30 °C`**, tetapi turun drastis menjadi hanya **1 jam pada suhu `34 °C`** (*Jenner et al., 1998*) `[Slide 20]`.
+5. **Prinsip *Exomotive Chlorination* (CLDC)**: Karena kerang dewasa sulit dibasmi tanpa melampaui batas lingkungan buangan (`≤ 0,5 mg/L`), strategi paling efektif adalah ***Continuous Low Dose Chlorination* (CLDC `0,2–0,4 mg/L`)** yang menjaga lingkungan perpipaan tidak kondusif bagi larva (*pediveliger/juvenil*) sehingga larva terbawa keluar tanpa sempat menempel `[Slide 19; CPS Improvement Paper, hal. 5]`.
+:::
+
+### Pemetaan Titik Temuan Inspeksi Penyelam di Area *Intake* CPS
+
+Inspeksi bawah air oleh tim penyelam CPS memetakan distribusi aktual *P. viridis* di 8 zona *intake* & *cooling water* `[CPS Macrofouling Study, Slide 28]`:
+
+| No | Area Inspeksi | Temuan *Perna viridis* | Implikasi Operasional |
+|---:|---|---|---|
+| 1 | CWP Suction Pump / Concrete | Ditemukan kerang (seluruhnya mati) | Indikasi paparan klorin di hilir mulai berdampak |
+| 2 | Area *Intake* sebelum *Trash Rake* | **Kerang hidup** pada *trash rake screen* & sedimen dasar (`4,5 m`) | Perlu pembersihan sedimen (*dredging*) & optimasi *trash rake* |
+| 3 | Area *Travelling Screen* | Tidak ada di screen; ditemukan menempel di dinding beton | Titik proteksi mekanis bekerja menahan kerang besar |
+| 4 | Suction *Sea Water Make-Up* (SWMU) | Tidak ditemukan kerang | Jalur *intake* SWMU relatif terlindungi bila CLDC kontinyu |
+| 5 | Area Budidaya Sekitar *Intake* | **Kerang hidup** padat pada bambu budidaya | Sumber larva eksternal; perlu *clear zone* di sekitar jetty |
+| 6 | Beton Penyangga Jetty | Tidak ditemukan kerang | — |
+| 7 | Dinding Beton *Intake* Bagian Luar | **Kerang hidup** menempel | Zona sebelum titik injeksi klorin |
+| 8 | *Sea Water Make-Up CT Valve* | **Kerang hidup** menempel pada pipa | Menegaskan pentingnya kontinuitas & distribusi klorin merata |
+
+---
+
+## Referensi Bab
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 3 (*Biological Control and Oxidation*, Sec. 3.1–3.2, Tables 3-1 & 3-2, hal. 3-1..3-6).
+- `CPS Macrofouling Study` — *Macrofouling Cooling Tower (Asian Green Mussels — Perna viridis)*, PT. Cirebon Power Services (`Z:\E&C DATA\7. REFERENCE\Macrofouling Cooling Tower (P.Viridis).pptx`, Slides 1–28, 40–41).
+- `CPS Improvement Paper (2024)` — Setyawan, S. et al., *Modification Normal Dosing Line and Normal Dosing Flushing System*, PT. Cirebon Power Services Unit-1, hal. 2–5.
