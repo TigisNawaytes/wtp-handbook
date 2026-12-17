@@ -1,0 +1,12 @@
+# Register Equipment dan Tag KKS (P1GB dan P1PU) {#sec-app-kks}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1; O&M P1PU Vol.3 hal. 69
+:::
+
+## Rencana Struktur Sub-bab
+
+- Daftar Equipment & Tag KKS Sistem Hipoklorinasi (P1PU)
+- Daftar Equipment & Tag KKS Sistem WTP (P1GB — Pre-Treatment, RO, MBP, Chemical Dosing)

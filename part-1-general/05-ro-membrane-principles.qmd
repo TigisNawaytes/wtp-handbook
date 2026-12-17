@@ -1,0 +1,14 @@
+# Prinsip Membran Reverse Osmosis (SWRO dan BWRO) {#sec-gen-ro}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: EPRI 1019635 Ch. 8, Ch. 16, Appendix F; CPS Note `osmotic-pressure.md`
+:::
+
+## Rencana Struktur Sub-bab
+
+- Osmosis, Tekanan Osmotik, Transpor Air & Garam (Salt Passage vs Salt Rejection)
+- Parameter Kinerja Utama: Flux (LMH), Recovery (%), Concentration Polarization, & Normalisasi Data
+- Mekanisme Fouling, Scaling (LSI/S&DSI), Biofouling, & Degradasi Oksidatif Membran TFC Polyamide
+- Konfigurasi Two-Pass RO & Energy Recovery Device (ERD)

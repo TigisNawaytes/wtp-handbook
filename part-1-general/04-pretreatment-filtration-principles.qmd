@@ -1,0 +1,43 @@
+# Prinsip Pre-Treatment: Koagulasi, Flokulasi & Filtrasi Media Granular {#sec-gen-pretreatment}
+
+Tahap pre-treatment bertujuan menurunkan padatan tersuspensi, koloid, bahan organik, dan oksidan bebas dari air baku hingga memenuhi kriteria umpan membran *Reverse Osmosis* (kekeruhan rendah, *Silt Density Index* / SDI rendah, dan nol klorin bebas). Bab ini merangkum prinsip ilmiah koagulasi–flokulasi, *in-line coagulation*, filtrasi media granular, dan deklorinasi berdasarkan **EPRI 1019635**.
+
+---
+
+## Stabilitas Koloid, *Zeta Potential* & Koagulasi (`EPRI Sec. 4.1`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 4.1, hal. 4-1..4-5)"}
+1. **Koloid & *Zeta Potential***: Partikel tersuspensi halus berukuran **`0,1–100 µm`** (koloid) tidak dapat mengendap secara gravitasi karena gaya tolak elektrostatik (diukur sebagai ***Zeta Potential*** dalam mV) dan lapisan hidrasi. Penambahan koagulan menurunkan *Zeta Potential* mendekati nol sehingga gaya tarik *Van der Waals* dan gerak *Brownian* mendorong partikel saling bergabung `[EPRI hal. 4-1..4-2]`.
+2. **Koagulan Garam Besi vs Alum**:
+   - Semua garam besi (`FeCl₃`, `Fe₂(SO₄)₃`) dan alum (`Al₂(SO₄)₃`) bersifat garam asam yang menurunkan pH dan mengonsumsi alkalinitas.
+   - Alum bekerja optimal pada rentang pH sempit (**`pH 6,0–7,0`**), sedangkan **koagulan besi (`FeCl₃`) bekerja efektif pada rentang pH jauh lebih luas (`pH 5,0–11,0`)** `[EPRI hal. 4-4]`.
+3. **Flokulasi & *Polymer Bridging***: *Polyelectrolyte* (anionik, kationik, nonionik) berbobot molekul tinggi (hingga `20.000.000`) berperan sebagai *coagulant aid* yang menjembatani (*bridging*) *pin-floc* menjadi flok lebih besar, kohesif, dan tahan *shear*, sekaligus memperluas rentang pH kerja dan menekan *carryover* `[EPRI hal. 4-4..4-5]`.
+4. **Uji *Jar Test***: Metode standar laboratorium untuk mengoptimalkan jenis koagulan/polymer, dosis, pH, serta kondisi pengadukan (*flash mix* dan *slow mix*) terhadap kualitas air baku aktual `[EPRI hal. 4-4]`.
+:::
+
+---
+
+## Klarifikasi Konvensional vs *In-Line Coagulation* (`EPRI hal. 4-6`)
+
+Dalam praktik pengolahan air pembangkit, terdapat dua pendekatan utama penyisihan padatan tersuspensi:
+
+- **Klarifikasi Konvensional**: meliputi pengadukan cepat (*rapid mix*) → pengadukan lambat (*flocculation basin*) → pengendapan gravitasi (*clarifier/sedimentation*) → filtrasi media. Pendekatan ini lebih tangguh terhadap lonjakan kekeruhan tinggi karena mayoritas padatan mengendap sebagai lumpur (*sludge*) sebelum mencapai filter.
+- ***In-Line Coagulation* (*In-Line Filtration*)**: koagulan dan/atau polielektrolit diinjeksikan langsung ke aliran air baku tepat sebelum filter media melalui ***in-line static mixer*** (atau injeksi 3–4 ft di sisi *suction* pompa booster), **tanpa bak *clarifier* terpisah** `[EPRI 1019635, Sec. 4, hal. 4-6]`. Skema ini umum dipilih saat keterbatasan lahan, dengan konsekuensi teknis:
+  - **Dispersi cepat (*rapid dispersion*) sangat krusial** agar destabilisasi koloid tuntas sebelum menyentuh lapisan media.
+  - **Seluruh beban padatan & flok langsung tertahan di dalam bed filter**, sehingga rentan terhadap lonjakan kekeruhan ekstrem.
+  - **Akurasi dosis sangat sensitif**: *underdosing* memicu lolosnya koloid (SDI naik), sedangkan *overdosing* memicu *post-flocculation* dan lolosnya besi/polymer ke hilir.
+
+---
+
+## Prinsip Filtrasi Media Granular & Deklorinasi *(Ringkasan — Diperdalam pada Tahap 2B)*
+
+- **Filtrasi Media Granular (`EPRI Ch. 5`)**: Media berlapis (*dual media*: antrasit berbutir lebih kasar & ringan di atas pasir silika lebih halus & padat) memungkinkan *depth filtration* sehingga kapasitas tampung padatan lebih besar dan *filter run* lebih panjang dibanding media tunggal. Efektivitas pembersihan bed bergantung pada kombinasi ***air scour*** (melepas flok dari butiran media), ***backwash*** (ekspansi bed & pengeluaran lumpur), serta ***filter ripening / rinse*** sebelum kembali ke layanan.
+- **Penghilangan Oksidan / *Dechlorination* (`EPRI Ch. 6`)**: Untuk melindungi membran RO *polyamide* dari oksidasi permanen, sisa klorin bebas dinetralkan secara kimia menggunakan reduktor seperti **Sodium Bisulphite (SBS / `NaHSO₃`)** (reaksi sangat cepat) atau secara adsorpsi/katalitik melalui karbon aktif.
+- **Filtrasi Kartrid & Ultrafiltrasi (`EPRI Ch. 7`)**: *Micron cartridge filter* berfungsi sebagai penghalang pengaman terakhir (*guard filter*) sebelum pompa tekanan tinggi RO, sementara *Ultrafiltration (UF)* / *Submerged UF (SUF)* menawarkan penyisihan partikel & koloid absolut pada kekeruhan air baku tinggi.
+
+*(Penerapan desain sistem koagulasi *in-line* dan PCF di PLTU Cirebon dibahas pada @sec-design-coag-pcf, desain DMF/PSF pada @sec-design-dmf-psf, serta desain deklorinasi SBS & cartridge filter pada @sec-design-fwb-sbs-cf.)*
+
+---
+
+## Referensi
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 4 (*Clarification and Chemical Softening*, Sec. 4.1 & *In-Line Coagulation*, hal. 4-1..4-6); Section 5–7 (*Granular Media Filtration, Removal of Oxidants, Membrane/Cartridge Filtration*).

@@ -1,0 +1,13 @@
+# Operasi SWRO, BWRO, Flushing, Preservasi dan CIP {#sec-op-ro-cip}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: O&M WTP Vol.1 Sec. 2.2; SOP CIP CPS (Perlu verifikasi); EPRI Ch. 8
+:::
+
+## Rencana Struktur Sub-bab
+
+- Operasi Normal & Pengendalian Deklorinasi SBS / ORP & Cartridge Filter
+- Start-Up, Shut-Down, Permeate Flushing, & Preservasi Standby (Jangka Pendek vs Panjang)
+- Kriteria Pemicu, Persiapan, & Prosedur CIP (Clean-In-Place — Asam vs Basa, Kriteria Penerimaan)

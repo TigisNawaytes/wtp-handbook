@@ -1,0 +1,23 @@
+# Register Sumber Dokumen & Source Mapping Matrix {#sec-app-sources}
+
+Lampiran ini mendokumentasikan seluruh pustaka sumber primer dan sekunder yang menjadi rujukan terverifikasi dalam penyusunan **WTP Technical & Operational Handbook — CPS `P1GB` & `P1PU`**, mengikuti hierarki otoritas pada `docs/TECHNICAL_SOURCE_POLICY.md`.
+
+## 1. Dokumen Plant CPS (Otoritas Primer)
+
+| Kode Sitasi | Judul & Nomor Dokumen | Revisi / Tahun | Lokasi Pustaka |
+|---|---|---|---|
+| `TDS Rev.1B` | Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG) | Rev. 1B (2009) | `~/references/om-manual/wtp/01-technical-data-sheet.md` |
+| `O&M WTP Vol.1` | Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Vol. 1 of 27) | Rev. 0 (2011) | `~/references/om-manual/wtp/02-om-manual.md` |
+| `O&M P1PU` | Operation & Maintenance Manual for Hypochlorination System (`T07119-CQ02-P1PU-120001`, Severn Trent De Nora LLC) | Vol. 1–2 Rev. 3 (2011); Vol. 3 Rev. 2 | `~/references/om-manual/hypo/01-om-manual-vol1-2-pid.md`, `02-om-manual-vol3.md` |
+| `CPS Improvement Paper (2024)` | Setyawan, S. et al., *Modification Normal Dosing Line and Normal Dosing Flushing System* | Final (2024) | `Z:\E&C DATA\27. Chemist Document Control\Improvement Award\Normal Dosing Modifiction\` |
+| `CPS Macrofouling Study` | *Macrofouling Cooling Tower (Asian Green Mussels — Perna viridis)* | Internal Study | `Z:\E&C DATA\7. REFERENCE\Macrofouling Cooling Tower (P.Viridis).pptx` |
+| `WTP Operation.pptx` | Setyawan, S., *Water Treatment Management — Cirebon Power Unit 1* | Refreshment Training | `Z:\E&C DATA\7. REFERENCE\19. Refreshment Training - Sigit\WTP Operation.pptx` |
+| `WTP High Turbidity.pptx` | *Increasing of Sea Water Turbidity — WTP Upgrade Requirement* | Internal Study | `Z:\E&C DATA\7. REFERENCE\19. Refreshment Training - Sigit\WTP High Turbidity.pptx` |
+| `CPS Notes` | Catatan teknis & studi kasus Second Brain (`01-engineering/water-treatment/`, `07-cases/`) | 2020–2026 | `~/notes/` (repo `TigisNawaytes/notes`) |
+
+## 2. Standar & Referensi Industri (Otoritas Teori & Best Practice)
+
+| Kode Sitasi | Judul & Nomor Laporan | Tahun | Lokasi Pustaka |
+|---|---|---|---|
+| `EPRI 1019635` | *Guidelines for Makeup Water Treatment* (17 Bab + Appendix A–F, 198 tabel) | Desember 2010 | `~/references/standards/epri-2010-makeup-water/INDEX.md` |
+| `EPRI 3002016985` | *Comprehensive Cycle Chemistry Guidelines for Fossil Plants* *(rujukan silang siklus uap-air)* | 2020 | `~/references/standards/epri-2020-cycle-chemistry/INDEX.md` |

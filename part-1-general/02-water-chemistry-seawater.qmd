@@ -1,0 +1,40 @@
+# Kimia Air Baku & Karakteristik Air Laut {#sec-gen-seawater}
+
+Karakteristik fisika-kimia air baku (*raw water*) menentukan pemilihan rangkaian proses pengolahan, spesifikasi material konstruksi, kebutuhan energi desalinasi, serta strategi pengendalian *fouling* dan *scaling*. Dalam survei pembangkit di Amerika Serikat (US), EPRI mencatat bahwa sumber air permukaan tawar (*freshwater*) dan air tanah masih dominan sementara penggunaan air bersalinitas tinggi relatif terbatas `[EPRI 1019635, Sec. 2.2, Table 2-1, hal. 2-2..2-3]`. Sebaliknya, pada pembangkit pesisir yang menggunakan air laut sebagai air baku, salinitas tinggi dan dinamika perairan pantai menjadi faktor penentu utama desain sistem WTP.
+
+---
+
+## Klasifikasi Pengotor Air Baku (`EPRI Table 2-2`)
+
+Pengotor dalam air baku hadir dalam lima bentuk utama—**terlarut (*dissolved*)**, **tersuspensi (*suspended*)**, **koloidal (*colloidal*)**, **gas terlarut**, dan **biologis**—yang masing-masing menuntut mekanisme penyisihan berbeda `[EPRI 1019635, Sec. 2.2, Table 2-2, hal. 2-3..2-4]`:
+
+| Kelompok Pengotor | Contoh Utama | Bentuk Dominan | Dampak pada WTP | Dampak pada Siklus Uap-Air |
+|---|---|---|---|---|
+| **Kation Monovalen** | `Na⁺`, `K⁺` | Terlarut | Menentukan salinitas & tekanan osmotik RO | Korosi kaustik (`NaOH`), deposisi turbin |
+| **Kation Pembentuk Kerak** | `Ca²⁺`, `Mg²⁺`, `Ba²⁺`, `Sr²⁺` | Terlarut | *Scaling* pada sisi *reject* RO (`CaCO₃`, `CaSO₄`, `BaSO₄`, `SrSO₄`) | Deposisi kerak boiler & *fouling* |
+| **Logam Transisi** | `Fe²⁺/Fe³⁺`, `Mn²⁺/Mn⁴⁺`, `Al³⁺` | Terlarut, tersuspensi, koloidal | *Fouling* media filter, membran RO, dan resin penukar ion | Deposisi oksida logam di boiler |
+| **Anion Korosif & Pembentuk Kerak** | `Cl⁻`, `SO₄²⁻`, `HCO₃⁻`, `CO₃²⁻` | Terlarut | Korosi material logam (`Cl⁻`), *scaling* karbonat & sulfat | Korosi turbin, *pitting*, *SCC* |
+| **Silika** | `SiO₂` (reaktif & koloidal) | Terlarut & koloidal | *Silica scaling* pada *recovery* RO tinggi | Kerak silikat tak larut pada sudu turbin |
+| **Padatan Tersuspensi & Koloid** | Lumpur, *silt*, tanah liat, organik koloid | Tersuspensi & koloidal | Kenaikan ΔP filter, SDI tinggi, *particulate fouling* membran RO | *Carryover* & deposisi |
+| **Organik & Biologis** | TOC, *humic/fulvic acids*, bakteri, alga, larva biota | Terlarut & tersuspensi | *Biofouling* membran/filter, *fouling* resin anion, prekursor THM | *Foaming*, asam organik → *cation conductivity* naik |
+| **Gas Terlarut** | `CO₂`, `O₂`, `H₂S` | Gas terlarut | `CO₂` lolos membran RO (beban resin anion); `H₂S` korosif & bau | Korosi *pitting* & *corrosion fatigue* (`O₂`) |
+
+---
+
+## Sifat Fisika-Kimia Khas Air Laut
+
+Dibandingkan air tawar (*freshwater*), air laut memiliki empat sifat fundamental yang langsung memengaruhi perancangan dan operasi WTP:
+
+1. **Salinitas & Tekanan Osmotik Tinggi**: Air laut pesisir umumnya memiliki *Total Dissolved Solids* (TDS) berkisar `30.000–36.000 mg/L` (didominasi `Na⁺` dan `Cl⁻`, diikuti `SO₄²⁻`, `Mg²⁺`, `Ca²⁺`, dan `K⁺`). Salinitas tinggi ini menghasilkan **tekanan osmotik tinggi** (~25–28 bar pada suhu kamar) sehingga desalinasi dengan *Reverse Osmosis* (SWRO) memerlukan pompa tekanan tinggi (umumnya 50–70 bar) serta perangkat pemulih energi (*Energy Recovery Device* / ERD) agar konsumsi listrik efisien.
+2. **Korosivitas Klorida Tinggi**: Konsentrasi ion klorida (`Cl⁻`) yang melampaui `14.000–19.000 mg/L` bersifat sangat agresif terhadap baja karbon maupun *stainless steel* standar (`SS304/SS316`) melalui mekanisme *pitting* dan *crevice corrosion*. Oleh karena itu, sistem air laut menuntut material tahan korosi seperti **Duplex / Super Duplex Stainless Steel**, **FRP (Bisphenol / Vinyl Ester)**, **PVC/HDPE**, **Titanium**, atau baja karbon berlapis *rubber lining*.
+3. **Pengaruh Suhu terhadap Viskositas, Transpor Membran & Biologi**:
+   - Kenaikan suhu air laut menurunkan viskositas fluida sehingga tekanan umpan yang dibutuhkan membran RO menurun untuk fluks yang sama; namun pada saat bersamaan, laju difusi garam (*salt passage*) meningkat sehingga TDS *permeate* cenderung naik.
+   - Suhu air **> 25 °C** secara nyata mempercepat laju metabolisme dan reproduksi mikroorganisme serta biota laut pembentuk *biofouling* dan *macrofouling* `[EPRI 1019635, Sec. 3.1, hal. 3-2]`.
+4. **Dinamika Perairan Dangkal & Pengaruh Muara (*Estuarine Influence*)**: Perairan pesisir dangkal di dekat muara sungai rentan terhadap pengadukan sedimen dasar oleh ombak/angin (*resuspension*) serta limpasan lumpur dan bahan organik alami (*humic/fulvic*) saat musim hujan, yang menyebabkan lonjakan tajam *turbidity*, TSS, dan TOC dibandingkan kondisi dasar (*baseline*).
+
+*(Profil 56 parameter air laut desain, geografi intake ±1,45 km di muara Sungai Kanci–Citemu, dan tren kekeruhan 10 tahun PLTU Cirebon dibahas pada @sec-design-cps-overview.)*
+
+---
+
+## Referensi
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 2 (*Supply Water Characterization*, Tables 2-1 & 2-2, hal. 2-2..2-4); Section 3 (*Sec. 3.1*, hal. 3-2).

@@ -1,0 +1,14 @@
+# Desain Sistem SWRO (3 Train) dan Energy Recovery Device {#sec-design-swro}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1; CPS Note `swro-membrane-swc3-vs-swc5ld.md`; EPRI Ch. 8 & 16
+:::
+
+## Rencana Struktur Sub-bab
+
+- Filosofi Desain Pass-1 (3 Train x 30,3 m3/h = 91 m3/h, Recovery 35%, Permeate < 500 mg/L)
+- Desain Membran (SWC3 vs SWC5-LD), Pressure Vessel, Flux, & Tekanan Operasi
+- Desain High Pressure Pumps, Hydraulic Turbocharger (ERD P1GBF10/20/30AZ001), & Antiscalant/Acid Dosing
+- Material Konstruksi Tahan Klorida (Duplex/Super Duplex SS) & Operating Envelope

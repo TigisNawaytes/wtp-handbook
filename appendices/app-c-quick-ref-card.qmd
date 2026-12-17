@@ -1,5 +1,0 @@
-# Quick Reference Card — Operator Lapangan
-
-Lembar ringkas 1–2 halaman berisi setpoint normal, batas alarm/trip, dan langkah respons cepat untuk operator.
-
-*(Akan dilengkapi secara bertahap seiring penyelesaian setiap bab.)*

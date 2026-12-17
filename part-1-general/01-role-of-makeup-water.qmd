@@ -1,0 +1,61 @@
+# Peran Makeup Water Treatment dalam Siklus Pembangkit {#sec-gen-makeup}
+
+Dalam siklus uap-air (*steam/water cycle*) pembangkit listrik tenaga uap (PLTU), sebagian kecil fluida kerja selalu hilang selama operasi normal melalui *sootblowing*, *blowdown*, kebocoran kecil, dan pengambilan sampel (*sampling*). Kehilangan tersebut harus diganti secara kontinyu oleh air penambah berkemurnian sangat tinggi (**makeup water**). Pada unit pembangkit utilitas umumnya, laju kebutuhan *makeup* berkisar **< 2% dari laju aliran uap** `[EPRI 1019635, Sec. 1.3, hal. 1-10]`. Meskipun proporsinya kecil, kemurnian *makeup water* menjadi garis pertahanan pertama yang menentukan keandalan kimia seluruh siklus.
+
+---
+
+## Mekanisme Kerusakan Komponen akibat Impurity
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.1, Tables 1-1 s/d 1-3, hal. 1-2..1-3)"}
+EPRI mengidentifikasi bahwa kegagalan mengendalikan kemurnian air dan uap merupakan pemicu utama kehilangan ketersediaan unit (*availability loss*) melalui mekanisme **korosi** dan **deposisi**:
+
+- **Boiler Tubes, Drums & Headers**: *hydrogen damage*, *acid phosphate corrosion*, *caustic gouging*, *corrosion fatigue*, *overheating* akibat kerak/deposit, serta *pitting*.
+- **Superheater & Reheater Tubes**: *corrosion fatigue*, *overheating*, *exfoliation*, *pitting*, dan *stress corrosion cracking (SCC)*.
+- **Turbin Uap**: *corrosion fatigue* pada sudu LP turbine, *stress corrosion cracking* pada disk, deposisi silika/garam yang menurunkan efisiensi dan kapasitas turbin, serta *pitting*.
+- **Economizer, Feedwater Heater & Condenser**: *flow-accelerated corrosion (FAC)*, *pitting*, *galvanic corrosion*, dan *erosion-corrosion*.
+
+Sebagai gambaran dampak ekonomi, penggantian komponen utama akibat kerusakan kimia siklus (seperti *boiler waterwalls* atau *turbine rotor*) membutuhkan durasi *outage* **6–32 minggu** dengan biaya penggantian jutaan dolar AS `[EPRI 1019635, Table 1-3, hal. 1-3]`.
+:::
+
+Pada unit bertekanan tinggi (*once-through* maupun *drum* dengan *condensate polisher*), kemurnian *makeup* yang kurang memadai akan membebani *Condensate Polishing Plant* (memperpendek siklus regenerasi resin dan mengurangi cadangan kapasitas saat terjadi *condenser tube leak*) atau memaksa peningkatan *blowdown* boiler yang memboroskan energi termal `[EPRI 1019635, Sec. 1.3, hal. 1-7..1-8]`.
+
+---
+
+## Filosofi & Batas Kemurnian *Makeup Water* (EPRI 1019635 Table 1-4)
+
+Untuk unit pembangkit dengan tekanan operasi **≥ 6,89 MPa (1.000 psi)**, EPRI menyetarakan batas kemurnian *treated makeup water* untuk ion utama dengan **batas kemurnian uap (*steam purity limits*)**. Prinsip ini memastikan unit dapat memenuhi batas kimia uap secara kontinyu tanpa bergantung pada *blowdown* atau *condensate polisher*, sehingga kapasitas proteksi penuh tetap tersedia saat kondisi *upset* `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-10]`.
+
+| Parameter | Batas EPRI (AVT / OT / Phosphate Low / Caustic) | Batas EPRI (Phosphate High) | Klasifikasi Nilai | Rasional Teknis `[EPRI 1019635, hal. 1-8..1-10]` |
+|---|---|---|---|---|
+| **Sodium (`Na`)** | **≤ 2 ppb** | ≤ 3 ppb | Industry guideline | Mencegah deposisi kaustik (`NaOH`) pada sudu LP turbine yang memicu korosi dan *stress corrosion cracking*. |
+| **Chloride (`Cl⁻`)** | **≤ 2 ppb** | ≤ 3 ppb | Industry guideline | Deposisi klorida di LP turbine memicu *corrosion fatigue*, *stress corrosion cracking*, dan *pitting*. |
+| **Sulfate (`SO₄²⁻`)** | **≤ 2 ppb** | ≤ 3 ppb | Industry guideline | Bersama klorida mempercepat korosi turbin; *acid sulfate* korosif langsung dan mengendap di reheater/superheater memicu *pitting* saat *shutdown*. |
+| **Silica (`SiO₂`)** | **≤ 10 ppb** | ≤ 10 ppb | Industry guideline | Mencegah endapan silikat yang **tidak larut air** di turbin. *Catatan kritis*: silika koloidal non-reaktif dapat lolos dari WTP tanpa terdeteksi lalu berubah menjadi silika reaktif pada suhu boiler. |
+| **Total Organic Carbon (`TOC`)** | **≤ 100 ppb** | ≤ 100 ppb | Industry guideline | Zat organik terurai pada suhu tinggi menjadi asam organik & `CO₂` (menaikkan *cation conductivity*), memicu *foaming/carryover*, serta dapat melepas `Cl⁻`/`SO₄²⁻`. |
+| **Specific Conductivity (25 °C)** | **≤ 0,1 µS/cm** | ≤ 0,1 µS/cm | Industry guideline | Pengukuran daring paling andal sebagai indikator cepat total ion dan `CO₂` terlarut. |
+| **Dissolved Oxygen (`DO`)** | **≤ 100 ppb** | ≤ 100 ppb | Industry guideline | Batas kontrol korosi khususnya saat pengisian dingin (*cold fill/startup*) guna mencegah *corrosion fatigue*. |
+
+::: {.callout-caution title="Keterbatasan Specific Conductivity sebagai Indikator Tunggal"}
+EPRI menegaskan bahwa **tercapainya Specific Conductivity ≤ 0,1 µS/cm tidak otomatis menjamin Sodium, Chloride, dan Sulfate berada di bawah 2 ppb** `[EPRI 1019635, Sec. 1.3, hal. 1-6]`. Ketiga ion tersebut dapat melampaui batas 2 ppb sementara konduktivitas spesifik masih terbaca `< 0,1 µS/cm`. Oleh karena itu, pemantauan *silica*, *sodium*, serta uji berkala `Cl⁻`, `SO₄²⁻`, dan `TOC` tetap diperlukan.
+:::
+
+---
+
+## Peta Risiko Umum per Tahap Proses WTP (`EPRI Table 1-5`)
+
+Sebagai landasan teori untuk seluruh unit proses yang dibahas dalam buku ini, berikut masalah paling umum pada sistem *makeup water treatment* pembangkit `[EPRI 1019635, Table 1-5, hal. 1-11]`:
+
+| Tahap Proses | Risiko / Masalah Umum (`EPRI Table 1-5`) | Rujukan Teori & Penerapan CPS |
+|---|---|---|
+| **Koagulasi & Klarifikasi** | *Underfeed/overfeed* bahan kimia, *solids carryover*, *post-flocculation*, kurangnya kontrol biologis, *mixing* tidak memadai | @sec-gen-pretreatment, @sec-design-coag-pcf |
+| **Filtrasi Media Granular** | *Channeling flow*, ΔP tinggi, *media fouling*, pemilihan media kurang tepat, *backwash* tidak efektif | @sec-gen-pretreatment, @sec-design-dmf-psf, @sec-op-pretreatment |
+| **Membran (*Reverse Osmosis*)** | *Membrane fouling & scaling*, kontrol tekanan, *underfeed/overfeed* bahan kimia | @sec-gen-ro, @sec-design-swro, @sec-op-ro-cip |
+| **Ion Exchange (*Mixed Bed*)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | @sec-gen-ix-degas, @sec-design-mbp, @sec-op-mbp-storage |
+| **Treated Water Storage** | *Post-flocculation*, korosi tangki, aerasi (masuknya `O₂` dan `CO₂`) | @sec-design-storage-ic, @sec-op-mbp-storage |
+
+*(Penerapan batas desain dan penyelarasan target kemurnian spesifik PLTU Cirebon `P1GB` dibahas pada @sec-design-cps-overview dan @sec-app-controlled-limits.)*
+
+---
+
+## Referensi
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*), Tables 1-1 s/d 1-5, hal. 1-1..1-11.

@@ -1,0 +1,27 @@
+# Metodologi Diagnostik & Matriks Troubleshooting Lintas Unit {#sec-troubleshooting-matrix}
+
+Penanganan gangguan WTP yang efektif harus mengikuti alur diagnostik berbasis bukti agar tindakan korektif menyasar akar masalah, bukan sekadar meredam gejala sesaat.
+
+## Metodologi Diagnostik 4 Langkah
+
+1. **Verifikasi Instrumen & Sampel**: Pastikan pembacaan *analyzer online* (turbidity, ORP, konduktivitas, ΔP, aliran) tidak disebabkan oleh *fouling* sensor, *air-lock*, atau *drift* kalibrasi — konfirmasi dengan *grab sample* laboratorium.
+2. **Isolasi Zona Hulu vs Hilir**: Telusuri gejala dari hulu ke hilir (*Intake/P1PU → Coagulation → DMF/PSF → FWB/SBS/CF → SWRO → BWRO → MBP*).
+3. **Cek Batas Proteksi & Kondisi Stop Wajib**: Prioritaskan keselamatan personel dan proteksi aset kritis (mis. **klorin bebas ke SWRO = stop**, **turbidity > 50 NTU tembus DMF = stop**, **aliran `P1PU` < 8,0 m³/h = trip**).
+4. **Uji Hipotesis & Dokumentasi**: Terapkan tindakan korektif sesuai O&M/SOP terverifikasi dan catat efektivitasnya (bila berulang, eskalasi menjadi studi kasus pada @sec-case-studies).
+
+---
+
+## Matriks Troubleshooting Terpadu (Aktif: *Intake*, `P1PU`, & Koagulasi)
+
+*(Baris untuk DMF/PSF, FWB/SBS/CF, SWRO/BWRO, dan MBP akan dilengkapi seiring penyelesaian BAB II & III pada Tahap 2B.)*
+
+| Unit | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
+|---|---|---|---|---|
+| **Intake & SWSP** | **Turbidity inlet SWSP melonjak (`> 14` hingga `> 1.000 NTU`)** | Pengadukan sedimen laut dangkal oleh angin/ombak atau limpasan muara Sungai Kanci & Citemu | Cek *turbidity analyzer* discharge SWSP, outlet DMF/PSF, & ΔP *Y-strainer* (`DPSP1GBK02/03CP080`) | Lakukan *jar test* penyesuaian dosis `FeCl₃`/polymer & siagakan *backwash* DMF/PSF. **Stop WTP bila turbidity > 50 NTU tembus DMF** (@sec-cs02-high-turbidity). |
+| **Intake & SWSP** | **ΔP *Y-strainer* SWSP naik cepat** | Masuknya debris laut, cangkang kerang (*macrofouling*), atau lumpur pekat | Cek `DPSP1GBK02/03CP080` & tekanan *suction* `P1GBK02/03AP001` | Alihkan ke pompa *standby* (`2×100%`) & bersihkan *Y-strainer*; cek *intake screen* & kontinuitas `P1PU`. |
+| **Hypo (`P1PU`)** | **Efisiensi `NaOCl` turun / tegangan DC `> 100 V` @ `800 A`** | *Scaling* Ca/Mg pada katoda atau degradasi lapisan anoda `DSA®` | Cek arus/tegangan `P1PUS26/27GT001`, aliran (`10±10% m³/h`), suhu (`< 45 °C`), bandingkan sebelum vs sesudah *cleaning* | Jalankan *in-situ acid cleaning* **`HCl Free Fluoride ~6%`** (titrasi 10–15 mnt + *flushing* 15 mnt). Bila tetap **`> 100 V` pasca-*cleaning*** → jadwalkan **penggantian generator** (@sec-op-p1pu). |
+| **Hypo (`P1PU`)** | **Generator SEACLOR® trip mendadak** | Aliran `< 8,0 m³/h`, suhu outlet `> 45 °C`, *strainer* tersumbat, atau *rectifier trip* | Cek alarm LCP `P1PUS01CJX01`, ΔP `P1PUS22/23AT001`, tekanan `P1PUS20/21AP001` | **Wajib *seawater flushing* ±5 mnt** untuk bilas sisa `H₂` ke `P1PUS28BB001` sebelum investigasi/LOTO `[O&M P1PU, hal. 13]`. |
+| **Hypo (`P1PU`)** | **Aliran *Normal Dosing* turun (`< 5 m³/h`) / tekanan discharge naik** | Kerak garam + `NaOCl` menyumbat pipa PVC (±1.800 m) pada jalur *standby* | Cek tren penurunan level `P1PUS28BB001` & tekanan `P1PUS29/30AP001` | Alihkan ke jalur cadangan (*Line A/B/C*) agar CLDC tetap kontinyu; jalankan ***Service Water Flushing* mingguan** hingga konduktivitas **`< 1.000 µS/cm`** (@sec-cs01-green-mussels). |
+| **Hypo / RO** | **Kenaikan ORP / terdeteksi *free chlorine* mendekati SWRO** | Dosis klorin hulu berlebih atau gangguan pompa/stok deklorinasi SBS | Verifikasi ORP analyzer & uji *grab* DPD *free chlorine* sebelum *Cartridge Filter* | Pastikan injeksi SBS bekerja (`≥ 1,46 ppm NaHSO₃` per `1 ppm Cl₂`). **Hentikan umpan SWRO segera bila *free chlorine* lolos** `[O&M WTP hal. 538–550]`. |
+| **Koagulasi** | **Turbidity outlet DMF/PSF `> 2 NTU` atau SDI `> 4`** | *Underdosing* `FeCl₃`/polymer, konsentrasi tangki meleset, atau *mixing* kurang merata | Cek *stroke* `P1GBN54AP001/002` & `P1GBN62AP001/002`, agitator, & lakukan *jar test* | Sesuaikan dosis berdasar *jar test*; verifikasi larutan `FeCl₃` = 10% dan polymer = 0,1%. |
+| **Koagulasi** | **ΔP *Cartridge Filter* naik cepat dengan endapan cokelat/gel** | ***Overdosing* `FeCl₃` atau polymer** memicu *post-flocculation* & *carryover* ke FWB | Uji *Total Iron* di FWB & inspeksi fisik *cartridge filter* (karat = Fe; licin/gel = polymer) | Turunkan dosis bertahap sesuai *jar test*; hindari kelebihan polymer yang berisiko menyumbat membran SWRO permanen. |

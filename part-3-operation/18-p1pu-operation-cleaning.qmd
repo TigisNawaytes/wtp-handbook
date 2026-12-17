@@ -1,0 +1,67 @@
+# Operasi, Manajemen Injeksi & Acid Cleaning Hipoklorinasi (P1PU) {#sec-op-p1pu}
+
+Bab ini menyajikan panduan operasional sistem elektroklorinasi **SEACLOR® (`P1PU`)** mencakup operasi normal, manajemen siklus ***Normal Dosing* vs *Shock Dosing***, urutan *start-up/shut-down*, proteksi interlock hidrogen (`H₂`), prosedur ***in-situ acid cleaning* bulanan**, ***service water flushing* mingguan**, serta **kriteria penggantian generator**. Spesifikasi desain dan tag KKS lengkap diuraikan pada @sec-design-p1pu, sedangkan studi kasus modifikasi jalur *normal dosing* dibahas pada @sec-cs01-green-mussels.
+
+---
+
+## Operasi Normal & Manajemen Siklus *Normal* vs *Shock Dosing*
+
+Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijaga konstan pada **`10,0 ± 10% m³/h`** (*normal operating target*) sementara laju produksi klorin aktif diatur dengan mengubah setpoint arus DC rectifier (`110–800 A`; operasi normal aktual **`800 A`**) untuk mempertahankan target residu **`FRC > 0,2 ppm`** (`CLDC 0,2–0,4 mg/L`) di *intake* dan *cooling tower* `[O&M P1PU Vol.1, hal. 8–9, 12; WTP Operation.pptx, Slide 10; CPS Improvement Paper, hal. 5–6]`.
+
+| Mode Injeksi | Durasi Siklus | Pompa Beroperasi | Klasifikasi | Fungsi Utama |
+|---|---|---|---|---|
+| **Normal Dosing Mode** | **`60 menit`** | **1 × Normal Dosing Pump** (`P1PUS29/30AP001`, `5 m³/h`) | Normal operating mode | Menjaga **CLDC `0,2–0,4 mg/L`** kontinyu di *Sea Water Intake* guna mencegah *settlement* larva *P. viridis* (*exomotive chlorination*) & *biofilm* |
+| **Shock Dosing Mode** | **`9 menit`** | **2 × Normal Dosing Pump** (`2 × 5 m³/h`) + **1 × Shock Dosing Pump** (`P1PUS31/32AP001`, `100 m³/h`) | Normal operating mode | Memberikan kejutan oksidan ke *SW Intake* & *Circulating Water* (~`65.000 m³/h`) untuk menekan koloni *biofouling* di kondensor & *cooling tower* |
+
+---
+
+## Prosedur *Start-Up*, *Shut-Down* & Interlock Keselamatan
+
+| Tahap | Urutan Langkah Terverifikasi (`O&M P1PU Vol.1, hal. 12–13`) |
+|---|---|
+| **Start-Up** | 1. Buka valve inlet/outlet 1 unit *Booster Pump* (`P1PUS20/21AP001`) dan 1 *Self-Cleaning Strainer* (`P1PUS22/23AT001`).<br>2. Pastikan seluruh valve manual inlet/outlet generator (`P1PUS24/25AZ001`) terbuka penuh dan valve drain tertutup rapat.<br>3. Verifikasi *flow control loop* menstabilkan aliran air laut generator pada **`10,0 ± 10% m³/h`**.<br>4. *Energize* *Rectifier* (`P1PUS26/27GT001`) dan atur setpoint arus DC (`10–100%`).<br>5. Pilih `DUTY` / `STANDBY` pada LCP (`P1PUS01CJX01`), tekan `START` pada train *duty*, dan set train kedua ke *auto standby*. |
+| **Shut-Down Normal** | 1. Turunkan setpoint arus DC ke **0 A** dan matikan rectifier.<br>2. **Pertahankan aliran air laut pembilas ±5 menit** agar seluruh sisa gas **`H₂`** terdorong keluar dari elektroliser ke tangki *open-top* `P1PUS28BB001`.<br>3. Hentikan seluruh pompa dosing (`P1PUS29–32AP001`) dan bilas jalur injeksi.<br>4. Hentikan pompa booster & strainer, lalu tutup jalur *flushing*.<br>5. Kosongkan generator bila dijadwalkan *acid cleaning*; jika tidak, biarkan penuh air laut (*long-term shutdown*: kosongkan strainer & bilas air tawar). |
+
+::: {.callout-caution title="Peringatan Operasi & Interlock Kritis — P1PU (Hidrogen, Aliran & SWRO)"}
+1. **Trip / Interlock Generator `P1PU`** (`O&M P1PU Vol.1, hal. 13`):
+   - **Low Seawater Flow**: **`< 8,0 m³/h`** → *auto-trip*
+   - **High Outlet Temperature**: **`> 45 °C`** → *auto-trip*
+   - **Rectifier Trip / ESD**: *auto-trip* seluruh rectifier diikuti *time delay* 0–5 menit untuk pembilasan `H₂` (**LEL = 4,0% vol**).
+2. **K3 Pemeliharaan (`O&M P1PU Vol.3, hal. 67`)**: Wajib **LOTO** *main breaker* AC/DC, uji nol tegangan dengan voltmeter terkalibrasi, dan pastikan area bebas akumulasi gas `H₂` sebelum membuka panel atau elektroliser.
+3. **Proteksi Hilir Membran SWRO (`O&M WTP Vol.1, hal. 538–544`)**: Membran SWRO TFC *polyamide* memiliki **nol toleransi terhadap klorin bebas**. Koordinasikan perubahan dosis `P1PU` dengan pemantauan ORP dan injeksi deklorinasi **SBS** di hulu SWRO (@sec-design-fwb-sbs-cf, @sec-op-ro-cip).
+:::
+
+---
+
+## *In-Situ Acid Cleaning* Bulanan & *Service Water Flushing* Mingguan
+
+### 1. *In-Situ Acid Cleaning* Elektroliser (`HCl Free Fluoride ~6% w/w`)
+
+Untuk melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membongkar elektroliser `[O&M P1PU Vol.1, hal. 10–11; WTP Operation.pptx, Slides 10–11]`:
+
+- **Frekuensi**: *Time-based* rutin **1 bulan sekali**.
+- **Bahan kimia wajib**: **`HCl Free Fluoride ~6% w/w`** (fluoride bebas merusak elektroda titanium/`DSA®`).
+- **Sirkulasi & kontrol *endpoint***: Sirkulasikan dari `P1PUS33BB001` menggunakan `P1PUS34/35AP001` (dengan *Fume Absorber* `P1PUS33BB002`). Lakukan **titrasi konsentrasi asam setiap 10–15 menit**; hentikan sirkulasi setelah konsentrasi asam **konstan** (kerak habis).
+- **Pembilasan & verifikasi**: Lakukan ***Seawater Flushing* ±15 menit** ke *Hypochlorine WWT Pond* / `P1PUS40BB001`, lalu catat **produksi `NaOCl` dan tegangan DC sebelum vs sesudah *cleaning***.
+
+### 2. Kriteria Penggantian Generator (`Generator Replacement`)
+
+::: {.callout-important title="Pengalaman Lapangan — CPS: Indikator & Umur Pakai Generator (WTP Operation.pptx, Slide 12)"}
+- **Kriteria Penggantian (*Replacement Trigger*)**: Apabila **tegangan DC naik melampaui `100 V`** pada arus kerja tetap (**`800 A`**) **meskipun *acid cleaning* telah dilaksanakan**, hal ini menandakan lapisan aktif anoda `DSA®` telah menipis dan **generator harus dijadwalkan untuk diganti**.
+- **Umur Pakai Aktual CPS**: Rata-rata mencapai **~7 tahun** (melampaui *design life* pabrikan **5 tahun**; riwayat: Gen A rusak 3 Apr 2016 → pasang baru 8 Jun 2016; Gen B rusak 29 Okt 2016 → pasang baru 30 Okt 2016).
+:::
+
+### 3. *Service Water Flushing* Pipa Distribusi *Normal Dosing* (Prosedur PMR CPS)
+
+Untuk mencegah *scaling* campuran air laut + `NaOCl` (`~50.000 µS/cm`) pada pipa PVC *normal dosing* (±1.800 m) yang masuk mode *standby* di antara **Line A, B, dan C** `[CPS Improvement Paper, hal. 8–9]`:
+
+- Lakukan ***Service Water Flushing* rutin 1× per minggu** pada jalur yang akan *standby*.
+- **Kriteria selesai (*acceptance criterion*)**: **konduktivitas air keluaran *flushing* `< 1.000 µS/cm`**.
+
+---
+
+## Referensi
+- `O&M Manual Hypochlorination P1PU` — `T07119-CQ02-P1PU-120001`, Vol. 1 & 2 Rev. 3 (`hal. 8–13`), Vol. 3 Rev. 2 (`hal. 67`).
+- `CPS Training — WTP Operation` — `WTP Operation.pptx`, Slides 10–13.
+- `CPS Improvement Paper (2024)` — Setyawan, S. et al., hal. 5–9.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 538–561.

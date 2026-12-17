@@ -1,0 +1,12 @@
+# Quick Reference Card Operator Lapangan {#sec-app-quick-ref}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: Kompilasi BAB II & BAB III (setelah verifikasi SOP/O&M)
+:::
+
+## Rencana Struktur Sub-bab
+
+- Ringkasan Setpoint Operasi Normal & Batas Kritis (P1PU & P1GB)
+- Langkah Respons Cepat Kondisi Abnormal & Kondisi Stop Wajib

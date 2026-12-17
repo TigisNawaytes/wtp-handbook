@@ -1,0 +1,13 @@
+# Desain Sistem BWRO (2 Train) dan Antarmuka Fresh Water {#sec-design-bwro}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1; EPRI 1019635 Ch. 8, 12, Appendix F
+:::
+
+## Rencana Struktur Sub-bab
+
+- Filosofi Desain Pass-2 (2 Train x 14-14,5 m3/h, Recovery 85%, Permeate < 15 mg/L) & Brackish Water Tank
+- Desain BWRO High Pressure Pumps (P1GBK44/45/46AP001), Membran, & Jalur Resirkulasi Reject ke FWB
+- Desain Fresh Water Tank & Potable Water Interface (P1GKB20AP001/002)

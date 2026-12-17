@@ -4,7 +4,7 @@ project:
 
 book:
   title: "WTP Technical & Operational Handbook"
-  subtitle: "Sintesis O&M Manual CPS (P1GB), Technical Data Sheet & EPRI 1019635 Makeup Water Guidelines"
+  subtitle: "Sintesis General Knowledge (EPRI 1019635), Site & Technical Design Basis CPS (P1GB & P1PU), O&M, dan Studi Kasus Lapangan"
   author: "Sigit Setyawan — Chemist Engineer, Cirebon Power Services"
   date: today
   date-format: "DD MMMM YYYY"
@@ -17,50 +17,61 @@ book:
   sidebar:
     style: docked
     logo: assets/wtp-logo.svg
-    collapse-level: 2
+    collapse-level: 1
     pinned: true
   page-footer:
     border: true
-    left: "WTP Technical & Operational Handbook — CPS P1GB (1 × 660 MW)"
+    left: "WTP Technical & Operational Handbook — CPS P1GB & P1PU (1 × 660 MW)"
     right: "Acuan: O&M Manual • TDS Rev.1B • EPRI 1019635"
   chapters:
     - index.qmd
-    - part: "BAB I — Fondasi & Karakteristik Air Baku"
+    - part: "BAB I — General Water Treatment Knowledge"
       chapters:
-        - chapters/01-overview-makeup-limits.qmd
-        - chapters/02-seawater-characteristics.qmd
-    - part: "BAB II — Sistem Hipoklorinasi & Kontrol Biologis (P1PU)"
+        - part-1-general/01-role-of-makeup-water.qmd
+        - part-1-general/02-water-chemistry-seawater.qmd
+        - part-1-general/03-biocontrol-oxidation-principles.qmd
+        - part-1-general/04-pretreatment-filtration-principles.qmd
+        - part-1-general/05-ro-membrane-principles.qmd
+        - part-1-general/06-ion-exchange-degas-principles.qmd
+        - part-1-general/07-water-quality-parameters-methods.qmd
+    - part: "BAB II — CPS P1GB & P1PU Site & Technical Design Knowledge"
       chapters:
-        - chapters/03a-biofouling-macrofouling.qmd
-        - chapters/03b-electrochlorination-dosing.qmd
-        - chapters/03c-p1pu-operation-cleaning.qmd
-    - part: "BAB III — Pre-Treatment (P1GB)"
+        - part-2-design/08-cps-design-philosophy-site-profile.qmd
+        - part-2-design/09-p1pu-hypochlorination-design.qmd
+        - part-2-design/10-coagulation-static-mixer-pcf-design.qmd
+        - part-2-design/11-dmf-psf-design.qmd
+        - part-2-design/12-fwb-dechlor-cartridge-design.qmd
+        - part-2-design/13-swro-design.qmd
+        - part-2-design/14-bwro-design.qmd
+        - part-2-design/15-mbp-design.qmd
+        - part-2-design/16-storage-ic-control-philosophy.qmd
+    - part: "BAB III — Operation & Maintenance Knowledge"
       chapters:
-        - chapters/04-coagulation-pcf.qmd
-        - chapters/05-granular-media-dmf-psf.qmd
-        - chapters/06-basin-dechlor-cartridge.qmd
-    - part: "BAB IV — Desalinasi & Demineralisasi (P1GB)"
+        - part-3-operation/17-operating-framework-envelope.qmd
+        - part-3-operation/18-p1pu-operation-cleaning.qmd
+        - part-3-operation/19-pretreatment-dmf-psf-operation.qmd
+        - part-3-operation/20-ro-operation-cip.qmd
+        - part-3-operation/21-mbp-storage-operation.qmd
+        - part-3-operation/22-performance-monitoring-kpi.qmd
+    - part: "BAB IV — Troubleshooting & Case Studies"
       chapters:
-        - chapters/07-swro.qmd
-        - chapters/08-bwro-degas.qmd
-        - chapters/09-mbp-regeneration.qmd
-    - part: "BAB V — Penyimpanan, Monitoring & Troubleshooting"
-      chapters:
-        - chapters/10-demin-storage.qmd
-        - chapters/11-performance-monitoring.qmd
-        - chapters/12-troubleshooting-gap-register.qmd
+        - part-4-troubleshooting-cases/23-troubleshooting-matrix.qmd
+        - part-4-troubleshooting-cases/24-cps-case-studies.qmd
   appendices:
-    - appendices/app-a-kks-equipment.qmd
-    - appendices/app-b-chemicals-media.qmd
-    - appendices/app-c-quick-ref-card.qmd
-    - appendices/app-d-glossary.qmd
+    - part-5-references/app-a-controlled-limits.qmd
+    - part-5-references/app-b-kks-equipment.qmd
+    - part-5-references/app-c-chemicals-media.qmd
+    - part-5-references/app-d-verification-register.qmd
+    - part-5-references/app-e-quick-ref-card.qmd
+    - part-5-references/app-f-glossary.qmd
+    - part-5-references/app-g-source-register.qmd
 
 lang: id
 language:
   title-block-author-single: "Penyusun"
   title-block-published: "Diperbarui"
-  toc-title-document: "Daftar Isi Bab"
-  section-title-appendices: "Lampiran"
+  toc-title-document: "Daftar Isi Sub-bab"
+  section-title-appendices: "BAB V — Technical References & Appendices"
   search-text-placeholder: "Cari bab, KKS, topik..."
 
 format:

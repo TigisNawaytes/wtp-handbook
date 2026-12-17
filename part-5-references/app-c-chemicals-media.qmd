@@ -1,0 +1,13 @@
+# Spesifikasi Bahan Kimia, Media Filter, Resin dan Material Konstruksi {#sec-app-chem-media}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; EPRI 1019635 Appendix A & B
+:::
+
+## Rencana Struktur Sub-bab
+
+- Spesifikasi Bahan Kimia Operasi & Cleaning (FeCl3, Polymer, NaOCl, HCl Free Fluoride, SBS, Antiscalant, HCl/NaOH)
+- Spesifikasi Media Filter (Antrasit, Pasir Silika) & Resin Penukar Ion (Amberjet 1000H & Anion)
+- Ringkasan Material Konstruksi Utama (Duplex SS, FRP, CS+RL, Titanium/DSA)

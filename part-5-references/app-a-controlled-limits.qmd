@@ -1,0 +1,34 @@
+# Register Batas Kontrol & Klasifikasi Nilai Numerik {#sec-app-controlled-limits}
+
+Lampiran ini memisahkan secara tegas **klasifikasi nilai numerik** sesuai `docs/TECHNICAL_SOURCE_POLICY.md §5` agar *design value*, *guaranteed value*, *normal operating target*, *operating limit*, *alarm setpoint*, *trip/interlock setpoint*, dan *observed value* tidak pernah tercampur.
+
+*(Akan dilengkapi bertahap hingga mencakup seluruh unit SWRO, BWRO, dan MBP pada Tahap 2B.)*
+
+## 1. Kualitas Air Keluaran Bertingkat (`P1GB`) & Target EPRI
+
+| Parameter | Nilai | Satuan | Klasifikasi Nilai | Unit / Mode | Sumber |
+|---|---|---|---|---|---|
+| Turbidity outlet PSF | `< 2` | NTU | Guaranteed value | Pre-Treatment (Normal) | `[O&M WTP Vol.1, hal. 8]` |
+| SDI outlet Cartridge Filter | `< 4` | — | Guaranteed value | Umpan SWRO (Normal) | `[O&M WTP Vol.1, hal. 8]` |
+| TDS Permeate SWRO | `< 500` | mg/L | Guaranteed value | SWRO Pass-1 | `[O&M WTP Vol.1, hal. 8]` |
+| TDS Permeate BWRO | `< 15` | mg/L | Guaranteed value | BWRO Pass-2 | `[O&M WTP Vol.1, hal. 8]` |
+| Specific Conductivity Demin (25 °C) | `< 0,1` | µS/cm | Guaranteed value / EPRI guideline | Outlet MBP | `[O&M hal. 8; EPRI Table 1-4]` |
+| Total Silica Demin | `< 10` | ppb as SiO₂ | Guaranteed value / EPRI guideline | Outlet MBP | `[O&M hal. 8; EPRI Table 1-4]` |
+| Sodium Demin | `< 5` | ppb as Na | Guaranteed value | Outlet MBP | `[O&M WTP Vol.1, hal. 8]` |
+| Sodium Demin (EPRI AVT/OT) | `≤ 2` | ppb as Na | Industry guideline / Recommendation | Outlet MBP | `[EPRI 1019635, Table 1-4]` |
+| Chloride & Sulfate Demin (EPRI) | `≤ 2` | ppb | Industry guideline / Recommendation | Outlet MBP | `[EPRI 1019635, Table 1-4]` |
+| TOC & DO (*cold fill*) Demin (EPRI) | `≤ 100` | ppb | Industry guideline / Recommendation | Outlet MBP / Fill | `[EPRI 1019635, Table 1-4]` |
+
+## 2. Parameter Operasi & Proteksi Hipoklorinasi (`P1PU`) & Pre-Treatment
+
+| Parameter | Nilai | Satuan | Klasifikasi Nilai | Unit / Mode | Sumber |
+|---|---|---|---|---|---|
+| Aliran air laut generator SEACLOR® | `10,0 ± 10%` | m³/h | Normal operating target | `P1PUS24/25AZ001` | `[O&M P1PU, hal. 8, 12]` |
+| Aliran air laut minimum generator | `< 8,0` | m³/h | **Trip / interlock setpoint** | `P1PUS24/25AZ001` | `[O&M P1PU, hal. 13]` |
+| Suhu outlet generator maksimum | `> 45` | °C | **Trip / interlock setpoint** | `P1PUS24/25AZ001` | `[O&M P1PU, hal. 13]` |
+| Batas ledak bawah gas `H₂` (LEL) | `4,0` | % vol | Safety physical limit | `P1PUS28BB001` | `[O&M P1PU, hal. 10]` |
+| Residu klorin CLDC (*intake* & CT) | `0,2 – 0,4` (`> 0,2`) | mg/L | Normal operating target | Normal Dosing `P1PU` | `[CPS Improvement Paper; WTP Operation.pptx]` |
+| Tegangan DC @ `800 A` pasca-*cleaning* | `> 100` | V DC | Maintenance replacement trigger | `P1PUS24/25AZ001` | `[WTP Operation.pptx, Slide 12]` |
+| Konduktivitas outlet *SW Flushing* pipa | `< 1.000` | µS/cm | Operating acceptance criterion | Line A/B/C *standby* | `[CPS Improvement Paper, hal. 8]` |
+| Free Chlorine umpan membran SWRO | `0` (Nihil) | ppm | **Operating limit (kritis)** | Inlet SWRO | `[O&M WTP Vol.1, hal. 542]` |
+| Turbidity air baku (kondisi DMF aktual) | `> 50` | NTU | Operating stop limit (aktual) | Pre-Treatment / DMF | `[WTP High Turbidity.pptx, Slide 6]` |

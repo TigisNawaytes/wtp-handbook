@@ -1,0 +1,62 @@
+# Desain Sistem Hipoklorinasi SEACLOR (P1PU) {#sec-design-p1pu}
+
+Sistem Hipoklorinasi (**kode KKS `P1PU`**, sub-supplier **Severn Trent De Nora LLC**, dokumen `T07119-CQ02-P1PU-120001 Rev.3`) merupakan sistem terpisah di sisi hulu yang memproduksi larutan natrium hipoklorit (`NaOCl`) secara *on-site* melalui elektrolisis parsial air laut untuk mengendalikan *microfouling* dan *macrofouling* pada ***Sea Water Make-up Pump Intake Structure*** (jalur masuk WTP `P1GB`) serta ***Circulating Water Pump Intake Structure*** `[O&M P1PU Vol.1, hal. 6–13]`. Landasan teori kimia klorinasi dan biologi *Perna viridis* dibahas pada @sec-gen-biocontrol, sedangkan prosedur operasi dan *acid cleaning* pada @sec-op-p1pu.
+
+---
+
+## Filosofi Desain & Reaksi Elektrokimia SEACLOR®
+
+::: {.callout-note title="Plant Design Basis — Filosofi Desain P1PU (O&M P1PU Vol.1, hal. 6–9)"}
+Pemilihan teknologi ***On-Site Seawater Electrochlorination* (SEACLOR®)** meniadakan kebutuhan penyimpanan gas klorin (`Cl₂`) bertekanan di area pembangkit. Sistem dirancang menggunakan **sel elektroliser bipolar modular** berbahan katoda Titanium dan anoda Titanium berlapis ***Dimensionally Stable Anode* (`DSA®`)** untuk menurunkan potensial elektrolisis dan mencegah korosi titanium `[O&M P1PU, hal. 6, 8]`.
+:::
+
+Reaksi elektrokimia dan kimia utama di dalam sel elektroliser `[O&M P1PU, hal. 6]`:
+
+- **Anoda**: $2\text{Cl}^- \rightarrow \text{Cl}_2 + 2e^-$
+- **Katoda**: $2\text{H}_2\text{O} + 2e^- \rightarrow 2\text{OH}^- + \text{H}_2\uparrow$
+- **Reaksi larutan**: $2\text{NaOH} + \text{Cl}_2 \rightarrow \text{NaOCl} + \text{NaCl} + \text{H}_2\text{O}$
+
+Kapasitas produksi klorin aktif (*available chlorine*) per generator mengikuti persamaan desain `[O&M P1PU, hal. 9]`:
+
+$$P = n \times N \times k \times \eta \times I = 8 \times 3 \times 1{,}323 \times \eta \times I \quad (\text{kg/h }\text{Cl}_2\text{ av.})$$
+
+dengan $n = 8$ sel modular/elektroliser, $N = 3$ elektroliser seri/generator, $k = 1{,}323\text{ kg/h}\cdot\text{kA}^{-1}\cdot\text{sel}^{-1}$ (produksi teoritis), $\eta$ efisiensi arus, dan $I$ beban arus DC (kA).
+
+---
+
+## Kapasitas Desain, *Equipment Sizing* & Tag KKS (`P1PU`)
+
+| Peralatan Utama | Tag KKS (`O&M P1PU Vol.3, hal. 69`) | Konfigurasi & Parameter Desain (`O&M P1PU Vol.1, hal. 6–12`) | Klasifikasi |
+|---|---|---|---|
+| **Chlorination SW Booster Pumps** | `P1PUS20AP001`, `P1PUS21AP001` | `2 × 100%`, kapasitas **`31 m³/h`**, tekanan discharge **`2,5 kg/cm²(a)`** (aliran desain ke sistem ~`23 m³/h`: `19,5 m³/h` generator + `3,5 m³/h` *backwash strainer*) | Design value |
+| **Self-Cleaning SW Strainers** | `P1PUS22AT001`, `P1PUS23AT001` | `2 × 100%`, ukuran penyaringan **`0,5 mm`**, pembuangan padatan otomatis, dipantau *differential pressure transmitter* | Design value |
+| **SEACLOR® NaOCl Generators** | `P1PUS24AZ001`, `P1PUS25AZ001` | `2 × 50%` (3 elektroliser seri × 8 sel bipolar = 24 sel/generator); produksi **`20 kg/h Cl₂ av.`** @ 100% beban DC; konsentrasi **`~2.000 mg/L`**; umur desain pabrikan **5 tahun** *(aktual rata-rata ~7 tahun)* | Design / Observed |
+| **Transformer / Rectifiers** | `P1PUS26GT001`, `P1PUS27GT001` | `2 × 50%`, input `380 V / 3 ph / 50 Hz`; output rated **`800 A` DC / `110 V` DC**; rentang kendali **`110–800 A`** (`10–100%`, akurasi `±1%`) | Design value |
+| **Hypochlorite Storage Tank** | `P1PUS28BB001` | `1 × 100%`, tangki *open-top* bertutup kisi PVC + kanopi hujan untuk *degassing* alami gas `H₂` jauh di bawah **LEL `4,0% vol`** | Design value |
+| **Normal Dosing Pumps (*SW Make-up*)** | `P1PUS29AP001`, `P1PUS30AP001` | `2 × 100%` (**`5 m³/h`** per pompa) menuju diffuser `P1PUS40BZ001` (*SW Make-up Intake*, pipa PVC ±`1.800 m`; **3 jalur *Line A, B, C*** pasca-PMR 2020) `[O&M P1PU, hal. 10; CPS Improvement Paper, hal. 6, 8, 11]` | Design / As-modified |
+| **Shock Dosing Pumps (*CW Intake*)** | `P1PUS31AP001`, `P1PUS32AP001` | `2 × 100%` (**`100 m³/h`** per pompa) menuju 4 diffuser `P1PUS41BZ001–004` (*CW Intake*), diikuti *seawater flushing* ~`161 m³/h` | Design value |
+| **Acid Cleaning System** | `P1PUS33BB001` (tank), `P1PUS34/35AP001` (pumps), `P1PUS33BB002` (fume absorber) | Sirkulasi *in-situ* **`HCl Free Fluoride ~6% w/w`** tanpa bongkar elektroliser; limbah ke *Waste Water Pit* `P1PUS40BB001` (`P1PUS37/38AP001`) | Design value |
+| **Kontrol & Panel** | `P1PUS01CJX01` (LCP), `P1PUS01CKA01` (HMI), `P1PUS44GH001` (MCC) | Sinyal 4–20 mA kontrol arus DC (`0–1.200 Adc`), feedback tegangan (`0–120 Vdc`), alarm/trip kumulatif ke DCS `[O&M P1PU, hal. 11]` | Design value |
+
+---
+
+## Desain Hidrolika, Material & Filosofi I&C (`P1PU`)
+
+1. **Desain Hidrolika Aliran Konstan**: Aliran air laut melalui tiap generator dikendalikan konstan oleh *flow control loop* pada **`10,0 ± 10% m³/h`** (batas minimum mutlak **`8,0 m³/h`**) `[O&M P1PU, hal. 8–9, 12]`. Menjaga aliran konstan mencegah *scaling* cepat hidroksida/karbonat Ca–Mg pada katoda; variasi produksi diatur sepenuhnya oleh arus DC (`110–800 A`).
+2. **Pemilihan Material**: Bodi elektroliser menggunakan **PVC + FRP** (tahan korosi klorida/hipoklorit dan isolator listrik); katoda **Titanium**; anoda **Titanium berlapis `DSA®`**; pipa distribusi *normal dosing* menggunakan **PVC** (±1.800 m).
+3. **Filosofi Proteksi & Interlock (`Trip Setpoint`)**:
+   - **Low Seawater Flow**: **`< 8,0 m³/h`** → *auto-trip* generator (mencegah *scaling* & akumulasi gas `H₂`) `[O&M P1PU, hal. 13]`.
+   - **High Outlet Temperature**: **`> 45 °C`** → *auto-trip* generator `[O&M P1PU, hal. 13]`.
+   - **Rectifier / Electrical Trip & ESD**: langsung men-trip rectifier dan menutup valve masuk setelah *time delay* 0–5 menit untuk pembilasan `H₂`.
+4. **Keterbatasan Desain & Modifikasi Lapangan**:
+   - **Volatilitas tangki *open-top***: Observasi lapangan mencatat penurunan konsentrasi `NaOCl` sebesar **`13%–19%`** di tangki `P1PUS28BB001` akibat penguapan melalui ventilasi pelepas `H₂` `[CPS Macrofouling Study, Slide 31]`.
+   - **Penyempurnaan Jalur *Normal Dosing* (PMR 2020)**: Penambahan **Line Dosing C** (total 3 jalur) dan fasilitas ***Service Water Flushing*** mengatasi keterbatasan *flushing* air laut awal yang memicu *scaling* pipa *standby* (@sec-cs01-green-mussels).
+   - **Catatan Penyelarasan Klorinasi *Potable Water* (`ALIGN-08`)**: Fasilitas injeksi `NaOCl` sisi hilir *potable water* yang tertulis di `O&M WTP Vol.1 hal. 803` tidak terpasang/tidak beroperasi di plant aktual (@sec-app-verification).
+   - **Item Perlu Verifikasi**: Daftar lengkap *alarm setpoint* (sebelum *trip*) pada `P1PUS01CJX01` dan kurva koreksi efisiensi arus (`O&M P1PU Sec. 1.9`) — **Perlu verifikasi terhadap HMI/P&ID `P1PU`**.
+
+---
+
+## Referensi
+- `O&M Manual Hypochlorination P1PU` — `T07119-CQ02-P1PU-120001`, Vol. 1 & 2 Rev. 3 (`hal. 6–13`), Vol. 3 Rev. 2 (`hal. 67–69`), Severn Trent De Nora LLC.
+- `CPS Improvement Paper (2024)` — Setyawan, S. et al., hal. 6–11.
+- `CPS Macrofouling Study` — Slides 31, 34–39; `WTP Operation.pptx` — Slides 10–13.

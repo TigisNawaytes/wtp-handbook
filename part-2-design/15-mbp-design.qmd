@@ -1,0 +1,13 @@
+# Desain Mixed Bed Polisher (MBP) dan Fasilitas Regenerasi {#sec-design-mbp}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1; EPRI 1019635 Ch. 10 & 15
+:::
+
+## Rencana Struktur Sub-bab
+
+- Filosofi Desain Polishing (P1GBF60/70BB001, 25-26,5 m3/h, siklus 120 jam, < 0,1 uS/cm)
+- Spesifikasi Resin (Amberjet 1000H & Anion), Rasio Bed, & Sistem Regenerasi (HCl & NaOH)
+- Desain Neutralization Pit & Antarmuka Limbah ke WWTP (P1GN)

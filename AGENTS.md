@@ -1,50 +1,28 @@
-# AGENTS.md — WTP Technical & Operational Handbook (CPS `P1GB`)
+# AGENTS.md — WTP Technical & Operational Handbook (CPS `P1GB` & `P1PU`)
 
-Panduan penulisan & tata kelola buku Quarto di `~/books/wtp-handbook/`. Wajib dibaca sebelum menyusun atau merevisi bab mana pun.
+Panduan cepat proyek Quarto Book di `~/books/wtp-handbook/`. **Wajib dibaca bersama `GEMINI.md` dan seluruh kebijakan di folder `docs/`** (yang merupakan salinan sinkron dari standar seri buku `~/books/_shared/docs/`):
 
-## 1. Identitas, Nada & Gaya Bahasa
-- **Judul**: WTP Technical & Operational Handbook — CPS `P1GB` (1 × 660 MW)
-- **Bahasa**: Bahasa Indonesia teknis yang formal, objektif, dan profesional; pertahankan istilah teknis baku dalam bahasa Inggris (*backwash, air scour, fouling, scaling, salt rejection, recovery, ΔP, SDI, ORP, CIP*).
-- **Aksesibilitas Pembaca**: Setiap bab unit proses dibuka dengan paragraf pengantar konseptual yang jernih (tanpa label informal seperti *"Untuk Pemula/KP"*) agar mudah diikuti oleh pembaca lintas level—mulai dari engineer, chemist, operator senior, hingga peserta praktik lapangan—sembari tetap menjaga wibawa dokumen teknis. Istilah teknis penting didaftarkan ke `appendices/app-d-glossary.qmd`.
-- **Etika Komparasi Referensi (WAJIB)**: Jangan menggunakan bahasa yang terkesan menjatuhkan atau menyalahkan antar dokumen (O&M Manual, TDS, maupun EPRI). Gunakan frasa objektif dan konstruktif, misalnya: *"EPRI menetapkan batas kemurnian yang lebih ketat"*, *"sebagai pengayaan terhadap spesifikasi desain O&M"*, atau *"catatan penyelarasan yang perlu diverifikasi terhadap kondisi aktual"*.
+- `GEMINI.md` — Instruksi utama proyek & *safety guardrails*
+- `docs/BOOK_ARCHITECTURE.md` — Arsitektur 5 BAB utama & penempatan konten
+- `docs/TECHNICAL_SOURCE_POLICY.md` — Hierarki otoritas sumber & klasifikasi 9 kategori angka
+- `docs/WRITING_STANDARDS.md` — Bahasa Indonesia teknis formal, 5 callout, tabel, & diagram
+- `docs/EDITORIAL_WORKFLOW.md` — Tahapan kerja terkontrol (Stage A–F) & *Definition of Done*
+- `docs/CHAPTER_TEMPLATE.md` — Kerangka standar bab unit proses
 
-## 2. Aturan Sumber & Sitasi (WAJIB)
-- **Zero angka & klaim tanpa verifikasi**: Setiap angka desain, setpoint, dimensi, batas kontrol, maupun klaim faktual/perbandingan industri HARUS diverifikasi langsung dari file sumber di `~/references/`. Jangan menggeneralisasi konteks geografis EPRI (yang berbasis pembangkit Amerika Serikat) seolah-olah berlaku umum di Indonesia tanpa menyebut konteks aslinya.
-- **Format sitasi wajib**:
-  - Plant TDS: `[TDS Rev.1B, Sec. X / hal. Y]`
-  - Plant O&M: `[O&M WTP Vol.1, hal. X]`
-  - Standar EPRI: `[EPRI 1019635, Sec. X.Y / Table X-Y, hal. X-Y]`
-  - Catatan lapangan: `[CPS Note: nama-file.md]`
-- **Hierarki otoritas**: Untuk setpoint operasi harian, **TDS/O&M Plant (`P1GB`) > EPRI 1019635**. Bila ada selisih (antara TDS, O&M, PLC aktual, dan EPRI), tampilkan keduanya secara transparan dan catat dalam callout `warning` + daftarkan di Bab 12 (`12-troubleshooting-gap-register.qmd`).
+## Ringkasan Aturan Kritis
+1. **Pisahkan 5 Domain Pengetahuan**:
+   - **BAB I (`part-1-general/`)**: Teori ilmiah & prinsip teknik umum (EPRI 1019635) — tanpa setpoint/KKS CPS.
+   - **BAB II (`part-2-design/`)**: *Site & Technical Design Knowledge* CPS `P1GB` & `P1PU` (9 dimensi desain teknik).
+   - **BAB III (`part-3-operation/`)**: *Operation & Maintenance Knowledge* (normal, startup/shutdown, cleaning/backwash/CIP/regenerasi, monitoring).
+   - **BAB IV (`part-4-troubleshooting-cases/`)**: Metodologi diagnostik, matriks troubleshooting lintas unit, & studi kasus nyata CPS.
+   - **BAB V (`part-5-references/`)**: Register batas terkontrol, KKS, bahan kimia/media, *Verification Register*, *Quick Ref Card*, Glosarium, & *Source Register*.
+2. **Zero Angka & Prosedur Mengarang**: Bedakan eksplisit *Design value*, *Guaranteed value*, *Normal operating target*, *Operating limit*, *Alarm setpoint*, *Trip/interlock setpoint*, *Observed value*, *Calculated value*, dan *Recommendation*. Jika sumber belum tersedia, tandai **Perlu verifikasi**.
+3. **Zero Duplikasi**: Tulis penjelasan lengkap sekali di lokasi otoritatifnya, lalu hubungkan lewat *cross-reference* Quarto (`@sec-...`).
+4. **Etika Komparasi & Konteks Geografis**: Jangan menggunakan bahasa menjatuhkan antar referensi; sebut konteks `(US)` bila merujuk survei EPRI Amerika Serikat.
 
-## 3. Sistem Callout 3-Lapisan
-- `::: {.callout-note title="Plant Design Basis — CPS P1GB"}` → Spesifikasi TDS/O&M, KKS, setpoint.
-- `::: {.callout-tip title="Standar & Teori — EPRI 1019635"}` → Prinsip kerja, batas kontrol & best practice EPRI.
-- `::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis"}` → Penyelarasan angka/parameter antara TDS, O&M, kondisi aktual, dan EPRI secara objektif.
-- `::: {.callout-caution title="Peringatan Operasi & Interlock"}` → Proteksi kritis, risiko trip/kerusakan.
-
-## 4. Peta Sumber per Bab (*Source Mapping Matrix*)
-
-Semua path standar berada di `~/references/standards/epri-2010-makeup-water/`, plant basis di `~/references/om-manual/wtp/`, dan catatan di `~/notes/01-engineering/water-treatment/`.
-
-| Bab | File Buku | Plant Basis (`om-manual/wtp/`) | EPRI 1019635 (`epri-2010-makeup-water/`) | Catatan CPS (`~/notes/`) |
-|---|---|---|---|---|
-| 01 | `chapters/01-overview-makeup-limits.qmd` | `01-technical-data-sheet.md` (Design Basis), `02-om-manual.md` (System Overview) | `01-makeup-limits-and-guideline-overview.md`, `02-makeup-treatment-process-selection-and.md` | — |
-| 02 | `chapters/02-seawater-characteristics.qmd` | `01-technical-data-sheet.md` (SWSP & Raw Water), `02-om-manual.md` (Inlet Sea Water Quality) | `02-makeup-treatment-process-selection-and.md` (Sec. 2) | `seawater-turbidity-media-filter.md` |
-| 03 | `chapters/03-chlorination-bio-control.qmd` | `Hypochlorination Manual` *(pending)*, `02-om-manual.md` (NaOCl Dosing & Chlorine Limits) | `03-biological-control-and-oxidation.md`, `06-removal-of-oxidants-and-oxidation-byproducts.md` | — |
-| 04 | `chapters/04-coagulation-pcf.qmd` | `01-technical-data-sheet.md` (Static Mixer, PCF), `02-om-manual.md` (Coagulation & PCF) | `04-clarification-and-chemical-softening.md`, `07-membrane-ultrafiltration-and-microfiltration.md` | — |
-| 05 | `chapters/05-granular-media-dmf-psf.qmd` | `01-technical-data-sheet.md` (DMF & PSF), `02-om-manual.md` (hal. 87, 100–101) | `05-granular-media-filtration.md`, `appendix-a-requirements-for-chemicals-and-media-used-in.md` | `media-filter-plant-basis.md`, `media-filter-backwash-standard.md`, `dmf-media-design-epri.md` |
-| 06 | `chapters/06-basin-dechlor-cartridge.qmd` | `01-technical-data-sheet.md` (FWB, SBS, CF), `02-om-manual.md` (Dechlorination & Cartridge) | `06-removal-of-oxidants-and-oxidation-byproducts.md`, `07-membrane-ultrafiltration-and-microfiltration.md` | — |
-| 07 | `chapters/07-swro.qmd` | `01-technical-data-sheet.md` (SWRO 3 Train), `02-om-manual.md` (SWRO Operation & CIP) | `08-reverse-osmosis-and-nanofiltration.md`, `16-membrane-selection-and-system-evaluation.md`, `appendix-f-two-pass-reverse-osmosis-system.md` | `osmotic-pressure.md`, `swro-membrane-swc3-vs-swc5ld.md` |
-| 08 | `chapters/08-bwro-degas.qmd` | `01-technical-data-sheet.md` (BWRO 2 Train), `02-om-manual.md` (BWRO Operation) | `08-reverse-osmosis-and-nanofiltration.md`, `12-degasification.md`, `appendix-f-two-pass-reverse-osmosis-system.md` | — |
-| 09 | `chapters/09-mbp-regeneration.qmd` | `01-technical-data-sheet.md` (MBP 2×50%), `02-om-manual.md` (MBP & Regeneration) | `10-ion-exchange.md`, `15-resin-selection-guidelines.md`, `appendix-a-requirements-for-chemicals-and-media-used-in.md` | `resin-life-time.md` |
-| 10 | `chapters/10-demin-storage.qmd` | `01-technical-data-sheet.md` (Demin Tank), `02-om-manual.md` (Storage & Distribution) | `14-treated-water-storage.md` | — |
-| 11 | `chapters/11-performance-monitoring.qmd` | `02-om-manual.md` (Sampling & Monitoring), `~/agent-tools/cps-wtp-analysis/` | `17-performance-monitoring-guidance.md` | — |
-| 12 | `chapters/12-troubleshooting-gap-register.qmd` | Kompilasi gap seluruh bab + `02-om-manual.md` (Troubleshooting) | Kompilasi troubleshooting EPRI | `~/notes/07-cases/` |
-
-## 5. Build & Distribusi
-Jalankan dari root proyek (`~/books/wtp-handbook/`):
+## Build & Publish
 ```bash
-bash scripts/build.sh          # Build HTML + PDF (Typst) + mirror ke D:\agent-output\books\wtp-handbook\
-bash scripts/build.sh --docx   # Tambahkan juga output DOCX
+bash scripts/build.sh            # Build HTML + mirror ke D:\agent-output\books\wtp-handbook\
+bash scripts/build.sh --publish  # Build HTML + mirror + deploy ke https://tigisnawaytes.github.io/wtp-handbook/
+bash scripts/build.sh --pdf      # Tambahkan render PDF (Typst)
 ```

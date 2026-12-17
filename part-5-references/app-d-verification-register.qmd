@@ -1,0 +1,26 @@
+# Register Penyelarasan & Verifikasi Teknis {#sec-app-verification}
+
+Lampiran ini mencatat secara transparan seluruh **poin penyelarasan antar referensi** (`ALIGN-01` s/d `ALIGN-09`) dan **item yang memerlukan verifikasi dokumen lanjutan** sesuai `docs/TECHNICAL_SOURCE_POLICY.md §6`.
+
+## 1. Register Penyelarasan Referensi (O&M Manual, TDS, Aktual & EPRI 1019635)
+
+| ID | Bab Terkait | Topik / Peralatan | Sumber A (Plant Basis) | Sumber B (Pembanding / Aktual) | Dampak & Rekomendasi | Status |
+|---|---|---|---|---|---|---|
+| **ALIGN-01** | Bab 8 | Kapasitas SWRO & Pre-Treatment | O&M Sec. 1.1 (`hal. 5`) narasi: `6.000 m³/hari` & filtrasi `689 m³/h`; tabel Sec. 1.2: SWRO `91 m³/h` & pre-treatment `270 m³/h` | Neraca massa (`270 × 35% = 94,5 m³/h`) & pompa SWSP `285 m³/h` (`TDS hal. 3`) | Gunakan **`270 m³/h`** (pre-treatment) & **`91 m³/h`** (SWRO) sebagai acuan kapasitas operasional | Terklarifikasi |
+| **ALIGN-02** | Bab 8, 15 | Kapasitas & Konfigurasi MBP | O&M `hal. 5` = `25 m³/h` (`hal. 10` = `2 × 100%`) | `TDS Rev.1B` = `2 × 50%`, `26,5 m³/h/vessel` | Verifikasi kapasitas 1 vs 2 unit paralel saat *high makeup demand* (*startup* boiler) | Perlu verifikasi |
+| **ALIGN-03** | Bab 1, 8 | Target Sodium (`Na`) Demin | Jaminan desain O&M (`hal. 8`): `< 5 ppb` | `EPRI 1019635 Table 1-4`: **`≤ 2 ppb`** (AVT/OT) — lebih ketat | Terapkan **`≤ 2 ppb`** sebagai *operating target* internal untuk proteksi turbin & CPP (`P1LD`) | Rekomendasi |
+| **ALIGN-04** | Bab 1, 8 | Parameter `Cl⁻`, `SO₄²⁻`, `TOC`, `DO` & satuan Hardness | Belum dirinci di tabel jaminan O&M (`hal. 8`); satuan *Total Hardness* tertulis `mg/L as SiO2` | `EPRI Table 1-4`: `Cl ≤ 2`, `SO₄ ≤ 2`, `TOC ≤ 100`, `DO ≤ 100 ppb`; satuan standar `as CaCO3` | Pengayaan program *surveillance* lab melengkapi *Specific Conductivity*; konfirmasi satuan hardness | Rekomendasi |
+| **ALIGN-05** | Bab 8 | Suhu Air Laut Desain vs Aktual | O&M `hal. 7`: kontrak `25–31,5 °C` (desain `30 °C`) | Sampel lokasi mencapai **`34 °C`** (`O&M hal. 5, 7`); EPRI `> 25 °C` memicu *biofouling* | Pertahankan kontrol biologis hulu & pantau *salt passage* SWRO pada suhu tinggi | Terdokumentasi |
+| **ALIGN-06** | Bab 8 | Keseimbangan Ionik Air Laut | O&M `hal. 5`: `Na⁺ 2.859–3.251 mg/L` vs `Cl⁻ 14.166–16.527 mg/L` & TDS `30.367–35.872 mg/L` | O&M `hal. 7`: *supplier* menyeimbangkan ion agar TDS = maks + 10% (`~39.459 mg/L`) | Gunakan proyeksi RO terkalibrasi (*ion-balanced*) untuk evaluasi *scaling* & tekanan osmotik | Terklarifikasi |
+| **ALIGN-07** | Bab 8, 24 | Kekeruhan Air Baku Desain vs Historis | O&M `hal. 5`: desain `2–14 NTU` | Data SWSP 2016–2026: tren `+0,68 NTU/thn`, baseline `15–30 NTU`, puncak **`> 1.000–2.908 NTU`** | Siagakan *jar test* & *backwash* adaptif; batas *shutdown* aktual `> 50 NTU`; evaluasi *Emergency SUF* | Aktif (`CS-02`) |
+| **ALIGN-08** | Bab 9 | Klorinasi *Potable Water* (`P1GB`) | O&M WTP `hal. 803–810, 2326`: `P1GBN95BB001`, setpoint `0,5 ppm` | Kondisi aktual plant CPS: **tidak terpasang / tidak beroperasi** | Seluruh manajemen klorinasi plant berfokus pada sistem hulu **`P1PU`** | Terkonfirmasi |
+| **ALIGN-09** | Bab 10, 24 | Status *Pre-Coagulation Filter* (PCF) | 24 unit PCF di hulu DMF (`< 150 NTU`) | Kondisi aktual (`WTP High Turbidity.pptx`): **tidak beroperasi sejak 2021** | Beban pre-treatment bertumpu pada *In-Line Coagulation* → DMF → PSF; evaluasi *Rectify PCF* & *SUF* | Aktif (`CS-02`) |
+
+## 2. Daftar Item **Perlu Verifikasi** (Gap Dokumen Sumber)
+
+| ID | Unit | Informasi yang Dibutuhkan | Dokumen Sumber yang Diperlukan |
+|---|---|---|---|
+| **VER-01** | `P1PU` | Daftar *alarm setpoint* (pra-trip) LCP `P1PUS01CJX01` & kurva koreksi efisiensi arus | `O&M P1PU Sec. 1.9` & tampilan HMI `P1PUS01CKA01` |
+| **VER-02** | Koagulasi / PCF | Tag KKS *Static Mixer* (`NB 200`) & datasheet/P&ID 24 unit PCF | P&ID WTP `P1GB` (`O&M Sec. 1.9`) & dokumen vendor PCF |
+| **VER-03** | DMF / PSF | Ketiadaan step *Rinse* di PLC vs TDS (`10 m/h × 5 mnt`); selisih bed depth `1.000` vs `1.150 mm` | Logic Diagram PLC WTP & *Completion Report 2020* (dibahas di Bab 11 & 19) |
+| **VER-04** | SWRO / BWRO / MBP | *RO Projection Sheet* (*flux* LMH, *array*, tekanan desain), *Alarm/Trip Setpoint List* (`O&M Sec. 1.12`), & SOP CIP resmi CPS | `O&M WTP Vol. 2–27`, SOP Operasi & CIP CPS |

@@ -1,0 +1,56 @@
+# Studi Kasus Operasional CPS (Case Studies) {#sec-case-studies}
+
+Bab ini mendokumentasikan kejadian operasional nyata, analisis akar masalah (*root cause analysis*), tindakan korektif teruji, dan pembelajaran teknik dari PLTU Cirebon Unit 1 (`1 × 660 MW`). Setiap kasus membedakan secara tegas antara **observasi lapangan**, **akar masalah terkonfirmasi**, dan **efektivitas perbaikan**.
+
+---
+
+## CS-01: Serangan Kerang Hijau (*Perna viridis*) & Modifikasi *Normal Dosing* (`P1PU`) {#sec-cs01-green-mussels}
+
+- **Periode Insiden**: Juli 2020 | **Evaluasi Pasca-Modifikasi**: 2021–2024 | **Status**: `Resolved` | **Severity**: `High`
+- **Catatan Second Brain**: `~/notes/07-cases/2020-07-18-green-mussels-chlorination-normal-dosing-mod.md`
+
+### Kronologi & Dampak (*Observed*)
+Pada periode **2019–2020**, pipa distribusi PVC *normal dosing* (±1.800 m dari terminal *hypo* ke titik injeksi *intake*) berulang kali mengalami penyumbatan (*plugging*) akibat kerak keras endapan campuran air laut dan larutan `NaOCl` pada pipa *standby*. Aliran *normal dosing* turun hingga `1,00 m³/h` (2019) dan kontinuitas CLDC terputus (3× perbaikan pipa pada 2020). Akibatnya, pada **4–18 Juli 2020**, koloni kerang hijau (*Perna viridis*) menyumbat *bar screen CWP* (**25 karung / ±1.250 kg** dibersihkan penyelam pada 25–27 Juli 2020) dan *tube* kondensor → vakum turun, CVP #B trip, dan unit mengalami ***forced derating* sebesar 2.252,4 MW** (potensi kerugian **Rp 1.141.966.800**) `[CPS Improvement Paper, hal. 4, 7, 11–12]`.
+
+### Akar Masalah (*Confirmed Root Cause*)
+1. Habitat *intake* Cirebon sangat ideal bagi *P. viridis* disertai budidaya kerang hijau nelayan di sekitar *intake* (@sec-design-cps-overview).
+2. Terputusnya kontinuitas **CLDC (`0,2–0,4 mg/L`)** selama perbaikan pipa *normal dosing* memungkinkan larva *P. viridis* menempel di jalur *intake* & *cooling tower*.
+3. *Flushing* air laut eksisting tidak efektif mencegah *scaling* pada pipa *standby* yang terisi campuran air laut + `NaOCl` (`~50.000 µS/cm`).
+
+### Tindakan Korektif (PMR) & Hasil Verifikasi 4 Tahun (2021–2024)
+Dua modifikasi permanen diterapkan: **(1) penambahan jalur cadangan *New Line Dosing C*** (total 3 jalur: A, B, C) dan **(2) *Service Water Flushing* mingguan** hingga konduktivitas outlet **`< 1.000 µS/cm`** (@sec-op-p1pu) `[CPS Improvement Paper, hal. 8–12]`:
+
+| Indikator Terverifikasi | Sebelum Modifikasi (2015–2020) | Sesudah Modifikasi (2021–2024) |
+|---|---|---|
+| **Frekuensi pembersihan pipa *normal dosing*** | 1× (2015), 2× (2018), 3× (2020) | **0× selama 4 tahun** |
+| **Aliran rata-rata *normal dosing*** | Turun hingga `1,00–1,41 m³/h` | Stabil **`5,34 – 6,22 m³/h`** |
+| **Temuan kerang hijau di *bar screen CWP*** | 25 karung (±1.250 kg) pada Juli 2020 | **Nihil** sejak awal 2021 |
+| **Efisiensi biaya & penghindaran *derating*** | Biaya perbaikan `USD 285,6/thn` | Hemat **USD 1.142,4** + hindari *derating* **2.252,4 MW / Rp 1,14 M** |
+
+---
+
+## CS-02: Peningkatan Kekeruhan Air Laut (`> 50 NTU` Shutdown WTP), Lumpur DMF & Trial Mini SUF {#sec-cs02-high-turbidity}
+
+- **Periode Data**: 2016–2026 | **Status**: `Open (Action in Progress)` | **Severity**: `High`
+- **Catatan Second Brain**: `~/notes/07-cases/2026-12-16-high-turbidity-seawater-dmf-limit-suf-trial.md`
+
+### Observasi & Dampak Operasional
+- Data historis SWSP 10 tahun (`2.243` titik) menunjukkan kenaikan kekeruhan **`+0,68 NTU/tahun`** (*p-value* `1,2 × 10⁻⁶`), pergeseran *baseline* normal dari `10–15 NTU` menjadi **`15–30 NTU`**, dan puncak musiman (Des–Mar & Agu–Sep) melampaui **`> 1.000 NTU`** hingga **`~3.000 NTU`** (tercatat **`2.908 NTU`**) `[WTP High Turbidity.pptx, Slides 2–3; seawater-turbidity-media-filter.md]`.
+- Di sisi peralatan: **PCF non-aktif sejak 2021** (`< 150 NTU`) dan akumulasi lumpur telah menembus bed **DMF hampir 1 meter**, menurunkan kapasitas terima kekeruhan DMF dari `100 NTU` → **`50 NTU`**.
+- **Batas *Shutdown* Operasional Aktual**: Saat kekeruhan air laut **`> 50 NTU`**, lumpur menembus DMF ke outlet sehingga **WTP wajib segera dihentikan (*shutdown*)** guna melindungi membran SWRO — menimbulkan risiko kekurangan air demin/bersih dan biaya pembelian air tangki eksternal `[WTP High Turbidity.pptx, Slides 4, 6]`.
+
+### Evaluasi Solusi & Hasil *Site Trial* Mini SUF
+- **Jangka pendek**: Rektifikasi DMF (pengangkatan lumpur & penggantian media baru — *PO in progress*).
+- **Jangka panjang**: Evaluasi 3 opsi (*Rectify PCF* ~Rp 3 M, `100–150 NTU`; ***Emergency SUF* `1×100 m³/h` ~Rp 7,03 M incl. PPN, `> 500 NTU` [RECOMMENDED]** sebagai *emergency barrier*; *Lamella Clarifier* ~Rp 12 M, `~200 NTU`).
+- **Hasil *Site Trial* Mini SUF di CPS**: Air laut keruh inlet **`185 NTU`** → outlet **`0,308 NTU`** (memenuhi target **`< 1 NTU`**) `[WTP High Turbidity.pptx, Slides 7–11]`.
+
+---
+
+## Ringkasan Kasus Tambahan *(Akan Diuraikan Penuh pada Tahap 2B)*
+
+| ID | Tanggal | Unit | Ringkasan Kasus & Sumber (`~/notes/07-cases/`) | Status |
+|---|---|---|---|---|
+| **CS-03** | Sep 2020 / Nov 2026 | DMF | Korelasi *Flow Inlet* vs ΔP DMF & Pergantian Media `mesh 8×16` (`2026-11-20-dmf-flow-dp-media-replacement.md`) | `Experience` |
+| **CS-04** | Des 2026 | SWRO | Degradasi *Salt Rejection* Membran SWC5-LD akibat Lonjakan SDI Pre-Treatment (`2026-12-03-swro-swc5ld-sdi-spike-degradation.md`) | `Open` |
+| **CS-05** | Okt 2026 | MBP | Penurunan Kapasitas Resin MBP A/B — Samyang & Dow (`2026-10-13-mbp-resin-capacity-decline.md`) | `Investigating` |
+| **CS-06** | MOH 2022 & 2024 | WTP/RO/Demin | Pembelajaran *Start-Up* SWMP/SDI, Hypochlorination, BWRO Air Gunung, & *High Conductivity Demin* | `Lessons` |

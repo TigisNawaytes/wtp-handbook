@@ -1,5 +1,0 @@
-# Daftar Equipment & Tag KKS (P1GB)
-
-Kompilasi seluruh tag KKS, kapasitas, dan spesifikasi pompa/vessel/blower WTP `P1GB` dari `TDS Rev.1B`.
-
-*(Akan dilengkapi secara bertahap seiring penyelesaian setiap bab.)*

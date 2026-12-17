@@ -1,4 +1,4 @@
-# Glosarium Istilah Teknis WTP
+# Glosarium Istilah Teknis WTP {#sec-app-glossary}
 
 Daftar definisi ringkas istilah teknis yang digunakan dalam buku ini, mencakup terminologi operasi Water Treatment Plant (`P1GB`) dan kimia siklus pembangkit.
 

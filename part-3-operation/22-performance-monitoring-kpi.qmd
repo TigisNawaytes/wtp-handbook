@@ -1,0 +1,13 @@
+# Performance Monitoring, Normalisasi Data dan KPI WTP {#sec-op-monitoring-kpi}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: EPRI 1019635 Ch. 17; `~/agent-tools/cps-wtp-analysis/`; `WTP analysis 2026.xlsx`
+:::
+
+## Rencana Struktur Sub-bab
+
+- Peta Titik Sampling & Frekuensi Uji (Online vs Laboratorium — EPRI Ch. 17)
+- Normalisasi Kinerja RO (Normalized Permeate Flow, Salt Passage, dP) & KPI Filter/MBP
+- Integrasi Evaluasi Tren Data Aktual WTP (cps-wtp-analysis / WTP analysis 2026.xlsx)

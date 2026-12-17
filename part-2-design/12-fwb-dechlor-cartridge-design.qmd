@@ -1,0 +1,14 @@
+# Desain Filtered Water Basin, Deklorinasi SBS dan Cartridge Filter {#sec-design-fwb-sbs-cf}
+
+::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
+Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+
+- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1 hal. 538-561; EPRI 1019635 Ch. 6-7
+:::
+
+## Rencana Struktur Sub-bab
+
+- Desain Filtered Water Basin (P1GBK14BB001, 1.024,14 m3) & Resirkulasi Reject BWRO
+- Desain Sistem Deklorinasi SBS (P1GB70AP001/002, stoikiometri 1,46 ppm NaHSO3 / 1 ppm Cl2) & Kontrol ORP
+- Desain SWRO Feed Pumps (4 x 33,3%) & Micron Cartridge Filter (P1GBK26-28AT001, dP clean 0,21 kg/cm2)
+- Material Konstruksi, Instrumentasi & Interlock Proteksi Klorin
