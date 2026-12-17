@@ -21,6 +21,34 @@ Pada unit bertekanan tinggi seperti PLTU Cirebon (660 MW), kemurnian *makeup* ya
 
 ---
 
+## Pengenalan Pengotor (*Impurities*) dalam Air Baku & Tantangan Pengolahannya
+
+Untuk memahami mengapa instalasi WTP tidak dapat dibangun hanya dari satu peralatan tunggal, langkah pertama adalah mengenali berbagai **pengotor (*impurities*)** yang terkandung di dalam air baku alami. Menurut **EPRI 1019635 (`Sec. 2.2, hal. 2-2..2-5`)**, pengotor dalam air baku hadir dalam enam bentuk fisik-kimia—**ionik (*ionic*), non-ionik (*nonionic*), terlarut (*dissolved*), tersuspensi (*suspended*), koloid (*colloidal*), dan gas (*gaseous*)**—yang tidak semuanya dapat disisihkan oleh satu mekanisme pengolahan saja.
+
+::: {.callout-tip title="Standar & Teori — Klasifikasi Pengotor Air Baku (EPRI 1019635, Sec. 2.2, Table 2-2, hal. 2-3..2-4)"}
+Secara garis besar, pengotor dalam air baku pembangkit dikelompokkan ke dalam **empat kategori utama** yang masing-masing menuntut tahap pengolahan tersendiri:
+
+1. **Padatan Tidak Terlarut (*Suspended & Colloidal Solids*)**: Partikel padat yang tidak larut dalam air, baik yang mudah mengendap maupun koloid halus bermuatan yang tetap melayang (*suspended matter* dan *colloidal matter*, seperti lumpur, *silt*, *clay*, silika koloidal, serta oksida `Fe`/`Mn`/`Al`). Jika lolos, padatan ini menyumbat media filter, *cartridge filter*, membran RO, dan resin, serta memicu deposisi pada permukaan perpindahan panas.
+2. **Padatan Terlarut (*Dissolved Solids* — Ionik & Non-Ionik)**: Garam dan mineral yang larut sempurna di dalam air dalam bentuk kation (`Na⁺`, `K⁺`, `Ca²⁺`, `Mg²⁺`, `Ba²⁺`, `Sr²⁺`, `Fe²⁺/³⁺`, `Mn²⁺`) dan anion/non-logam (`Cl⁻`, `SO₄²⁻`, `HCO₃⁻`, `CO₃²⁻`, `NO₃⁻`, `SiO₂` reaktif, `F⁻`, `PO₄³⁻`, serta `Br⁻` dan `I⁻` yang signifikan pada air bersalinitas tinggi). Padatan terlarut ini menjadi penyebab utama *scaling* di WTP serta kerak silika dan korosi di boiler maupun turbin uap.
+3. **Gas Terlarut (*Dissolved Gases*) & Oksidan Terlarut**: Gas-gas terlarut seperti oksigen (`O₂`), karbon dioksida (`CO₂`), hidrogen sulfida (`H₂S`), nitrogen (`N₂`), dan metana (`CH₄`), ditambah oksidan sisa seperti **klorin bebas** dari tahap pre-treatment. `O₂`, `CO₂`, dan `H₂S` bersifat korosif terhadap siklus uap-air; `CO₂` lolos bebas menembus membran RO sehingga menambah beban resin anion; sementara klorin bebas menyebabkan kerusakan oksidatif permanen (*oxidation damage*) pada membran RO dan resin penukar ion.
+4. **Mikroorganisme & Bahan Organik (*Bioforms & Organic Matter*)**: Mencakup mikroorganisme hidup (*bioforms*: bakteri pembentuk *biofilm/slime*, alga, spora, serta larva biota laut/*macrofouling* pada air laut pesisir) dan bahan organik alami (*organic matter* seperti asam humat/fulvat yang dapat hadir sekaligus dalam bentuk terlarut, koloid, dan tersuspensi). Mikroorganisme memicu *biofouling* di seluruh jalur WTP, sedangkan bahan organik dapat mengotori membran/resin dan terurai secara termal di dalam boiler membentuk asam organik korosif.
+:::
+
+### Pemetaan Kategori Pengotor terhadap Rangkaian Unit Proses WTP CPS
+
+Pemahaman keempat kategori pengotor di atas menjadi dasar langsung bagi arsitektur pengolahan bertingkat pada WTP CPS (`P1GB` & `P1PU`):
+
+| Kategori *Impurities* (`EPRI Table 2-2`) | Contoh Utama di Air Laut Cirebon | Risiko Utama jika Tidak Disisihkan | Unit Penyisih Utama di CPS |
+|---|---|---|---|
+| **1. Mikroorganisme & Biota Laut** (*Bioforms*) | Bakteri *biofilm*, alga, larva kerang hijau (*Perna viridis*) | *Macrofouling* *intake*/kondensor & *biofouling* filter/RO | **Hipoklorinasi (`P1PU`)** (@sec-hypo-general s.d. @sec-hypo-operation) |
+| **2. Padatan Tidak Terlarut** (*Suspended & Colloidal*) | Lumpur pesisir (*silt*), koloid halus, flok, oksida Fe | Kenaikan ΔP cepat, SDI tinggi, penyumbatan *cartridge* & RO | **Koagulasi *In-Line* → DMF → PSF → *Cartridge Filter*** (@sec-coag-pcf s.d. @sec-fwb-sbs-cf) |
+| **3. Gas Terlarut & Oksidan Sisa** (*Dissolved Gases & Oxidants*) | Sisa klorin bebas (`HOCl/OCl⁻`), `CO₂` terlarut, `O₂` | Oksidasi membran RO (Cl₂); beban anion MBP (`CO₂`); korosi siklus (`O₂/CO₂`) | **Deklorinasi SBS** (Cl₂, @sec-fwb-sbs-cf), **pH/BWRO & MBP** (`CO₂`, @sec-bwro, @sec-mbp), *Deaerator* siklus (`O₂`) |
+| **4. Padatan Terlarut** (*Dissolved Solids*) & Organik | `Na⁺`, `Cl⁻`, `Ca²⁺`, `Mg²⁺`, `SO₄²⁻`, `SiO₂`, TOC (`~30.000–36.000 mg/L`) | Tekanan osmotik tinggi, *scaling* RO, kerak & korosi boiler/turbin | **SWRO (Pass 1) → BWRO (Pass 2) → MBP** (@sec-swro s.d. @sec-mbp) |
+
+Dengan peta tantangan pengotor tersebut, peran setiap peralatan dalam diagram alur proses WTP CPS di bawah ini menjadi saling terkait sebagai satu sistem pertahanan berlapis.
+
+---
+
 ## Arsitektur & Kapasitas Sistem WTP CPS (`P1GB`)
 
 ::: {.callout-note title="Plant Design Basis — CPS P1GB (O&M Vol.1, Sec. 1.1–1.3)"}
@@ -148,17 +176,17 @@ Spesifikasi O&M Manual (`hal. 8`) menetapkan jaminan desain peralatan (`Na < 5 p
 
 Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering dijumpai pada unit proses WTP yang digunakan di CPS `[EPRI 1019635, Table 1-5, hal. 1-11]`:
 
-| Tahap di CPS (`P1GB`) | Masalah Umum yang Harus Diwaspadai (`EPRI Table 1-5`) | Dibahas Detail di |
+| Tahap di CPS (`P1GB` & `P1PU`) | Masalah Umum yang Harus Diwaspadai (`EPRI Table 1-5`) | Dibahas Detail di |
 |---|---|---|
-| **Koagulasi & Pre-Treatment** | *Underfeed/overfeed* koagulan, *solids carryover*, *post-flocculation*, kurangnya kontrol biologis, *mixing* tidak memadai | Bab 2, Bab 3 & Bab 4 |
-| **Filtrasi Media (DMF & PSF)** | *Channeling flow*, ΔP tinggi, *media fouling*, pemilihan media kurang tepat, **backwash tidak efektif** | Bab 5 |
-| **Reverse Osmosis (SWRO & BWRO)** | **Membrane fouling & scaling**, kontrol tekanan, *underfeed/overfeed* bahan kimia (SBS/antiscalant) | Bab 6, Bab 7 & Bab 8 |
-| **Ion Exchange (MBP)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | Bab 9 |
-| **Treated Water Storage** | *Post-flocculation*, korosi tangki, **aerasi (masuknya O₂ & CO₂)** | Bab 10 |
+| **Kontrol Biologis & Koagulasi** | Kurangnya kontrol biologis, *underfeed/overfeed* koagulan, *solids carryover*, *post-flocculation*, *mixing* tidak memadai | @sec-hypo-general s.d. @sec-coag-pcf |
+| **Filtrasi Media (DMF & PSF)** | *Channeling flow*, ΔP tinggi, *media fouling*, pemilihan media kurang tepat, **backwash tidak efektif** | @sec-dmf-psf |
+| **Deklorinasi & Reverse Osmosis (SWRO & BWRO)** | **Membrane fouling & scaling**, kontrol tekanan, *underfeed/overfeed* bahan kimia (SBS/*antiscalant*) | @sec-fwb-sbs-cf, @sec-swro & @sec-bwro |
+| **Ion Exchange (MBP)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | @sec-mbp |
+| **Treated Water Storage** | *Post-flocculation*, korosi tangki, **aerasi (masuknya O₂ & CO₂)** | @sec-demin-storage |
 
 ---
 
 ## Referensi Bab
 - `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG), hal. 1–20.
 - `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.1–1.4, hal. 5–14.
-- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*), Tables 1-1 s/d 1-5, hal. 1-1..1-11; serta Section 4 (*In-Line Coagulation*), hal. 4-6.
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-1..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); serta Section 4 (*In-Line Coagulation*, hal. 4-6).
