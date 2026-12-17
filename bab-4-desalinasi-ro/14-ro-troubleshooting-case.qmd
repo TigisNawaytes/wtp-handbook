@@ -1,36 +1,71 @@
-# Troubleshooting dan Studi Kasus Desalinasi RO (P1GB) {#sec-ro-troubleshooting-case}
+# Troubleshooting, Profiling, Probing, Membrane Autopsy & Studi Kasus CS-04 {#sec-ro-troubleshooting-case}
 
-Bab ini melengkapi rangkaian **BAB IV** dengan **matriks troubleshooting SWRO & BWRO** (`EPRI Tables 8-15 & 8-16`) serta **Studi Kasus CS-04** mengenai kerusakan permanen *salt rejection* membran SWRO `SWC5-LD` akibat lonjakan `SDI = 5` di PLTU Cirebon (`1 × 660 MW`).
-
----
-
-## 1. Matriks Troubleshooting SWRO & BWRO (`EPRI Tables 8-15 & 8-16`)
-
-| Unit | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
-|---|---|---|---|---|
-| **SWRO (Pass 1)** | **Konduktivitas *permeate* naik merata di seluruh vessel & permanen** | Kerusakan oksidatif (klorin bebas) atau **abrasi mikro (*micro-scouring*)** lapisan poliamida akibat lonjakan SDI (`> 4–5`) | Lakukan *vessel probing* seluruh vessel, cek log ORP/DPD hulu & riwayat SDI pre-treatment | Pastikan nol klorin bebas & SDI `< 3–4`; bila seluruh vessel naik permanen → jadwalkan **penggantian membran** (@sec-cs04-swro-sdi). |
-| **SWRO (Pass 1)** | **Konduktivitas *permeate* naik hanya pada 1–2 vessel tertentu** | Kebocoran mekanis ***O-ring* / *interconnector*** atau kerusakan lokal elemen | *Vessel probing* (*conductivity profiling* per elemen di dalam vessel bermasalah) | Isolasi train, bongkar vessel terkait, ganti *O-ring/interconnector* atau elemen yang rusak. |
-| **SWRO / BWRO** | **ΔP vessel naik (`≥ 15%`) atau *Normalized Permeate Flow* turun (`≥ 10–15%`)** | *Particulate/colloidal fouling*, *biofouling*, atau *mineral scaling* (Stage 2 BWRO pada *overdosing* kaustik) | Cek ΔP *cartridge filter*, SDI, dosis *antiscalant*, & pH umpan BWRO | Segera jadwalkan **CIP** (asam untuk *scaling*/Fe; basa untuk organik/*biofilm*) sebelum *fouling* ireversibel (@sec-ro-operation). |
-| **BWRO (Pass 2)** | **Konduktivitas *permeate* BWRO meningkat** | Konduktivitas umpan SWRO (BWST) naik, pH umpan BWRO terlalu rendah (`CO₂` lolos), atau *seal* bocor | Cek konduktivitas BWST, pH umpan BWRO (pompa kaustik `1,7 L/h`), & *vessel probing* | Evaluasi kinerja SWRO hulu, optimasi dosis kaustik antar-pass, & cek integritas membran BWRO. |
+Bab ini melengkapi rangkaian **BAB IV** dengan **matriks diagnostik 8 pola berbasis data ternormalisasi**, **teknik investigasi lapangan (*Mass Balance*, *Vacuum Decay*, *Vessel Profiling & Element Probing*)**, **metode *Membrane Autopsy* (*Visual*, *Rhodamine B*, *Methylene Blue*, *Fujiwara Test*)** menurut **Kucera (2015, Ch. 14)** dan **EPRI 1019635 (`Tables 8-15 & 8-16`)**, serta **Studi Kasus CS-04** mengenai kerusakan *salt rejection* membran SWRO `SWC5-LD` di PLTU Cirebon (`1 × 660 MW`).
 
 ---
 
-## 2. Studi Kasus CS-04: Kerusakan *Salt Rejection* Membran SWRO `SWC5-LD` Akibat Lonjakan SDI {#sec-cs04-swro-sdi}
+## 1. Matriks Diagnostik 8 Pola Berbasis Data Ternormalisasi (`Kucera Table 14.1, hal. 337`)
+
+Dengan menggabungkan tren **NPF**, **NSP**, **ΔP**, dan **lokasi kejadian** (*1st stage*, *last stage*, *all stages*, atau *random*), akar masalah RO dapat dipetakan secara presisi:
+
+| Kasus | *Normalized Permeate Flow* (NPF) | *Normalized Salt Passage* (NSP) | *Normalized* ΔP | Lokasi Khas | Akar Masalah Utama & Tindakan |
+|---|---|---|---|---|---|
+| **1** | Naik | **Naik tajam** | Stabil | *Lead / 1st stage* | **Oksidasi (klorin bebas lolos)** — cek ORP/DPD & sistem SBS (@sec-pretreat-operation); konfirmasi via *Fujiwara Test*. |
+| **2** | Naik | **Naik tajam** | Stabil | Seluruh *stage* | **Hidrolisis polimer** (paparan pH ekstrem pada suhu tinggi saat CIP) atau **oksidasi terkatalisis Fe/Mn** / **abrasi merata** (@sec-cs04-swro-sdi). |
+| **3** | Naik | **Naik tajam** | Stabil | Acak (*random*) | **Kebocoran mekanis *O-ring*, *interconnector*, *glue line delamination*** — isolasi via ***Profiling & Probing***. |
+| **4** | **Turun tajam** | Naik | Naik | *Last stage* | ***Mineral Scaling*** (`CaCO₃`, `CaSO₄`, `SiO₂`) — cek dosis *antiscalant*, *recovery*, & pH BWRO; lakukan CIP sesuai jenis kerak. |
+| **5** | Turun | Stabil* | **Naik tajam** | Seluruh *stage* | ***Biofouling*** — lakukan **CIP Basa (`pH 11,5–12`) dulu** + evaluasi kontrol biologis hulu (`P1PU`). |
+| **6** | **Turun tajam** | Stabil* | Stabil | Seluruh *stage* | ***Organic Fouling*** — lakukan CIP Basa + surfaktan anionik (`Na-DSS`); cek TOC & koagulasi hulu. |
+| **7** | **Turun tajam** | Naik | Naik | *1st stage* | ***Colloidal / Particulate Fouling*** — cek SDI, ΔP *cartridge filter*, & kinerja DMF/PSF (**BAB III**). |
+| **8** | **Turun tajam** | **Turun tajam** | Stabil | Seluruh *stage* | ***Membrane Compaction*** (tekanan/suhu tinggi atau *water hammer*, umumnya dalam `200 jam` pertama) — tidak dapat dipulihkan CIP. |
+
+*\*Dapat ikut naik sebagai efek sekunder bila lapisan foulant mengganggu aliran cross-flow dan menaikkan concentration polarization.*
+
+---
+
+## 2. Teknik Investigasi Lapangan & *Membrane Autopsy* (`Kucera Ch. 14.5–14.8, hal. 339–351`)
+
+### 2.1 *Mass Balance* & *Vacuum Decay Integrity Test*
+- ***Mass Balance* Spesies *Foulant*** (`Kucera hal. 339`): Bandingkan laju massa spesies tertentu (mis. `Fe`, `Al`, `SiO₂`, `Ca`) pada umpan ($Q_f C_f$) terhadap jumlah keluarannya ($Q_p C_p + Q_c C_c$). Jika massa keluaran lebih kecil dari massa masuk, spesies tersebut terkonfirmasi mengendap di dalam modul membran.
+- ***Vacuum Decay Test* (`ASTM D3923 / D6908`, `Kucera hal. 339`)**: Isolasi vessel/elemen dan tarik vakum; laju penurunan vakum **`> 100 mbar/menit`** menandakan kebocoran mekanis internal modul.
+
+### 2.2 *Vessel Profiling* & *Element Probing* (`Kucera Ch. 14.7, hal. 340–342`)
+Digunakan segera saat konduktivitas *permeate* train naik:
+1. ***Vessel Profiling***: Ukur konduktivitas *permeate* tiap *pressure vessel* menggunakan *hand-held conductivity meter* lalu plot sebagai diagram batang. Vessel dengan konduktivitas menonjol dipilih untuk *probing* (sedangkan kenaikan merata di seluruh vessel menyingkirkan dugaan kebocoran lokal *O-ring* — seperti pada **CS-04**).
+2. ***Element Probing***: Masukkan selang kecil (*Tygon*/SS) menembus saluran *permeate* hingga ujung *concentrate* vessel, lalu tarik keluar bertahap setiap **`40 inci` (`~1 m`, panjang 1 elemen)** sambil mencatat konduktivitas di tiap sambungan interconnector:
+   - **Kurva Nominal**: konduktivitas naik landai bertahap dari ujung *feed* ke ujung *concentrate*.
+   - **Kebocoran *O-Ring* / *Brine Seal***: muncul **lonjakan tajam lokal (*spike*)** tepat di satu titik sambungan lalu turun kembali.
+   - ***Scaling***: konduktivitas menanjak curam dan terus meningkat menuju elemen paling ujung (*tail element*).
+
+### 2.3 *Membrane Autopsy* (Uji Destruktif Penentu Akar Masalah Final) (`Kucera Ch. 14.8, hal. 342–351`)
+Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**elemen pertama (*lead*, menangkap *particulate/colloidal/biofouling*)** dan **elemen terakhir (*tail*, menangkap *scaling*)**—ke laboratorium *autopsy* dalam 2 hari (**JANGAN dilakukan CIP sebelum dikirim!**):
+
+| Metode Uji *Autopsy* | Mekanisme & Temuan Diagnostik (`Kucera hal. 343–351`) |
+|---|---|
+| **1. *Visual Inspection*** | Mendeteksi *telescoping* (ΔP berlebih), retak *end cap* / selongsong (*water hammer*), melepuhnya ***glue line*** (*permeate backpressure* > `15 psi`), serta penyumbatan *feed spacer*. |
+| **2. *Rhodamine B Pressure Dye Test*** | Modul ditekan dengan larutan pewarna *Rhodamine B*: *permeate* berubah **merah muda (*pink*)** dan area rusak terwarnai pink bila ada kerusakan fisik/oksidatif. |
+| **3. *Methylene Blue Test (`0,05%`)*** | Uji lembaran datar (*flat-sheet*): sisi *permeate* terwarnai **biru** tepat pada titik luka abrasi mikro (*micro-scratches*) atau serangan kimia. |
+| **4. *Fujiwara Test*** | Uji spesifik **oksidasi halogen (klorin/bromin)**: potongan membran + 1 tetes `NaOH 5N` + 2 tetes piridin dipanaskan `90 °C` selama `30 detik` → lapisan piridin berwarna **merah/pink** menandakan paparan halogen terikat pada poliamida. |
+| **5. *SEM-EDX / FTIR Spectroscopy*** | Mengidentifikasi komposisi unsur kerak/deposit (`Ca`, `Si`, `Fe`, `Al`, `S`) dan struktur ikatan polimer permukaan membran. |
+
+---
+
+## 3. Studi Kasus CS-04: Kerusakan *Salt Rejection* Membran SWRO `SWC5-LD` Akibat Lonjakan SDI {#sec-cs04-swro-sdi}
 
 - **Periode**: Des 2024 – Des 2026 | **Status**: `Open` | **Severity**: `Medium`
 - **Catatan Second Brain**: `~/notes/07-cases/2026-12-03-swro-swc5ld-sdi-spike-degradation.md`
 
-### 2.1 Kronologi & Gejala (*Observed*)
+### 3.1 Kronologi & Gejala (*Observed*)
 1. **Desember 2024**: Membran SWRO diganti dari tipe *High Rejection* (`SWC3+`) ke tipe *Low Differential* (**`SWC5-LD`**, *feed spacer* `34 mil`). *Baseline* awal menunjukkan penurunan ΔP drastis dari `1,74 → 0,91 kg/cm²` (`−48%`), dengan *trade-off* kenaikan konduktivitas *permeate* dari `340 → 448 µS/cm` (`+32%`).
 2. **2026**: Terjadi gangguan sesaat pada pre-treatment hulu (SWMP/koagulasi/DMF) yang meloloskan umpan dengan **`SDI = 5`**. Meskipun pre-treatment berhasil dinormalkan kembali (`SDI ~3`), konduktivitas *permeate* SWRO melonjak permanen hingga **`~800 µS/cm`** (`+78%` *salt passage* pada usia 2 tahun).
-3. **Desember 2026 (*Vessel Profiling*)**: Uji *profiling* seluruh *pressure vessel* menunjukkan kenaikan konduktivitas terjadi **serempak dan merata di seluruh vessel**—menyingkirkan dugaan kebocoran lokal *O-ring/interconnector*.
+3. **Desember 2026 (*Vessel Profiling*)**: Uji *profiling* seluruh *pressure vessel* menunjukkan kenaikan konduktivitas terjadi **serempak dan merata di seluruh vessel**—menyingkirkan dugaan kebocoran lokal *O-ring/interconnector* (Kasus 3) dan mengarah kuat ke degradasi merata lapisan aktif (Kasus 2).
 
-### 2.2 Analisis Akar Masalah (*Root Cause Analysis*)
+### 3.2 Analisis Akar Masalah (*Root Cause Analysis*)
 - **Spacer `34 mil` melindungi hidrolika, bukan lapisan aktif**: *Channel* longgar mencegah penyumbatan aksial sehingga **ΔP tetap rendah** (`~0,9–1,0 kg/cm²`), tetapi koloid keras saat `SDI = 5` tetap menyapu permukaan lapisan aktif poliamida (`0,1–0,2 µm`).
 - **Abrasi Mikro (*Micro-Scouring*) & CECP**: Partikel sub-mikron keras menggores lapisan poliamida secara permanen (*micro-scratches*), diperparah oleh *Cake-Enhanced Concentration Polarization* (CECP) yang meningkatkan fluks garam dan meregangkan pori poliamida.
 - **Sensitivitas Struktur *High-Flux (LD)* vs *Ultra-High Rejection***: Membran *High Rejection* (`SWC3+` / `TriLite SWHR`) memiliki kerapatan *cross-linking* poliamida lebih padat dan tahan abrasi dibanding membran *low-energy/LD*.
 
-### 2.3 Evaluasi Penggantian ke `Samyang TriLite SWHR-8040`
+### 3.3 Evaluasi Penggantian ke `Samyang TriLite SWHR-8040`
 
 | Parameter | `SWC5-LD` (Kondisi Rusak) | `TriLite SWHR-8040` (Proyeksi Baru) | Dampak Operasional |
 |---|---|---|---|
@@ -47,5 +82,6 @@ Membran SWRO **bukan filter pengorbanan** saat pre-treatment terganggu. Disiplin
 ---
 
 ## Referensi
-- `CPS Note` — `2026-12-03-swro-swc5ld-sdi-spike-degradation.md`.
+- `Kucera (2015)` — Ch. 14 (*Troubleshooting, Profiling, Probing & Membrane Autopsy*, hal. 331–352, Table 14.1).
 - `EPRI 1019635` — `Tables 8-15 & 8-16` (*Troubleshooting Reverse Osmosis Systems*).
+- `CPS Note` — `2026-12-03-swro-swc5ld-sdi-spike-degradation.md`.
