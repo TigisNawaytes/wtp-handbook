@@ -28,7 +28,7 @@ Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijag
    - **High Outlet Temperature**: **`> 45 °C`** → *auto-trip*
    - **Rectifier Trip / ESD**: *auto-trip* seluruh rectifier diikuti *time delay* 0–5 menit untuk pembilasan `H₂` (**LEL = 4,0% vol**).
 2. **K3 Pemeliharaan (`O&M P1PU Vol.3, hal. 67`)**: Wajib **LOTO** *main breaker* AC/DC, uji nol tegangan dengan voltmeter terkalibrasi, dan pastikan area bebas akumulasi gas `H₂` sebelum membuka panel atau elektroliser.
-3. **Proteksi Hilir Membran SWRO (`O&M WTP Vol.1, hal. 538–544`)**: Membran SWRO TFC *polyamide* memiliki **nol toleransi terhadap klorin bebas**. Koordinasikan perubahan dosis `P1PU` dengan pemantauan ORP dan injeksi deklorinasi **SBS** di hulu SWRO (@sec-pretreat-operation, @sec-swro).
+3. **Proteksi Hilir Membran SWRO (`O&M WTP Vol.1, hal. 538–544`)**: Membran SWRO TFC *polyamide* memiliki **nol toleransi terhadap klorin bebas**. Koordinasikan perubahan dosis `P1PU` dengan pemantauan ORP dan injeksi deklorinasi **SBS** di hulu SWRO (@sec-pretreat-operation, @sec-ro-mbp-operation).
 :::
 
 ---

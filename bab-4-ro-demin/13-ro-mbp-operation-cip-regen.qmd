@@ -1,0 +1,61 @@
+# Operasi, CIP Membran RO & Regenerasi Mixed Bed Polisher (P1GB) {#sec-ro-mbp-operation}
+
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **SWRO (Pass 1)**, **BWRO (Pass 2)**, dan **Mixed Bed Polisher (MBP)** di WTP CPS (`P1GB`), mencakup prosedur *start-up*, operasi normal & normalisasi kinerja, *shutdown* & *preservation*, **Clean-In-Place (CIP) Membran RO**, serta **siklus regenerasi *Mixed Bed***.
+
+---
+
+## 1. Operasi SWRO (Pass 1) & BWRO (Pass 2)
+
+### 1.1 *Start-Up* & *Soft Ramp-Up*
+1. **Verifikasi Prasyarat Mutlak Pre-Treatment**: Pastikan *free chlorine* outlet *Cartridge Filter* = **`0,00 mg/L`** (uji DPD manual), ORP stabil sekitar **`+300 mV`**, turbidity `< 1 NTU`, dan **SDI-15 `< 4`** (idealnya `< 3` untuk membran *High Rejection* seperti `TriLite SWHR` — @sec-cs04-swro-sdi).
+2. **Verifikasi Dosis Kimia**: Pastikan pompa **SBS** (`P1GBN70AP001/002`), **Antiscalant** (`P1GBN78AP001/002`, dosis desain `4,50 ppm`), dan **Caustic antar-pass** (untuk BWRO) dalam status *ready/auto*.
+3. ***Low-Pressure Flushing* & *Venting***: Bilas vessel pada tekanan rendah untuk membuang seluruh kantong udara sebelum *High Pressure Pump* dinyalakan.
+4. ***Soft Ramp-Up* Tekanan**: Naikkan tekanan umpan secara bertahap agar tidak terjadi *water hammer* maupun *telescoping* elemen membran; arahkan *permeate* awal ke *dump/recirculation* hingga konduktivitas memenuhi spesifikasi (`SWRO < 500 mg/L`, `BWRO < 15 mg/L`).
+
+### 1.2 Operasi Normal & Normalisasi Kinerja (`EPRI Sec. 8, Table 8-9`)
+- Catat harian: tekanan umpan & *reject* (serta kinerja boost **ERD Turbocharger** `43 → 68,4 kg/cm²`), ΔP vessel, *permeate flow & conductivity* per train, suhu umpan (`TT-P1GBK32CT001`), *recovery* (`SWRO ~35%`, `BWRO ~85%`), dan pH umpan BWRO.
+- Lakukan **normalisasi kinerja** (*Normalized Permeate Flow / NPF*, *Normalized Salt Passage / NSP*, dan ΔP) secara berkala agar efek musiman suhu/salinitas air laut tidak menutupi gejala *fouling*.
+
+### 1.3 *Shutdown*, *Permeate Flushing* & *Preservation*
+- ***Permeate Flushing* Otomatis**: Setiap kali SWRO berhenti, wajib dilakukan pembilasan menggunakan air *permeate* (dari RO Cleaning/Flushing Tank `4,07 m³`) untuk mendorong air laut pekat keluar dari pressure vessel—mencegah pengendapan kerak statis dan *biofouling*.
+- ***Long-Term Preservation***: Untuk *standby* jangka panjang (> 48–72 jam), rendam membran dengan larutan pengawet **`SBS 1%`** (`O&M WTP Vol.1, hal. 2400`) sesuai SOP CPS dan periksa pH larutan pengawet secara periodik.
+
+### 1.4 Prosedur *Clean-In-Place* (CIP) Membran RO (`EPRI Tables 8-10..8-14; TDS hal. 12–13`)
+
+::: {.callout-tip title="Pemicu Standar CIP Membran RO (EPRI 1019635, Table 8-10, hal. 8-74)"}
+CIP wajib segera dijadwalkan (jangan menunggu *fouling* menjadi permanen) apabila salah satu kondisi berikut tercapai dibanding *baseline* membran bersih:
+
+- **Penurunan *Normalized Permeate Flow* (NPF)** sebesar **`10%–15%`**; ATAU
+- **Kenaikan ΔP antar-tahap** sebesar **`15%`**; ATAU
+- **Kenaikan *Normalized Salt Passage* (NSP)** sebesar **`10%–15%`**.
+:::
+
+Menggunakan fasilitas CIP terpasang (**RO Cleaning Tank `4,07 m³`** dengan *electric heater `15 kW`*, **RO Cleaning Filter `21` elemen `5 µm`**, dan **RO Cleaning Pumps `85 m³/h`**):
+1. **Identifikasi jenis *foulant***: gunakan **CIP Asam** (*low pH*, mis. asam sitrat/HCl encer `< 2%`) untuk melarutkan kerak karbonat/logam Fe, dan **CIP Basa** (*high pH*, mis. `NaOH` + surfaktan/chelant `< 2%`) untuk melarutkan *biofilm*/organik (*patuhi batas pH & suhu pabrikan membran, umumnya `≤ 35–40 °C` untuk TFC — `EPRI Table 8-13`*).
+2. **Tahapan siklus**: *Pre-flush* dengan *permeate* → *Low-flow recycle* (buang volume awal agar larutan tidak terencerkan) → *High-flow recirculation* + *Soaking* → *Post-flush* dengan *permeate* hingga pH & konduktivitas netral → verifikasi pemulihan NPF & ΔP. *(Langkah operasional rinci mengikuti SOP CIP resmi CPS — `VER-04`.)*
+
+---
+
+## 2. Operasi & Regenerasi *Mixed Bed Polisher* (`P1GBF60/70BB001`)
+
+### 2.1 Operasi Normal & Monitoring Kinerja MBP
+- **Batas *Service* & Pemicu Regenerasi**: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`). Pantau *throughput* totalizer (desain **`3.180 m³`** net; aktual bisa lebih tinggi saat umpan BWRO sangat rendah konduktivitasnya — @sec-cs05-mbp-resin), **konduktivitas outlet (`< 0,1 µS/cm`)**, **Silika (`< 10 ppb` — *leading indicator* jenuh resin anion!)**, dan **Natrium (`< 5 ppb`, target EPRI `≤ 2 ppb`)**.
+- **Pengecekan ΔP**: Batas desain clean `0,25 kg/cm²`, dirty **`0,8 kg/cm²`**.
+
+### 2.2 Siklus Regenerasi *Mixed Bed* (`TDS Rev.1B, hal. 14–17; EPRI Sec. 10`)
+
+| Tahap Regenerasi | Tujuan & Parameter Desain CPS (`TDS Rev.1B`) | Titik Kritis Pengawasan |
+|---|---|---|
+| **1. Backwash & Separasi Resin** | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada laju **`9 m/h` selama `10 menit`** | Pastikan bidang *interface* resin tepat sejajar kolektor tengah (*sight glass*) agar tidak terjadi *cross-contamination* |
+| **2. Injeksi Regeneran (`HCl` & `NaOH`)** | Mengembalikan kation ke bentuk `H⁺` (**`65 kg` HCl 100%** dari `HCl 33%`) & anion ke bentuk `OH⁻` (**`130 kg` NaOH 100%** dari `NaOH 48%`) via pompa `600 L/h` + *Regeneration Pump* `16 m³/h` | Verifikasi konsentrasi & aliran dilusi regeneran; seluruh limbah dialirkan ke **Neutralization Pit (`130,05 m³`)** |
+| **3. Displacement / Slow Rinse** | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas | Hindari laju terlalu cepat sebelum regeneran tersapu bersih |
+| **4. Drain Down & *Air Mixing*** | Menurunkan permukaan air di atas bed lalu mencampur ulang resin kation & anion secara homogen menggunakan **Mixing Air Blower (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion |
+| **5. Refill & *Final / Fast Rinse*** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* setelah **konduktivitas `< 0,1 µS/cm` dan `SiO₂ < 10 ppb`** |
+| **6. Netralisasi Limbah** | Menetralkan limbah asam-basa di **Neutralization Pit (`130,05 m³`)** sebelum dipompa keluar (`46 m³/h`) | Pastikan pH buangan memenuhi baku mutu lingkungan (pH `6–9`) |
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 11–17.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 8–10, 2400.
+- `EPRI 1019635` — Section 8 (`Tables 8-9..8-14`) & Section 10 (*Ion Exchange Operation & Regeneration*).

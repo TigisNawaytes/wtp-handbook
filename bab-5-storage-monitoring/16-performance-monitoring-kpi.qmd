@@ -1,0 +1,38 @@
+# Performance Monitoring, Analitik dan KPI WTP {#sec-monitoring-kpi}
+
+Pengendalian WTP yang andal tidak cukup hanya merespons alarm saat parameter telah melampaui batas. Berdasarkan **EPRI 1019635 (`Sec. 17, Performance Monitoring Guidance`)**, bab ini merangkum **kerangka pemantauan kinerja (*performance monitoring*)**, sinkronisasi *online analyzer* dengan verifikasi laboratorium (*grab sample*), inspeksi berkala media/membran, serta **Key Performance Indicators (KPI)** lintas unit dari *intake* hingga *Demin Water Storage Tank*.
+
+---
+
+## 1. Matriks KPI & Titik Pemantauan Utama Lintas Unit (`EPRI Tables 17-3..17-5`)
+
+| Zona Proses | Parameter KPI Utama | Target / Batas Acuan | Frekuensi & Metode | Rujukan Bab |
+|---|---|---|---|---|
+| **Air Baku (SWSP)** | Turbidity, Suhu, Salinitas | Desain `2–14 NTU`; **Stop WTP `> 50 NTU`** (kondisi lumpur DMF aktual) | *Online analyzer* + *grab* harian | @sec-seawater |
+| **Hipoklorinasi (`P1PU`)** | CLDC (`FRC`), Arus/Tegangan DC, Flow *Normal Dosing*, Efisiensi Arus ($\eta$) | `CLDC 0,2–0,4 mg/L`; **Ganti generator `> 100 V` @ `800 A`** pasca-*cleaning*; Flushing `< 1.000 µS/cm`; $\eta_{\text{desain}} \approx 78{,}7\%$ | Harian + titrasi iodometri & *acid cleaning* bulanan + flushing mingguan | @sec-hypo-design, @sec-hypo-operation |
+| **Pre-Treatment (Koagulasi, DMF, PSF)** | Turbidity outlet DMF/PSF, SDI-15, ΔP filter (`0–2 kg/cm²`) | DMF `< 2 NTU` (hist. `1,42`), PSF **`< 1 NTU`** (hist. `0,14`), **SDI `< 4`** (`< 3` untuk `TriLite SWHR`), Alarm ΔP `1,0 kg/cm²` | *Online* + *grab* harian + *jar test* saat kekeruhan berubah | @sec-pretreat-operation |
+| **FWB, SBS & Cartridge Filter** | ORP, DPD *Free Chlorine*, ΔP *Cartridge Filter* | ORP `+300 mV`; **Free Chlorine = `0,00 mg/L`** (nol toleransi); ganti *cartridge* **`0,5 kg/cm²`** | *Online* ORP + *grab* DPD rutin | @sec-pretreat-operation |
+| **SWRO (Pass 1)** | *Normalized Permeate Flow* (NPF), *Salt Passage* (NSP), ΔP, *Permeate* TDS | Permeate **`< 500 mg/L`**, Recovery **`≥ 35%`**, CIP trigger `±10–15%` | *Data logging* harian + normalisasi mingguan + *vessel probing* berkala | @sec-ro-mbp-operation |
+| **BWRO (Pass 2)** | *Permeate* TDS/Konduktivitas, Recovery, pH umpan, ΔP | Permeate **`< 15 mg/L`**, Recovery **`85%`** | *Online* + *data logging* harian | @sec-ro-mbp-operation |
+| **Mixed Bed Polisher (MBP)** | Konduktivitas, Silika (`SiO₂`), Natrium (`Na`), *Throughput* siklus | **`< 0,1 µS/cm`**, **`SiO₂ < 10 ppb`**, **`Na < 5 ppb`** *(EPRI `≤ 2 ppb`)*, desain `3.180 m³`/siklus | *Online analyzer* + uji lab rutin (`SiO₂` sebagai *leading indicator*) | @sec-ro-mbp-operation |
+| **Demin Tank & Distribusi** | Konduktivitas, *Degassed Conductivity*, Silika, Level cadangan | **`< 0,1 µS/cm`**, `SiO₂ < 10 ppb`, `DO ≤ 100 ppb` (*cold fill*) | *Online* + *grab* harian | @sec-demin-storage |
+
+---
+
+## 2. Prinsip Verifikasi Analitik, Normalisasi & Inspeksi Berkala (`EPRI Sec. 17.5–17.6`)
+
+1. **Validasi Silang *Online* vs Laboratorium**: Setiap anomali *online analyzer* (turbidity, ORP, pH, konduktivitas, silika) wajib diverifikasi dengan *grab sample* laboratorium terkalibrasi sebelum mengeksekusi perubahan dosis kimia besar atau penghentian train.
+2. **Normalisasi & *Long-Term Trending***:
+   - **DMF/PSF**: Normalisasi ΔP terhadap aliran (`ΔP/flow`) untuk memisahkan efek kenaikan debit dari *fouling* bed (@sec-cs03-dmf-media).
+   - **SWRO/BWRO**: Normalisasi fluks (NPF) dan *salt passage* (NSP) terhadap suhu & TDS air laut.
+   - **MBP**: Evaluasi tren *throughput* terhadap konduktivitas inlet (model $Q = E/L$) untuk memisahkan efek beban dari penuaan resin (@sec-cs05-mbp-resin).
+3. **Inspeksi Fisik & Sampling Media/Resin (`EPRI Table 17-7`)**:
+   - **Media DMF/PSF**: *Core sampling* & *sieve analysis* serta inspeksi *mudball* dan *nozzle* saat *outage* atau sebelum penggantian media.
+   - **Resin MBP**: Uji laboratorium kapasitas tukar ion (*total & salt-splitting capacity*), *moisture retention*, dan *organic fouling* secara tahunan (khususnya saat usia resin anion mendekati 4–5 tahun).
+   - **Elemen *Cartridge Filter***: Inspeksi forensik visual deposit setiap penggantian elemen (`ΔP ≥ 0,5 kg/cm²`) sebagai indikator dini kondisi pre-treatment hulu.
+
+---
+
+## Referensi
+- `EPRI 1019635` — Section 17 (*Performance Monitoring Guidance*, Tables 17-3..17-7, hal. 17-10..17-29).
+- `Lampiran A` (@sec-app-controlled-limits) — Register Terkendali Batas Parameter & Klasifikasi Nilai.

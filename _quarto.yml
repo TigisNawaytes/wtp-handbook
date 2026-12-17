@@ -43,14 +43,15 @@ book:
         - bab-3-pretreatment/10-pretreatment-troubleshooting-case.qmd
     - part: "BAB IV — Desalinasi Membran RO & Demineralisasi"
       chapters:
-        - bab-4-ro-demin/10-swro-system.qmd
-        - bab-4-ro-demin/11-bwro-degasification.qmd
-        - bab-4-ro-demin/12-mbp-regeneration.qmd
+        - bab-4-ro-demin/11-ro-ix-general-principles.qmd
+        - bab-4-ro-demin/12-ro-mbp-technical-design.qmd
+        - bab-4-ro-demin/13-ro-mbp-operation-cip-regen.qmd
+        - bab-4-ro-demin/14-ro-mbp-troubleshooting-cases.qmd
     - part: "BAB V — Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu"
       chapters:
-        - bab-5-storage-monitoring/13-demin-storage-distribution.qmd
-        - bab-5-storage-monitoring/14-performance-monitoring-kpi.qmd
-        - bab-5-storage-monitoring/15-integrated-troubleshooting-cases.qmd
+        - bab-5-storage-monitoring/15-demin-storage-distribution.qmd
+        - bab-5-storage-monitoring/16-performance-monitoring-kpi.qmd
+        - bab-5-storage-monitoring/17-integrated-troubleshooting-cases.qmd
   appendices:
     - lampiran/app-a-controlled-limits.qmd
     - lampiran/app-b-kks-equipment.qmd
