@@ -10,8 +10,8 @@ Pengendalian WTP modern tidak cukup hanya merespons alarm saat parameter sudah m
 |---|---|---|---|---|
 | **Air Baku (SWSP)** | Turbidity, Suhu, Salinitas | Desain `2–14 NTU`; **Stop WTP `> 50 NTU`** (kondisi lumpur DMF aktual) | *Online analyzer* + *grab* harian | @sec-seawater |
 | **Hipoklorinasi (`P1PU`)** | CLDC (`FRC`), Arus/Tegangan DC, Flow *Normal Dosing* | `CLDC 0,2–0,4 mg/L`; **Ganti generator `> 100 V` @ `800 A`** pasca-*cleaning*; Flushing `< 1.000 µS/cm` | Harian + titrasi *acid cleaning* bulanan + flushing mingguan | @sec-hypo-operation |
-| **Pre-Treatment (Koagulasi, DMF, PSF)** | Turbidity outlet DMF/PSF, SDI-15, ΔP filter | DMF `< 2 NTU` (hist. `1,42`), PSF `< 1 NTU` (hist. `0,14`), **SDI `< 4`** | *Online* + *grab* harian + *jar test* saat kekeruhan berubah | @sec-coag-pcf, @sec-dmf-psf |
-| **FWB, SBS & Cartridge Filter** | ORP, DPD *Free Chlorine*, ΔP *Cartridge Filter* | **Free Chlorine = `0,00 mg/L`** (nol toleransi) | *Online* ORP + *grab* DPD rutin | @sec-fwb-sbs-cf |
+| **Pre-Treatment (Koagulasi, DMF, PSF)** | Turbidity outlet DMF/PSF, SDI-15, ΔP filter | DMF `< 2 NTU` (hist. `1,42`), PSF `< 1 NTU` (hist. `0,14`), **SDI `< 4`** | *Online* + *grab* harian + *jar test* saat kekeruhan berubah | @sec-pretreat-operation |
+| **FWB, SBS & Cartridge Filter** | ORP, DPD *Free Chlorine*, ΔP *Cartridge Filter* | **Free Chlorine = `0,00 mg/L`** (nol toleransi) | *Online* ORP + *grab* DPD rutin | @sec-pretreat-operation |
 | **SWRO (Pass 1)** | *Normalized Permeate Flow* (NPF), *Salt Passage* (NSP), ΔP, *Permeate* TDS | Permeate **`< 500 mg/L`**, Recovery **`35%`**, CIP trigger `±10–15%` | *Data logging* harian + normalisasi mingguan | @sec-swro |
 | **BWRO (Pass 2)** | *Permeate* TDS/Konduktivitas, Recovery, ΔP | Permeate **`< 15 mg/L`**, Recovery **`85%`** | *Online* + *data logging* harian | @sec-bwro |
 | **Mixed Bed Polisher (MBP)** | Konduktivitas, Silika (`SiO₂`), Natrium (`Na`), *Throughput* siklus | **`< 0,1 µS/cm`**, **`SiO₂ < 10 ppb`**, **`Na < 5 ppb`** *(EPRI `≤ 2 ppb`)* | *Online analyzer* + verifikasi lab | @sec-mbp |

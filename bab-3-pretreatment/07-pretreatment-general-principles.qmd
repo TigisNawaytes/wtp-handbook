@@ -1,0 +1,51 @@
+# Prinsip Koagulasi In-Line, Filtrasi Media, Deklorinasi & Cartridge Filter {#sec-pretreat-general}
+
+Air laut pesisir yang telah melalui tahap kontrol biologis hulu (`P1PU`, **BAB II**) masih mengandung padatan tersuspensi (*silt*/lumpur), partikel koloid halus (`0,1–100 µm`), bahan organik, serta sisa klorin bebas. Sebelum air laut tersebut boleh menyentuh membran *Reverse Osmosis* (SWRO), seluruh pengotor tidak terlarut dan oksidan bebas tersebut wajib disisihkan melalui rangkaian **Pre-Treatment**. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** keempat proses utama pre-treatment menurut **EPRI 1019635 (`Sec. 4–7`)**.
+
+---
+
+## 1. Prinsip Koagulasi & *In-Line Coagulation* (`EPRI Sec. 4.1, hal. 4-1..4-6`)
+
+Partikel halus penyebab kekeruhan (*turbidity*) dan koloid berukuran `0,1–100 µm` tidak dapat mengendap secara gravitasi maupun tertahan seluruhnya oleh pori media pasir biasa karena saling tolak-menolak akibat muatan permukaan negatifnya `[EPRI 1019635, Sec. 4.1, hal. 4-1..4-2]`.
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 4.1, Koagulasi & In-Line Coagulation)"}
+1. **Stabilitas Koloid & *Zeta Potential***: Partikel koloid tetap tersuspensi karena gaya tolak elektrostatik (diukur melalui ***Zeta Potential*** dalam `mV`) dan lapisan hidrasi. Ketika koagulan menurunkan *Zeta Potential* mendekati nol, gaya tarik *Van der Waals* dan gerak *Brownian* mengambil alih sehingga partikel dapat saling bergabung menjadi *microfloc* `[EPRI hal. 4-1..4-2]`.
+2. **Koagulan Garam Besi (`FeCl₃`) vs Rentang pH**: Koagulan anorganik seperti `FeCl₃` bersifat garam asam (menurunkan pH dan mengonsumsi alkalinitas). Keunggulan koagulan besi adalah **rentang pH kerjanya sangat luas (`pH 5,0–11,0`)** dibanding alum (`pH 6,0–7,0`), sehingga sangat sesuai untuk pH alami air laut Cirebon (`7,51–7,66`) `[EPRI hal. 4-4]`.
+3. **Peran *Polymer (Coagulant Aid)***: Polielektrolit organik berbobot molekul tinggi (hingga `20.000.000`) bekerja melalui mekanisme **penjembatanan (*bridging*)** antar *pin-floc* yang telah terdestabilisasi, membentuk flok lebih kohesif, memperluas rentang pH kerja, dan menekan *carryover* `[EPRI hal. 4-4..4-5]`.
+4. **Kekhasan *In-Line Coagulation* (`EPRI hal. 4-6`)**: Berbeda dari klarifikasi konvensional (*rapid mix → flocculation basin → clarifier*), pada *in-line coagulation* bahan kimia diinjeksikan tepat di hulu filter melalui ***in-line static mixer*** agar terjadi dispersi cepat (*rapid dispersion*). Tanpa bak sedimentasi penyangga, pembentukan flok yang tahan *shear* dan akurasi dosis menjadi sangat krusial untuk mencegah *breakthrough* koloid maupun *post-flocculation* di hilir.
+:::
+
+---
+
+## 2. Prinsip Filtrasi Media Bertingkat (`EPRI Sec. 5, hal. 5-1..5-22`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 5, Granular Media Filtration)"}
+1. **Filtrasi Kedalaman (*In-Depth Filtration*)**: Pada *Dual Media Filter* (DMF), lapisan atas menggunakan **antrasit** (butiran lebih besar, berat jenis lebih rendah ~`1,6`) untuk menangkap flok besar dan memperpanjang siklus operasi (*filter run*), sedangkan lapisan bawah menggunakan **pasir silika** (butiran lebih halus, berat jenis lebih tinggi ~`2,65`) untuk menyaring partikel halus—mencegah penyumbatan permukaan dini (*surface blinding*). Selanjutnya *Pressure Sand Filter* (PSF) memoles kekeruhan dan koloid halus untuk menurunkan **SDI**.
+2. **Kecepatan Filtrasi & *Headloss* (ΔP)**: Laju filtrasi berlebih menaikkan gaya geser (*shear*) yang mendorong flok menembus bed (*turbidity breakthrough*), sementara kenaikan ΔP menandakan ruang pori media telah jenuh. EPRI (`hal. 5-12, 5-19`) merekomendasikan pemicu *backwash* pada **~80% dari batas maksimum ΔP** atau saat terjadi *breakthrough* padatan.
+3. **Envelope *Backwash* & *Air Scour* (`EPRI hal. 5-12..5-13`)**: EPRI menyediakan dua metode: (a) *high-rate fluidization* (`10–15 gpm/ft²` = **`24–37 m/h`** selama **5–10 menit**, fluidisasi ~10% ekspansi minimum), atau (b) *low-rate backwash* dibantu ***air scour*** (10–15 menit total) untuk memecah aglomerat lumpur (*mudballs*).
+4. **Koreksi Temperatur & Ukuran Media (`EPRI Fig. 5-8 & Table 5-4`)**: Air bersuhu hangat (seperti air laut Cirebon `30–34 °C`) memiliki viskositas lebih rendah sehingga gaya seret (*drag*) lebih kecil dan membutuhkan laju *backwash* yang sesuai ukuran butiran media agar terfluidisasi sempurna tanpa memicu *media loss*.
+:::
+
+---
+
+## 3. Prinsip Deklorinasi & Filtrasi Pengaman RO (`EPRI Sec. 6 & Sec. 7`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 6 Dechlorination & Sec. 7 Cartridge Filtration)"}
+1. **Nol Toleransi Membran TFC terhadap Klorin Bebas (`O&M WTP hal. 539–544; EPRI Sec. 6`)**: Membran *Thin Film Composite (TFC) polyamide* mengalami degradasi oksidatif ireversibel meskipun hanya terpapar kadar klorin bebas yang sangat rendah, mengakibatkan kenaikan *salt passage* permanen dan penurunan umur membran.
+2. **Kimia Deklorinasi Sodium Bisulphite (`NaHSO₃` / `Na₂S₂O₅`)**:
+   - Pelarutan *sodium metabisulphite* (`Na₂S₂O₅`) dalam air membentuk *sodium bisulphite* (`NaHSO₃`):
+     $$\text{Na}_2\text{S}_2\text{O}_5 + \text{H}_2\text{O} \rightarrow 2\text{NaHSO}_3$$
+   - Reaksi netralisasi klorin aktif berlangsung sangat cepat (*instantaneous*):
+     $$\text{NaHSO}_3 + \text{HOCl} \rightarrow \text{NaHSO}_4 + \text{HCl}$$
+     $$\text{NaHSO}_3 + \text{Cl}_2 + \text{H}_2\text{O} \rightarrow \text{NaHSO}_4 + 2\text{HCl}$$
+   - **Kebutuhan stoikiometri**: **`1,46 ppm NaHSO₃`** per **`1,0 ppm` klorin bebas (`Cl₂`)** (`O&M WTP Vol.1, hal. 17`; `EPRI Table 6-4`). Dalam praktik operasi, diperlukan kelebihan dosis (*excess*) karena SBS juga bereaksi lambat dengan oksigen terlarut (`O₂`).
+3. **Peran *ORP Analyzer* & *Cartridge Filter***: *Oxidation-Reduction Potential* (**ORP**, dalam `mV`) memberikan respons *real-time* terhadap keberadaan oksidan bebas, sedangkan *Cartridge Filter* (`5 µm` nominal, `EPRI Sec. 7, Table 7-2`) menjadi pengaman mekanis terakhir bagi pompa bertekanan tinggi dan *feed spacer* membran SWRO.
+:::
+
+*(Lapisan berikutnya dalam BAB III: Desain Teknis Pre-Treatment CPS pada @sec-pretreat-design, Operasi, Backwash & Maintenance pada @sec-pretreat-operation, serta Troubleshooting & Studi Kasus CS-03 pada @sec-pretreat-troubleshooting-case.)*
+
+---
+
+## Referensi
+- `EPRI 1019635` — Section 4 (*Clarification & In-Line Coagulation*, hal. 4-1..4-6), Section 5 (*Granular Media Filtration*, hal. 5-1..5-22), Section 6 (*Removal of Oxidants*, Tables 6-1 & 6-4), dan Section 7 (*Cartridge Filtration*, Table 7-2).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 16–17, 538–555.

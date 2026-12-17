@@ -1,10 +1,14 @@
 # AGENTS.md — WTP Technical & Operational Handbook (CPS P1GB & P1PU)
 
 ## Prinsip Utama
-1. **Arsitektur Process-Flow BAB + 5 Lapisan di Dalamnya**:
+1. **Arsitektur Process-Flow BAB + Pola 4 Bab per Lapisan (Model Acuan = BAB II)**:
    - Struktur utama buku mengikuti alur proses WTP (**BAB I–V** + **Lampiran A–G**).
-   - Di dalam **setiap BAB proses**, konten disusun eksplisit dalam 5 lapisan: (1) *General Knowledge* (EPRI), (2) *Technical Design Knowledge* (9 dimensi desain CPS), (3) *Operation & Maintenance Knowledge* (*start-up*, normal + *performance monitoring*, *shutdown/standby*, *intermittent actions*: *acid cleaning/backwash/CIP/regeneration*), (4) *Troubleshooting*, dan (5) *Case Study*.
-   - Terapkan secara proporsional (jangan memaksakan sub-bab O&M/cleaning pada topik yang tidak memilikinya, seperti karakteristik air laut).
+   - **WAJIB mengikuti pola BAB II untuk setiap BAB proses (BAB II, III, IV, dst.)**: pecah tiap BAB proses menjadi **4 file/bab berurutan berdasarkan lapisan pengetahuan**:
+     1. **Bab 1 (General Knowledge)**: Teori dasar, mekanisme proses, dan standar `EPRI 1019635`.
+     2. **Bab 2 (Technical Design Knowledge)**: 9 dimensi desain plant CPS (`TDS`, `O&M`, PFD, kapasitas, hidrolika, material, *chemical dosing*, I&C/interlock, *operating envelope*, keterbatasan).
+     3. **Bab 3 (Operation & Maintenance Knowledge)**: *Start-up*, normal + *performance monitoring*, *shutdown/standby/preservation*, serta *intermittent actions* (*acid cleaning*, *jar test*, *backwash*, CIP, regenerasi, penggantian elemen).
+     4. **Bab 4 (Troubleshooting & Case Study)**: Matriks troubleshooting terpadu + studi kasus operasional nyata CPS (`CS-xx`).
+   - **Pengecualian proporsional**: Hanya BAB fondasi/pengantar yang secara alamiah tidak memiliki O&M/cleaning (mis. BAB I air baku) atau BAB lintas-unit (BAB V) yang tidak dipaksakan 4 bab. Dilarang menggabungkan seluruh lapisan menjadi satu file per sub-unit pada BAB proses.
 2. **Integritas Teknis**:
    - Dilarang mengarang angka desain, tag KKS, setpoint alarm/trip, atau langkah SOP.
    - Wajib membedakan klasifikasi 9 jenis nilai numerik (*Design, Guaranteed, Normal operating target, Operating limit, Alarm, Trip, Observed, Calculated, Recommendation*).

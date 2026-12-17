@@ -1,0 +1,80 @@
+# Operasi, Jar Test, Backwash & Maintenance Pre-Treatment (P1GB) {#sec-pretreat-operation}
+
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** seluruh rangkaian pre-treatment WTP CPS (`P1GB`): optimasi dosis koagulasi melalui ***Jar Test***, operasi normal dan urutan ***Backwash* & *Air Scour* DMF/PSF**, persiapan serta batas umur *batch* **larutan deklorinasi SBS**, hingga prosedur forensik **penggantian elemen *SWRO Micron Cartridge Filter***.
+
+---
+
+## 1. Optimasi Koagulasi *In-Line*: Prosedur *Jar Test* (`O&M Vol.1, hal. 13–14`)
+
+Karena pre-treatment CPS memakai skema *in-line coagulation* tanpa bak *clarifier*, ketepatan dosis **`FeCl₃`** (larutan `10%`, basis desain `12 ppm`) dan **Polymer** (larutan `0,1%`, basis desain `0,5 ppm`) harus dikalibrasi ulang lewat *jar test* 6-paddle setiap kali terjadi perubahan musim atau lonjakan kekeruhan air laut `[O&M hal. 13–14]`:
+
+1. Ukur parameter dasar air baku: **pH, suhu, turbidity, hardness, dan alkalinity**.
+2. Tuangkan **500 mL** sampel air laut tercampur merata ke masing-masing 6 gelas beaker (`1.000 mL`).
+3. Jalankan pengaduk dan tambahkan variasi dosis koagulan/polymer (rentang uji polymer **`0,1–0,6 ppm`**).
+4. Lakukan ***flash mixing* pada `80–100 rpm` selama `1 menit`**, dilanjutkan ***slow mix* selama `30–60 detik`**.
+5. Amati dan catat: kecepatan & ukuran pembentukan flok, laju pengendapan, kejernihan supernatan, serta **turbidity supernatan** guna menetapkan dosis kerja pompa `P1GBN54AP001/002` & `P1GBN62AP001/002`.
+
+---
+
+## 2. Operasi Normal & *Backwash* DMF / PSF (`O&M Vol.1, hal. 100–101, 2187–2190`)
+
+### 2.1 Operasi Normal & Monitoring Kinerja Filter Media
+- **Keseimbangan Beban Aliran**: Operasikan `3 Duty + 1 Standby/BW` agar kecepatan filtrasi tiap vessel tetap di kisaran desain **`≤ 10 m/h`** (`≤ 90 m³/h`). Pantau aliran total pada *common outlet header* PSF (`FT-P1GBK14CF001`) dan turbidity outlet (`AT-P1GBK14CQ001`).
+- **Syarat Pengaliran ke *Filtered Water Basin*** (`O&M hal. 2187–2190`): Air keluaran PSF hanya diizinkan masuk ke `P1GBK14BB001` setelah turbidity outlet mencapai **`< 1 NTU`**.
+- **Pemantauan Harian**: Catat tren ΔP tiap vessel DMF (`P1GBB12–42CP001`) & PSF, turbidity outlet per vessel, serta **SDI-15** harian; lakukan normalisasi ΔP terhadap aliran (ΔP/flow) untuk memisahkan efek kenaikan debit dari *fouling* murni.
+
+### 2.2 Urutan *Backwash* & *Air Scour* (`Sequence PLC 17 Menit`)
+- **Pemicu *Backwash***: Tercapainya waktu operasi **`24 jam`** ATAU **ΔP tinggi (Alarm H = `1,0 kg/cm²`)**, mana yang tercapai lebih dulu.
+- **Interlock Operasi**: Hanya **satu unit DMF/PSF** yang boleh *backwash* pada satu waktu, dan level FWB (`LS-P1GBK14CL080`) harus **NOT LOW**.
+
+| Langkah | Aksi Sequence PLC (`O&M Vol.1, hal. 100–101`) | Parameter Desain (`TDS / As-Built`) | Durasi |
+|---|---|---|---|
+| **1. Drain** | Buka *Rinse outlet* + *Air outlet* untuk menurunkan permukaan air di atas bed | Persiapan ruang ekspansi *air scour* | **`2 menit`** |
+| **2. Air Scour** | Buka *Air in/out*, start *Air Scouring Blower* | **`500 Nm³/h`** (`55,1 Nm³/h·m²`) | **`5 menit`** |
+| **3. Water Backwash** | Buka *Backwash in/out*, start *Filter Backwash Pump* | Desain TDS **`30 m/h` (`271 m³/h`)**; pompa rated **`286 m³/h`** (`31,7 m/h`) → volume `45,1–47,7 m³` | **`10 menit`** |
+| **Total Siklus PLC** | — | *(Catatan: TDS juga mensyaratkan step **Rinse `10 m/h × 5 mnt` = `7,5 m³`** — lihat `VER-03` di @sec-pretreat-design)* | **`17 menit`** |
+
+### 2.3 Evaluasi Laju *Backwash* Aktual vs Desain & EPRI
+
+| Skenario Operasi | Laju (`m/h`) | Debit (`m³/h`) | % Pompa (`286 m³/h`) | Evaluasi |
+|---|---:|---:|---:|---|
+| Pernah diturunkan (cegah *media loss* Rezim A) | `16,5` | `150` | `52%` | Jauh di bawah desain & EPRI |
+| Praktik aktual terakhir | `22,0` | `200` | `70%` | Di bawah batas bawah EPRI (`24,5 m/h`) & TDS (`30 m/h`) |
+| **Desain Resmi (`TDS Rev.1B`)** | **`30,0`** | **`271`** | **`95%`** | **Sesuai envelope EPRI (`24–37 m/h`)** |
+| Rated *Filter Backwash Pump* | `31,7` | `286` | `100%` | Sesuai envelope EPRI |
+
+---
+
+## 3. Manajemen Larutan Deklorinasi SBS & Verifikasi ORP/DPD (`O&M Vol.1, hal. 125–126`)
+
+::: {.callout-caution title="Stabilitas Larutan & K3 Penanganan SBS (O&M WTP Vol.1, hal. 126)"}
+Larutan Sodium Bisulphite (`NaHSO₃`) **tidak stabil terhadap udara** karena bereaksi dengan oksigen atmosfer yang menurunkan daya reduksinya:
+
+- **Larutan `< 2% w/w`**: wajib habis digunakan dalam **`3–7 hari`**.
+- **Larutan `< 10% w/w`**: wajib habis digunakan dalam **`7–14 hari`**.
+- **K3 Wajib Operator**: Gunakan *goggles*, sarung tangan, dan masker pelindung pernapasan saat penuangan serbuk SBS; pastikan ventilasi ruang persiapan memadai; hindari menghirup debu SBS dan bersihkan tumpahan serbuk menggunakan *vacuum* (segera bilas kulit/mata dengan air mengalir bila terpapar).
+:::
+
+- **Verifikasi Silang ORP vs *Grab Sample* DPD**: Jangan bergantung semata pada pembacaan *online* ORP (`+300 mV`, `AE-P1GBK32CQ001`) karena elektroda ORP dapat mengalami *fouling* atau *drift*. Lakukan uji *grab sample* **DPD *Free Chlorine*** secara rutin di hilir *Cartridge Filter* dengan target mutlak **`0,00 mg/L`**.
+- **Aplikasi Khusus SBS (`O&M Vol.1, hal. 2400`)**: Selain deklorinasi kontinyu, SBS juga dapat dipakai secara khusus sebagai inhibitor pertumbuhan biologis (*shock*) pada `500 ppm` selama `30–60 menit`, atau *preservation* membran pada konsentrasi `1%`.
+
+---
+
+## 4. Prosedur Penggantian Elemen *SWRO Cartridge Filter* (`P1GBK26–28AT001`)
+
+Dilaksanakan segera saat ΔP mencapai **`0,5 kg/cm²`** (`DPS-P1GBK25CP080` alarm; *clean* `0,21 kg/cm²`):
+
+1. Isolasi vessel terkait, lakukan *depressurization* dan buka *vent* serta *drain valve* manual hingga kosong.
+2. Buka tutup housing dan keluarkan **`22 elemen` PP `5 µm`** lama — **lakukan inspeksi visual/forensik deposit** pada permukaan elemen:
+   - *Cokelat karat* = *iron carryover* (`overdosing FeCl₃`)
+   - *Licin/gel* = *polymer carryover* (`overdosing polymer`)
+   - *Lendir berbau* = *biofouling* di FWB
+   - *Lumpur abu-abu* = *breakthrough* DMF/PSF
+3. Bilas bagian dalam housing, pasang 22 elemen baru dengan kedudukan *seat/O-ring* rapat (mencegah *bypass*), tutup housing, lakukan *filling* & *venting* udara perlahan sebelum kembali *online*, lalu verifikasi **SDI-15 `< 4`** pada sampel outlet.
+
+---
+
+## Referensi
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–14, 16–17, 100–101, 125–126, 2187–2190, 2400.
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 6–11.
+- `CPS Note` — `media-filter-backwash-standard.md`.

@@ -1,0 +1,54 @@
+# Troubleshooting dan Studi Kasus Pre-Treatment (P1GB) {#sec-pretreat-troubleshooting-case}
+
+Bab ini melengkapi rangkaian **BAB III** dengan **matriks troubleshooting terpadu Pre-Treatment** (Koagulasi *In-Line*, DMF/PSF, FWB/SBS, dan *SWRO Cartridge Filter*) serta **Studi Kasus CS-03** mengenai korelasi *flow inlet* vs ΔP DMF dan dampak pergantian media `mesh 8×16` di PLTU Cirebon (`1 × 660 MW`).
+
+---
+
+## 1. Matriks Troubleshooting Sistem Pre-Treatment (`EPRI Tables 5-4 & 6-10`, CPS)
+
+| Sub-Unit | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
+|---|---|---|---|---|
+| **Koagulasi *In-Line*** | **Turbidity outlet DMF/PSF naik (`> 2 NTU` / `> 1 NTU`) atau SDI `> 4`** | *Underdosing* `FeCl₃`/polymer, konsentrasi tangki meleset, atau *mixing* kurang merata | Cek *stroke* `P1GBN54AP001/002` & `P1GBN62AP001/002`, agitator, & lakukan *jar test* ulang | Sesuaikan dosis berdasar *jar test*; pastikan pengenceran `FeCl₃` = 10% dan polymer = 0,1% (@sec-pretreat-operation). |
+| **Koagulasi *In-Line*** | **Flok pecah / tidak terbentuk meski dosis sesuai *jar test*** | Gangguan *auto stroke controller*, *air-lock* pompa diafragma, atau titik injeksi tersumbat | Cek *calibration column* & sinyal `4–20 mA` *flow transmitter* header filter | *Venting* pompa diafragma, bersihkan *check valve* / injektor sebelum *static mixer*, kalibrasi ulang *stroke*. |
+| **DMF & PSF** | **ΔP naik cepat / *filter run* memendek meski baru di-*backwash*** | *Mudballs* / penetrasi lumpur dalam bed, laju *backwash* terlalu rendah untuk media terpasang (`mesh 8×16`), atau *overdosing* koagulan | Cek ΔP awal pasca-*backwash* vs *baseline* (`0,3 kg/cm²`), turbidity buangan, & cek fisik bed | Verifikasi *air scour* (`500 Nm³/h`) & laju *backwash* sesuai spesifikasi media; jadwalkan **rektifikasi media** jika lumpur menembus dalam. |
+| **DMF & PSF** | **Turbidity air laut tinggi menembus DMF (`> 50 NTU`)** | Akumulasi lumpur ~1 m di bed DMF menurunkan kapasitas terima kekeruhan dari `100` → `50 NTU` | Cek turbidity SWSP & outlet DMF/PSF (`AT-P1GBK14CQ001`) | **Stop WTP segera bila turbidity air laut `> 50 NTU` menembus DMF** guna melindungi membran SWRO (@sec-cs02-high-turbidity). |
+| **DMF & PSF** | **Antrasit/pasir keluar di buangan *backwash* (*media loss*)** | Laju *backwash* melebihi batas *over-fluidization* butiran halus (Rezim A `0,5 mm`) atau *nozzle* pecah | Cek tangkapan *media trap* `40 µm` & lakukan *sieve analysis* media | Sesuaikan laju *backwash* dengan kurva fluidisasi ukuran media aktual & perbaiki *nozzle* (@sec-pretreat-design). |
+| **DMF & PSF** | **Pembacaan ΔP di logsheet `> 2,0 kg/cm²`** | Kesalahan entri/parsing data (transmitter `P1GBB12–42CP001` ber-range maksimum `0–2 kg/cm²`) | Cek pembacaan lokal/HMI transmitter ΔP | Validasi instrumen & bersihkan data *out-of-bound* sebelum evaluasi tren *fouling*. |
+| **Deklorinasi (SBS)** | **ORP naik di atas `+300 mV` / DPD *free chlorine* terdeteksi (`> 0,00 mg/L`)** | Dosis `P1PU` naik, pompa `P1GBN70AP001/002` *air-lock*/trip, larutan SBS lewat batas umur *batch*, atau `AE-P1GBK32CQ001` *drift* | Uji *grab* DPD *free chlorine* segera, cek aliran pompa SBS, & umur *batch* `P1GBN69BB002` | Pulihkan/naikkan injeksi SBS atau siapkan *batch* segar; **hentikan umpan SWRO segera bila *free chlorine* lolos** (`O&M hal. 542–544`). |
+| **Cartridge Filter** | **ΔP *Cartridge Filter* naik cepat (`≥ 0,5 kg/cm²`)** | *Breakthrough* lumpur DMF/PSF, *overdosing* `FeCl₃`/polymer (*post-flocculation*), atau *biofouling* FWB | Inspeksi forensik 22 elemen lama (karat = Fe; gel = polymer; lendir = bio; lumpur = DMF) | Ganti 22 elemen PP `5 µm`; koreksi akar masalah di hulu (koagulasi / *backwash* DMF). |
+| **Cartridge Filter** | **SDI outlet tinggi (`> 4`) meski ΔP masih rendah (`~0,21 kg/cm²`)** | *Bypass* internal elemen (dudukan/*seal* tidak rapat) atau koloid `< 5 µm` lolos koagulasi | Bandingkan turbidity outlet PSF vs outlet *Cartridge Filter* & cek *seating* elemen | Periksa dudukan elemen *cartridge* & optimasi ulang dosis koagulasi *in-line*. |
+
+---
+
+## 2. Studi Kasus CS-03: Korelasi *Flow Inlet* vs ΔP DMF & Dampak Pergantian Media (Sep 2020) {#sec-cs03-dmf-media}
+
+- **Periode Data**: 2016–2026 (`19.607` titik data bersih dari 131 file bulanan `WTP.xlsx`, sheet `DMF`) | **Status**: `Experience`
+- **Catatan Second Brain**: `~/notes/07-cases/2026-11-20-dmf-flow-dp-media-replacement.md`
+- **Studi Kasus Terkait**: **CS-02** (*High Turbidity > 50 NTU Shutdown WTP, Penetrasi Lumpur DMF ~1 m & Trial Mini SUF*) dibahas lengkap pada @sec-cs02-high-turbidity.
+
+### 2.1 Observasi & Temuan Utama (*Observed*)
+
+![Korelasi flow inlet vs ΔP DMF A–D (2016–2026); garis putus-putus menandai pergantian media DMF & PSF pada September 2020.](../assets/dmf-flow-and-dp-media-2020.png)
+
+1. **Korelasi Paralel *Flow* ↔ ΔP**: Sepanjang 10 tahun operasi, kurva *flow inlet* (`P1GBK06CF001`) dan ΔP keempat vessel DMF (`P1GBB12/22/32/42CP001`) bergerak sangat paralel—menunjukkan bahwa kenaikan ΔP harus selalu dievaluasi bersama perubahan beban *flow* (normalisasi ΔP/flow).
+2. ***Step Change* Pasca-Pergantian Media (September 2020)**:
+
+| Periode | Flow Inlet DMF | ΔP DMF A–D | Interpretasi |
+|---|---|---|---|
+| **2016 – pertengahan 2020** | `~190–200 m³/h` (sempat `~150` di 2019) | Datar `~0,05 kg/cm²` | Bed lama (Rezim A / media awal) |
+| **Sep 2020 (Event)** | — | Mulai naik | Pergantian media DMF & PSF (`mesh 8×16`) |
+| **2021** | Naik `~220–230 m³/h` | Melonjak ke **`~1,5–1,7 kg/cm²`** | *Ripening/settling* bed baru + kenaikan beban operasi |
+| **2022 – 2026** | `~200–260 m³/h` (naik bertahap) | Osilasi **`~0,6–1,1 kg/cm²`** | Baseline ΔP permanen lebih tinggi dibanding pra-2020 |
+
+### 2.2 Pembelajaran Teknik (*Key Engineering Takeaway*)
+
+::: {.callout-important title="Pembelajaran Utama — Sinkronisasi Media, Backwash & Rinse"}
+Perubahan karakteristik bed media baru (`mesh 8×16 = 1,18–2,36 mm`) tanpa penyesuaian ulang parameter fluidisasi *backwash* menyebabkan fraksi kasar tidak terfluidisasi sempurna (@sec-pretreat-design) sehingga padatan terakumulasi lebih cepat di dalam bed. Oleh karena itu, setiap program **rektifikasi/penggantian media DMF** wajib menyinkronkan tiga parameter sekaligus: **ukuran butiran media terverifikasi (*sieve analysis*)**, **kecepatan *backwash* terkalibrasi**, dan **keberadaan step *forward rinse* sebelum kembali ke *service***.
+:::
+
+---
+
+## Referensi
+- `CPS Notes` — `2026-11-20-dmf-flow-dp-media-replacement.md` & `media-filter-backwash-standard.md`.
+- `EPRI 1019635` — `Table 5-4` (*Troubleshooting Granular Media Filtration*) & `Table 6-10` (*Troubleshooting Chemical Reducing Agent Systems*).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–17, 100–101, 538–555.

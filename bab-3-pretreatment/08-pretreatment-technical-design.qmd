@@ -1,0 +1,118 @@
+# Desain Teknis Sistem Pre-Treatment CPS (P1GB) {#sec-pretreat-design}
+
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** seluruh rangkaian pre-treatment WTP PLTU Cirebon (`P1GB`, sub-supplier **VA Tech WABAG Limited**), mencakup alur proses, kapasitas dan *equipment sizing*, hidrolika, material konstruksi, desain injeksi kimia, filosofi I&C/interlock, serta keterbatasan desain aktual lapangan—mulai dari **Koagulasi *In-Line*, *Static Mixer* & PCF**, **DMF & PSF**, hingga **Filtered Water Basin (FWB), Deklorinasi SBS & *SWRO Cartridge Filter***.
+
+---
+
+## 1. Alur Proses & Filosofi Desain Pre-Treatment (`P1GB`)
+
+```mermaid
+flowchart LR
+    SWSP["Sea Water Supply Pumps<br/>P1GBK02/03AP001 (285 m³/h)"] --> SM["Static Mixer<br/>NB 200 (FRP)"]
+    FE["FeCl₃ (10%, 12 ppm)<br/>P1GBN54AP001/002"] --> SM
+    POLY["Polymer (0,1%, 0,5 ppm)<br/>P1GBN62AP001/002"] --> SM
+    SM --> DMF["DMF 4×33,3%<br/>P1GBB10–40BB001<br/>(90 m³/h/unit)"]
+    DMF --> PSF["PSF 4×33,3%<br/>P1GBB50–80BB001<br/>(90 m³/h/unit)"]
+    PSF --> FWB["Filtered Water Basin<br/>P1GBK14BB001<br/>(1.024,14 m³)"]
+    FWB --> SWFP["SWRO Feed Pumps<br/>P1GBK16–19AP001<br/>4×33,3% (91 m³/h)"]
+    SBS["SBS Dosing (10%)<br/>P1GBN70AP001/002<br/>ORP +300 mV"] --> CF
+    SWFP --> CF["SWRO Cartridge Filter<br/>P1GBK26–28AT001<br/>3×33,3% (5 µm PP)"]
+    CF --> SWRO["Menuju SWRO Pass 1<br/>(BAB IV)"]
+```
+
+::: {.callout-note title="Plant Design Basis — Pre-Treatment CPS P1GB (TDS Rev.1B, hal. 3–11; O&M Vol.1, hal. 9–17)"}
+Kapasitas desain pre-treatment WTP CPS adalah **`270 m³/h`** (dipasok pompa SWSP `285 m³/h`) menggunakan konfigurasi ***In-Line Coagulation* → DMF (`4×33,3%`) → PSF (`4×33,3%`) → FWB → Deklorinasi SBS → *SWRO Micron Cartridge Filter* (`3×33,3%`)**. Target kualitas keluaran pre-treatment adalah **turbidity `< 1 NTU`**, **SDI `< 4`**, dan ***free chlorine* = `0,00 mg/L`**.
+:::
+
+---
+
+## 2. Desain Koagulasi *In-Line*, *Static Mixer* & Status PCF
+
+### 2.1 Spesifikasi Peralatan & Tag KKS (`TDS Rev.1B, hal. 3–5; O&M Vol.1, hal. 12–14`)
+
+| Peralatan | Tag KKS (`O&M Vol.1`) | Konfigurasi & Spesifikasi Desain (`TDS Rev.1B`) | Klasifikasi |
+|---|---|---|---|
+| **Static Mixer** | *Perlu verifikasi (`VER-02`)* | `1 × 100%`, kapasitas **`273–285 m³/h`**, diameter **`NB 200`**, material **FRP (Bisphenol Resin)** | Design value |
+| **Coagulant Storage Tank (`FeCl₃`)** | `P1GBN49BB001` | `1 × 100%`, **`30,39 m³`** (*retention* 30 hari, `D 3,0 × H 4,3 + 0,2 m`, FRP Bisphenol); konsentrasi suplai **`38–42%`** | Design value |
+| **Coagulant Transfer Pumps** | `P1GBN50AP001/002` | `2 × 100%`, Chemtrol Ind., sentrifugal **`10 m³/h`**, head `15 mwc`, `1,5 kW`, FRP Vinyl Ester, shaft SS316 | Design value |
+| **Coagulant Dosing Tank** | `P1GBN53BB001` | `1 × 100%`, **`2 m³`** (*retention* min. 1 hari, `1,4 × 1,3 + 0,3 m`, FRP Bisphenol); agitator `140 rpm` (`0,75 kW`, CSRL); konsentrasi kerja **`10%`** | Design value |
+| **Coagulant Dosing Pumps** | `P1GBN54AP001/002` | `2 × 100%`, Positive Diaphragm, **`40 L/h`**, discharge `6 kg/cm²(a)`, `0,37 kW`, PVC/PTFE; dosis desain **`12 ppm`** | Design value |
+| **Polymer Dissolving Tank** | `P1GBN59BB001` | `1 × 100%`, **`3,31 m³`** (*retention* 1 hari, `1,8 × 1,3 + 0,3 m`, FRP Bisphenol); agitator `100 rpm` (`0,75 kW`, SS316); konsentrasi **`0,1%`** | Design value |
+| **Polymer Dosing Tank** | `P1GBN61BB001` | `1 × 100%`, **`3,31 m³`** (`1,8 × 1,3 + 0,3 m`, FRP Bisphenol); agitator `100 rpm` (`0,75 kW`, SS316); konsentrasi **`0,1%`** | Design value |
+| **Polymer Dosing Pumps** | `P1GBN62AP001/002` | `2 × 100%`, Positive Diaphragm, **`210 L/h`**, discharge `6 kg/cm²(a)`, `0,37 kW`, SS316/PTFE; *auto stroke controller* dari *flow transmitter*; dosis desain **`0,5 ppm`** | Design value |
+
+### 2.2 Status Aktual *Pre-Coagulation Filter* (PCF — `ALIGN-09`)
+
+::: {.callout-warning title="Catatan Penyelarasan & Kondisi Aktual Plant — Status PCF (ALIGN-09)"}
+Pada arsitektur awal pre-treatment, **24 unit PCF (*Pore Control Fiber*)** ditempatkan di hulu DMF sebagai penyaring awal padatan tersuspensi (batas desain kekeruhan **`< 150 NTU`**). Namun pada kondisi aktual PLTU Cirebon, **PCF tidak beroperasi sejak 2021** akibat kendala operasional dan keterbatasan kapasitas terhadap lonjakan kekeruhan pesisir Cirebon (`> 1.000 NTU`) `[WTP High Turbidity.pptx, Slides 4, 8]`. Rektifikasi PCF (`~Rp 3 Miliar`, untuk `100–150 NTU`) dievaluasi bersamaan dengan rektifikasi DMF dan rekomendasi ***Emergency SUF* (`1 × 100 m³/h`, `> 500 NTU`)** (@sec-cs02-high-turbidity).
+:::
+
+---
+
+## 3. Desain Dual Media Filter (DMF) & Pressure Sand Filter (PSF)
+
+### 3.1 Spesifikasi Vessel, Media & Hidrolika (`TDS Rev.1B, hal. 6–8; O&M Vol.1`)
+
+| Dimensi Desain | Dual Media Filter (DMF) | Pressure Sand Filter (PSF) | Klasifikasi |
+|---|---|---|---|
+| **Tag KKS Vessel** | `P1GBB10/20/30/40BB001` (DMF A–D) | `P1GBB50/60/70/80BB001` (PSF A–D) | Design value |
+| **Tag ΔP Transmitter** | `P1GBB12/22/32/42CP001` (range `0–2 kg/cm²`) | Analog per vessel PSF (`0–2 kg/cm²`) | Design value |
+| **Konfigurasi & Kapasitas** | **`4 × 33,3%`** (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | **`4 × 33,3%`** (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | Design value |
+| **Dimensi & Luas Bed** | `D 3,4 m × H 2,0 m` (`shell straight 2.050 mm`); luas bed **`9,03 m²`** | `D 3,4 m × H 2,0 m`; luas bed **`9,03 m²`** | Design value |
+| **Kecepatan Filtrasi** | **`10 m/h`** (`90 m³/h ÷ 9,03 m² = 9,97 m/h`) | **`10 m/h`** | Design value |
+| **Tekanan Desain & Material** | `8,2 kg/cm²(a)`; Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`** | `8,2 kg/cm²(a)`; Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`** | Design value |
+| **ΔP Clean / Dirty / Alarm** | Clean **`0,3 kg/cm²`** / Dirty **`0,9 kg/cm²`** / Alarm H **`1,0 kg/cm²`** | Clean **`0,3 kg/cm²`** / Dirty **`0,9 kg/cm²`** / Alarm H **`1,0 kg/cm²`** | Design / Alarm |
+| **Media Desain (`TDS Rev.1B`)** | Antrasit + Pasir Silika, **`0,5–0,8 mm`**, volume `9,1 m³`, bed **`1.000 mm`** *(actual 2020: `1.150 mm`, `mesh 8×16`)* | Graded Silica Sand, **`0,5–0,8 mm`**, volume `9,1 m³` *(actual: `1.200 mm`)* | Design vs Observed |
+| **Freeboard & Media Trap** | Freeboard desain `100%` (`1.000 mm`; aktual `900 mm`); *Media Trap* Conical Screen `NB 250` Monel **`40 µm`** | Freeboard aktual `850 mm`; *Media Trap* Conical Screen `NB 250` Monel **`40 µm`** | Design / Observed |
+| **Target & Historis Outlet** | Turbidity `< 2 NTU` *(historis rata-rata `1,42 NTU`)* | Turbidity **`< 1 NTU`** (`AT-P1GBK14CQ001`, historis `0,14 NTU`); **SDI `< 4`** | Target / Observed |
+
+### 3.2 Peralatan Pendukung *Backwash* & *Air Scour* (`TDS Rev.1B, hal. 7–8`)
+
+| Peralatan Pendukung | Konfigurasi & Spesifikasi Desain | Klasifikasi |
+|---|---|---|
+| **Filter Backwash Pumps** | `2 × 100%`, Flowserve Horizontal Centrifugal, **`286 m³/h`** (`31,7 m/h` pada `9,03 m²`), head `20 mwc`, `30 kW @ 1.470 rpm`, Duplex SS `A890 Gr.3A` / shaft `UNS31803` | Design value |
+| **Air Scouring Blowers** | `2 × 100%`, Everest Twin Lobe, **`500 Nm³/h`** (`55,1 Nm³/h·m²`), head `5 mwc`, `15 kW @ 1.450 rpm`, Cast Iron `A48 Gr.30` | Design value |
+| **Backwash Waste Water Sump** | `1 × 100%`, **`152,08 m³`** (`11,0 × 3,95 × 3,5 m`, underground RCC, *retention* `0,33 hari`, cukup ~2,9 siklus *backwash*) | Design value |
+| **Backwash WW Transfer Pumps** | `2 × 100%`, Flowserve, `54 m³/h`, head `30 mwc`, `9,3 kW @ 2.870 rpm`, Duplex SS `A890 Gr.3A` | Design value |
+
+### 3.3 Keterbatasan Desain & Konflik Rezim Ukuran Media (`VER-03`)
+
+::: {.callout-warning title="Catatan Penyelarasan Kritis — Rezim Ukuran Media TDS vs Terpasang 2020 (VER-03)"}
+Evaluasi teknik internal CPS menemukan tiga selisih penting antara dokumen desain dan kondisi aktual lapangan `[CPS Note: media-filter-backwash-standard.md]`:
+
+1. **Konflik Ukuran Media Antrasit (Rezim A vs Rezim B)**:
+   - **Rezim A (Spesifikasi `TDS Rev.1B`: `0,5–0,8 mm`)**: Pada laju *backwash* desain `30 m/h` (`271 m³/h`), ekspansi bed mencapai **`40%–133%`**. Fraksi `0,5 mm` mengalami *over-fluidization* melebihi *freeboard* → menjelaskan riwayat ***media loss*** pada periode awal.
+   - **Rezim B (Material Terpasang Sep 2020: `mesh 8×16 = 1,18–2,36 mm`)**: Pada suhu air laut `31 °C`, kecepatan fluidisasi minimum ($v_{mf}$) untuk butiran `1,60 mm` adalah **`31,9 m/h`** (`288 m³/h`) dan untuk `2,36 mm` adalah **`52,9 m/h`** (`478 m³/h`). Akibatnya, pada laju *backwash* aktual `200 m³/h` (`22 m/h`)—atau bahkan `271 m³/h`—fraksi kasar **`≥ 1,6 mm` diam (0% ekspansi)** sehingga lumpur terperangkap di dalam bed!
+   - **Implikasi operasional**: Menurunkan laju *backwash* ke `150 m³/h` (`16,5 m/h`) dulu tepat untuk Rezim A, tetapi **tidak memadai untuk Rezim B**. *Core sampling* dan *sieve analysis* wajib menjadi dasar penetapan spesifikasi media dan laju *backwash* saat rektifikasi DMF.
+2. **Ketiadaan Step *Forward Rinse* di PLC**: `TDS Rev.1B` menetapkan ***Rinse* `10 m/h` (`90 m³/h`) selama `5 menit`** (`7,5 m³`), namun pada urutan PLC aktual (`O&M hal. 100–101`) tidak terdapat step *rinse-to-drain* terpisah — **Perlu verifikasi logika PLC**.
+3. **Selisih Kedalaman Bed**: `O&M hal. 87` mencatat `sand 600 mm + anthracite 400 mm = 1.000 mm`, sedangkan *drawing media charge* & *Completion Report 2020* mencatat **`1.150 mm`** (selisih `150 mm`).
+:::
+
+---
+
+## 4. Desain FWB, Deklorinasi (SBS) & *SWRO Micron Cartridge Filters*
+
+### 4.1 Spesifikasi Peralatan & Tag KKS (`TDS Rev.1B, hal. 7–11; O&M Vol.1, hal. 16–17, 125–126`)
+
+| Peralatan | Tag KKS (`O&M Vol.1`) | Konfigurasi & Spesifikasi Desain (`TDS Rev.1B`) | Klasifikasi |
+|---|---|---|---|
+| **Filtered Water Basin (FWB)** | `P1GBK14BB001` | `1 × 100%`, **`1.024,14 m³`** (`22,95 × 12,75 × 3,5 m`, underground RCC, *retention* `0,16 hari`); menampung outlet PSF + resirkulasi *reject* BWRO; level switch `LS-P1GBK14CL080` | Design value |
+| **SWRO Feed Pumps** | `P1GBK16/17/18/19AP001` | **`4 × 33,3%`** (`3 Duty + 1 Standby`, *dry pit pump house*), Flowserve, **`91 m³/h`** per pompa, head `35 mwc`, `15 kW @ 2.905 rpm`, Duplex SS `A890 Gr.3A` / shaft `UNS31803` | Design value |
+| **SBS Dissolving Tank** | `P1GBN67BB001` (`P1GBN67AM001`, `LS-P1GBN67CL080`) | `1 × 100%`, **`1,54 m³`** (*retention* 1 hari, `D 1,4 × H 1,0 + 0,3 m`, FRP Bisphenol); agitator 4-blade `100 rpm` (`0,75 kW`, SS316); transfer gravitasi via `P1GBN67AA051` | Design value |
+| **SBS Dosing Tank** | `P1GBN69BB002` (`P1GBN69AM001`, `LS-P1GBN69CL080`) | `1 × 100%`, **`1,54 m³`** (`1,4 × 1,0 + 0,3 m`, FRP Bisphenol); konsentrasi desain **`10%`**; agitator `100 rpm` (`0,75 kW`, SS316, *auto-run* 30 mnt saat *high level*) | Design value |
+| **SBS Dosing Pumps** | `P1GBN70AP001/002` | **`2 × 100%`**, Positive Diaphragm, **`13,5 L/h`**, discharge `6 kg/cm²(a)`, `0,37 kW @ 1.450 rpm`, PVC/Ceramic/PTFE; *auto stroke controller* dari ORP `AE-P1GBK32CQ001` | Design value |
+| **SWRO Micron Cartridge Filters** | `P1GBK26/27/28AT001` | **`3 × 33,3%`**, kapasitas **`86,7 m³/h`** per vessel, `D 0,457 × H 2,415 m`, tekanan desain `6 kg/cm²(a)`, Carbon Steel `A516 Gr.70` + *rubber lining* `4,8 mm`, koneksi `150 mm` | Design value |
+| **Elemen *Cartridge Filter*** | — | **`22 elemen` per vessel**, tipe *Spiral Wound* **Polypropylene (PP)**, `D 65 × H 1.016 mm`, rating penyaringan **`5 µm` (nominal)** | Design value |
+
+### 4.2 Filosofi Kontrol, Instrumentasi & Interlock Pre-Treatment Hilir (`O&M Vol.1, hal. 16–17, 125–126`)
+
+1. **Proteksi Level FWB (`LS-P1GBK14CL080`)**: *High Level* menghentikan *Sea Water Supply Pumps* (`P1GBK02/03AP001`); *Low Level* mencegah/menghentikan *SWRO Feed Pumps* (`P1GBK16–19AP001`) dan *Filter Backwash Pumps* (anti *dry-running*).
+2. **Kontrol Otomatis Deklorinasi SBS (`AE-P1GBK32CQ001`)**: Pompa SBS (`P1GBN70AP001/002`) otomatis *start* saat *SWRO Feed Pumps* berjalan (syarat: level `P1GBN69BB002` tidak *Low*). *Auto stroke controller* menjaga setpoint **ORP `+300 mV`** di hulu *Cartridge Filter*. `LS-P1GBN67/69CL080` Low men-trip agitator dan pompa dosing.
+3. **Proteksi ΔP *Cartridge Filter* (`DPS-P1GBK25CP080`) & Suhu (`TT-P1GBK32CT001`)**: ΔP desain **Clean = `0,21 kg/cm²`**; **Dirty / batas penggantian elemen = `0,5 kg/cm²` (`0,5 bar`)**.
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 3–11 (*Static Mixer, Coagulant, Polymer, DMF, PSF, FWB, Backwash Pumps, Blowers, SWRO Feed Pumps, SBS, Cartridge Filters*).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 9–17, 87, 125–126.
+- `CPS Notes & Training` — `media-filter-backwash-standard.md`; `WTP High Turbidity.pptx` (Slides 4, 8).

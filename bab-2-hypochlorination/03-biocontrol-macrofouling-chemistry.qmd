@@ -65,7 +65,7 @@ Pada pembangkit pesisir kawasan Indo-Pasifik, kerang hijau Asia (*Perna viridis*
 3. ***Chlorine Demand* & Waktu Kontak**: Dosis klorin harus melampaui *chlorine demand* (umumnya **1–5 ppm**, dapat mencapai **10–25 ppm** pada perairan tinggi organik/amonia) agar tercapai **Free Residual Chlorine (FRC)** sebesar **0,05–0,5 ppm** dengan waktu kontak minimal **10–15 menit** `[EPRI Sec. 3.3, hal. 3-9, 3-11]`.
 4. ***On-Site Electrochlorination***: Elektrolisis parsial air laut menghasilkan larutan `NaOCl` encer (~1.800–2.000 ppm as Cl₂) secara *on-site*, menghilangkan bahaya penyimpanan gas klorin bertekanan di lokasi pembangkit `[EPRI Sec. 3.10, hal. 3-67]`.
 5. ***Trihalomethanes* (THMs)**: Reaksi kelebihan klorin dengan senyawa organik alami membentuk **THM** yang sulit disisihkan demineralisasi konvensional dan dapat terurai secara termal di boiler melepaskan `Cl⁻`/`Br⁻` `[EPRI Sec. 3.11, hal. 3-68]`.
-6. **Kompatibilitas dengan Membran RO**: Membran *Thin Film Composite (TFC) polyamide* tidak toleran terhadap oksidan bebas (klorin menyebabkan kerusakan oksidatif permanen), sehingga sisa klorin dari pre-treatment wajib dinetralkan (*dechlorination*) sebelum umpan memasuki RO (@sec-fwb-sbs-cf).
+6. **Kompatibilitas dengan Membran RO**: Membran *Thin Film Composite (TFC) polyamide* tidak toleran terhadap oksidan bebas (klorin menyebabkan kerusakan oksidatif permanen), sehingga sisa klorin dari pre-treatment wajib dinetralkan (*dechlorination*) sebelum umpan memasuki RO (@sec-pretreat-general, @sec-pretreat-operation).
 
 *(Lapisan berikutnya dalam BAB II: Desain teknis `P1PU` pada @sec-hypo-design, Operasi & Acid Cleaning pada @sec-hypo-operation, serta Troubleshooting & Studi Kasus CS-01 pada @sec-hypo-troubleshooting-case.)*
 

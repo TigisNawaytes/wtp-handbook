@@ -29,7 +29,7 @@ Sistem **Sea Water Reverse Osmosis (SWRO — Pass 1)** merupakan jantung proses 
 
 ## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
 
-1. **Start-Up & Ramp-Up**: Verifikasi *free chlorine* = `0,00 mg/L` & SDI `< 4` (@sec-fwb-sbs-cf), *low-pressure flushing* untuk membuang udara, *soft ramp-up* tekanan *High Pressure Pump* untuk mencegah *water hammer* & *telescoping* elemen membran.
+1. **Start-Up & Ramp-Up**: Verifikasi *free chlorine* = `0,00 mg/L` & SDI `< 4` (@sec-pretreat-operation), *low-pressure flushing* untuk membuang udara, *soft ramp-up* tekanan *High Pressure Pump* untuk mencegah *water hammer* & *telescoping* elemen membran.
 2. **Normal Operation & Normalization**: Pencatatan *feed pressure*, *reject pressure*, ΔP vessel, *permeate flow & conductivity* tiap train, dosis *antiscalant*, serta evaluasi tren ternormalisasi (NPF, NSP, ΔP).
 3. **Shutdown, *Permeate Flushing* & *Preservation***: Pembilasan *permeate* otomatis saat shutdown untuk menggantikan air laut pekat di dalam vessel (mencegah *scaling* & *biofouling* statis); protokol *preservation* (`SBS 1%`) untuk *standby* jangka panjang (*Perlu verifikasi SOP CPS*).
 4. **Intermittent Action — *Clean-In-Place* (CIP)**:

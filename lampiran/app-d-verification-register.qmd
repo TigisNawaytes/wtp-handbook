@@ -14,7 +14,7 @@ Lampiran ini mencatat secara transparan seluruh **poin penyelarasan antar refere
 | **ALIGN-06** | @sec-seawater | Keseimbangan Ionik Air Laut | O&M `hal. 5`: `Na⁺ 2.859–3.251 mg/L` vs `Cl⁻ 14.166–16.527 mg/L` & TDS `30.367–35.872 mg/L` | O&M `hal. 7`: *supplier* menyeimbangkan ion agar TDS = maks + 10% (`~39.459 mg/L`) | Gunakan proyeksi RO terkalibrasi (*ion-balanced*) untuk evaluasi *scaling* & tekanan osmotik | Terklarifikasi |
 | **ALIGN-07** | @sec-seawater | Kekeruhan Air Baku Desain vs Historis | O&M `hal. 5`: desain `2–14 NTU` | Data SWSP 2016–2026: tren `+0,68 NTU/thn`, baseline `15–30 NTU`, puncak **`> 1.000–2.908 NTU`** | Siagakan *jar test* & *backwash* adaptif; batas *shutdown* aktual `> 50 NTU`; evaluasi *Emergency SUF* | Aktif (`CS-02`) |
 | **ALIGN-08** | @sec-hypo-design, @sec-demin-storage | Klorinasi *Potable Water* (`P1GB`) | O&M WTP `hal. 803–810, 2326`: `P1GBN95BB001`, setpoint `0,5 ppm` | Kondisi aktual plant CPS: **tidak terpasang / tidak beroperasi** | Seluruh manajemen klorinasi plant berfokus pada sistem hulu **`P1PU`** | Terkonfirmasi |
-| **ALIGN-09** | @sec-coag-pcf | Status *Pre-Coagulation Filter* (PCF) | 24 unit PCF di hulu DMF (`< 150 NTU`) | Kondisi aktual (`WTP High Turbidity.pptx`): **tidak beroperasi sejak 2021** | Beban pre-treatment bertumpu pada *In-Line Coagulation* → DMF → PSF; evaluasi *Rectify PCF* & *SUF* | Aktif (`CS-02`) |
+| **ALIGN-09** | @sec-pretreat-design | Status *Pre-Coagulation Filter* (PCF) | 24 unit PCF di hulu DMF (`< 150 NTU`) | Kondisi aktual (`WTP High Turbidity.pptx`): **tidak beroperasi sejak 2021** | Beban pre-treatment bertumpu pada *In-Line Coagulation* → DMF → PSF; evaluasi *Rectify PCF* & *SUF* | Aktif (`CS-02`) |
 
 ## 2. Daftar Item **Perlu Verifikasi** (Gap Dokumen Sumber)
 
@@ -22,5 +22,5 @@ Lampiran ini mencatat secara transparan seluruh **poin penyelarasan antar refere
 |---|---|---|---|
 | **VER-01** | `P1PU` | Daftar *alarm/trip setpoint* LCP `P1PUS01CJX01` & kurva koreksi daya/produksi | **Resolved** — Terverifikasi dari `O&M P1PU Rev. 3` (`Sec. 1.9` hal. 22 & `Sec. 2.2.10` hal. 64–65), dimuat di @sec-hypo-design |
 | **VER-02** | Koagulasi / PCF | Tag KKS *Static Mixer* (`NB 200`) & datasheet/P&ID 24 unit PCF | P&ID WTP `P1GB` (`O&M Sec. 1.9`) & dokumen vendor PCF |
-| **VER-03** | DMF / PSF | Ketiadaan step *Rinse* di PLC vs TDS (`10 m/h × 5 mnt`); selisih bed depth `1.000` vs `1.150 mm` | Logic Diagram PLC WTP & *Completion Report 2020* (@sec-dmf-psf) |
+| **VER-03** | DMF / PSF | Ketiadaan step *Rinse* di PLC vs TDS (`10 m/h × 5 mnt`); selisih bed depth `1.000` vs `1.150 mm` | Logic Diagram PLC WTP & *Completion Report 2020* (@sec-pretreat-design) |
 | **VER-04** | SWRO / BWRO / MBP | *RO Projection Sheet* (*flux* LMH, *array*, tekanan desain), *Alarm/Trip Setpoint List* (`O&M Sec. 1.12`), & SOP CIP resmi CPS | `O&M WTP Vol. 2–27`, SOP Operasi & CIP CPS |

@@ -81,7 +81,7 @@ Berdasarkan data pemantauan historis selama **10 tahun (2016–2026; 2.243 titik
 :::
 
 ::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — Beban Kekeruhan Aktual (ALIGN-07)"}
-Rentang kekeruhan air baku pada dokumen desain (`2 – 14 NTU`, `O&M hal. 5`) tidak mencerminkan kondisi musim puncak kekeruhan aktual di perairan Cirebon yang dapat melampaui **1.000 NTU** (tercatat hingga **`2.908 NTU`** pada data historis SWSP 2016–2026). Karena pre-treatment CPS memakai skema ***In-Line Coagulation*** tanpa bak *clarifier* (@sec-coag-pcf & @sec-dmf-psf), setiap periode kekeruhan tinggi menuntut penyesuaian dosis koagulan/polymer berbasis *jar test*, peningkatan kesiagaan frekuensi *backwash* DMF/PSF, serta pemantauan ketat SDI sebelum SWRO.
+Rentang kekeruhan air baku pada dokumen desain (`2 – 14 NTU`, `O&M hal. 5`) tidak mencerminkan kondisi musim puncak kekeruhan aktual di perairan Cirebon yang dapat melampaui **1.000 NTU** (tercatat hingga **`2.908 NTU`** pada data historis SWSP 2016–2026). Karena pre-treatment CPS memakai skema ***In-Line Coagulation*** tanpa bak *clarifier* (@sec-pretreat-general & @sec-pretreat-design), setiap periode kekeruhan tinggi menuntut penyesuaian dosis koagulan/polymer berbasis *jar test*, peningkatan kesiagaan frekuensi *backwash* DMF/PSF, serta pemantauan ketat SDI sebelum SWRO.
 :::
 
 ---

@@ -37,9 +37,10 @@ book:
         - bab-2-hypochlorination/06-p1pu-troubleshooting-case.qmd
     - part: "BAB III — Pre-Treatment: Koagulasi, Filtrasi Media & Deklorinasi"
       chapters:
-        - bab-3-pretreatment/07-coagulation-static-mixer-pcf.qmd
-        - bab-3-pretreatment/08-dmf-psf-filtration.qmd
-        - bab-3-pretreatment/09-fwb-dechlorination-cartridge.qmd
+        - bab-3-pretreatment/07-pretreatment-general-principles.qmd
+        - bab-3-pretreatment/08-pretreatment-technical-design.qmd
+        - bab-3-pretreatment/09-pretreatment-operation-maintenance.qmd
+        - bab-3-pretreatment/10-pretreatment-troubleshooting-case.qmd
     - part: "BAB IV — Desalinasi Membran RO & Demineralisasi"
       chapters:
         - bab-4-ro-demin/10-swro-system.qmd
