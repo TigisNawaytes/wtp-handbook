@@ -1,0 +1,51 @@
+# Troubleshooting dan Studi Kasus Hipoklorinasi (P1PU) {#sec-hypo-troubleshooting-case}
+
+Bab ini melengkapi rangkaian **BAB II** dengan **matriks troubleshooting operasional** sistem elektroklorinasi SEACLOR® (`P1PU`) serta **Studi Kasus CS-01** mengenai serangan kerang hijau (*Perna viridis*) tahun 2020 dan modifikasi permanen jalur *normal dosing* di PLTU Cirebon (`1 × 660 MW`).
+
+---
+
+## Matriks Troubleshooting Sistem Hipoklorinasi (`P1PU`)
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
+|---|---|---|---|
+| **Efisiensi `NaOCl` turun / tegangan DC `> 100 V` @ `800 A`** | *Scaling* `Ca/Mg` pada katoda atau degradasi lapisan anoda `DSA®` | Cek arus/tegangan `P1PUS26/27GT001`, aliran (`10±10% m³/h`), suhu (`< 45 °C`), bandingkan sebelum vs sesudah *cleaning* | Jalankan *in-situ acid cleaning* **`HCl Free Fluoride ~6%`** (titrasi 10–15 mnt + *flushing* 15 mnt). Bila tetap **`> 100 V` pasca-*cleaning*** → jadwalkan **penggantian generator** (@sec-hypo-operation). |
+| **Generator SEACLOR® trip mendadak** | Aliran **`< 8,0 m³/h`**, suhu outlet **`> 45 °C`**, *strainer* tersumbat, atau *rectifier trip* | Cek alarm LCP `P1PUS01CJX01`, ΔP `P1PUS22/23AT001`, tekanan `P1PUS20/21AP001` | **Wajib *seawater flushing* ±5 mnt** untuk membilas sisa `H₂` ke `P1PUS28BB001` sebelum investigasi/LOTO `[O&M P1PU, hal. 13]`. |
+| **Aliran *Normal Dosing* turun (`< 5 m³/h`) / tekanan discharge naik** | Kerak garam + `NaOCl` menyumbat pipa PVC (±1.800 m) pada jalur *standby* | Cek tren penurunan level `P1PUS28BB001` & tekanan `P1PUS29/30AP001` | Alihkan ke jalur cadangan (*Line A/B/C*) agar CLDC tetap kontinyu; jalankan ***Service Water Flushing* mingguan** hingga konduktivitas **`< 1.000 µS/cm`** (@sec-cs01-green-mussels). |
+| **Konsentrasi `NaOCl` di tangki `P1PUS28BB001` turun cepat** | Penguapan melalui ventilasi *open-top* (observasi `13–19%`), waktu simpan terlalu lama, atau penurunan efisiensi sel | Uji titrasi *available chlorine* outlet generator vs tangki `P1PUS28BB001` | Optimalkan sinkronisasi laju produksi vs konsumsi dosing; evaluasi kondisi sel bila outlet generator `< 1.800 mg/L`. |
+| **Kenaikan ORP / terdeteksi *free chlorine* mendekati SWRO** | Dosis klorin hulu berlebih atau gangguan pompa/stok deklorinasi SBS | Verifikasi ORP analyzer & uji *grab* DPD *free chlorine* sebelum *Cartridge Filter* | Pastikan injeksi SBS bekerja (`≥ 1,46 ppm NaHSO₃` per `1 ppm Cl₂`). **Hentikan umpan SWRO segera bila *free chlorine* lolos** (@sec-fwb-sbs-cf, @sec-swro). |
+
+---
+
+## Studi Kasus CS-01: Serangan Kerang Hijau (*Perna viridis*) & Modifikasi *Normal Dosing* (`P1PU`) {#sec-cs01-green-mussels}
+
+- **Periode Insiden**: Juli 2020 | **Evaluasi Pasca-Modifikasi**: 2021–2024 | **Status**: `Resolved` | **Severity**: `High`
+- **Catatan Second Brain**: `~/notes/07-cases/2020-07-18-green-mussels-chlorination-normal-dosing-mod.md`
+
+### 1. Kronologi & Dampak (*Observed*)
+Pada periode **2019–2020**, pipa distribusi PVC *normal dosing* (±1.800 m dari terminal *hypo* ke titik injeksi *intake*) berulang kali mengalami penyumbatan (*plugging*) akibat kerak keras endapan campuran air laut dan larutan `NaOCl` pada pipa *standby*. Aliran *normal dosing* turun hingga `1,00 m³/h` (2019) dan kontinuitas CLDC terputus (3× perbaikan pipa pada 2020). Akibatnya, pada **4–18 Juli 2020**, koloni kerang hijau (*Perna viridis*) menyumbat *bar screen CWP* (**25 karung / ±1.250 kg** dibersihkan penyelam pada 25–27 Juli 2020) dan *tube* kondensor → vakum turun, CVP #B trip, dan unit mengalami ***forced derating* sebesar 2.252,4 MW** (potensi kerugian **Rp 1.141.966.800**) `[CPS Improvement Paper, hal. 4, 7, 11–12]`.
+
+### 2. Akar Masalah (*Confirmed Root Cause*)
+1. Habitat *intake* Cirebon sangat ideal bagi *P. viridis* disertai aktivitas budidaya kerang hijau nelayan di sekitar *intake* (@sec-hypo-general).
+2. Terputusnya kontinuitas **CLDC (`0,2–0,4 mg/L`)** selama perbaikan pipa *normal dosing* memungkinkan larva *P. viridis* menempel di jalur *intake* & *cooling tower*.
+3. *Flushing* air laut eksisting tidak efektif mencegah *scaling* pada pipa *standby* yang terisi campuran air laut + `NaOCl` (`~50.000 µS/cm`).
+
+### 3. Tindakan Korektif (PMR) & Hasil Verifikasi 4 Tahun (2021–2024)
+Dua modifikasi permanen diterapkan melalui *Plant Modification Request (PMR)*: **(1) penambahan jalur cadangan *New Line Dosing C*** (total 3 jalur: A, B, C) dan **(2) *Service Water Flushing* mingguan** hingga konduktivitas outlet **`< 1.000 µS/cm`** (@sec-hypo-operation) `[CPS Improvement Paper, hal. 8–12]`:
+
+| Indikator Terverifikasi | Sebelum Modifikasi (2015–2020) | Sesudah Modifikasi (2021–2024) |
+|---|---|---|
+| **Frekuensi pembersihan pipa *normal dosing*** | 1× (2015), 2× (2018), 3× (2020) | **0× selama 4 tahun** |
+| **Aliran rata-rata *normal dosing*** | Turun hingga `1,00–1,41 m³/h` | Stabil **`5,34 – 6,22 m³/h`** |
+| **Temuan kerang hijau di *bar screen CWP*** | 25 karung (±1.250 kg) pada Juli 2020 | **Nihil** sejak awal 2021 |
+| **Efisiensi biaya & penghindaran *derating*** | Biaya perbaikan `USD 285,6/thn` | Hemat **USD 1.142,4** + hindari *derating* **2.252,4 MW / Rp 1,14 M** |
+
+::: {.callout-important title="Pembelajaran Utama (Key Engineering Takeaway)"}
+Keandalan pengendalian *macrofouling* di pembangkit pesisir tropis tidak hanya bergantung pada kapasitas generator elektroklorinasi, melainkan pada **kontinuitas distribusi CLDC** tanpa jeda ke titik *intake*. Penambahan jalur redundan (*Line C*) dan disiplin ***Service Water Flushing* (`< 1.000 µS/cm`)** menjadi kunci eliminasi *scaling* pipa PVC jarak jauh.
+:::
+
+---
+
+## Referensi
+- `CPS Improvement Paper` — *Chlorination Improvement Paper Final* (Normal Dosing Line Modification & Service Water Flushing, 2020–2024), hal. 4–12.
+- `O&M Manual Hypochlorination P1PU` — `T07119-CQ02-P1PU-120001`, Vol. 1 & 2 Rev. 3 (`hal. 10–13`).
+- `CPS Training — WTP Operation` — *WTP Operation.pptx*, Slides 10–12.

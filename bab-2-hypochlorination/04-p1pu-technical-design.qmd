@@ -1,6 +1,6 @@
-# Desain Sistem Hipoklorinasi SEACLOR (P1PU) {#sec-design-p1pu}
+# Desain Sistem Hipoklorinasi SEACLOR (P1PU) {#sec-hypo-design}
 
-Sistem Hipoklorinasi (**kode KKS `P1PU`**, sub-supplier **Severn Trent De Nora LLC**, dokumen `T07119-CQ02-P1PU-120001 Rev.3`) merupakan sistem terpisah di sisi hulu yang memproduksi larutan natrium hipoklorit (`NaOCl`) secara *on-site* melalui elektrolisis parsial air laut untuk mengendalikan *microfouling* dan *macrofouling* pada ***Sea Water Make-up Pump Intake Structure*** (jalur masuk WTP `P1GB`) serta ***Circulating Water Pump Intake Structure*** `[O&M P1PU Vol.1, hal. 6–13]`. Landasan teori kimia klorinasi dan biologi *Perna viridis* dibahas pada @sec-gen-biocontrol, sedangkan prosedur operasi dan *acid cleaning* pada @sec-op-p1pu.
+Sistem Hipoklorinasi (**kode KKS `P1PU`**, sub-supplier **Severn Trent De Nora LLC**, dokumen `T07119-CQ02-P1PU-120001 Rev.3`) merupakan sistem terpisah di sisi hulu yang memproduksi larutan natrium hipoklorit (`NaOCl`) secara *on-site* melalui elektrolisis parsial air laut untuk mengendalikan *microfouling* dan *macrofouling* pada ***Sea Water Make-up Pump Intake Structure*** (jalur masuk WTP `P1GB`) serta ***Circulating Water Pump Intake Structure*** `[O&M P1PU Vol.1, hal. 6–13]`. Landasan teori kimia klorinasi dan biologi *Perna viridis* dibahas pada @sec-hypo-general, sedangkan prosedur operasi dan *acid cleaning* pada @sec-hypo-operation.
 
 ---
 

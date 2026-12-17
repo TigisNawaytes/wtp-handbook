@@ -1,0 +1,58 @@
+# Mixed Bed Polisher (MBP) & Regenerasi Resin {#sec-mbp}
+
+**Mixed Bed Polisher (MBP)** merupakan tahap pemurnian akhir (*polishing*) pada WTP CPS (`P1GB`) yang menurunkan sisa ion terlarut dari *permeate* BWRO (`< 15 mg/L`) menjadi **Demineralized Water** berkemurnian sangat tinggi (**konduktivitas `< 0,1 µS/cm`**, **Silika `< 10 ppb`**, **Natrium `< 5 ppb`**; dengan target kemurnian EPRI 1019635 yang lebih ketat untuk Natrium `≤ 2 ppb`) sebelum masuk ke *Demin Water Storage Tank* dan siklus boiler `[O&M WTP Vol.1, hal. 9–10; EPRI 1019635, Table 1-4]`.
+
+---
+
+## 1. General Knowledge: Prinsip Pertukaran Ion *Mixed Bed* (`EPRI Sec. 7`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 7, Ion Exchange Polishing)"}
+1. **Mekanisme *Mixed Bed* (`SAC` + `SBA`)**: Campuran homogen resin kation asam kuat (*Strong Acid Cation* bentuk `H⁺`) dan resin anion basa kuat (*Strong Base Anion* bentuk `OH⁻`) bekerja sebagai ribuan tahap penukar ion mikro yang langsung menetralkan `H⁺ + OH⁻ → H₂O`, menghasilkan kemurnian mendekati air teoritis (`0,055 µS/cm` @ `25 °C`).
+2. **Urutan Afinitas & *Breakthrough* Silika**: Ion silika (`HSiO₃⁻`) memiliki afinitas paling lemah terhadap resin anion sehingga selalu menjadi parameter pertama yang lolos (*breakthrough*) saat resin mulai jenuh—diikuti kenaikan konduktivitas.
+3. **Kunci Regenerasi *Mixed Bed***: Pemisahan lapisan resin kation (lebih berat, di bawah) dan anion (lebih ringan, di atas) saat *backwash* harus tajam pada bidang *interface* agar tidak terjadi ***cross-contamination*** (`NaOH` mengenai resin kation atau `HCl` mengenai resin anion), yang menyebabkan kebocoran natrium/klorida berkepanjangan saat *service*.
+:::
+
+---
+
+## 2. Technical Design Knowledge: Mixed Bed Polisher CPS (`P1GB`)
+
+| Dimensi Desain | Spesifikasi Terverifikasi CPS (`TDS Rev.1B; O&M Vol.1`) | Klasifikasi |
+|---|---|---|
+| **Tag KKS Vessel** | **`P1GBF60BB001`** (MBP A) & **`P1GBF70BB001`** (MBP B) | Design value |
+| **Konfigurasi & Kapasitas** | **`2 Unit`** @ **`25 – 26,5 m³/h`** per vessel | Design value |
+| **Target Kualitas Outlet (O&M vs EPRI)** | Konduktivitas **`< 0,1 µS/cm`**; Silika **`< 10 ppb`**; Natrium **`< 5 ppb`** *(EPRI 1019635 merekomendasikan `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / EPRI Recommendation |
+| **Sistem Regenerasi & Resin** | Regeneran asam (`HCl`) & basa (`NaOH`); riwayat resin di CPS mencakup **Samyang** & **Dow** *(volume resin, dosis regeneran kg/m³, & detail KKS tangki regeneran: Perlu verifikasi `TDS Rev.1B`)* | Design / Observed / Perlu verifikasi |
+
+---
+
+## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+
+1. **Start-Up & Putting in Service**: *Final rinse* menuju *drain* hingga konduktivitas `< 0,1 µS/cm` dan silika `< 10 ppb` sebelum valve outlet diarahkan ke *Demin Water Storage Tank*.
+2. **Normal Operation & Monitoring**: Pemantauan *throughput* (m³ per siklus), konduktivitas outlet, silika *online/grab*, dan ΔP vessel.
+3. **Shutdown & Standby**: Isolasi vessel penuh air demin untuk mencegah kekeringan resin dan kontaminasi `CO₂` udara.
+4. **Intermittent Action — Siklus Regenerasi *Mixed Bed***:
+   - *Backwash* & klasifikasi pemisahan resin (kation bawah, anion atas) — cek posisi bidang *interface* pada *sight glass*.
+   - Injeksi regeneran (`HCl` untuk kation, `NaOH` untuk anion) & *displacement rinse*.
+   - *Drain down* → *Air mixing* (pencampuran ulang homogen) → *Refill* & *Fast Rinse* sampai spesifikasi kualitas tercapai.
+   - Netralisasi limbah regenerasi pada *Neutralization Pit* sebelum pembuangan.
+
+---
+
+## 4. Troubleshooting Mixed Bed Polisher *(Kerangka Detail — Tahap 2B)*
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **Kapasitas siklus (*throughput*) menurun tajam** | Kualitas umpan BWRO memburuk, *organic fouling* resin anion, pemisahan resin tidak sempurna, atau degradasi resin tua | Cek konduktivitas FWST, *sight glass* pemisahan resin, & tren *throughput* per regenerasi | Evaluasi umpan BWRO (@sec-bwro), cek parameter *backwash*/konsentrasi regeneran, dan uji sampel resin di laboratorium (**CS-05**). |
+| **Waktu *final rinse* terlalu lama / konduktivitas tidak turun `< 0,1 µS/cm`** | *Cross-contamination* regeneran pada zona *interface*, *air mixing* kurang merata, atau kebocoran valve regeneran | Cek pH & Na/Cl air *rinse* serta posisi *interface* resin | Ulangi *air mixing* / regenerasi sesuai O&M; periksa *tightness* valve injeksi `HCl`/`NaOH`. |
+
+---
+
+## 5. Studi Kasus Terkait
+- **CS-05**: Penurunan kapasitas resin MBP A/B (perbandingan performa resin Samyang & Dow, `~/notes/07-cases/2026-10-13-mbp-resin-capacity-decline.md`) — ringkasan pada @sec-integrated-troubleshooting.
+
+---
+
+## Referensi
+- `TDS Rev.1B` & `O&M Manual WTP Vol.1` (`T07119-CQ02-P1GB-120001`, hal. 9–10).
+- `EPRI 1019635` — Section 7 (*Ion Exchange*) & Table 1-4 (*Makeup Water Limits*).
+- `CPS Note` — `~/notes/07-cases/2026-10-13-mbp-resin-capacity-decline.md`.

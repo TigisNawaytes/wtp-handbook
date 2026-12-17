@@ -1,0 +1,31 @@
+# Performance Monitoring, Analitik dan KPI WTP {#sec-monitoring-kpi}
+
+Pengendalian WTP modern tidak cukup hanya merespons alarm saat parameter sudah melampaui batas. Bab ini merangkum **kerangka pemantauan kinerja (*performance monitoring*)**, sinkronisasi *online analyzer* dengan uji laboratorium (*grab sample*), serta **Key Performance Indicators (KPI)** lintas unit dari *intake* hingga *Demin Water Storage Tank*.
+
+---
+
+## Matriks KPI & Indikator Kinerja Utama Lintas Unit
+
+| Zona Proses | Parameter KPI Utama | Target / Batas Acuan | Frekuensi & Metode | Rujukan Bab |
+|---|---|---|---|---|
+| **Air Baku (SWSP)** | Turbidity, Suhu, Salinitas | Desain `2–14 NTU`; **Stop WTP `> 50 NTU`** (kondisi lumpur DMF aktual) | *Online analyzer* + *grab* harian | @sec-seawater |
+| **Hipoklorinasi (`P1PU`)** | CLDC (`FRC`), Arus/Tegangan DC, Flow *Normal Dosing* | `CLDC 0,2–0,4 mg/L`; **Ganti generator `> 100 V` @ `800 A`** pasca-*cleaning*; Flushing `< 1.000 µS/cm` | Harian + titrasi *acid cleaning* bulanan + flushing mingguan | @sec-hypo-operation |
+| **Pre-Treatment (Koagulasi, DMF, PSF)** | Turbidity outlet DMF/PSF, SDI-15, ΔP filter | DMF `< 2 NTU` (hist. `1,42`), PSF `< 1 NTU` (hist. `0,14`), **SDI `< 4`** | *Online* + *grab* harian + *jar test* saat kekeruhan berubah | @sec-coag-pcf, @sec-dmf-psf |
+| **FWB, SBS & Cartridge Filter** | ORP, DPD *Free Chlorine*, ΔP *Cartridge Filter* | **Free Chlorine = `0,00 mg/L`** (nol toleransi) | *Online* ORP + *grab* DPD rutin | @sec-fwb-sbs-cf |
+| **SWRO (Pass 1)** | *Normalized Permeate Flow* (NPF), *Salt Passage* (NSP), ΔP, *Permeate* TDS | Permeate **`< 500 mg/L`**, Recovery **`35%`**, CIP trigger `±10–15%` | *Data logging* harian + normalisasi mingguan | @sec-swro |
+| **BWRO (Pass 2)** | *Permeate* TDS/Konduktivitas, Recovery, ΔP | Permeate **`< 15 mg/L`**, Recovery **`85%`** | *Online* + *data logging* harian | @sec-bwro |
+| **Mixed Bed Polisher (MBP)** | Konduktivitas, Silika (`SiO₂`), Natrium (`Na`), *Throughput* siklus | **`< 0,1 µS/cm`**, **`SiO₂ < 10 ppb`**, **`Na < 5 ppb`** *(EPRI `≤ 2 ppb`)* | *Online analyzer* + verifikasi lab | @sec-mbp |
+
+---
+
+## Prinsip Verifikasi Instrumen *Online* vs Laboratorium *(Akan Diperluas pada Tahap 2B)*
+
+1. **Validasi Silang (*Cross-Check*)**: Setiap anomali *online analyzer* (turbidity, ORP, pH, konduktivitas, silika) wajib diverifikasi dengan *grab sample* laboratorium terkalibrasi sebelum mengeksekusi perubahan dosis kimia besar.
+2. **Normalisasi & Trending Jangka Panjang**: Pencatatan tren bulanan/tahunan (seperti analisis 10 tahun kekeruhan SWSP 2016–2026 pada @sec-cs02-high-turbidity dan evaluasi 4 tahun *Line Dosing C* pada @sec-cs01-green-mussels) memungkinkan deteksi dini degradasi peralatan sebelum memicu *forced outage* atau *derating*.
+
+---
+
+## Referensi
+- `EPRI 1019635` — Section 1 & Section 8 (*Process Monitoring, Instrumentation & Normalization*).
+- `O&M Manual WTP Vol.1` & `O&M Manual Hypochlorination P1PU`.
+- `Lampiran A` (@sec-app-controlled-limits) — Tabel Terkendali Batas Parameter & Klasifikasi Nilai.

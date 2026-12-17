@@ -4,7 +4,7 @@ project:
 
 book:
   title: "WTP Technical & Operational Handbook"
-  subtitle: "Sintesis General Knowledge (EPRI 1019635), Site & Technical Design Basis CPS (P1GB & P1PU), O&M, dan Studi Kasus Lapangan"
+  subtitle: "Sintesis General Knowledge (EPRI 1019635), Technical Design Basis CPS (P1GB & P1PU), O&M, dan Studi Kasus Lapangan"
   author: "Sigit Setyawan — Chemist Engineer, Cirebon Power Services"
   date: today
   date-format: "DD MMMM YYYY"
@@ -25,53 +25,46 @@ book:
     right: "Acuan: O&M Manual • TDS Rev.1B • EPRI 1019635"
   chapters:
     - index.qmd
-    - part: "BAB I — General Water Treatment Knowledge"
+    - part: "BAB I — Fondasi Air Baku & Target Kemurnian WTP"
       chapters:
-        - part-1-general/01-role-of-makeup-water.qmd
-        - part-1-general/02-water-chemistry-seawater.qmd
-        - part-1-general/03-biocontrol-oxidation-principles.qmd
-        - part-1-general/04-pretreatment-filtration-principles.qmd
-        - part-1-general/05-ro-membrane-principles.qmd
-        - part-1-general/06-ion-exchange-degas-principles.qmd
-        - part-1-general/07-water-quality-parameters-methods.qmd
-    - part: "BAB II — CPS P1GB & P1PU Site & Technical Design Knowledge"
+        - bab-1-fondasi/01-overview-makeup-limits.qmd
+        - bab-1-fondasi/02-seawater-characteristics.qmd
+    - part: "BAB II — Sistem Hipoklorinasi & Kontrol Biologis (P1PU)"
       chapters:
-        - part-2-design/08-cps-design-philosophy-site-profile.qmd
-        - part-2-design/09-p1pu-hypochlorination-design.qmd
-        - part-2-design/10-coagulation-static-mixer-pcf-design.qmd
-        - part-2-design/11-dmf-psf-design.qmd
-        - part-2-design/12-fwb-dechlor-cartridge-design.qmd
-        - part-2-design/13-swro-design.qmd
-        - part-2-design/14-bwro-design.qmd
-        - part-2-design/15-mbp-design.qmd
-        - part-2-design/16-storage-ic-control-philosophy.qmd
-    - part: "BAB III — Operation & Maintenance Knowledge"
+        - bab-2-hypochlorination/03-biocontrol-macrofouling-chemistry.qmd
+        - bab-2-hypochlorination/04-p1pu-technical-design.qmd
+        - bab-2-hypochlorination/05-p1pu-operation-cleaning.qmd
+        - bab-2-hypochlorination/06-p1pu-troubleshooting-case.qmd
+    - part: "BAB III — Pre-Treatment: Koagulasi, Filtrasi Media & Deklorinasi"
       chapters:
-        - part-3-operation/17-operating-framework-envelope.qmd
-        - part-3-operation/18-p1pu-operation-cleaning.qmd
-        - part-3-operation/19-pretreatment-dmf-psf-operation.qmd
-        - part-3-operation/20-ro-operation-cip.qmd
-        - part-3-operation/21-mbp-storage-operation.qmd
-        - part-3-operation/22-performance-monitoring-kpi.qmd
-    - part: "BAB IV — Troubleshooting & Case Studies"
+        - bab-3-pretreatment/07-coagulation-static-mixer-pcf.qmd
+        - bab-3-pretreatment/08-dmf-psf-filtration.qmd
+        - bab-3-pretreatment/09-fwb-dechlorination-cartridge.qmd
+    - part: "BAB IV — Desalinasi Membran RO & Demineralisasi"
       chapters:
-        - part-4-troubleshooting-cases/23-troubleshooting-matrix.qmd
-        - part-4-troubleshooting-cases/24-cps-case-studies.qmd
+        - bab-4-ro-demin/10-swro-system.qmd
+        - bab-4-ro-demin/11-bwro-degasification.qmd
+        - bab-4-ro-demin/12-mbp-regeneration.qmd
+    - part: "BAB V — Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu"
+      chapters:
+        - bab-5-storage-monitoring/13-demin-storage-distribution.qmd
+        - bab-5-storage-monitoring/14-performance-monitoring-kpi.qmd
+        - bab-5-storage-monitoring/15-integrated-troubleshooting-cases.qmd
   appendices:
-    - part-5-references/app-a-controlled-limits.qmd
-    - part-5-references/app-b-kks-equipment.qmd
-    - part-5-references/app-c-chemicals-media.qmd
-    - part-5-references/app-d-verification-register.qmd
-    - part-5-references/app-e-quick-ref-card.qmd
-    - part-5-references/app-f-glossary.qmd
-    - part-5-references/app-g-source-register.qmd
+    - lampiran/app-a-controlled-limits.qmd
+    - lampiran/app-b-kks-equipment.qmd
+    - lampiran/app-c-chemicals-media.qmd
+    - lampiran/app-d-verification-register.qmd
+    - lampiran/app-e-quick-ref-card.qmd
+    - lampiran/app-f-glossary.qmd
+    - lampiran/app-g-source-register.qmd
 
 lang: id
 language:
   title-block-author-single: "Penyusun"
   title-block-published: "Diperbarui"
   toc-title-document: "Daftar Isi Sub-bab"
-  section-title-appendices: "BAB V — Technical References & Appendices"
+  section-title-appendices: "Lampiran — Technical References"
   search-text-placeholder: "Cari bab, KKS, topik..."
 
 format:

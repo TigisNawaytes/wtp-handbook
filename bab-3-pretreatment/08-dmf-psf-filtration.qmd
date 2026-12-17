@@ -1,0 +1,66 @@
+# Filtrasi Media: Dual Media Filter (DMF) & Pressure Sand Filter (PSF) {#sec-dmf-psf}
+
+Rangkaian **Dual Media Filter (DMF)** dan **Pressure Sand Filter (PSF)** merupakan tahap penyisihan padatan tersuspensi dan *microfloc* utama pada pre-treatment WTP CPS (`P1GB`) setelah *In-Line Coagulation* (@sec-coag-pcf). Bab ini menyusun lima lapisan pengetahuan secara runtut: **prinsip dasar filtrasi media**, **desain teknis DMF & PSF CPS**, **operasi & siklus *backwash***, **troubleshooting**, serta **tautan studi kasus aktual CPS**.
+
+---
+
+## 1. General Knowledge: Prinsip Filtrasi Media Bertingkat (`EPRI Sec. 5`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 5, Media Filtration)"}
+1. **Filtrasi Kedalaman (*In-Depth Filtration*)**: Pada *Dual Media Filter*, lapisan atas menggunakan **antrasit** (butiran lebih besar, densitas lebih rendah) untuk menangkap flok besar dan memperpanjang *filter run*, sedangkan lapisan bawah menggunakan **pasir silika** (butiran lebih halus, densitas lebih tinggi) untuk menyaring partikel halus—mencegah penyumbatan permukaan dini (*surface blinding*).
+2. **Kecepatan Filtrasi & *Headloss* (ΔP)**: Kecepatan filtrasi terlalu tinggi meningkatkan gaya geser (*shear*) yang mendorong flok menembus media (*turbidity breakthrough*), sedangkan ΔP berlebih menandakan media jenuh dan wajib *backwash*.
+3. **Mekanisme *Backwash* & *Air Scour***: Pembilasan balik (*backwash*) mengekspansi bed media untuk melepaskan padatan terperangkap, dibantu ***air scour*** guna memecah aglomerat lumpur (*mudball*) sebelum pembilasan air.
+:::
+
+---
+
+## 2. Technical Design Knowledge: DMF & PSF CPS (`P1GB`)
+
+| Dimensi Desain | Dual Media Filter (DMF) | Pressure Sand Filter (PSF) | Sumber & Klasifikasi |
+|---|---|---|---|
+| **Tag KKS Vessel** | `P1GBB10/20/30/40BB001` | `P1GBB50/60/70/80BB001` | `TDS Rev.1B; O&M Vol.1` (Design) |
+| **Konfigurasi & Kapasitas** | `4 × 33,3%` (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | `4 × 33,3%` (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | `TDS Rev.1B` (Design value) |
+| **Kecepatan Filtrasi** | **`10 m/h`** | **`10 m/h`** | `TDS Rev.1B` (Design value) |
+| **Media Filtrasi** | Antrasit + Pasir Silika (*kedalaman bed 1.000 vs 1.150 mm — Perlu verifikasi `VER-03`*) | Pasir Silika (*grading halus untuk polishing SDI*) | `TDS Rev.1B / O&M Vol.1` |
+| **Target Kualitas Outlet** | Menurunkan turbidity & flok kasar (*historis rata-rata `1,42 NTU`*) | Polishing kekeruhan & koloid (*historis rata-rata `0,14 NTU`*; target SDI `< 4`) | `O&M Vol.1; CPS Note` |
+| **Parameter *Backwash*** | Air scour **`500 Nm³/h`** (`5 mnt`) + Water BW **`30 m/h`** (`10 mnt`) + Drain (`2 mnt`) = **`17 mnt`** | Pola *backwash* analog menggunakan air dari *Filtered Water Basin* (`P1GBK14BB001`) | `TDS Rev.1B; O&M Vol.1` (Design) |
+
+::: {.callout-warning title="Catatan Verifikasi Desain & Operasi (`VER-03`)"}
+- **Logika *Forward Rinse* (`10 m/h × 5 mnt`)**: Tercantum pada `TDS Rev.1B`, namun dilaporkan belum terimplementasi pada urutan PLC aktual — **Perlu verifikasi terhadap logika PLC/DCS DMF & PSF** (@sec-app-verification).
+- **Kedalaman Bed Media DMF**: Perlu konfirmasi lapangan antara spesifikasi `1.000 mm` vs `1.150 mm` serta spesifikasi akhir pergantian media `mesh 8×16` pada proyek rektifikasi DMF.
+:::
+
+---
+
+## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+
+1. **Start-Up & Putting in Service**: *Venting* udara vessel, *filling* bertahap untuk mencegah gangguan bed (*bed upset*), dan verifikasi turbidity/SDI outlet sebelum masuk ke *Filtered Water Basin* (`P1GBK14BB001`).
+2. **Normal Operation & Performance Monitoring**: Pemantauan aliran tiap train (`≤ 90 m³/h`), tren ΔP (diferensial tekanan), turbidity outlet DMF & PSF, serta SDI-15 harian.
+3. **Shutdown & Standby**: Prosedur isolasi vessel saat *standby* jangka pendek vs *long-term preservation* untuk mencegah pertumbuhan *biofilm* anaerob di dalam bed.
+4. **Intermittent Action — *Backwash* & *Air Scour* Sequence**:
+   - Trigger *backwash*: berbasis ΔP tinggi, waktu operasi (*timer*), atau *turbidity breakthrough* (setpoint eksak HMI: **Perlu verifikasi**).
+   - Urutan standar (`17 menit` desain): *Drain down* (`2 mnt`) → *Air Scour* (`500 Nm³/h`, `5 mnt`) → *Water Backwash* (`30 m/h`, `10 mnt`) → *Rinse* *(perlu verifikasi PLC)*.
+5. **Inspeksi & Rektifikasi Media**: Pengamatan indikasi *mudball*, *channeling*, penetrasi lumpur dalam bed, dan pengecekan *nozzle strainer* bawah.
+
+---
+
+## 4. Troubleshooting DMF & PSF *(Kerangka Detail — Tahap 2B)*
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **ΔP naik terlalu cepat / *filter run* pendek** | Kekeruhan air laut tinggi, *overdosing* koagulan/polymer, atau *mudball* / bed terkompaksi | Cek turbidity SWSP, dosis `FeCl₃`/polymer, & efektivitas *air scour/backwash* | Optimasi dosis via *jar test* (@sec-coag-pcf); periksa laju *backwash* (`30 m/h`) & *air scour* (`500 Nm³/h`). |
+| **Turbidity outlet DMF `> 2 NTU` atau SDI PSF `> 4`** | *Underdosing* koagulan, *channeling* bed, *nozzle* pecah, atau lumpur menembus bed | Cek turbidity per vessel, sampel pasir/antrasit di outlet, & laju aliran per train | Isolasi vessel bermasalah; **stop WTP jika turbidity air laut `> 50 NTU` menembus DMF** (@sec-cs02-high-turbidity). |
+
+---
+
+## 5. Studi Kasus Terkait
+- **CS-02**: Kenaikan kekeruhan air laut Cirebon (`> 50 NTU` batas *shutdown* WTP), akumulasi lumpur ~1 m di bed DMF, rektifikasi media, dan hasil *site trial* Mini SUF (`185 NTU → 0,308 NTU`) — dibahas lengkap pada @sec-cs02-high-turbidity.
+- **CS-03**: Korelasi *Flow Inlet* vs ΔP DMF & evaluasi pergantian media `mesh 8×16` (`~/notes/07-cases/2026-11-20-dmf-flow-dp-media-replacement.md`) — ringkasan pada @sec-integrated-troubleshooting.
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001` (DMF & PSF Vessel, Media & Backwash Specifications).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0 (Sec. 1.4, DMF & PSF System).
+- `EPRI 1019635` — Section 5 (*Granular Media Filtration*).
+- `CPS Training — WTP High Turbidity` — Slides 4, 6–11.

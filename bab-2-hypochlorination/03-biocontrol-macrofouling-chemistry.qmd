@@ -1,6 +1,6 @@
-# Prinsip Kontrol Biologis, Oksidasi & Kimia Klorinasi {#sec-gen-biocontrol}
+# Mikroorganisme Biofouling, Macrofouling & Kimia Klorinasi {#sec-hypo-general}
 
-Air baku alami—khususnya air laut pesisir bersuhu hangat—mengandung beragam mikroorganisme dan larva biota laut. Tanpa pengendalian biologis di sisi hulu, organisme tersebut akan mengolonisasi perpipaan *intake*, media filter, tangki penampung, sistem air pendingin, hingga permukaan membran *Reverse Osmosis*. Bab ini membahas prinsip dasar *microfouling*, *macrofouling* (khususnya kerang hijau *Perna viridis*), tujuan oksidasi, serta kimia klorinasi menurut **EPRI 1019635** dan literatur kelautan.
+Air baku alami—khususnya air laut pesisir bersuhu hangat seperti perairan Cirebon (`30–34 °C`, @sec-seawater)—mengandung beragam mikroorganisme dan larva biota laut. Tanpa pengendalian biologis di sisi hulu, organisme tersebut akan mengolonisasi perpipaan *intake*, media filter, tangki penampung, sistem air pendingin, hingga permukaan membran *Reverse Osmosis*. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** sistem hipoklorinasi: mekanisme *microfouling* dan *macrofouling* (khususnya kerang hijau *Perna viridis*), tujuan oksidasi, serta prinsip kimia klorinasi menurut **EPRI 1019635** dan literatur kelautan.
 
 ---
 
@@ -40,7 +40,16 @@ EPRI membedakan dua lapisan tujuan *biological control* (menonaktifkan kemampuan
 Pada pembangkit pesisir kawasan Indo-Pasifik, kerang hijau Asia (*Perna viridis*) merupakan spesies *macrofouling* yang paling dominan `[CPS Macrofouling Study, Slides 2, 13]`:
 
 - **Siklus hidup & pertumbuhan**: embrio/larva awal **7–8 jam** → fase *settlement* (*pediveliger*) **10–15 hari** → ukuran **6–10 mm** dalam **2–3 bulan** → dewasa **~83 mm** dalam **1 tahun** `[Slide 4]`.
-- **Rentang lingkungan optimum (literatur)**: suhu hidup `15–32,5 °C` (**optimum reproduksi `29–32 °C`**), salinitas optimum `2,7–3,3%`, pH optimum `7,6–8,2`, kedalaman optimum `1–4 m` pada sedimen berlumpur, dan larva mampu menempel (*settlement*) hingga kecepatan aliran **`3,5 m/s`** `[Slides 6–9]`.
+- **Rentang lingkungan optimum (literatur) vs kondisi *intake* Cirebon**:
+
+| Parameter Habitat | Optimum *P. viridis* (Literatur) | Aktual *Intake* CPS | Implikasi Risiko |
+|---|---|---|---|
+| **Suhu Air Laut** | `15–32,5 °C` (**reproduksi `29–32 °C`**) | `30–34 °C` | **Sangat sesuai** (siklus reproduksi cepat) |
+| **Salinitas** | `2,7–3,3%` | `3,0–3,6%` | **Sesuai** |
+| **pH Air Laut** | `7,6–8,2` | `7,51–7,66` | **Sesuai** |
+| **Kedalaman & Substrat** | `1–4 m`, sedimen berlumpur | Laut dangkal berlumpur (±1,45 km) | **Sangat sesuai** + budidaya kerang di sekitar *intake* |
+| **Kecepatan Aliran** | Larva mampu menempel hingga `3,5 m/s` | Jalur *intake* & *bar screen* | Klorinasi kontinyu mutlak diperlukan |
+
 - **Mekanisme pertahanan terhadap klorin (`Rajagopal et al., 1996, 2002`)**:
   1. **Penutupan cangkang (*valve closure*) & metabolisme anaerob**: Begitu mendeteksi klorin sangat rendah (`< 0,15 ppm`), kerang menutup cangkang dan bertahan secara anaerobik sehingga kebal terhadap paparan klorin intermiten jangka pendek `[Slides 10, 19]`.
   2. **Ekskresi amonia**: Kerang mengeluarkan amonia yang bereaksi dengan klorin bebas membentuk *monochloramine* yang jauh lebih lemah `[Slide 10]`.
@@ -56,9 +65,9 @@ Pada pembangkit pesisir kawasan Indo-Pasifik, kerang hijau Asia (*Perna viridis*
 3. ***Chlorine Demand* & Waktu Kontak**: Dosis klorin harus melampaui *chlorine demand* (umumnya **1–5 ppm**, dapat mencapai **10–25 ppm** pada perairan tinggi organik/amonia) agar tercapai **Free Residual Chlorine (FRC)** sebesar **0,05–0,5 ppm** dengan waktu kontak minimal **10–15 menit** `[EPRI Sec. 3.3, hal. 3-9, 3-11]`.
 4. ***On-Site Electrochlorination***: Elektrolisis parsial air laut menghasilkan larutan `NaOCl` encer (~1.800–2.000 ppm as Cl₂) secara *on-site*, menghilangkan bahaya penyimpanan gas klorin bertekanan di lokasi pembangkit `[EPRI Sec. 3.10, hal. 3-67]`.
 5. ***Trihalomethanes* (THMs)**: Reaksi kelebihan klorin dengan senyawa organik alami membentuk **THM** yang sulit disisihkan demineralisasi konvensional dan dapat terurai secara termal di boiler melepaskan `Cl⁻`/`Br⁻` `[EPRI Sec. 3.11, hal. 3-68]`.
-6. **Kompatibilitas dengan Membran RO**: Membran *Thin Film Composite (TFC) polyamide* tidak toleran terhadap oksidan bebas (klorin menyebabkan kerusakan oksidatif permanen), sehingga sisa klorin dari pre-treatment wajib dinetralkan (*dechlorination*) sebelum umpan memasuki RO (@sec-gen-pretreatment).
+6. **Kompatibilitas dengan Membran RO**: Membran *Thin Film Composite (TFC) polyamide* tidak toleran terhadap oksidan bebas (klorin menyebabkan kerusakan oksidatif permanen), sehingga sisa klorin dari pre-treatment wajib dinetralkan (*dechlorination*) sebelum umpan memasuki RO (@sec-fwb-sbs-cf).
 
-*(Implementasi desain sistem elektroklorinasi SEACLOR® `P1PU` dibahas pada @sec-design-p1pu, dan prosedur operasi/cleaning pada @sec-op-p1pu.)*
+*(Lapisan berikutnya dalam BAB II: Desain teknis `P1PU` pada @sec-hypo-design, Operasi & Acid Cleaning pada @sec-hypo-operation, serta Troubleshooting & Studi Kasus CS-01 pada @sec-hypo-troubleshooting-case.)*
 
 ---
 

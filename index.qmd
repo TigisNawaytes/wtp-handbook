@@ -4,17 +4,26 @@
 
 ---
 
-## Arsitektur 5 BAB Utama
+## Arsitektur Buku: Alur Proses (BAB I–V) + 5 Lapisan Pengetahuan di Dalamnya
 
-Untuk menghindari pencampuran antara teori umum, angka desain plant, dan prosedur operasi, buku ini disusun dalam **5 BAB utama** yang saling terhubung melalui *cross-reference*:
+Agar pembaca dapat mengikuti proses pengolahan air laut secara alami dari *intake* hingga tangki *demin* sekaligus menjaga keterpisahan yang tegas antara teori, desain, operasi, dan studi kasus, buku ini disusun dalam **5 BAB berbasis alur proses** ditambah **Lampiran A–G**:
 
-| BAB | Ruang Lingkup Pengetahuan | Fokus Pembahasan |
+| BAB | Alur Proses WTP CPS | Cakupan Bab |
 |---|---|---|
-| **BAB I** | **General Water Treatment Knowledge** | Prinsip ilmiah, mekanisme proses, dan pedoman industri (`EPRI 1019635`) yang berlaku umum lintas pembangkit |
-| **BAB II** | **CPS `P1GB` & `P1PU` Site & Technical Design Knowledge** | Filosofi desain, PFD, kapasitas, hidrolika, material, *chemical dosing*, I&C, *operating envelope*, dan kondisi aktual lokasi Cirebon |
-| **BAB III** | **Operation & Maintenance Knowledge** | Operasi normal, *start-up/shut-down*, *standby/preservation*, *backwash*, *acid cleaning*, CIP, regenerasi, dan *performance monitoring* |
-| **BAB IV** | **Troubleshooting & Case Studies** | Metodologi diagnostik, matriks troubleshooting lintas unit, serta studi kasus operasional nyata CPS |
-| **BAB V** | **Technical References & Appendices** | Register batas terkontrol (terklasifikasi), daftar KKS, spesifikasi kimia/media, *Verification Register*, *Quick Reference Card*, Glosarium (@sec-app-glossary), & Register Sumber (@sec-app-sources) |
+| **BAB I** | **Fondasi Air Baku & Target Kemurnian WTP** | Gambaran umum & target kemurnian *makeup* (@sec-overview); karakteristik air laut Cirebon & tren kekeruhan 10 tahun (@sec-seawater) |
+| **BAB II** | **Sistem Hipoklorinasi & Kontrol Biologis (`P1PU`)** | *Biofouling/macrofouling* & kimia klorinasi (@sec-hypo-general); desain SEACLOR® (@sec-hypo-design); operasi & *acid cleaning* (@sec-hypo-operation); troubleshooting & **CS-01** (@sec-hypo-troubleshooting-case) |
+| **BAB III** | **Pre-Treatment: Koagulasi, Filtrasi Media & Deklorinasi** | Koagulasi *In-Line*, *Static Mixer* & PCF (@sec-coag-pcf); DMF & PSF (@sec-dmf-psf); FWB, deklorinasi SBS & *Cartridge Filter* (@sec-fwb-sbs-cf) |
+| **BAB IV** | **Desalinasi Membran RO & Demineralisasi** | SWRO Pass 1 (@sec-swro); BWRO Pass 2 & pengendalian `CO₂` (@sec-bwro); *Mixed Bed Polisher* & regenerasi (@sec-mbp) |
+| **BAB V** | **Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu** | Penyimpanan & distribusi produk (@sec-demin-storage); monitoring kinerja & KPI (@sec-monitoring-kpi); metodologi diagnostik & katalog **CS-01..CS-06** (@sec-integrated-troubleshooting) |
+| **Lampiran** | **Technical References (`Lampiran A–G`)** | Batas terkontrol (@sec-app-controlled-limits), KKS (@sec-app-kks), Kimia/Media (@sec-app-chem-media), Verifikasi (@sec-app-verification), *Quick Ref* (@sec-app-quick-ref), Glosarium (@sec-app-glossary), & Sumber (@sec-app-sources) |
+
+Di dalam **setiap BAB proses**, pembahasan disusun secara eksplisit mengikuti **5 lapisan pengetahuan** (secara proporsional—bagian yang tidak relevan secara alami tidak dipaksakan, misalnya profil air laut tidak memiliki prosedur *cleaning/regeneration*):
+
+1. **General Knowledge**: Prinsip ilmiah, mekanisme proses, dan standar **EPRI 1019635**.
+2. **Technical Design Knowledge**: Filosofi desain, PFD, kapasitas/*sizing*, hidrolika, material, *chemical dosing*, I&C/interlock, *operating envelope*, serta keterbatasan desain CPS.
+3. **Operation & Maintenance Knowledge**: *Start-up*, operasi normal & *performance monitoring*, *shutdown/standby/preservation*, serta *intermittent actions* (*acid cleaning*, *backwash*, CIP, regenerasi).
+4. **Troubleshooting**: Matriks gejala, penyebab, verifikasi lapangan, dan kondisi *stop/trip* wajib.
+5. **Case Study**: Pembelajaran kejadian operasional nyata di PLTU Cirebon.
 
 ---
 

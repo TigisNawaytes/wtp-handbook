@@ -1,0 +1,164 @@
+# Gambaran Umum WTP & Target Kemurnian Makeup {#sec-overview}
+
+**Water Treatment Plant (WTP — kode KKS `P1GB`)** pada PLTU Cirebon (1 × 660 MW) berfungsi mengolah air laut dengan salinitas tinggi (*Total Dissolved Solids* / TDS ~30.000–36.000 mg/L) menjadi air demineralisasi berkemurnian sangat tinggi (TDS < 0,05 mg/L; konduktivitas < 0,1 µS/cm) untuk keperluan pengisian siklus uap-air (*boiler makeup water*), sekaligus menyediakan air layanan (*service/fresh water*) dan air minum (*potable water*) bagi kebutuhan internal pembangkit `[O&M WTP Vol.1, hal. 5–10]`. Pengendalian kemurnian air *makeup* menjadi garis pertahanan pertama untuk mencegah deposisi kerak dan korosi pada boiler serta turbin uap.
+
+## Mengapa Kemurnian *Makeup Water* Menentukan Keandalan PLTU?
+
+Dalam siklus uap-air (*steam/water cycle*) PLTU, sebagian kecil air/uap selalu hilang (melalui *sootblowing*, *blowdown*, kebocoran kecil, dan *sampling*) dan harus diganti dengan air penambah (**makeup water**). Pada unit pembangkit utilitas umumnya, laju kebutuhan *makeup* berkisar **< 2% dari laju aliran uap** `[EPRI 1019635, Sec. 1.3, hal. 1-10]`. Meskipun persentasenya kecil, kualitas *makeup* berdampak langsung terhadap kimia siklus keseluruhan.
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.1 & Table 1-2)"}
+Menurut **EPRI 1019635**, kegagalan menjaga kemurnian air dan uap merupakan salah satu penyebab utama kehilangan ketersediaan unit (*availability loss*) melalui mekanisme **korosi** dan **deposisi** `[EPRI 1019635, Sec. 1.1, Table 1-1 & 1-2, hal. 1-2..1-3]`:
+
+- **Boiler Tubes, Drums & Headers**: *hydrogen damage*, *acid phosphate corrosion*, *caustic gouging*, *corrosion fatigue*, *overheating* akibat kerak/deposit, dan *pitting*.
+- **Superheater & Reheater Tubes**: *corrosion fatigue*, *overheating*, *exfoliation*, *pitting*, *stress corrosion cracking (SCC)*.
+- **Turbin Uap**: *corrosion fatigue* pada sudu LP turbine, *stress corrosion cracking* pada disk, deposisi silika/garam yang menurunkan efisiensi & kapasitas turbin, serta *pitting*.
+- **Economizer, Feedwater Heater & Condenser**: *flow-accelerated corrosion (FAC)*, *pitting*, *galvanic corrosion*, dan *erosion-corrosion*.
+
+Sebagai gambaran risiko finansial, penggantian komponen utama akibat kerusakan terkait kimia siklus (seperti *boiler waterwalls* atau *turbine rotor*) membutuhkan waktu *outage* **6–32 minggu** dengan biaya penggantian mencapai jutaan dolar AS `[EPRI 1019635, Table 1-3, hal. 1-3]`.
+:::
+
+Pada unit bertekanan tinggi seperti PLTU Cirebon (660 MW), kemurnian *makeup* yang buruk akan memaksa **Condensate Polishing Plant (CPP — `P1LD`)** bekerja jauh lebih berat (memperpendek siklus regenerasi resin dan mengurangi cadangan kapasitas saat terjadi *condenser tube leak*) atau meningkatkan risiko *excursion* kimia uap `[EPRI 1019635, Sec. 1.3, hal. 1-7..1-8]`.
+
+---
+
+## Arsitektur & Kapasitas Sistem WTP CPS (`P1GB`)
+
+::: {.callout-note title="Plant Design Basis — CPS P1GB (O&M Vol.1, Sec. 1.1–1.3)"}
+WTP PLTU Cirebon (1 × 660 MW, sub-supplier **VA Tech WABAG Limited**) dirancang mengolah **air laut** menggunakan teknologi **Pre-Treatment Filtrasi 2-Tahap + Two-Pass Reverse Osmosis (SWRO → BWRO) + Mixed Bed Polisher (MBP)** untuk menghasilkan tiga jenis air produk `[O&M WTP Vol.1, hal. 5, 9–10]`:
+
+1. **Demineralized Water** — untuk *boiler makeup* (keluaran MBP).
+2. **Fresh / Service Water** — untuk kebutuhan operasional umum plant (keluaran BWRO / tangki *Fresh Water*).
+3. **Potable Water** — untuk konsumsi air bersih di area plant (dari *Fresh Water* melalui *remineralization / pH correction* & *fluoridation* sesuai standar WHO, desain handling **5,3 m³/h**, kebutuhan net **2 m³/h**) `[O&M WTP Vol.1, hal. 5–6, 10]`.
+:::
+
+### Diagram Alur Proses Besar (`P1GB`)
+
+```{mermaid}
+flowchart LR
+    SW["Air Laut<br/>(2×100% SW Supply Pumps<br/>285 m³/h, P1GBK02/03AP001)"] --> CHEM["Coagulant (FeCl₃)<br/>& Polymer +<br/>Static Mixer"]
+    CHEM --> DMF["DMF<br/>4×33,3% (90 m³/h/unit)<br/>P1GBB10–40BB001"]
+    DMF --> PSF["PSF<br/>4×33,3% (90 m³/h/unit)<br/>P1GBB50–80BB001"]
+    PSF --> FWB["Filtered Water Basin<br/>1.024,14 m³<br/>P1GBK14BB001"]
+    FWB --> CF["SWRO Cartridge Filter<br/>3×33,3%<br/>P1GBK26–28AT001"]
+    CF --> SWRO["SWRO (Pass 1)<br/>3 Train @ 30,3 m³/h<br/>Recovery 35%"]
+    SWRO --> BWST["Brackish Water<br/>Storage Tank<br/>(Scope Doosan)"]
+    BWST --> BWRO["BWRO (Pass 2)<br/>2 Train @ 14–14,5 m³/h<br/>Recovery 85%"]
+    BWRO --> FWST["Fresh Water<br/>Storage Tank"]
+    BWRO -.->|"Reject (resirkulasi)"| FWB
+    FWST --> MBP["Mixed Bed Polisher<br/>2 Unit @ 25–26,5 m³/h<br/>P1GBF60/70BB001"]
+    FWST --> POT["Potable Water System<br/>Net 2 m³/h (Design 5,3 m³/h)"]
+    MBP --> DEMIN["Demin Water<br/>Storage Tank → Boiler"]
+```
+
+::: {.callout-note title="Karakteristik Khusus Pre-Treatment CPS — In-Line Coagulation"}
+Secara klasifikasi proses, pre-treatment WTP CPS (`P1GB`) menerapkan skema ***In-Line Coagulation*** (*in-line filtration*): koagulan anorganik (`FeCl₃` 38–42% yang diencerkan menjadi 10% di *dosing tank*) dan *polymer* diinjeksikan langsung ke aliran air laut melalui *Static Mixer* (`NB 200`, FRP) tepat sebelum masuk ke *Dual Media Filter* (DMF), **tanpa bak flokulasi maupun *clarifier* terpisah** `[TDS Rev.1B, hal. 3–5; O&M WTP Vol.1, hal. 9, 12–14]`.
+
+Menurut **EPRI 1019635 (`Sec. 4, hal. 4-6`)**, skema *in-line coagulation* umum dipilih pada plant dengan keterbatasan ruang lahan, dengan beberapa konsekuensi operasional penting yang menjadi benang merah bagi @sec-coag-pcf dan @sec-dmf-psf:
+
+- **Dispersi cepat (*rapid dispersion*) sangat krusial**: pencampuran koagulan di *static mixer* harus merata agar destabilisasi koloid terjadi sebelum air menyentuh lapisan media antrasit DMF.
+- **Seluruh beban padatan & flok langsung diterima bed DMF**: tanpa bak sedimentasi penyangga, lonjakan kekeruhan/TSS air laut langsung mempercepat kenaikan ΔP dan memperpendek siklus operasi filter.
+- **Sensitivitas tinggi terhadap akurasi dosis**: kekurangan dosis (*underdosing*) memungkinkan koloid halus lolos ke PSF dan menaikkan SDI umpan SWRO; sebaliknya kelebihan dosis (*overdosing*) berisiko memicu *post-flocculation* dan lolosnya besi (*iron carryover*) ke *Filtered Water Basin*, *cartridge filter*, hingga membran SWRO.
+- **Ketergantungan tinggi pada efektivitas *air scour* & *backwash* DMF**: seluruh flok tertahan di dalam bed filter, sehingga kinerja pencucian balik sangat menentukan kestabilan operasi jangka panjang.
+:::
+
+### Kapasitas Desain & Waktu Operasi per Tahap
+
+| No | Sub-Sistem WTP | Konfigurasi | Kapasitas Net Desain | Waktu Operasi | Catatan Desain & Sumber |
+|---:|---|---|---|---|---|
+| 1 | **Sea Water Supply Pumps** | 2 × 100% | 285 m³/h (head 32 mwc) | 24 jam/hari | Flowserve, 45 kW `[TDS Rev.1B, hal. 3]` |
+| 2 | **Pre-Treatment (DMF & PSF)** | 4 × 33,3% (masing-masing) | 90 m³/h per vessel (**270 m³/h** total net) | 24 jam/hari | 3 beroperasi + 1 *standby/backwash* `[O&M hal. 5, 9]` |
+| 3 | **SWRO (Pass 1)** | 3 Train | 30,3 m³/h per train (**91 m³/h** total net) | 24 jam/hari | Recovery desain **35%**, dilengkapi *Hydraulic Turbocharger* (ERD) `[O&M hal. 5, 9]` |
+| 4 | **BWRO (Pass 2)** | 2 Train | 14,0–14,5 m³/h per train (**28 m³/h** total net) | 24 jam/hari | Recovery desain **85%**; *reject* diresirkulasi ke *Filtered Water Basin* `[O&M hal. 5, 10]` |
+| 5 | **Mixed Bed Polisher (MBP)** | 2 Unit | 25 m³/h (O&M) / 26,5 m³/h (TDS) per unit | 120 jam/siklus | Menghasilkan *Demin Water* `[O&M hal. 5; TDS Rev.1B]` |
+| 6 | **Potable Water System** | — | 2 m³/h net (design handling 5,3 m³/h) | 24 jam/hari | Post-treatment sesuai standar WHO `[O&M hal. 5–6]` |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis (ALIGN-01 & ALIGN-02)"}
+1. **Penyelarasan angka kapasitas SWRO & pre-treatment (`O&M Vol.1, hal. 5`)**: Pada bagian narasi Sec. 1.1 tercantum kapasitas *permeate* 6.000 m³/hari (3 × 2.000 m³/hari) dan produk filtrasi bruto 689 m³/h, sementara tabel *Design Conditions* (Sec. 1.2) pada halaman yang sama merinci kapasitas net **SWRO 30,3 m³/h per train (91 m³/h total ≈ 2.184 m³/hari)** dan **pre-treatment 270 m³/h**. Secara neraca massa, angka pada tabel Sec. 1.2 konsisten dengan kapasitas *Sea Water Supply Pumps* 285 m³/h (`TDS Rev.1B, hal. 3`) dan *recovery* SWRO 35% (`270 × 0,35 = 94,5 m³/h`), sehingga **270 m³/h (pre-treatment)** dan **91 m³/h (SWRO)** digunakan sebagai acuan kapasitas operasional harian.
+2. **Penyelarasan kapasitas & konfigurasi MBP**: O&M Sec. 1.2 (`hal. 5`) mencantumkan kapasitas net **25 m³/h** (dengan keterangan 2 × 100% pada `hal. 10`), sedangkan `TDS Rev.1B` merinci **2 × 50%, 26,5 m³/h per vessel**. Perbedaan basis penulisan ini perlu diperhatikan saat mengevaluasi kapasitas operasi satu unit dibanding operasi paralel dua unit pada kebutuhan *makeup* puncak (*startup* boiler).
+:::
+
+---
+
+## Target Kualitas Air Bertingkat (Plant Design Basis)
+
+Setiap tahap WTP memiliki tugas penyisihan bertahap agar beban tahap berikutnya terjaga. Berikut jaminan kualitas keluaran (*Outlet Water Quality*) per tahap menurut `O&M WTP Vol.1, hal. 8`:
+
+| Tahap Proses | Parameter | Satuan | Batas Jaminan Plant (`O&M hal. 8`) | Fungsi Proteksi |
+|---|---|---|---|---|
+| **1. Pre-Treatment (Outlet PSF)** | Turbidity | NTU | **< 2** | Mencegah *particulate fouling* pada Cartridge Filter & SWRO |
+| **2. SWRO Micron Cartridge Filter** | Silt Density Index (SDI) | — | **< 4** | Syarat proteksi utama membran SWRO |
+| **3. SWRO Unit (Pass 1)** | TDS Permeate | mg/L | **< 500** | Menurunkan salinitas air laut (~35.872 mg/L → < 500 mg/L; *rejection* > 98,6%) |
+| **4. BWRO Unit (Pass 2)** | TDS Permeate | mg/L | **< 15** | Mengurangi beban ion ke MBP agar siklus regenerasi panjang (120 jam) |
+| **5. Mixed Bed Polisher (MBP)** | Conductivity (25 °C) | µS/cm | **< 0,1** | Indikator kemurnian ionik total *demin water* |
+| | Total Silica | mg/L as SiO₂ | **< 0,01** *(10 ppb)* | Mencegah kerak silika di sudu turbin |
+| | Total Solids | mg/L | **< 0,05** *(50 ppb)* | Batas padatan terlarut total |
+| | Total Hardness | *(lihat catatan)* | **Nil** | Mencegah kerak Ca/Mg di boiler |
+| | Total Iron | mg/L as Fe | **0,01** *(10 ppb)* | Membatasi transport oksida besi |
+| | Total Copper | mg/L as Cu | **0,003** *(3 ppb)* | Membatasi transport tembaga |
+| | Sodium | mg/L as Na | **< 0,005** *(5 ppb)* | Membatasi deposisi NaOH di turbin |
+| | pH | — | **6,0 – 8,0** | Rentang netral air demin murni |
+
+---
+
+## Pedoman Kemurnian *Makeup Water* — Standar EPRI 1019635
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.3 & Table 1-4, hal. 1-6..1-10)"}
+EPRI menetapkan bahwa untuk unit pembangkit bertekanan operasi **≥ 6,89 MPa (1.000 psi)** — termasuk PLTU Cirebon 660 MW — batas kemurnian *treated makeup water* untuk ion utama disetarakan dengan **batas kemurnian uap (*steam purity limits*)**. Tujuannya agar unit tetap memenuhi batas kimia uap pada operasi normal tanpa bergantung terus-menerus pada *blowdown* atau *condensate polisher*, sehingga kapasitas proteksi penuh tetap tersedia saat kondisi *upset* (seperti kebocoran kondensor) `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-10]`.
+:::
+
+### Tabel Batas Kemurnian EPRI 1019635 (Table 1-4) & Rasional Teknisnya
+
+| Parameter | Batas EPRI (AVT / OT / Phosphate Low / Caustic) | Batas EPRI (Phosphate High) | Mengapa Parameter Ini Kritis? `[EPRI 1019635, hal. 1-8..1-10]` |
+|---|---|---|---|
+| **Sodium (`Na`)** | **≤ 2 ppb** | ≤ 3 ppb | Mencegah deposisi kaustik (**NaOH**) pada sudu LP turbine yang memicu korosi dan *stress corrosion cracking*. |
+| **Chloride (`Cl⁻`)** | **≤ 2 ppb** | ≤ 3 ppb | Deposisi klorida di LP turbine memicu *corrosion fatigue*, *stress corrosion cracking*, dan *pitting*. |
+| **Sulfate (`SO₄²⁻`)** | **≤ 2 ppb** | ≤ 3 ppb | Bersama klorida mempercepat korosi turbin; *acid sulfate* korosif langsung dan mengendap di reheater/superheater memicu *pitting* saat shutdown. |
+| **Silica (`SiO₂`)** | **≤ 10 ppb** | ≤ 10 ppb | Mencegah endapan silikat yang **tidak larut air** di turbin (menurunkan efisiensi & kapasitas). *Waspada*: silika koloidal non-reaktif bisa lolos dari WTP tanpa terdeteksi lalu berubah jadi silika reaktif pada suhu boiler! |
+| **Total Organic Carbon (`TOC`)** | **≤ 100 ppb** | ≤ 100 ppb | Zat organik terurai pada suhu tinggi menjadi asam organik & CO₂ (menaikkan *cation conductivity*), memicu *foaming/carryover*, bahkan melepas Cl⁻/SO₄²⁻ (mis. dari oksidasi resin kation). |
+| **Specific Conductivity (25 °C)** | **≤ 0,1 µS/cm** | ≤ 0,1 µS/cm | Pengukuran daring paling andal sebagai indikator cepat total ion & CO₂ terlarut. |
+| **Dissolved Oxygen (`DO`)** | **≤ 100 ppb** | ≤ 100 ppb | Batas kontrol korosi (khususnya saat mengisi peralatan boiler/pipa sebelum *cold startup* guna mencegah *corrosion fatigue*). |
+
+::: {.callout-caution title="Peringatan Penting dari EPRI — Jebakan Specific Conductivity"}
+EPRI secara tegas memperingatkan bahwa **memenuhi Specific Conductivity ≤ 0,1 µS/cm TIDAK otomatis menjamin Sodium, Chloride, dan Sulfate berada di bawah 2 ppb** `[EPRI 1019635, Sec. 1.3, hal. 1-6]`. Ketiga ion tersebut dapat melewati batas 2 ppb sementara konduktivitas spesifik masih terbaca < 0,1 µS/cm. Oleh karena itu, pemantauan *silica*, *sodium* (online/grab), dan pemeriksaan berkala *Cl⁻/SO₄²⁻/TOC* tetap wajib dilakukan.
+:::
+
+---
+
+## Penyelarasan Target Plant Basis (`P1GB`) dan Standar EPRI 1019635
+
+| Parameter (*Demin / Makeup*) | Jaminan Desain Plant (`O&M hal. 8`) | Target EPRI 1019635 (`Table 1-4`, AVT/OT) | Catatan Penyelarasan |
+|---|---|---|---|
+| **Conductivity (25 °C)** | < 0,1 µS/cm | ≤ 0,1 µS/cm | ✅ **Selaras** |
+| **Total Silica (`SiO₂`)** | < 10 ppb (0,01 mg/L) | ≤ 10 ppb | ✅ **Selaras** *(perlu pemantauan silika koloidal)* |
+| **Sodium (`Na`)** | < 5 ppb (0,005 mg/L) | **≤ 2 ppb** | ℹ️ **Target EPRI lebih ketat (`ALIGN-03`)**: ideal dijadikan *operating target* internal |
+| **Chloride (`Cl⁻`)** | *Tidak dirinci pada tabel jaminan* | **≤ 2 ppb** | ℹ️ **Pengayaan parameter (`ALIGN-04`)**: direkomendasikan masuk program pemantauan berkala |
+| **Sulfate (`SO₄²⁻`)** | *Tidak dirinci pada tabel jaminan* | **≤ 2 ppb** | ℹ️ **Pengayaan parameter (`ALIGN-04`)**: direkomendasikan masuk program pemantauan berkala |
+| **TOC** | *Tidak dirinci pada tabel jaminan* | **≤ 100 ppb** | ℹ️ **Pengayaan parameter (`ALIGN-04`)**: relevan untuk memantau organik & *cation conductivity* |
+| **Dissolved Oxygen (`DO`)** | *Tidak dirinci pada tabel jaminan* | **≤ 100 ppb** *(saat cold fill)* | ℹ️ **Pengayaan parameter (`ALIGN-04`)**: relevan saat pengisian *cold startup/layup* |
+| **Total Hardness** | Nil *(tercatat satuan `mg/L as SiO2`)* | — | ℹ️ **Catatan satuan**: verifikasi satuan standar kesadahan sebagai `mg/L as CaCO3` |
+| **Total Iron / Copper** | 10 ppb Fe / 3 ppb Cu | *(Target feedwater EPRI < 2 ppb Fe & Cu)* | ℹ️ Target kemurnian EPRI pada *feedwater* lebih ketat `[Sec. 1.2, hal. 1-4]` |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — Penerapan Target Kemurnian"}
+Spesifikasi O&M Manual (`hal. 8`) menetapkan jaminan desain peralatan (`Na < 5 ppb`, `Conductivity < 0,1 µS/cm`, `SiO₂ < 10 ppb`), sedangkan **EPRI 1019635 (`Table 1-4`)** memberikan standar kemurnian industri yang lebih ketat (`Na ≤ 2 ppb`) sekaligus melengkapinya dengan batas `Cl⁻ ≤ 2 ppb`, `SO₄²⁻ ≤ 2 ppb`, dan `TOC ≤ 100 ppb`. Untuk mengoptimalkan keandalan unit PLTU 660 MW—khususnya dalam menjaga kapasitas cadangan Condensate Polishing Plant (`P1LD`) dan proteksi turbin—target kemurnian EPRI sangat baik diterapkan sebagai **target operasi internal (*operating target*)** yang melengkapi batas jaminan desain O&M.
+:::
+
+---
+
+## Peta Masalah Umum di Sistem WTP (Rujukan EPRI Table 1-5)
+
+Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering dijumpai pada unit proses WTP yang digunakan di CPS `[EPRI 1019635, Table 1-5, hal. 1-11]`:
+
+| Tahap di CPS (`P1GB`) | Masalah Umum yang Harus Diwaspadai (`EPRI Table 1-5`) | Dibahas Detail di |
+|---|---|---|
+| **Koagulasi & Pre-Treatment** | *Underfeed/overfeed* koagulan, *solids carryover*, *post-flocculation*, kurangnya kontrol biologis, *mixing* tidak memadai | Bab 2, Bab 3 & Bab 4 |
+| **Filtrasi Media (DMF & PSF)** | *Channeling flow*, ΔP tinggi, *media fouling*, pemilihan media kurang tepat, **backwash tidak efektif** | Bab 5 |
+| **Reverse Osmosis (SWRO & BWRO)** | **Membrane fouling & scaling**, kontrol tekanan, *underfeed/overfeed* bahan kimia (SBS/antiscalant) | Bab 6, Bab 7 & Bab 8 |
+| **Ion Exchange (MBP)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | Bab 9 |
+| **Treated Water Storage** | *Post-flocculation*, korosi tangki, **aerasi (masuknya O₂ & CO₂)** | Bab 10 |
+
+---
+
+## Referensi Bab
+- `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG), hal. 1–20.
+- `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.1–1.4, hal. 5–14.
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*), Tables 1-1 s/d 1-5, hal. 1-1..1-11; serta Section 4 (*In-Line Coagulation*), hal. 4-6.

@@ -1,0 +1,58 @@
+# Sea Water Reverse Osmosis (SWRO — Pass 1) {#sec-swro}
+
+Sistem **Sea Water Reverse Osmosis (SWRO — Pass 1)** merupakan jantung proses desalinasi WTP CPS (`P1GB`) yang menurunkan salinitas air laut dari basis desain `~35.872–39.459 mg/L` menjadi air payau (*brackish water permeate*) **`< 500 mg/L` TDS** pada *recovery* desain **35%**, dilengkapi *Energy Recovery Device* (ERD) untuk efisiensi energi pompa bertekanan tinggi `[O&M WTP Vol.1, hal. 9–10]`.
+
+---
+
+## 1. General Knowledge: Prinsip Reverse Osmosis Air Laut (`EPRI Sec. 6`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 6, Reverse Osmosis)"}
+1. **Tekanan Osmotik & *Net Driving Pressure* (NDP)**: Pemisahan garam air laut memerlukan tekanan operasi jauh melampaui tekanan osmotik alami air laut (`~25–28 bar` pada TDS `35.000 mg/L`) agar air murni menembus membran semipermeabel *Thin Film Composite (TFC) polyamide*.
+2. **Pengaruh Suhu & *Concentration Polarization***: Kenaikan suhu air laut (di Cirebon hingga `34 °C`) menurunkan viskositas air (menurunkan kebutuhan tekanan umpan) namun meningkatkan laju difusi garam (*salt passage*). *Recovery* yang terlalu tinggi meningkatkan *concentration polarization* dan risiko *scaling* (`CaCO₃`, `CaSO₄`, `BaSO₄`, `SrSO₄`).
+3. **Empat Mekanisme Degradasi Membran**: *Particulate/colloidal fouling* (terpantau via SDI), *biofouling*, *mineral scaling* (dikendalikan oleh *antiscalant*), dan *oxidative attack* (klorin bebas).
+4. **Normalisasi Kinerja (*Performance Normalization*)**: Evaluasi kesehatan membran wajib menggunakan data ternormalisasi (*Normalized Permeate Flow*, *Normalized Salt Passage*, dan ΔP antar-tahap) agar efek variasi suhu dan TDS air laut tidak mengaburkan diagnosis *fouling*.
+:::
+
+---
+
+## 2. Technical Design Knowledge: SWRO CPS (`P1GB`)
+
+| Dimensi Desain | Spesifikasi Terverifikasi CPS (`TDS Rev.1B; O&M Vol.1`) | Klasifikasi |
+|---|---|---|
+| **Konfigurasi & Kapasitas** | **`3 Train`** × **`30,3 m³/h`** = **`91 m³/h`** total *permeate* | Design value |
+| **Recovery Desain** | **`35%`** | Design value |
+| **Target Kualitas *Permeate*** | **TDS `< 500 mg/L`** menuju *Brackish Water Storage Tank* (BWST — scope Doosan) | Guaranteed / Design |
+| **Peralatan Utama** | *High Pressure Pumps*, *Energy Recovery Device (ERD)*, *Pressure Vessels* (membran SWRO, mis. tipe SWC5-LD), *Antiscalant Dosing*, *CIP & Flushing System* | Design / Observed |
+| **Data Desain Belum Lengkap (`VER-04`)** | *RO Projection Sheet* (jumlah elemen/vessel, *design flux* LMH, tekanan desain/maksimum, *array*, serta daftar lengkap alarm/trip `O&M Sec. 1.12`) | **Perlu verifikasi** |
+
+---
+
+## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+
+1. **Start-Up & Ramp-Up**: Verifikasi *free chlorine* = `0,00 mg/L` & SDI `< 4` (@sec-fwb-sbs-cf), *low-pressure flushing* untuk membuang udara, *soft ramp-up* tekanan *High Pressure Pump* untuk mencegah *water hammer* & *telescoping* elemen membran.
+2. **Normal Operation & Normalization**: Pencatatan *feed pressure*, *reject pressure*, ΔP vessel, *permeate flow & conductivity* tiap train, dosis *antiscalant*, serta evaluasi tren ternormalisasi (NPF, NSP, ΔP).
+3. **Shutdown, *Permeate Flushing* & *Preservation***: Pembilasan *permeate* otomatis saat shutdown untuk menggantikan air laut pekat di dalam vessel (mencegah *scaling* & *biofouling* statis); protokol *preservation* (`SBS 1%`) untuk *standby* jangka panjang (*Perlu verifikasi SOP CPS*).
+4. **Intermittent Action — *Clean-In-Place* (CIP)**:
+   - Pemicu standar EPRI/pabrikan: penurunan *Normalized Permeate Flow* `10–15%`, kenaikan ΔP `15%`, atau kenaikan *Normalized Salt Passage* `10–15%`.
+   - Urutan CIP asam (melarutkan kerak anorganik/Fe) vs CIP basa (melarutkan organik/*biofilm*) + *soaking* & pembilasan (*Perlu verifikasi SOP CIP CPS `VER-04`*).
+
+---
+
+## 4. Troubleshooting SWRO *(Kerangka Detail — Tahap 2B)*
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **Konduktivitas *permeate* naik drastis & permanen** | Kerusakan oksidatif (klorin bebas lolos), *O-ring/interconnector* bocor, atau degradasi membran akibat SDI tinggi | Uji *probing* per vessel, cek tren ORP/DPD hulu & tren SDI pre-treatment | Pastikan nol klorin bebas; lakukan *vessel probing* untuk isolasi elemen/seal bocor; evaluasi CIP/penggantian membran (@sec-integrated-troubleshooting, **CS-04**). |
+| **ΔP vessel naik / *Normalized Permeate Flow* turun** | *Colloidal fouling*, *biofouling*, atau *scaling* | Cek ΔP *cartridge filter*, SDI, & dosis *antiscalant* | Jadwalkan CIP sesuai jenis *foulant* sebelum *fouling* menjadi ireversibel. |
+
+---
+
+## 5. Studi Kasus Terkait
+- **CS-04**: Degradasi *Salt Rejection* Membran **SWC5-LD** akibat lonjakan SDI pre-treatment (`~/notes/07-cases/2026-12-03-swro-swc5ld-sdi-spike-degradation.md`) — ringkasan pada @sec-integrated-troubleshooting.
+
+---
+
+## Referensi
+- `TDS Rev.1B` & `O&M Manual WTP Vol.1` (`T07119-CQ02-P1GB-120001`, hal. 9–10, 538–550).
+- `EPRI 1019635` — Section 6 (*Reverse Osmosis*).
+- `CPS Note` — `~/notes/07-cases/2026-12-03-swro-swc5ld-sdi-spike-degradation.md`.

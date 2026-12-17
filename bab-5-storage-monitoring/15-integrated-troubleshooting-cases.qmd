@@ -1,0 +1,43 @@
+# Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus {#sec-integrated-troubleshooting}
+
+Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya lonjakan SDI pada SWRO yang berasal dari *underdosing* koagulasi atau *mudball* di DMF, maupun serangan *macrofouling* di kondensor akibat terputusnya kontinuitas *normal dosing* `P1PU`. Bab ini menyatukan **metodologi diagnostik 4 langkah**, **ringkasan matriks troubleshooting lintas unit**, serta **katalog lengkap Studi Kasus CPS (`CS-01` s.d. `CS-06`)**.
+
+---
+
+## Metodologi Diagnostik 4 Langkah
+
+1. **Verifikasi Instrumen & Sampel**: Pastikan pembacaan *analyzer online* (turbidity, ORP, konduktivitas, ΔP, aliran) tidak disebabkan oleh *fouling* sensor, *air-lock*, atau *drift* kalibrasi — konfirmasi dengan *grab sample* laboratorium.
+2. **Isolasi Zona Hulu vs Hilir**: Telusuri gejala secara runtut dari hulu ke hilir (*Intake/P1PU → Coagulation → DMF/PSF → FWB/SBS/CF → SWRO → BWRO → MBP → Storage*).
+3. **Cek Batas Proteksi & Kondisi Stop Wajib**: Prioritaskan keselamatan personel dan proteksi aset kritis:
+   - **Klorin bebas lolos ke SWRO** → **Stop umpan SWRO segera** (@sec-fwb-sbs-cf, @sec-swro).
+   - **Turbidity air laut `> 50 NTU` menembus DMF** → **Stop WTP segera** (@sec-cs02-high-turbidity).
+   - **Aliran air laut `P1PU` `< 8,0 m³/h` atau suhu `> 45 °C`** → **Auto-trip + wajib *seawater flushing* ±5 mnt** (@sec-hypo-operation).
+4. **Uji Hipotesis & Dokumentasi**: Terapkan tindakan korektif sesuai O&M/SOP terverifikasi dan catat efektivitasnya; bila bersifat sistemik atau berulang, dokumentasikan sebagai studi kasus baru.
+
+---
+
+## Matriks Troubleshooting Lintas Unit (Ringkasan Eksekutif)
+
+*(Detail troubleshooting masing-masing unit juga tertanam langsung pada akhir tiap bab proses terkait.)*
+
+| Unit | Gejala Utama | Akar Masalah Khas | Kondisi Stop / Rujukan Detail |
+|---|---|---|---|
+| **Intake & SWSP** | Turbidity `> 14` hingga `> 1.000 NTU` / ΔP *Y-strainer* naik | Resuspensi sedimen laut dangkal, muara Kanci–Citemu, debris/*macrofouling* | **Stop WTP `> 50 NTU`** tembus DMF (@sec-seawater) |
+| **Hypo (`P1PU`)** | Tegangan DC `> 100 V` @ `800 A`, trip aliran/suhu, atau *plugging* pipa PVC | *Scaling* katoda / degradasi `DSA®`, kerak pipa *standby* | **Wajib *flush* `H₂` ±5 mnt**; ganti gen bila `> 100 V` pasca-*cleaning* (@sec-hypo-troubleshooting-case) |
+| **Koagulasi & DMF/PSF** | Turbidity outlet `> 2 NTU`, SDI `> 4`, ΔP *cartridge* naik cepat | *Underdosing* / *overdosing* `FeCl₃`–polymer, *mudball*, penetrasi lumpur DMF | Optimasi *jar test*; **stop WTP `> 50 NTU`** (@sec-coag-pcf, @sec-dmf-psf) |
+| **FWB / SBS / CF** | ORP naik / DPD *free chlorine* positif | Dosis `P1PU` naik atau pompa/larutan SBS bermasalah | **Stop SWRO segera** bila klorin bebas lolos (@sec-fwb-sbs-cf) |
+| **SWRO & BWRO** | Konduktivitas *permeate* naik / NPF turun / ΔP naik | *Fouling* SDI tinggi, *scaling*, oksidasi klorin, atau kebocoran *O-ring* | *Vessel probing* & jadwalkan CIP (@sec-swro, @sec-bwro) |
+| **MBP & Demin Tank** | *Throughput* resin turun / konduktivitas `> 0,1 µS/cm` | Umpan BWRO buruk, *cross-contamination* regenerasi, degradasi resin, ingresi `CO₂` | Evaluasi regenerasi & uji resin; resirkulasi tangki (@sec-mbp, @sec-demin-storage) |
+
+---
+
+## Katalog Studi Kasus Operasional CPS (`CS-01` – `CS-06`)
+
+| ID | Periode | Unit | Judul Kasus & Sumber (`~/notes/07-cases/`) | Status & Lokasi Pembahasan |
+|---|---|---|---|---|
+| **CS-01** | Jul 2020 (Eval. 2021–2024) | `P1PU` | **Serangan Kerang Hijau (*Perna viridis*, 1.250 kg, *derating* 2.252,4 MW / Rp 1,14 M) & Modifikasi *Line Dosing C* + *Service Water Flushing*** (`2020-07-18-green-mussels-chlorination-normal-dosing-mod.md`) | `Resolved` — Uraian penuh pada @sec-cs01-green-mussels |
+| **CS-02** | 2016–2026 | Intake / DMF / SUF | **Kenaikan Kekeruhan Air Laut (`+0,68 NTU/thn`, puncak `2.908 NTU`), Batas *Shutdown* `> 50 NTU`, Lumpur DMF & Trial Mini SUF (`185 → 0,308 NTU`)** (`2026-12-16-high-turbidity-seawater-dmf-limit-suf-trial.md`) | `Open (Action in Progress)` — Uraian penuh pada @sec-cs02-high-turbidity |
+| **CS-03** | Sep 2020 / Nov 2026 | DMF | **Korelasi *Flow Inlet* vs ΔP DMF & Pergantian Media `mesh 8×16`** (`2026-11-20-dmf-flow-dp-media-replacement.md`) | `Experience` — *Akan diuraikan penuh di @sec-dmf-psf (Tahap 2B)* |
+| **CS-04** | Des 2026 | SWRO | **Degradasi *Salt Rejection* Membran SWC5-LD akibat Lonjakan SDI Pre-Treatment** (`2026-12-03-swro-swc5ld-sdi-spike-degradation.md`) | `Open` — *Akan diuraikan penuh di @sec-swro (Tahap 2B)* |
+| **CS-05** | Okt 2026 | MBP | **Penurunan Kapasitas Resin MBP A/B (Samyang & Dow)** (`2026-10-13-mbp-resin-capacity-decline.md`) | `Investigating` — *Akan diuraikan penuh di @sec-mbp (Tahap 2B)* |
+| **CS-06** | MOH 2022 & 2024 | WTP / RO / Demin | **Pembelajaran *Start-Up* SWMP/SDI, Hypochlorination, BWRO Air Gunung, & *High Conductivity Demin*** | `Lessons` — *Akan diuraikan penuh pada Tahap 2B* |

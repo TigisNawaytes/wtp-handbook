@@ -1,0 +1,46 @@
+# Penyimpanan dan Distribusi Air Produk (Demin, Fresh & Potable Water) {#sec-demin-storage}
+
+Air produk keluaran WTP CPS (`P1GB`) didistribusikan ke tiga sistem penyimpanan utama: **Demineralized Water Storage Tank** (suplai *boiler makeup*), **Fresh Water Storage Tank** (suplai MBP, *service water*, dan *potable water*), serta **Potable Water System** (`2 m³/h` net / `5,3 m³/h` desain). Menjaga kemurnian air demin selama penyimpanan sama pentingnya dengan proses pemurniannya agar tidak terjadi re-kontaminasi sebelum masuk ke siklus uap-air.
+
+---
+
+## 1. General Knowledge: Proteksi Kualitas Air Demin di Tangki Penyimpanan (`EPRI Sec. 8`)
+
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Demineralized Water Storage)"}
+1. **Ingresi `CO₂` & Kenaikan Konduktivitas**: Air demineralisasi murni sangat agresif dan mudah menyerap gas `CO₂` dari udara atmosfer, membentuk asam karbonat (`H₂CO₃`) yang menurunkan pH dan menaikkan konduktivitas di atas `0,1 µS/cm`.
+2. **Proteksi Tangki**: Penerapan *internal lining* anti-korosi, *floating roof* / *diaphragm* / *CO₂ scrubber* atau *nitrogen blanketing* (bila terpasang), serta desain jalur *recirculation* menuju MBP bila kualitas tangki menyimpang.
+3. **Kontrol Biologis Air Layanan & Air Minum**: Tangki *fresh/potable water* perlu manajemen *turnover* (waktu tinggal) yang baik agar tidak terjadi stagnasi dan pertumbuhan mikroorganisme.
+:::
+
+---
+
+## 2. Technical Design Knowledge: Sistem Penyimpanan & Distribusi CPS (`P1GB`)
+
+| Sistem Penyimpanan | Fungsi Utama | Data Terverifikasi (`O&M Vol.1`) | Status Verifikasi |
+|---|---|---|---|
+| **Brackish Water Storage Tank (BWST)** | Penyangga antara SWRO (Pass 1) & BWRO (Pass 2) | *Scope* Doosan | KKS & kapasitas: **Perlu verifikasi** |
+| **Fresh Water Storage Tank (FWST)** | Penyangga keluaran BWRO → umpan MBP, *Service Water*, & *Potable Water* | Umpan MBP `2×25–26,5 m³/h` & *Potable* `5,3 m³/h` | KKS & kapasitas: **Perlu verifikasi** |
+| **Demin Water Storage Tank** | Penyangga *boiler makeup* keluaran MBP (`< 0,1 µS/cm`, `SiO₂ < 10 ppb`) | Suplai ke *Condenser* / siklus uap-air | KKS, kapasitas, & proteksi `CO₂`: **Perlu verifikasi** |
+| **Potable Water System** | Air konsumsi internal plant (WHO standard: *remineralization / pH correction* & *fluoridation*) | Desain **`5,3 m³/h`**, kebutuhan net **`2 m³/h`** | **`ALIGN-08`**: Fasilitas injeksi `NaOCl` (`P1GBN95BB001`) di O&M hal. 803 **tidak terpasang di plant aktual** (@sec-app-verification) |
+
+---
+
+## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+
+1. **Manajemen Level & Cadangan Air Demin**: Menjaga cadangan level aman *Demin Water Storage Tank* untuk mengantisipasi periode *shutdown* WTP saat kekeruhan air laut `> 50 NTU` (@sec-cs02-high-turbidity) atau *unit start-up/MOH*.
+2. **Pemantauan Kualitas Penyimpanan**: Pemantauan rutin konduktivitas, silika, dan pH *Demin Tank*; serta kepatuhan standar air minum untuk *Potable Water*.
+3. **Inspeksi & Pembersihan Tangki**: Jadwal inspeksi *lining* internal, *vent filter*, dan pembersihan sedimen saat *overhaul*.
+
+---
+
+## 4. Troubleshooting Penyimpanan & Distribusi *(Kerangka Detail — Tahap 2B)*
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **Konduktivitas *Demin Tank* naik (`> 0,1–0,2 µS/cm`) saat outlet MBP normal** | Ingresi `CO₂` udara, kerusakan *vent/lining*, atau kontaminasi balik dari jalur distribusi | Bandingkan konduktivitas & *degassed conductivity* outlet MBP vs tangki | Evaluasi kebocoran valve/ingresi `CO₂`; resirkulasikan air tangki melalui MBP bila melebihi batas *makeup* boiler (**CS-06**). |
+
+---
+
+## Referensi
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0 (hal. 5–6, 9–10, 803).
+- `EPRI 1019635` — Section 1 & Section 8 (*Makeup Water Storage & Monitoring*).
