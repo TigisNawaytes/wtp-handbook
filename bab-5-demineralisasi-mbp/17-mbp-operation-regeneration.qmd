@@ -1,0 +1,36 @@
+# Operasi Normal & Siklus Regenerasi Mixed Bed Polisher (P1GB) {#sec-mbp-operation}
+
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **Mixed Bed Polisher (`P1GBF60/70BB001`)** di WTP CPS (`P1GB`), mencakup pengoperasian normal, pemantauan parameter kualitas outlet (*leading indicator* silika & konduktivitas), serta **6 tahap siklus regenerasi *Mixed Bed*** dan netralisasi limbah.
+
+---
+
+## 1. Operasi Normal & Monitoring Kinerja MBP
+
+- **Batas Laju *Service***: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`).
+- **Parameter Pemantauan Utama & Pemicu Regenerasi**:
+  - **Konduktivitas Outlet**: wajib **`< 0,1 µS/cm`**.
+  - **Silika (`SiO₂`) Outlet**: wajib **`< 10 ppb`** (*leading indicator* pertama kejenuhan atau penuaan resin anion — wajib dipantau rutin via lab/online!).
+  - **Natrium (`Na`) Outlet**: jaminan O&M **`< 5 ppb`**; *operating target* EPRI **`≤ 2 ppb`** (@sec-overview).
+  - ***Throughput* Totalizer**: desain **`3.180 m³`** net per siklus (aktual dapat mencapai `5.000–9.000 m³` saat resin sehat & umpan BWRO rendah konduktivitasnya — @sec-cs05-mbp-resin).
+  - **Diferensial Tekanan (ΔP)**: batas desain clean `0,25 kg/cm²`, dirty **`0,8 kg/cm²`**.
+- **Shutdown & *Standby***: Pertahankan vessel dalam kondisi terisi penuh air demin agar resin tidak mengering (*cracking*) dan terhindar dari ingresi `CO₂` udara.
+
+---
+
+## 2. Siklus Regenerasi *Mixed Bed* (`TDS Rev.1B, hal. 14–17; EPRI Sec. 10`)
+
+| Tahap Regenerasi | Tujuan & Parameter Desain CPS (`TDS Rev.1B`) | Titik Kritis Pengawasan |
+|---|---|---|
+| **1. Backwash & Separasi Resin** | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada laju **`9 m/h` selama `10 menit`** | Pastikan bidang *interface* resin tepat sejajar kolektor tengah (*sight glass*) agar tidak terjadi *cross-contamination* |
+| **2. Injeksi Regeneran (`HCl` & `NaOH`)** | Mengembalikan kation ke bentuk `H⁺` (**`65 kg` HCl 100%** dari `HCl 33%`) & anion ke bentuk `OH⁻` (**`130 kg` NaOH 100%** dari `NaOH 48%`) via pompa `600 L/h` + *Regeneration Pump* `16 m³/h` | Verifikasi konsentrasi & aliran dilusi regeneran; seluruh limbah dialirkan ke **Neutralization Pit (`130,05 m³`)** |
+| **3. Displacement / Slow Rinse** | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas | Hindari laju terlalu cepat sebelum regeneran tersapu bersih |
+| **4. Drain Down & *Air Mixing*** | Menurunkan permukaan air di atas bed lalu mencampur ulang resin kation & anion secara homogen menggunakan **Mixing Air Blower (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion |
+| **5. Refill & *Final / Fast Rinse*** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* setelah **konduktivitas `< 0,1 µS/cm` dan `SiO₂ < 10 ppb`** |
+| **6. Netralisasi Limbah** | Menetralkan limbah asam-basa di **Neutralization Pit (`130,05 m³`)** sebelum dipompa keluar (`46 m³/h`) | Pastikan pH buangan memenuhi baku mutu lingkungan (`pH 6–9`) |
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 8–10.
+- `EPRI 1019635` — Section 10 (*Ion Exchange Operation & Regeneration*).

@@ -42,8 +42,8 @@ Pemahaman keempat kategori pengotor di atas menjadi dasar langsung bagi arsitekt
 |---|---|---|---|
 | **1. Mikroorganisme & Biota Laut** (*Bioforms*) | Bakteri *biofilm*, alga, larva kerang hijau (*Perna viridis*) | *Macrofouling* *intake*/kondensor & *biofouling* filter/RO | **Hipoklorinasi (`P1PU`)** sebagai kontrol biologis (*biocide*), diikuti deklorinasi SBS sebelum RO (@sec-hypo-general s.d. @sec-hypo-operation, @sec-pretreat-operation) |
 | **2. Padatan Tidak Terlarut** (*Suspended & Colloidal*) | Lumpur pesisir (*silt*), koloid halus, flok, oksida Fe | Kenaikan ΔP cepat, SDI tinggi, penyumbatan *cartridge* & RO | **Koagulasi *In-Line* → DMF → PSF → *Cartridge Filter*** (@sec-pretreat-general s.d. @sec-pretreat-operation) |
-| **3. Padatan Terlarut** (*Dissolved Solids*) & Organik | `Na⁺`, `Cl⁻`, `Ca²⁺`, `Mg²⁺`, `SO₄²⁻`, `SiO₂`, TOC (`~30.000–36.000 mg/L`) | Tekanan osmotik tinggi, *scaling* RO, kerak & korosi boiler/turbin | **SWRO (Pass 1) → BWRO (Pass 2) → MBP** (@sec-ro-ix-general s.d. @sec-ro-mbp-operation) |
-| **4. Gas Terlarut** (*Dissolved Gases*) | **`O₂`** dan **`CO₂`** terlarut | Korosi siklus uap-air (`O₂`, `CO₂`) & beban anion MBP (`CO₂` lolos RO) | **`O₂`**: dihilangkan di ***Deaerator*** siklus uap-air (tidak ada *O₂ membrane contactor* di WTP CPS). **`CO₂`**: dikendalikan via pH/BWRO & MBP (@sec-ro-ix-general, @sec-ro-mbp-design) |
+| **3. Padatan Terlarut** (*Dissolved Solids*) & Organik | `Na⁺`, `Cl⁻`, `Ca²⁺`, `Mg²⁺`, `SO₄²⁻`, `SiO₂`, TOC (`~30.000–36.000 mg/L`) | Tekanan osmotik tinggi, *scaling* RO, kerak & korosi boiler/turbin | **SWRO (Pass 1) → BWRO (Pass 2)** (@sec-ro-general s.d. @sec-ro-operation) → **MBP** (@sec-mbp-general s.d. @sec-mbp-operation) |
+| **4. Gas Terlarut** (*Dissolved Gases*) | **`O₂`** dan **`CO₂`** terlarut | Korosi siklus uap-air (`O₂`, `CO₂`) & beban anion MBP (`CO₂` lolos RO) | **`O₂`**: dihilangkan di ***Deaerator*** siklus uap-air (tidak ada *O₂ membrane contactor* di WTP CPS). **`CO₂`**: dikendalikan via pH/BWRO (@sec-ro-general, @sec-ro-design) & MBP (@sec-mbp-general) |
 
 Dengan peta tantangan pengotor tersebut, peran setiap peralatan dalam diagram alur proses WTP CPS di bawah ini menjadi saling terkait sebagai satu sistem pertahanan berlapis.
 
@@ -180,8 +180,8 @@ Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering
 |---|---|---|
 | **Kontrol Biologis & Koagulasi** | Kurangnya kontrol biologis, *underfeed/overfeed* koagulan, *solids carryover*, *post-flocculation*, *mixing* tidak memadai | @sec-hypo-general s.d. @sec-pretreat-operation |
 | **Filtrasi Media (DMF & PSF)** | *Channeling flow*, ΔP tinggi, *media fouling*, pemilihan media kurang tepat, **backwash tidak efektif** | @sec-pretreat-design & @sec-pretreat-operation |
-| **Deklorinasi & Reverse Osmosis (SWRO & BWRO)** | **Membrane fouling & scaling**, kontrol tekanan, *underfeed/overfeed* bahan kimia (SBS/*antiscalant*) | @sec-pretreat-operation & @sec-ro-mbp-operation |
-| **Ion Exchange (MBP)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | @sec-ro-mbp-operation & @sec-ro-mbp-troubleshooting-case |
+| **Deklorinasi & Reverse Osmosis (SWRO & BWRO)** | **Membrane fouling & scaling**, kontrol tekanan, *underfeed/overfeed* bahan kimia (SBS/*antiscalant*) | @sec-pretreat-operation & @sec-ro-operation |
+| **Ion Exchange (MBP)** | *Ionic/kinetic leakage*, separasi resin kurang baik, regenerasi tidak efektif, *prolonged rinse*, fouling/degradasi resin, kebocoran valve | @sec-mbp-operation & @sec-mbp-troubleshooting-case |
 | **Treated Water Storage** | *Post-flocculation*, korosi tangki, **aerasi (masuknya O₂ & CO₂)** | @sec-demin-storage |
 
 ---

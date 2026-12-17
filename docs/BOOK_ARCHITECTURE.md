@@ -7,8 +7,9 @@ Buku ini menerapkan arsitektur **berbasis alur proses pada tingkat BAB (`BAB I�
 - `bab-1-fondasi/` — **BAB I: Fondasi Air Baku & Target Kemurnian WTP** (`01-overview-makeup-limits.qmd`, `02-seawater-characteristics.qmd`)
 - `bab-2-hypochlorination/` — **BAB II: Sistem Hipoklorinasi & Kontrol Biologis (`P1PU`)** (`03-biocontrol-macrofouling-chemistry.qmd`, `04-p1pu-technical-design.qmd`, `05-p1pu-operation-cleaning.qmd`, `06-p1pu-troubleshooting-case.qmd`)
 - `bab-3-pretreatment/` — **BAB III: Pre-Treatment: Koagulasi, Filtrasi Media & Deklorinasi (`P1GB`)** (`07-pretreatment-general-principles.qmd`, `08-pretreatment-technical-design.qmd`, `09-pretreatment-operation-maintenance.qmd`, `10-pretreatment-troubleshooting-case.qmd`) — *pola 4 bab per lapisan identik dengan BAB II*
-- `bab-4-ro-demin/` — **BAB IV: Desalinasi Membran RO & Demineralisasi (`P1GB`)** (`11-ro-ix-general-principles.qmd`, `12-ro-mbp-technical-design.qmd`, `13-ro-mbp-operation-cip-regen.qmd`, `14-ro-mbp-troubleshooting-cases.qmd`) — *pola 4 bab per lapisan identik dengan BAB II*
-- `bab-5-storage-monitoring/` — **BAB V: Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu** (`15-demin-storage-distribution.qmd`, `16-performance-monitoring-kpi.qmd`, `17-integrated-troubleshooting-cases.qmd`)
+- `bab-4-desalinasi-ro/` — **BAB IV: Sistem Desalinasi Membran: SWRO & BWRO (`P1GB`)** (`11-ro-general-principles.qmd`, `12-ro-technical-design.qmd`, `13-ro-operation-cip.qmd`, `14-ro-troubleshooting-case.qmd`) — *pola 4 bab per lapisan identik dengan BAB II*
+- `bab-5-demineralisasi-mbp/` — **BAB V: Sistem Demineralisasi: Mixed Bed Polisher (`P1GB`)** (`15-mbp-general-principles.qmd`, `16-mbp-technical-design.qmd`, `17-mbp-operation-regeneration.qmd`, `18-mbp-troubleshooting-case.qmd`) — *pola 4 bab per lapisan identik dengan BAB II*
+- `bab-6-storage-monitoring/` — **BAB VI: Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu** (`19-demin-storage-distribution.qmd`, `20-performance-monitoring-kpi.qmd`, `21-integrated-troubleshooting-cases.qmd`)
 - `lampiran/` — **Lampiran A–G: Technical References** (`app-a` s.d. `app-g`)
 
 ## 2. Aturan Wajib: Pola 4 Bab per Lapisan di Setiap BAB Proses (Model Acuan = BAB II)

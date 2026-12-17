@@ -4,17 +4,18 @@
 
 ---
 
-## Arsitektur Buku: Alur Proses (BAB I–V) + 5 Lapisan Pengetahuan di Dalamnya
+## Arsitektur Buku: Alur Proses (BAB I–VI) + Pola 4 Lapisan di Dalamnya
 
-Agar pembaca dapat mengikuti proses pengolahan air laut secara alami dari *intake* hingga tangki *demin* sekaligus menjaga keterpisahan yang tegas antara teori, desain, operasi, dan studi kasus, buku ini disusun dalam **5 BAB berbasis alur proses** ditambah **Lampiran A–G**:
+Agar pembaca dapat mengikuti proses pengolahan air laut secara alami dari *intake* hingga tangki *demin* sekaligus menjaga keterpisahan yang tegas antara teori, desain, operasi, dan studi kasus, buku ini disusun dalam **6 BAB berbasis alur proses** ditambah **Lampiran A–G**:
 
 | BAB | Alur Proses WTP CPS | Cakupan Bab |
 |---|---|---|
 | **BAB I** | **Fondasi Air Baku & Target Kemurnian WTP** | Gambaran umum & target kemurnian *makeup* (@sec-overview); karakteristik air laut Cirebon & tren kekeruhan 10 tahun (@sec-seawater) |
 | **BAB II** | **Sistem Hipoklorinasi & Kontrol Biologis (`P1PU`)** | *Biofouling/macrofouling* & kimia klorinasi (@sec-hypo-general); desain SEACLOR® (@sec-hypo-design); operasi & *acid cleaning* (@sec-hypo-operation); troubleshooting & **CS-01** (@sec-hypo-troubleshooting-case) |
 | **BAB III** | **Pre-Treatment: Koagulasi, Filtrasi Media & Deklorinasi (`P1GB`)** | Prinsip koagulasi, filtrasi & deklorinasi (@sec-pretreat-general); desain teknis pre-treatment (@sec-pretreat-design); operasi, *jar test*, *backwash* & SBS (@sec-pretreat-operation); troubleshooting & **CS-03** (@sec-pretreat-troubleshooting-case) |
-| **BAB IV** | **Desalinasi Membran RO & Demineralisasi (`P1GB`)** | Prinsip RO, `CO₂` & *Mixed Bed* (@sec-ro-ix-general); desain SWRO/ERD, BWRO & MBP (@sec-ro-mbp-design); operasi, CIP & regenerasi (@sec-ro-mbp-operation); troubleshooting & **CS-04/CS-05** (@sec-ro-mbp-troubleshooting-case) |
-| **BAB V** | **Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu** | Penyimpanan & distribusi produk (@sec-demin-storage); monitoring kinerja & KPI (@sec-monitoring-kpi); metodologi diagnostik & katalog **CS-01..CS-06** (@sec-integrated-troubleshooting) |
+| **BAB IV** | **Sistem Desalinasi Membran: SWRO & BWRO (`P1GB`)** | Prinsip RO & `CO₂` (@sec-ro-general); desain SWRO/ERD, CIP & BWRO (@sec-ro-design); operasi & CIP RO (@sec-ro-operation); troubleshooting & **CS-04** (@sec-ro-troubleshooting-case) |
+| **BAB V** | **Sistem Demineralisasi: Mixed Bed Polisher (`P1GB`)** | Prinsip pertukaran ion & neraca massa (@sec-mbp-general); desain MBP & regenerasi (@sec-mbp-design); operasi & 6 tahap regenerasi (@sec-mbp-operation); troubleshooting & **CS-05** (@sec-mbp-troubleshooting-case) |
+| **BAB VI** | **Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu** | Penyimpanan & distribusi produk (@sec-demin-storage); monitoring kinerja & KPI (@sec-monitoring-kpi); metodologi diagnostik & katalog **CS-01..CS-06** (@sec-integrated-troubleshooting) |
 | **Lampiran** | **Technical References (`Lampiran A–G`)** | Batas terkontrol (@sec-app-controlled-limits), KKS (@sec-app-kks), Kimia/Media (@sec-app-chem-media), Verifikasi (@sec-app-verification), *Quick Ref* (@sec-app-quick-ref), Glosarium (@sec-app-glossary), & Sumber (@sec-app-sources) |
 
 Di dalam **setiap BAB proses**, pembahasan disusun secara eksplisit mengikuti **5 lapisan pengetahuan** (secara proporsional—bagian yang tidak relevan secara alami tidak dipaksakan, misalnya profil air laut tidak memiliki prosedur *cleaning/regeneration*):

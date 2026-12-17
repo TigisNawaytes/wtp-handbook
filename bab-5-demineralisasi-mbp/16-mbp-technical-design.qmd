@@ -1,0 +1,42 @@
+# Desain Teknis Mixed Bed Polisher (MBP) & Sistem Regenerasi CPS (P1GB) {#sec-mbp-design}
+
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem demineralisasi **Mixed Bed Polisher (MBP — `P1GBF60/70BB001`)** beserta sistem penyimpanan/injeksi regeneran (`HCl` & `NaOH`), *Mixing Air Blower*, dan *Neutralization Pit* di WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 14–17`)** dan **`O&M WTP Vol.1`**.
+
+---
+
+## 1. Spesifikasi Vessel & Resin MBP (`P1GBF60BB001` & `P1GBF70BB001`)
+
+| Dimensi Desain | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 14–15`) | Klasifikasi |
+|---|---|---|
+| **Tag KKS & Konfigurasi** | **`P1GBF60BB001`** (MBP A) & **`P1GBF70BB001`** (MBP B); `2 × 50%` (`O&M hal. 10` menyebut `2×100%` — lihat `ALIGN-02`) | Design value |
+| **Kapasitas & Hidrolika** | Kapasitas net **`26,5 m³/h`** per vessel (`O&M hal. 5`: `25 m³/h`); kecepatan bed **`21 m³/m²/h`**; luas bed **`1,29 m²`**; *output* net antar-regenerasi **`3.180 m³`** | Design value |
+| **Dimensi & Material Vessel** | `D 1,3 m × H 3,4 m`, `ASME Sec. VIII Div. 1`, tekanan desain **`9 kg/cm²(a)`**, Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`**; koneksi `80 mm` | Design value |
+| **Bed Depth, Freeboard & ΔP** | Kedalaman bed **`1,5 m`**; *freeboard* **`100%`** (`1,165 m`); ΔP clean **`0,25 kg/cm²`** / dirty **`0,8 kg/cm²`** | Design value |
+| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`**, volume **`0,65 m³`**/unit, ukuran `630 ± 50 µm`, *operating capacity* **`0,79 eq/L`**, kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
+| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`**, volume **`1,30 m³`**/unit (rasio Anion:Kation = `2:1`), ukuran `600–800 µm`, *operating capacity* **`0,55 eq/L`**, kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
+| **Resin Traps** | `2 × 50%`, Conical Screen `NB 80`, SS316 (`A240 TP 316`), ukuran mesh **`60 µm`** | Design value |
+| **Backwash & Rinse Desain** | *Backwash* **`9 m/h` / `10 menit`**; *Rinse* **`21 m/h` / `125 menit`** | Design value |
+| **Target Kualitas Outlet** | Konduktivitas **`< 0,1 µS/cm`**, Silika **`< 10 ppb`**, Natrium **`< 5 ppb`** *(target kemurnian EPRI lebih ketat: `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / EPRI Target |
+
+---
+
+## 2. Peralatan Sistem Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17`)
+
+| Peralatan Pendukung MBP | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 15–17`) | Klasifikasi |
+|---|---|---|
+| **Acid Storage Tank (`HCl 33%`)** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm` | Design value |
+| **Caustic Storage Tank (`NaOH 48%`)** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm` | Design value |
+| **Acid Unloading / Transfer Pumps** | `2 × 100%`, Chemtrol Ind., **`10 m³/h`**, head `15 mwc`, `1,5 kW @ 2.900 rpm`, FRP Vinyl Ester / shaft SS316 | Design value |
+| **Caustic Unloading / Transfer Pumps** | `2 × 100%`, Flowserve, **`10 m³/h`**, head `15 mwc`, `2,2 kW @ 1.405 rpm`, SS316 / impeller Duplex SS | Design value |
+| **Acid & Caustic Injection Tanks (MBP)** | Masing-masing `1 × 100%`, **`0,5 m³`** (*retention* 1 hari, `D 0,8 × H 1,0 + 0,2 m`), FRP Vinyl Ester (`HCl 33%` & `NaOH 48%`) | Design value |
+| **Acid & Caustic Injection Pumps** | Masing-masing `2 × 100%`, Positive Diaphragm **`600 L/h`**, `5 kg/cm²(a)`, `0,75 kW` (Acid: PVC/Ceramic/PTFE; Caustic: SS316/PTFE) | Design value |
+| **Mixing Air Blowers** | `2 × 100%`, Everest Twin Lobe, **`150 Nm³/h`**, head `5 mwc`, `5,5 kW @ 1.450 rpm`, Cast Iron `A48 Gr.30` | Design value |
+| **Regeneration Pumps** | `2 × 100%`, Flowserve, **`16 m³/h`**, head `35 mwc`, `3,7 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
+| **Neutralization Pit (Scope Doosan)** | `1 × 100%`, underground RCC, **`130,05 m³`** (`12,75 × 3,4 × 3,0 m`) | Design value |
+| **Neutralization Pumps** | `2 × 100%`, Flowserve, **`46 m³/h`**, head `30 mwc`, `7,5 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17 (Item 41–54: Mixed Bed Polishers, Acid/Caustic Storage & Injection, Mixing Air Blowers, Regeneration Pumps, Neutralization Pit & Pumps).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5, 8–10.

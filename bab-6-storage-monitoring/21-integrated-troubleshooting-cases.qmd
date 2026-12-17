@@ -25,8 +25,8 @@ Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya 
 | **Intake & SWSP** | Turbidity `> 14` hingga `> 1.000 NTU` / ΔP *Y-strainer* naik | Resuspensi sedimen laut dangkal, muara Kanci–Citemu, debris/*macrofouling* | **Stop WTP `> 50 NTU`** tembus DMF (@sec-seawater) |
 | **Hypo (`P1PU`)** | Tegangan DC `> 100 V` @ `800 A`, trip aliran/suhu, atau *plugging* pipa PVC | *Scaling* katoda / degradasi `DSA®`, kerak pipa *standby* | **Wajib *flush* `H₂` ±5 mnt**; ganti gen bila `> 100 V` pasca-*cleaning* (@sec-hypo-troubleshooting-case) |
 | **Pre-Treatment (`P1GB`)** | Turbidity outlet `> 1–2 NTU`, SDI `> 4`, ΔP DMF/CF naik, ORP/DPD positif | *Under/overdosing* `FeCl₃`–polymer, konflik rezim media `mesh 8×16`, *batch* SBS tua | **Stop WTP `> 50 NTU`**; **Stop SWRO** bila klorin bebas lolos (@sec-pretreat-troubleshooting-case) |
-| **SWRO & BWRO** | Konduktivitas *permeate* naik / NPF turun / ΔP naik | Abrasi poliamida (`SDI = 5`), *fouling/scaling*, oksidasi klorin, *O-ring* bocor | *Vessel probing* & jadwalkan CIP (@sec-ro-mbp-troubleshooting-case) |
-| **MBP & Demin Tank** | *Throughput* resin turun / konduktivitas `> 0,1 µS/cm` | Umur resin anion `> 5 thn`, *cross-contamination* regenerasi, ingresi `CO₂` | Uji resin & pantau `SiO₂`; resirkulasi tangki (@sec-ro-mbp-troubleshooting-case, @sec-demin-storage) |
+| **SWRO & BWRO** | Konduktivitas *permeate* naik / NPF turun / ΔP naik | Abrasi poliamida (`SDI = 5`), *fouling/scaling*, oksidasi klorin, *O-ring* bocor | *Vessel probing* & jadwalkan CIP (@sec-ro-troubleshooting-case) |
+| **MBP & Demin Tank** | *Throughput* resin turun / konduktivitas `> 0,1 µS/cm` | Umur resin anion `> 5 thn`, *cross-contamination* regenerasi, ingresi `CO₂` | Uji resin & pantau `SiO₂`; resirkulasi tangki (@sec-mbp-troubleshooting-case, @sec-demin-storage) |
 
 ---
 

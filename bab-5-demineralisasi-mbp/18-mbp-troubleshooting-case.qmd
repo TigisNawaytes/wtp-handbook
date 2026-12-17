@@ -1,0 +1,48 @@
+# Troubleshooting dan Studi Kasus Mixed Bed Polisher (P1GB) {#sec-mbp-troubleshooting-case}
+
+Bab ini melengkapi rangkaian **BAB V** dengan **matriks troubleshooting Mixed Bed Polisher** (`EPRI Tables 10-7 & 10-8`) serta **Studi Kasus CS-05** mengenai penurunan kapasitas operasional resin MBP A (`Samyang`) dan MBP B (`Dow`) di PLTU Cirebon (`1 × 660 MW`).
+
+---
+
+## 1. Matriks Troubleshooting *Mixed Bed Polisher* (`EPRI Tables 10-7 & 10-8`)
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+|---|---|---|---|
+| **Kapasitas siklus (*throughput*) menurun tajam** | **Penuaan/degradasi resin** (anion SBA Type I `> 5 thn`), kenaikan konduktivitas umpan BWRO (FWST), atau regenerasi kurang sempurna | Cek tanggal pasang resin, korelasi *throughput* vs konduktivitas inlet, & uji **`SiO₂` outlet** | Uji sampel resin di lab (*total & salt-splitting capacity*); jadwalkan penggantian resin anion/kation bila melampaui umur pakai (@sec-cs05-mbp-resin). |
+| ***Final rinse* terlalu lama / konduktivitas tidak turun `< 0,1 µS/cm`** | ***Cross-contamination*** regeneran pada bidang *interface*, *air mixing* (`150 Nm³/h`) kurang merata, atau kebocoran valve `HCl`/`NaOH` | Cek posisi *interface* pada *sight glass*, pH & `Na`/`Cl` air *rinse*, serta *tightness* valve regeneran | Ulangi *air mixing* / regenerasi sesuai urutan (@sec-mbp-operation); perbaiki valve regeneran yang *passing*. |
+| **ΔP vessel MBP naik di atas `0,8 kg/cm²`** | Resin pecah (*resin fines*), *fouling* organik/partikulat, atau *resin trap* (`60 µm`) tersumbat | Inspeksi *resin trap* `NB 80` SS316 & lakukan *backwash* klasifikasi | Bersihkan *resin trap*, buang *resin fines* saat *backwash*, dan evaluasi kualitas umpan BWRO. |
+| **Silika (`SiO₂`) lolos lebih awal sementara konduktivitas masih rendah** | Kejenuhan dini resin anion atau degradasi gugus basa kuat (*salt-splitting capacity* turun) | Uji *grab* `SiO₂` outlet MBP & cek konsentrasi/suhu regeneran `NaOH` | Segera regenerasi unit; bila berulang pada *throughput* pendek → jadwalkan uji lab & penggantian resin anion. |
+
+---
+
+## 2. Studi Kasus CS-05: Penurunan Kapasitas Resin MBP A/B (`Samyang` & `Dow`) {#sec-cs05-mbp-resin}
+
+- **Periode Evaluasi**: 2019 – Okt 2026 (`n = 169` siklus regenerasi) | **Status**: `Investigating` | **Severity**: `Medium`
+- **Catatan Second Brain**: `~/notes/07-cases/2026-10-13-mbp-resin-capacity-decline.md`
+
+### 2.1 Observasi Data & Pembuktian Hipotesis (*Observed & Calculated*)
+Dugaan awal di lapangan mengira penurunan kapasitas operasional MBP A (**Samyang**, pasang Jun 2021) dan MBP B (**Dow**, lebih lama + *top-up* anion Sep 2026) dipicu langsung oleh kenaikan konduktivitas SWRO pasca-pemasangan `SWC5-LD` (Des 2024). Analisis data historis dan neraca massa membuktikan hasil yang jauh lebih tajam:
+
+| Tahun | Rata-rata Kapasitas MBP A — Samyang (`m³/siklus`) | Rata-rata Kapasitas MBP B — Dow (`m³/siklus`) |
+|---|---:|---:|
+| **2019** | `4.897` | `5.261` |
+| **2024** *(pasca-retrofit MBP A Jul 2024)* | `7.837` | `8.987` |
+| **2025** | `6.934` | `9.014` |
+| **2026** | **`3.835`** | **`5.437`** |
+
+![Tren kapasitas operasional resin MBP A (Samyang) dan MBP B (Dow) periode 2023–2026.](../assets/mbp-capacity-trend-recent.png)
+
+![Korelasi negatif signifikan antara konduktivitas inlet MBP dan kapasitas per siklus (n = 169 siklus).](../assets/capacity-vs-inlet-cond.png)
+
+1. **Korelasi Konduktivitas Nyata tetapi Bukan Penyebab Dominan**: Regresi dari `169` siklus menunjukkan korelasi negatif sangat signifikan ($r = -0{,}446$, $p = 1{,}2 \times 10^{-9}$; slope `−467` hingga `−752 m³` per `1 µS/cm`), tervalidasi oleh model neraca massa $Q = E/L$ (`−1.232 m³` atau `−22,2%` untuk kenaikan `2 µS/cm`, @sec-mbp-general). Namun karena **BWRO meredam lonjakan konduktivitas SWRO**, kenaikan aktual inlet MBP pada 2026 hanya **`~1,3 µS/cm`** (`6,5 → 7,8 µS/cm`), yang hanya menjelaskan **`~600–1.000 m³`** (~¼ dari penurunan total `~3.000 m³`).
+2. **Akar Masalah Dominan — Umur Resin**: Sekitar ¾ penurunan kapasitas disebabkan oleh **penuaan/degradasi resin** — resin Samyang di MBP A berusia **±5,4 tahun** (Okt 2026), sudah melampaui batas umur tipikal resin anion SBA Type I (**`≤ 5 tahun`**).
+
+::: {.callout-important title="Pembelajaran Utama (CS-05)"}
+Evaluasi penurunan kapasitas MBP wajib memisahkan **efek beban ionik** vs **umur resin**: selalu verifikasi konduktivitas aktual *inlet* MBP (setelah diredam BWRO), periksa tanggal pasang resin, dan jadikan pemantauan rutin **`SiO₂` outlet MBP** sebagai *leading indicator* degradasi resin anion.
+:::
+
+---
+
+## Referensi
+- `CPS Note` — `2026-10-13-mbp-resin-capacity-decline.md`.
+- `EPRI 1019635` — `Tables 10-7 & 10-8` (*Troubleshooting Mixed Bed & Specific Ion Exchange Resin Problems*).

@@ -41,17 +41,23 @@ book:
         - bab-3-pretreatment/08-pretreatment-technical-design.qmd
         - bab-3-pretreatment/09-pretreatment-operation-maintenance.qmd
         - bab-3-pretreatment/10-pretreatment-troubleshooting-case.qmd
-    - part: "BAB IV — Desalinasi Membran RO & Demineralisasi"
+    - part: "BAB IV — Sistem Desalinasi Membran: SWRO & BWRO"
       chapters:
-        - bab-4-ro-demin/11-ro-ix-general-principles.qmd
-        - bab-4-ro-demin/12-ro-mbp-technical-design.qmd
-        - bab-4-ro-demin/13-ro-mbp-operation-cip-regen.qmd
-        - bab-4-ro-demin/14-ro-mbp-troubleshooting-cases.qmd
-    - part: "BAB V — Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu"
+        - bab-4-desalinasi-ro/11-ro-general-principles.qmd
+        - bab-4-desalinasi-ro/12-ro-technical-design.qmd
+        - bab-4-desalinasi-ro/13-ro-operation-cip.qmd
+        - bab-4-desalinasi-ro/14-ro-troubleshooting-case.qmd
+    - part: "BAB V — Sistem Demineralisasi: Mixed Bed Polisher (MBP)"
       chapters:
-        - bab-5-storage-monitoring/15-demin-storage-distribution.qmd
-        - bab-5-storage-monitoring/16-performance-monitoring-kpi.qmd
-        - bab-5-storage-monitoring/17-integrated-troubleshooting-cases.qmd
+        - bab-5-demineralisasi-mbp/15-mbp-general-principles.qmd
+        - bab-5-demineralisasi-mbp/16-mbp-technical-design.qmd
+        - bab-5-demineralisasi-mbp/17-mbp-operation-regeneration.qmd
+        - bab-5-demineralisasi-mbp/18-mbp-troubleshooting-case.qmd
+    - part: "BAB VI — Penyimpanan, Monitoring Kinerja & Troubleshooting Terpadu"
+      chapters:
+        - bab-6-storage-monitoring/19-demin-storage-distribution.qmd
+        - bab-6-storage-monitoring/20-performance-monitoring-kpi.qmd
+        - bab-6-storage-monitoring/21-integrated-troubleshooting-cases.qmd
   appendices:
     - lampiran/app-a-controlled-limits.qmd
     - lampiran/app-b-kks-equipment.qmd

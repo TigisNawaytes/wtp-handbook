@@ -1,6 +1,6 @@
-# Desain Teknis SWRO, BWRO & Mixed Bed Polisher CPS (P1GB) {#sec-ro-mbp-design}
+# Desain Teknis Sistem Desalinasi SWRO, ERD, CIP & BWRO CPS (P1GB) {#sec-ro-design}
 
-Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem desalinasi dan demineralisasi WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 11–17`)** dan **`O&M WTP Vol.1`**, mencakup spesifikasi lengkap **SWRO (Pass 1) + ERD Turbocharger + Antiscalant**, **RO Cleaning (CIP) System**, **BWRO (Pass 2) + Caustic Dosing**, serta **Mixed Bed Polisher (`P1GBF60/70BB001`) + Sistem Regenerasi & Neutralization Pit**.
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem desalinasi membran *Two-Pass Reverse Osmosis* WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 9–14`)** dan **`O&M WTP Vol.1`**, mencakup spesifikasi lengkap **SWRO (Pass 1) + ERD Turbocharger + Antiscalant**, **Caustic Dosing Antar-Pass**, **RO Cleaning (CIP) System**, dan **BWRO (Pass 2) + Permeate Transfer Pumps**.
 
 ---
 
@@ -38,36 +38,6 @@ Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sist
 | **Membran BWRO** | **Hydranautics `ESPA2`** / setara, `8" × 40"`, Spiral Wound TFC Polyamide | Design value |
 | **Permeate Water Pumps** | `2 × 100%`, Flowserve, **`35 m³/h`**, head `35 mwc`, `7,5 kW @ 2.870 rpm`, SS316L / Duplex SS | Design value |
 
----
-
-## 4. Desain Mixed Bed Polisher (MBP) & Sistem Regenerasi (`TDS Rev.1B, hal. 14–17`)
-
-### 4.1 Spesifikasi Vessel & Resin MBP (`P1GBF60BB001` & `P1GBF70BB001`)
-
-| Dimensi Desain | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 14–15`) | Klasifikasi |
-|---|---|---|
-| **Tag KKS & Konfigurasi** | **`P1GBF60BB001`** (MBP A) & **`P1GBF70BB001`** (MBP B); `2 × 50%` (`O&M hal. 10` menyebut `2×100%` — lihat `ALIGN-02`) | Design value |
-| **Kapasitas & Hidrolika** | Kapasitas net **`26,5 m³/h`** per vessel (`O&M hal. 5`: `25 m³/h`); kecepatan bed **`21 m³/m²/h`**; luas bed **`1,29 m²`**; *output* net antar-regenerasi **`3.180 m³`** | Design value |
-| **Dimensi & Material Vessel** | `D 1,3 m × H 3,4 m`, `ASME Sec. VIII Div. 1`, tekanan desain **`9 kg/cm²(a)`**, Carbon Steel `A516 Gr.70` + *rubber lining* `4,8 mm`; koneksi `80 mm` | Design value |
-| **Bed Depth, Freeboard & ΔP** | Kedalaman bed **`1,5 m`**; *freeboard* **`100%`** (`1,165 m`); ΔP clean **`0,25 kg/cm²`** / dirty **`0,8 kg/cm²`** | Design value |
-| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`**, volume **`0,65 m³`**/unit, ukuran `630 ± 50 µm`, *operating capacity* **`0,79 eq/L`**, kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
-| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`**, volume **`1,30 m³`**/unit (rasio Anion:Kation = `2:1`), ukuran `600–800 µm`, *operating capacity* **`0,55 eq/L`**, kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
-| **Resin Traps** | `2 × 50%`, Conical Screen `NB 80`, SS316, ukuran mesh **`60 µm`** | Design value |
-| **Backwash & Rinse Desain** | *Backwash* **`9 m/h` / `10 menit`**; *Rinse* **`21 m/h` / `125 menit`** | Design value |
-| **Target Kualitas Outlet** | Konduktivitas **`< 0,1 µS/cm`**, Silika **`< 10 ppb`**, Natrium **`< 5 ppb`** *(target kemurnian EPRI lebih ketat: `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / EPRI Target |
-
-### 4.2 Peralatan Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17`)
-
-| Peralatan Pendukung MBP | Spesifikasi Resmi CPS (`TDS Rev.1B`) |
-|---|---|
-| **Acid & Caustic Storage Tanks** | Masing-masing `1 × 100%`, **`30,39 m³`** (`30 hari`, `D 3,0 × H 4,3 + 0,2 m`, CS + *rubber lining* `4,8 mm`): **`HCl 33%`** & **`NaOH 48%`** |
-| **Acid & Caustic Transfer Pumps** | Masing-masing `2 × 100%`, **`10 m³/h`**, head `15 mwc` (Acid: Chemtrol FRP `1,5 kW`; Caustic: Flowserve SS316/Duplex `2,2 kW`) |
-| **Acid & Caustic Injection Tanks (MBP)** | Masing-masing `1 × 100%`, **`0,5 m³`** (`D 0,8 × H 1,0 + 0,2 m`, FRP Vinyl Ester) |
-| **Acid & Caustic Injection Pumps** | Masing-masing `2 × 100%`, Positive Diaphragm **`600 L/h`**, `5 kg/cm²(a)`, `0,75 kW` (Acid: PVC/Ceramic/PTFE; Caustic: SS316/PTFE) |
-| **Mixing Air Blowers** | `2 × 100%`, Everest Twin Lobe, **`150 Nm³/h`**, head `5 mwc`, `5,5 kW @ 1.450 rpm`, Cast Iron |
-| **Regeneration Pumps** | `2 × 100%`, Flowserve, **`16 m³/h`**, head `35 mwc`, `3,7 kW @ 2.870 rpm`, SS316/Duplex |
-| **Neutralization Pit & Pumps** | Pit underground RCC **`130,05 m³`** (`12,75 × 3,4 × 3,0 m`, scope Doosan) + `2 × 100%` Flowserve Pumps **`46 m³/h`**, head `30 mwc`, `7,5 kW` |
-
 ::: {.callout-warning title="Item Verifikasi Lanjutan (`VER-04`)"}
 Daftar lengkap *alarm/trip setpoint* detail RO (`O&M Sec. 1.12`), *RO Projection Sheet* aktual pasca-pergantian membran, serta SOP CIP resmi CPS masih tercatat pada `VER-04` (@sec-app-verification) dan dapat dilengkapi dari arsip `Z:\E&C DATA\18. COMMISSIONING FOLDER\12. OM Manual\12.1 WTP OM\12.1.1 WTP\`.
 :::
@@ -75,5 +45,5 @@ Daftar lengkap *alarm/trip setpoint* detail RO (`O&M Sec. 1.12`), *RO Projection
 ---
 
 ## Referensi
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 9–17 (Item 23–54: Antiscalant, SWRO, ERD, Caustic, RO Cleaning, BWRO, Permeate Pumps, MBP, Acid/Caustic System, Neutralization Pit).
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 9–14 (Item 23–40: Antiscalant, SWRO, ERD, Caustic, RO Cleaning, BWRO, Permeate Pumps).
 - `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5, 8–10, 16–18.

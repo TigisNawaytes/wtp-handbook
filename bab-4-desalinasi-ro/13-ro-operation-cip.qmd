@@ -1,0 +1,49 @@
+# Operasi, Normalisasi, Flushing & CIP Membran RO (P1GB) {#sec-ro-operation}
+
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** sistem desalinasi **SWRO (Pass 1)** dan **BWRO (Pass 2)** di WTP CPS (`P1GB`), mencakup prosedur *start-up* & *soft ramp-up*, operasi normal & normalisasi kinerja, *shutdown*, *permeate flushing* & *preservation*, serta **Clean-In-Place (CIP) Membran RO**.
+
+---
+
+## 1. *Start-Up* & *Soft Ramp-Up* SWRO dan BWRO
+
+1. **Verifikasi Prasyarat Mutlak Pre-Treatment**: Pastikan *free chlorine* outlet *Cartridge Filter* = **`0,00 mg/L`** (uji DPD manual), ORP stabil sekitar **`+300 mV`**, turbidity `< 1 NTU`, dan **SDI-15 `< 4`** (idealnya `< 3` untuk membran *High Rejection* seperti `TriLite SWHR` — @sec-cs04-swro-sdi).
+2. **Verifikasi Dosis Kimia**: Pastikan pompa **SBS** (`P1GBN70AP001/002`), **Antiscalant** (`P1GBN78AP001/002`, dosis desain `4,50 ppm`), dan **Caustic antar-pass** (`1,7 L/h`, untuk BWRO) dalam status *ready/auto*.
+3. ***Low-Pressure Flushing* & *Venting***: Bilas vessel pada tekanan rendah untuk membuang seluruh kantong udara sebelum *High Pressure Pump* dinyalakan.
+4. ***Soft Ramp-Up* Tekanan**: Naikkan tekanan umpan secara bertahap agar tidak terjadi *water hammer* maupun *telescoping* elemen membran; arahkan *permeate* awal ke *dump/recirculation* hingga konduktivitas memenuhi spesifikasi (`SWRO < 500 mg/L`, `BWRO < 15 mg/L`).
+
+---
+
+## 2. Operasi Normal & Normalisasi Kinerja (`EPRI Sec. 8, Table 8-9`)
+
+- Catat harian: tekanan umpan & *reject* (serta kinerja boost **ERD Turbocharger** `43 → 68,4 kg/cm²`), ΔP vessel, *permeate flow & conductivity* per train, suhu umpan (`TT-P1GBK32CT001`), *recovery* (`SWRO ≥ 35%`, `BWRO 85%`), dan pH umpan BWRO.
+- Lakukan **normalisasi kinerja** (*Normalized Permeate Flow / NPF*, *Normalized Salt Passage / NSP*, dan ΔP) secara berkala agar efek musiman suhu/salinitas air laut tidak menutupi gejala *fouling*.
+
+---
+
+## 3. *Shutdown*, *Permeate Flushing* & *Preservation*
+
+- ***Permeate Flushing* Otomatis**: Setiap kali SWRO berhenti, wajib dilakukan pembilasan menggunakan air *permeate* (dari RO Cleaning/Flushing Tank `4,07 m³`) untuk mendorong air laut pekat keluar dari pressure vessel—mencegah pengendapan kerak statis dan *biofouling*.
+- ***Long-Term Preservation***: Untuk *standby* jangka panjang (> 48–72 jam), rendam membran dengan larutan pengawet **`SBS 1%`** (`O&M WTP Vol.1, hal. 2400`) sesuai SOP CPS dan periksa pH larutan pengawet secara periodik.
+
+---
+
+## 4. Prosedur *Clean-In-Place* (CIP) Membran RO (`EPRI Tables 8-10..8-14; TDS hal. 12–13`)
+
+::: {.callout-tip title="Pemicu Standar CIP Membran RO (EPRI 1019635, Table 8-10, hal. 8-74)"}
+CIP wajib segera dijadwalkan (jangan menunggu *fouling* menjadi permanen) apabila salah satu kondisi berikut tercapai dibanding *baseline* membran bersih:
+
+- **Penurunan *Normalized Permeate Flow* (NPF)** sebesar **`10%–15%`**; ATAU
+- **Kenaikan ΔP antar-tahap** sebesar **`15%`**; ATAU
+- **Kenaikan *Normalized Salt Passage* (NSP)** sebesar **`10%–15%`**.
+:::
+
+Menggunakan fasilitas CIP terpasang (**RO Cleaning Tank `4,07 m³`** dengan *electric heater `15 kW`*, **RO Cleaning Filter `21` elemen `5 µm`**, dan **RO Cleaning Pumps `85 m³/h`**):
+1. **Identifikasi jenis *foulant***: gunakan **CIP Asam** (*low pH*, mis. asam sitrat/HCl encer `< 2%`) untuk melarutkan kerak karbonat/logam Fe, dan **CIP Basa** (*high pH*, mis. `NaOH` + surfaktan/chelant `< 2%`) untuk melarutkan *biofilm*/organik (*patuhi batas pH & suhu pabrikan membran, umumnya `≤ 35–40 °C` untuk TFC — `EPRI Table 8-13`*).
+2. **Tahapan siklus**: *Pre-flush* dengan *permeate* → *Low-flow recycle* (buang volume awal agar larutan tidak terencerkan) → *High-flow recirculation* + *Soaking* → *Post-flush* dengan *permeate* hingga pH & konduktivitas netral → verifikasi pemulihan NPF & ΔP. *(Langkah operasional rinci mengikuti SOP CIP resmi CPS — `VER-04`.)*
+
+---
+
+## Referensi
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 11–14.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 8–10, 2400.
+- `EPRI 1019635` — Section 8 (`Tables 8-9..8-14`).
