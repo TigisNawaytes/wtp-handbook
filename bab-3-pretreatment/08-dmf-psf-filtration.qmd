@@ -1,66 +1,122 @@
 # Filtrasi Media: Dual Media Filter (DMF) & Pressure Sand Filter (PSF) {#sec-dmf-psf}
 
-Rangkaian **Dual Media Filter (DMF)** dan **Pressure Sand Filter (PSF)** merupakan tahap penyisihan padatan tersuspensi dan *microfloc* utama pada pre-treatment WTP CPS (`P1GB`) setelah *In-Line Coagulation* (@sec-coag-pcf). Bab ini menyusun lima lapisan pengetahuan secara runtut: **prinsip dasar filtrasi media**, **desain teknis DMF & PSF CPS**, **operasi & siklus *backwash***, **troubleshooting**, serta **tautan studi kasus aktual CPS**.
+Rangkaian **Dual Media Filter (DMF)** dan **Pressure Sand Filter (PSF)** merupakan tahap penyisihan padatan tersuspensi dan *microfloc* utama pada pre-treatment WTP CPS (`P1GB`) tepat setelah *In-Line Coagulation* (@sec-coag-pcf). Karena skema pre-treatment CPS tidak memiliki bak *clarifier* penyangga dan unit PCF non-aktif sejak 2021, seluruh beban penyisihan padatan air laut bertumpu langsung pada keandalan bed media dan efektivitas *backwash* DMF–PSF guna menjaga **Silt Density Index (`SDI < 4`)** sebelum umpan memasuki membran SWRO.
 
 ---
 
 ## 1. General Knowledge: Prinsip Filtrasi Media Bertingkat (`EPRI Sec. 5`)
 
-::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 5, Media Filtration)"}
-1. **Filtrasi Kedalaman (*In-Depth Filtration*)**: Pada *Dual Media Filter*, lapisan atas menggunakan **antrasit** (butiran lebih besar, densitas lebih rendah) untuk menangkap flok besar dan memperpanjang *filter run*, sedangkan lapisan bawah menggunakan **pasir silika** (butiran lebih halus, densitas lebih tinggi) untuk menyaring partikel halus—mencegah penyumbatan permukaan dini (*surface blinding*).
-2. **Kecepatan Filtrasi & *Headloss* (ΔP)**: Kecepatan filtrasi terlalu tinggi meningkatkan gaya geser (*shear*) yang mendorong flok menembus media (*turbidity breakthrough*), sedangkan ΔP berlebih menandakan media jenuh dan wajib *backwash*.
-3. **Mekanisme *Backwash* & *Air Scour***: Pembilasan balik (*backwash*) mengekspansi bed media untuk melepaskan padatan terperangkap, dibantu ***air scour*** guna memecah aglomerat lumpur (*mudball*) sebelum pembilasan air.
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 5, Granular Media Filtration, hal. 5-1..5-22)"}
+1. **Filtrasi Kedalaman (*In-Depth Filtration*)**: Pada *Dual Media Filter*, lapisan atas menggunakan **antrasit** (butiran lebih besar, berat jenis lebih rendah ~`1,6`) untuk menangkap flok besar dan memperpanjang siklus operasi (*filter run*), sedangkan lapisan bawah menggunakan **pasir silika** (butiran lebih halus, berat jenis lebih tinggi ~`2,65`) untuk menyaring partikel halus—mencegah penyumbatan permukaan dini (*surface blinding*).
+2. **Kecepatan Filtrasi & *Headloss* (ΔP)**: Laju filtrasi berlebih menaikkan gaya geser (*shear*) yang mendorong flok lolos menembus bed (*turbidity breakthrough*), sementara kenaikan ΔP menandakan ruang pori media telah jenuh. EPRI (`hal. 5-12, 5-19`) merekomendasikan pemicu *backwash* pada **~80% dari batas maksimum ΔP** atau saat terjadi *breakthrough* padatan.
+3. **Envelope *Backwash* & *Air Scour* (`EPRI hal. 5-12..5-13`)**: EPRI menyediakan dua metode: (a) *high-rate fluidization* (`10–15 gpm/ft²` = **`24–37 m/h`** selama **5–10 menit**, fluidisasi ~10% ekspansi minimum), atau (b) *low-rate backwash* dibantu ***air scour*** (10–15 menit total) untuk memecah aglomerat lumpur (*mudballs*).
+4. **Koreksi Temperatur & Pengaruh Ukuran Media (`EPRI Fig. 5-8 & Table 5-4`)**: Viskositas air berubah terhadap suhu—air yang lebih hangat (seperti air laut Cirebon `30–34 °C`) memiliki viskositas lebih rendah sehingga gaya seret (*drag*) lebih kecil dan membutuhkan laju *backwash* sedikit lebih tinggi untuk mencapai ekspansi bed yang sama dibanding air dingin.
 :::
 
 ---
 
 ## 2. Technical Design Knowledge: DMF & PSF CPS (`P1GB`)
 
-| Dimensi Desain | Dual Media Filter (DMF) | Pressure Sand Filter (PSF) | Sumber & Klasifikasi |
-|---|---|---|---|
-| **Tag KKS Vessel** | `P1GBB10/20/30/40BB001` | `P1GBB50/60/70/80BB001` | `TDS Rev.1B; O&M Vol.1` (Design) |
-| **Konfigurasi & Kapasitas** | `4 × 33,3%` (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | `4 × 33,3%` (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | `TDS Rev.1B` (Design value) |
-| **Kecepatan Filtrasi** | **`10 m/h`** | **`10 m/h`** | `TDS Rev.1B` (Design value) |
-| **Media Filtrasi** | Antrasit + Pasir Silika (*kedalaman bed 1.000 vs 1.150 mm — Perlu verifikasi `VER-03`*) | Pasir Silika (*grading halus untuk polishing SDI*) | `TDS Rev.1B / O&M Vol.1` |
-| **Target Kualitas Outlet** | Menurunkan turbidity & flok kasar (*historis rata-rata `1,42 NTU`*) | Polishing kekeruhan & koloid (*historis rata-rata `0,14 NTU`*; target SDI `< 4`) | `O&M Vol.1; CPS Note` |
-| **Parameter *Backwash*** | Air scour **`500 Nm³/h`** (`5 mnt`) + Water BW **`30 m/h`** (`10 mnt`) + Drain (`2 mnt`) = **`17 mnt`** | Pola *backwash* analog menggunakan air dari *Filtered Water Basin* (`P1GBK14BB001`) | `TDS Rev.1B; O&M Vol.1` (Design) |
+### 2.1 Spesifikasi Vessel, Media & Hidrolika (`TDS Rev.1B, hal. 6–8; O&M Vol.1`)
 
-::: {.callout-warning title="Catatan Verifikasi Desain & Operasi (`VER-03`)"}
-- **Logika *Forward Rinse* (`10 m/h × 5 mnt`)**: Tercantum pada `TDS Rev.1B`, namun dilaporkan belum terimplementasi pada urutan PLC aktual — **Perlu verifikasi terhadap logika PLC/DCS DMF & PSF** (@sec-app-verification).
-- **Kedalaman Bed Media DMF**: Perlu konfirmasi lapangan antara spesifikasi `1.000 mm` vs `1.150 mm` serta spesifikasi akhir pergantian media `mesh 8×16` pada proyek rektifikasi DMF.
+| Dimensi Desain | Dual Media Filter (DMF) | Pressure Sand Filter (PSF) | Klasifikasi |
+|---|---|---|---|
+| **Tag KKS Vessel** | `P1GBB10/20/30/40BB001` (DMF A–D) | `P1GBB50/60/70/80BB001` (PSF A–D) | Design value |
+| **Tag ΔP Transmitter** | `P1GBB12/22/32/42CP001` (range `0–2 kg/cm²`) | Analog per vessel PSF (`0–2 kg/cm²`) | Design value |
+| **Konfigurasi & Kapasitas** | **`4 × 33,3%`** (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | **`4 × 33,3%`** (`3 Duty + 1 Standby/BW`), **`90 m³/h`** per vessel (total `270 m³/h`) | Design value |
+| **Dimensi & Luas Bed** | `D 3,4 m × H 2,0 m` (`shell straight 2.050 mm`); luas bed **`9,03 m²`** | `D 3,4 m × H 2,0 m`; luas bed **`9,03 m²`** | Design value |
+| **Kecepatan Filtrasi** | **`10 m/h`** (`90 m³/h ÷ 9,03 m² = 9,97 m/h`) | **`10 m/h`** | Design value |
+| **Tekanan Desain & Material** | `8,2 kg/cm²(a)`; Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`** | `8,2 kg/cm²(a)`; Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`** | Design value |
+| **ΔP Clean / Dirty / Alarm** | Clean **`0,3 kg/cm²`** / Dirty **`0,9 kg/cm²`** / Alarm H **`1,0 kg/cm²`** | Clean **`0,3 kg/cm²`** / Dirty **`0,9 kg/cm²`** / Alarm H **`1,0 kg/cm²`** | Design / Alarm |
+| **Media Desain (`TDS Rev.1B`)** | Antrasit + Pasir Silika, **`0,5–0,8 mm`**, volume `9,1 m³`, bed **`1.000 mm`** *(actual 2020: `1.150 mm`, `mesh 8×16`)* | Graded Silica Sand, **`0,5–0,8 mm`**, volume `9,1 m³` *(actual: `1.200 mm`)* | Design vs Observed |
+| **Freeboard & Media Trap** | Freeboard desain `100%` (`1.000 mm`; aktual `900 mm`); *Media Trap* Conical Screen `NB 250` Monel **`40 µm`** | Freeboard aktual `850 mm`; *Media Trap* Conical Screen `NB 250` Monel **`40 µm`** | Design / Observed |
+| **Target & Historis Outlet** | Turbidity `< 2 NTU` *(historis rata-rata `1,42 NTU`)* | Turbidity **`< 1 NTU`** (`AT-P1GBK14CQ001`, historis `0,14 NTU`); **SDI `< 4`** | Target / Observed |
+
+### 2.2 Peralatan Pendukung *Backwash* & *Air Scour* (`TDS Rev.1B, hal. 7–8`)
+
+| Peralatan Pendukung | Konfigurasi & Spesifikasi Desain | Klasifikasi |
+|---|---|---|
+| **Filter Backwash Pumps** | `2 × 100%`, Flowserve Horizontal Centrifugal, **`286 m³/h`** (`31,7 m/h` pada `9,03 m²`), head `20 mwc`, `30 kW @ 1.470 rpm`, casing/impeller Duplex SS `A890 Gr.3A`, shaft `UNS31803` | Design value |
+| **Air Scouring Blowers** | `2 × 100%`, Everest Twin Lobe, **`500 Nm³/h`** (`55,1 Nm³/h·m²`), head `5 mwc`, `15 kW @ 1.450 rpm`, Cast Iron `A48 Gr.30` | Design value |
+| **Backwash Waste Water Sump** | `1 × 100%`, **`152,08 m³`** (`11,0 × 3,95 × 3,5 m`, underground RCC, *retention* `0,33 hari`, cukup ~2,9 siklus *backwash*) | Design value |
+| **Backwash WW Transfer Pumps** | `2 × 100%`, Flowserve, `54 m³/h`, head `30 mwc`, `9,3 kW @ 2.870 rpm`, Duplex SS `A890 Gr.3A` | Design value |
+
+### 2.3 Keterbatasan Desain & Konflik Rezim Ukuran Media (`VER-03`)
+
+::: {.callout-warning title="Catatan Penyelarasan Kritis — Rezim Ukuran Media TDS vs Terpasang 2020 (VER-03)"}
+Evaluasi teknik internal CPS menemukan tiga selisih penting antara dokumen desain dan kondisi aktual lapangan `[CPS Note: media-filter-backwash-standard.md]`:
+
+1. **Konflik Ukuran Media Antrasit (Rezim A vs Rezim B)**:
+   - **Rezim A (Spesifikasi `TDS Rev.1B`: `0,5–0,8 mm`)**: Pada laju *backwash* desain `30 m/h` (`271 m³/h`), ekspansi bed mencapai **`40%–133%`**. Fraksi `0,5 mm` mengalami *over-fluidization* melebihi *freeboard* → menjelaskan riwayat ***media loss*** pada periode awal.
+   - **Rezim B (Material Terpasang Sep 2020: `mesh 8×16 = 1,18–2,36 mm`)**: Pada suhu air laut `31 °C` dan laju desain `30 m/h`, kecepatan fluidisasi minimum ($v_{mf}$) untuk butiran `1,60 mm` adalah **`31,9 m/h`** (`288 m³/h`) dan untuk `2,36 mm` adalah **`52,9 m/h`** (`478 m³/h`). Akibatnya, pada laju *backwash* aktual `200 m³/h` (`22 m/h`)—atau bahkan `271 m³/h`—fraksi kasar **`≥ 1,6 mm` diam (0% ekspansi)** sehingga lumpur terperangkap di dalam bed!
+   - **Implikasi operasional**: Menurunkan laju *backwash* ke `150 m³/h` (`16,5 m/h`) dulu tepat untuk mencegah *media loss* pada Rezim A, tetapi **tidak memadai untuk Rezim B**. *Core sampling* dan *sieve analysis* wajib menjadi dasar penetapan spesifikasi media dan laju *backwash* saat rektifikasi DMF.
+2. **Ketiadaan Step *Forward Rinse* di PLC**: `TDS Rev.1B` menetapkan ***Rinse* `10 m/h` (`90 m³/h`) selama `5 menit`** (`7,5 m³`), namun pada urutan PLC aktual (`O&M hal. 100–101`) tidak terdapat step *rinse-to-drain* terpisah — **Perlu verifikasi logika PLC**.
+3. **Selisih Kedalaman Bed**: `O&M hal. 87` mencatat `sand 600 mm + anthracite 400 mm = 1.000 mm`, sedangkan *drawing media charge* & *Completion Report 2020* mencatat **`1.150 mm`** (selisih `150 mm`) — **Perlu verifikasi saat rektifikasi DMF**.
 :::
 
 ---
 
-## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+## 3. Operation & Maintenance Knowledge
 
-1. **Start-Up & Putting in Service**: *Venting* udara vessel, *filling* bertahap untuk mencegah gangguan bed (*bed upset*), dan verifikasi turbidity/SDI outlet sebelum masuk ke *Filtered Water Basin* (`P1GBK14BB001`).
-2. **Normal Operation & Performance Monitoring**: Pemantauan aliran tiap train (`≤ 90 m³/h`), tren ΔP (diferensial tekanan), turbidity outlet DMF & PSF, serta SDI-15 harian.
-3. **Shutdown & Standby**: Prosedur isolasi vessel saat *standby* jangka pendek vs *long-term preservation* untuk mencegah pertumbuhan *biofilm* anaerob di dalam bed.
-4. **Intermittent Action — *Backwash* & *Air Scour* Sequence**:
-   - Trigger *backwash*: berbasis ΔP tinggi, waktu operasi (*timer*), atau *turbidity breakthrough* (setpoint eksak HMI: **Perlu verifikasi**).
-   - Urutan standar (`17 menit` desain): *Drain down* (`2 mnt`) → *Air Scour* (`500 Nm³/h`, `5 mnt`) → *Water Backwash* (`30 m/h`, `10 mnt`) → *Rinse* *(perlu verifikasi PLC)*.
-5. **Inspeksi & Rektifikasi Media**: Pengamatan indikasi *mudball*, *channeling*, penetrasi lumpur dalam bed, dan pengecekan *nozzle strainer* bawah.
+### 3.1 Operasi Normal & Monitoring Kinerja
+- **Keseimbangan Beban Aliran**: Operasikan `3 Duty + 1 Standby/BW` agar kecepatan filtrasi tiap vessel tetap di kisaran desain **`≤ 10 m/h`** (`≤ 90 m³/h`). Pantau aliran total pada *common outlet header* PSF (`FT-P1GBK14CF001`) dan kekeruhan outlet (`AT-P1GBK14CQ001`).
+- **Syarat Pengaliran ke *Filtered Water Basin*** (`O&M Vol.1, hal. 2187–2190`): Air keluaran PSF hanya diizinkan masuk ke `P1GBK14BB001` setelah turbidity outlet mencapai **`< 1 NTU`**.
+- **Pemantauan Harian**: Catat tren ΔP tiap vessel DMF/PSF, turbidity outlet per vessel, dan **SDI-15** harian; lakukan normalisasi ΔP terhadap aliran (ΔP/flow) untuk memisahkan efek kenaikan debit dari *fouling* murni.
 
----
+### 3.2 Prosedur *Backwash* & *Air Scour* (`O&M Vol.1, hal. 100–101; TDS Rev.1B`)
 
-## 4. Troubleshooting DMF & PSF *(Kerangka Detail — Tahap 2B)*
+- **Pemicu *Backwash* (*Auto/Manual*)**: Tercapainya waktu operasi **`24 jam`** ATAU **ΔP tinggi (Alarm H = `1,0 kg/cm²`)**, mana yang tercapai lebih dulu.
+- **Interlock Operasi**: Hanya **satu unit DMF/PSF** yang diizinkan menjalani *backwash* pada satu waktu, dan level *Filtered Water Basin* (`LS-P1GBK14CL080`) harus **NOT LOW**.
 
-| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
+| Langkah | Aksi Sequence PLC (`O&M Vol.1, hal. 100–101`) | Parameter Desain (`TDS / As-Built`) | Durasi |
 |---|---|---|---|
-| **ΔP naik terlalu cepat / *filter run* pendek** | Kekeruhan air laut tinggi, *overdosing* koagulan/polymer, atau *mudball* / bed terkompaksi | Cek turbidity SWSP, dosis `FeCl₃`/polymer, & efektivitas *air scour/backwash* | Optimasi dosis via *jar test* (@sec-coag-pcf); periksa laju *backwash* (`30 m/h`) & *air scour* (`500 Nm³/h`). |
-| **Turbidity outlet DMF `> 2 NTU` atau SDI PSF `> 4`** | *Underdosing* koagulan, *channeling* bed, *nozzle* pecah, atau lumpur menembus bed | Cek turbidity per vessel, sampel pasir/antrasit di outlet, & laju aliran per train | Isolasi vessel bermasalah; **stop WTP jika turbidity air laut `> 50 NTU` menembus DMF** (@sec-cs02-high-turbidity). |
+| **1. Drain** | Buka *Rinse outlet* + *Air outlet* untuk menurunkan permukaan air di atas bed | Persiapan ruang ekspansi *air scour* | **`2 menit`** |
+| **2. Air Scour** | Buka *Air in/out*, start *Air Scouring Blower* | **`500 Nm³/h`** (`55,1 Nm³/h·m²`) | **`5 menit`** |
+| **3. Water Backwash** | Buka *Backwash in/out*, start *Filter Backwash Pump* | Desain TDS **`30 m/h` (`271 m³/h`)**; pompa rated **`286 m³/h`** (`31,7 m/h`) → volume `45,1–47,7 m³` | **`10 menit`** |
+| **Total Siklus PLC** | — | *(Catatan: TDS juga mensyaratkan step **Rinse `10 m/h × 5 mnt` = `7,5 m³`** — lihat `VER-03`)* | **`17 menit`** |
+
+### 3.3 Perbandingan Laju *Backwash* Aktual vs Desain & EPRI
+
+| Skenario Operasi | Laju (`m/h`) | Debit (`m³/h`) | % Pompa (`286 m³/h`) | Evaluasi |
+|---|---:|---:|---:|---|
+| Pernah diturunkan (cegah *media loss* Rezim A) | `16,5` | `150` | `52%` | Jauh di bawah desain & EPRI |
+| Praktik aktual terakhir | `22,0` | `200` | `70%` | Di bawah batas bawah EPRI (`24,5 m/h`) & TDS (`30 m/h`) |
+| **Desain Resmi (`TDS Rev.1B`)** | **`30,0`** | **`271`** | **`95%`** | **Sesuai envelope EPRI (`24–37 m/h`)** |
+| Rated *Filter Backwash Pump* | `31,7` | `286` | `100%` | Sesuai envelope EPRI |
 
 ---
 
-## 5. Studi Kasus Terkait
-- **CS-02**: Kenaikan kekeruhan air laut Cirebon (`> 50 NTU` batas *shutdown* WTP), akumulasi lumpur ~1 m di bed DMF, rektifikasi media, dan hasil *site trial* Mini SUF (`185 NTU → 0,308 NTU`) — dibahas lengkap pada @sec-cs02-high-turbidity.
-- **CS-03**: Korelasi *Flow Inlet* vs ΔP DMF & evaluasi pergantian media `mesh 8×16` (`~/notes/07-cases/2026-11-20-dmf-flow-dp-media-replacement.md`) — ringkasan pada @sec-integrated-troubleshooting.
+## 4. Troubleshooting DMF & PSF (`EPRI Table 5-4` & Pengalaman CPS)
+
+| Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
+|---|---|---|---|
+| **ΔP naik cepat / *filter run* memendek meski baru di-*backwash*** | *Mudballs* / penetrasi lumpur dalam bed, laju *backwash* terlalu rendah untuk ukuran media terpasang (`mesh 8×16`), atau *overdosing* koagulan/polymer | Cek ΔP awal pasca-*backwash* vs *baseline* (`0,3 kg/cm²`), turbidity buangan *backwash*, dan cek fisik bed saat *manhole open* | Verifikasi laju *air scour* (`500 Nm³/h`) & *backwash* sesuai spesifikasi media; optimasi *jar test* (@sec-coag-pcf); jadwalkan **rektifikasi / penggantian media** jika lumpur menembus dalam. |
+| **Turbidity outlet DMF `> 2 NTU` atau PSF `> 1 NTU` / SDI `> 4`** | *Underdosing* koagulan, *channeling* bed, *nozzle* rusak, atau air baku terlalu keruh | Cek turbidity per vessel, *media trap* `40 µm`, & turbidity inlet SWSP | Isolasi vessel bermasalah; **stop WTP segera jika turbidity air laut `> 50 NTU` menembus DMF** (@sec-cs02-high-turbidity). |
+| **Antrasit/pasir keluar di buangan *backwash* (*media loss*)** | Laju *backwash* melebihi batas *over-fluidization* butiran halus (Rezim A `0,5 mm`) atau *nozzle/strainer* pecah | Cek tangkapan *media trap* `40 µm` & lakukan *sieve analysis* media | Sesuaikan laju *backwash* dengan kurva fluidisasi ukuran media aktual & perbaiki *nozzle*. |
+| **Pembacaan ΔP di logsheet `> 2,0 kg/cm²`** | Kesalahan entri/parsing data (transmitter ΔP memiliki range maksimum `0–2 kg/cm²`) | Cek pembacaan lokal/HMI `P1GBB12–42CP001` | Validasi instrumen & bersihkan data *out-of-bound* sebelum evaluasi tren *fouling*. |
+
+---
+
+## 5. Studi Kasus Operasional CPS: CS-03 (Korelasi Flow vs ΔP & Pergantian Media Sep 2020) {#sec-cs03-dmf-media}
+
+- **Periode Data**: 2016–2026 (`19.607` titik data bersih dari 131 file bulanan `WTP.xlsx`, sheet `DMF`) | **Status**: `Experience`
+- **Catatan Second Brain**: `~/notes/07-cases/2026-11-20-dmf-flow-dp-media-replacement.md`
+- **Studi Kasus Terkait**: **CS-02** (*High Turbidity > 50 NTU Shutdown WTP, Penetrasi Lumpur DMF ~1 m & Trial Mini SUF*) dibahas lengkap pada @sec-cs02-high-turbidity.
+
+### Observasi & Temuan Utama (*Observed*)
+
+![Korelasi flow inlet vs ΔP DMF A–D (2016–2026); garis putus-putus menandai pergantian media DMF & PSF pada September 2020.](../assets/dmf-flow-and-dp-media-2020.png)
+
+1. **Korelasi Paralel *Flow* ↔ ΔP**: Sepanjang 10 tahun operasi, kurva *flow inlet* (`P1GBK06CF001`) dan ΔP keempat vessel DMF (`P1GBB12/22/32/42CP001`) bergerak sangat paralel—menunjukkan bahwa kenaikan ΔP harus selalu dievaluasi bersama perubahan beban *flow* (normalisasi ΔP/flow).
+2. ***Step Change* Pasca-Pergantian Media (September 2020)**:
+   - **2016 – pertengahan 2020**: pada *flow* `~190–200 m³/h`, ΔP datar di kisaran `~0,05 kg/cm²`.
+   - **Pasca-Sep 2020 → 2021**: setelah penggantian media (`mesh 8×16`), pada *flow* `~220–230 m³/h` ΔP melonjak hingga **`~1,5–1,7 kg/cm²`**, lalu berosilasi di **`~0,6–1,1 kg/cm²`** sepanjang 2022–2026 (`flow ~200–260 m³/h`).
+3. **Pembelajaran Teknik**: Perubahan karakteristik bed media baru tanpa penyesuaian ulang parameter fluidisasi *backwash* menyebabkan *ripening*/akumulasi padatan lebih cepat di dalam bed. Oleh karena itu, setiap program **rektifikasi/penggantian media DMF** wajib menyinkronkan tiga parameter sekaligus: **ukuran butiran media (*sieve analysis*)**, **kecepatan *backwash* terkalibrasi**, dan **keberadaan step *forward rinse* sebelum kembali ke *service***.
 
 ---
 
 ## Referensi
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001` (DMF & PSF Vessel, Media & Backwash Specifications).
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0 (Sec. 1.4, DMF & PSF System).
-- `EPRI 1019635` — Section 5 (*Granular Media Filtration*).
-- `CPS Training — WTP High Turbidity` — Slides 4, 6–11.
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 6–8 (*DMF, PSF, Backwash Pumps, Air Scouring Blowers, Backwash WW Sump*).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 87, 100–101, 2187–2190.
+- `EPRI 1019635` — Section 5 (*Granular Media Filtration*, hal. 5-1..5-22, Fig. 5-8, Tables 5-1..5-4).
+- `CPS Notes` — `media-filter-backwash-standard.md` & `2026-11-20-dmf-flow-dp-media-replacement.md`.

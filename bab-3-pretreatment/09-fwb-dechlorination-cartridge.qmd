@@ -1,56 +1,97 @@
 # Filtered Water Basin, Deklorinasi (SBS) & SWRO Cartridge Filter {#sec-fwb-sbs-cf}
 
-Air laut terfiltrasi keluaran PSF ditampung di **Filtered Water Basin (FWB)** sebelum dipompa menuju tahap desalinasi SWRO. Pada zona transisi ini terdapat dua garis pertahanan mutlak bagi membran *Thin Film Composite (TFC) polyamide* SWRO: **deklorinasi kimia menggunakan Sodium Bisulphite (`SBS` / `NaHSO₃`)** dan **filtrasi pengaman mikron melalui SWRO *Cartridge Filter***.
+Air laut terfiltrasi keluaran PSF (`turbidity < 1 NTU`) ditampung terlebih dahulu di **Filtered Water Basin (FWB — `P1GBK14BB001`)** sebelum dipompa menuju tahap desalinasi SWRO. Pada zona transisi ini berdiri **dua garis pertahanan terakhir yang bersifat mutlak** bagi membran *Thin Film Composite (TFC) polyamide* SWRO: **deklorinasi kimia menggunakan Sodium Bisulphite (`SBS` / `NaHSO₃`)** untuk menghilangkan 100% sisa klorin bebas dari `P1PU`, serta **SWRO *Micron Cartridge Filters* (`5 µm` nominal)** untuk menahan partikel halus lolos filtrasi media.
 
 ---
 
-## 1. General Knowledge: Deklorinasi & Filtrasi Pengaman RO (`EPRI Sec. 3 & 6`)
+## 1. General Knowledge: Prinsip Deklorinasi & Filtrasi Pengaman RO (`EPRI Sec. 6 & Sec. 7`)
 
-::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Dechlorination & RO Guard Filtration)"}
-1. **Sensitivitas Membran TFC terhadap Klorin Bebas**: Membran *polyamide* mengalami degradasi oksidatif ireversibel bila terpapar oksidan bebas (`HOCl/OCl⁻`), ditandai kenaikan *salt passage* permanen.
-2. **Stoikiometri Deklorinasi `NaHSO₃` (SBS)**: Secara teoritis dibutuhkan **`1,46 mg/L NaHSO₃` per `1,0 mg/L Cl₂`** (dalam praktik operasi umumnya diberikan *excess* aman 2–3× stoikiometri untuk mengantisipasi fluktuasi oksidan & reaksi dengan oksigen terlarut).
-3. **Peran *ORP Analyzer* & *Cartridge Filter***: *Oxidation-Reduction Potential* (ORP) berfungsi sebagai indikator *real-time* penghilangan oksidan, sedangkan *Cartridge Filter* (`5 µm` nominal) menahan partikel halus lolos media filter agar tidak menyumbat *feed spacer* membran SWRO.
+::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 6 Dechlorination & Sec. 7 Cartridge Filtration)"}
+1. **Nol Toleransi Membran TFC terhadap Klorin Bebas (`O&M WTP hal. 539–544; EPRI Sec. 6`)**: Membran *polyamide* TFC mengalami degradasi oksidatif ireversibel meskipun hanya terpapar kadar klorin bebas yang sangat rendah, mengakibatkan kenaikan *salt passage* permanen dan penurunan umur membran.
+2. **Kimia Deklorinasi Sodium Bisulphite (`NaHSO₃` / `Na₂S₂O₅`)**:
+   - Pelarutan *sodium metabisulphite* (`Na₂S₂O₅`) dalam air membentuk *sodium bisulphite* (`NaHSO₃`):
+     $$\text{Na}_2\text{S}_2\text{O}_5 + \text{H}_2\text{O} \rightarrow 2\text{NaHSO}_3$$
+   - Reaksi netralisasi klorin aktif berlangsung sangat cepat (*instantaneous*):
+     $$\text{NaHSO}_3 + \text{HOCl} \rightarrow \text{NaHSO}_4 + \text{HCl}$$
+     $$\text{NaHSO}_3 + \text{Cl}_2 + \text{H}_2\text{O} \rightarrow \text{NaHSO}_4 + 2\text{HCl}$$
+   - **Kebutuhan stoikiometri**: **`1,46 ppm NaHSO₃`** per **`1,0 ppm` klorin bebas (`Cl₂`)** (`O&M WTP Vol.1, hal. 17`; `EPRI Table 6-4`). Dalam praktik operasi, diperlukan kelebihan dosis (*excess*) karena SBS juga bereaksi lambat dengan oksigen terlarut (`O₂`).
+3. **Peran *ORP Analyzer* & *Cartridge Filter***: *Oxidation-Reduction Potential* (**ORP**, dalam `mV`) memberikan respons *real-time* terhadap keberadaan oksidan bebas, sedangkan *Cartridge Filter* (`5 µm` nominal, *EPRI Sec. 7, Table 7-2*) menjadi pengaman mekanis terakhir bagi pompa bertekanan tinggi dan *feed spacer* membran SWRO.
 :::
 
 ---
 
-## 2. Technical Design Knowledge: FWB, SBS & Cartridge Filter (`P1GB`)
+## 2. Technical Design Knowledge: FWB, SWRO Feed, SBS & Cartridge Filter (`P1GB`)
 
-| Komponen | Tag KKS | Parameter Desain Terverifikasi (`TDS Rev.1B; O&M Vol.1`) | Klasifikasi |
+### 2.1 Spesifikasi Peralatan & Tag KKS (`TDS Rev.1B, hal. 7–11; O&M Vol.1, hal. 16–17, 125–126`)
+
+| Peralatan | Tag KKS (`O&M Vol.1`) | Konfigurasi & Spesifikasi Desain (`TDS Rev.1B`) | Klasifikasi |
 |---|---|---|---|
-| **Filtered Water Basin (FWB)** | `P1GBK14BB001` | Kapasitas **`1.024,14 m³`**; menerima outlet PSF serta resirkulasi *reject* BWRO (Pass 2) | Design value |
-| **FWB Transfer / SWRO Feed Pumps** | *Perlu verifikasi KKS* | Memasok aliran ke *Cartridge Filter* dan umpan *High Pressure Pump* SWRO | Perlu verifikasi |
-| **Sistem Deklorinasi (SBS — `NaHSO₃`)** | *Perlu verifikasi KKS & kapasitas* | Menetralkan sisa klorin bebas dari `P1PU` sebelum SWRO; dipantau *ORP analyzer* & *free chlorine* | Design / Perlu verifikasi |
-| **SWRO Cartridge Filter** | `P1GBK26/27/28AT001` | **`3 × 33,3%`**, penyaringan pengaman mikron sebelum *High Pressure Pump* SWRO *(rating mikron & ΔP ganti eksak: Perlu verifikasi `TDS Rev.1B`)* | Design value |
+| **Filtered Water Basin (FWB)** | `P1GBK14BB001` | `1 × 100%`, **`1.024,14 m³`** (`22,95 × 12,75 × 3,5 m`, underground RCC, *retention* `0,16 hari`); menampung outlet PSF + resirkulasi *reject* BWRO; level switch `LS-P1GBK14CL080` | Design value |
+| **SWRO Feed Pumps** | `P1GBK16/17/18/19AP001` | **`4 × 33,3%`** (`3 Duty + 1 Standby`, *dry pit pump house*), Flowserve Horizontal Centrifugal, **`91 m³/h`** per pompa, head `35 mwc`, `15 kW @ 2.905 rpm`, Duplex SS `A890 Gr.3A` / shaft `UNS31803` | Design value |
+| **SBS Dissolving Tank** | `P1GBN67BB001` (Agitator `P1GBN67AM001`, `LS-P1GBN67CL080`) | `1 × 100%`, **`1,54 m³`** (*retention* 1 hari, `D 1,4 × H 1,0 + 0,3 m`, FRP Bisphenol); agitator 4-blade `100 rpm` (`0,75 kW`, SS316); transfer gravitasi via `P1GBN67AA051` | Design value |
+| **SBS Dosing Tank** | `P1GBN69BB002` (Agitator `P1GBN69AM001`, `LS-P1GBN69CL080`) | `1 × 100%`, **`1,54 m³`** (*retention* 1 hari, `1,4 × 1,0 + 0,3 m`, FRP Bisphenol); konsentrasi desain **`10%`**; agitator `100 rpm` (`0,75 kW`, SS316, *auto-run* 30 mnt saat *high level*) | Design value |
+| **SBS Dosing Pumps** | `P1GBN70AP001/002` | **`2 × 100%`**, Positive Diaphragm, **`13,5 L/h`**, discharge `6 kg/cm²(a)`, `0,37 kW @ 1.450 rpm`, liquid end PVC, ball check Ceramic, diaphragm PTFE; *auto stroke controller* dari ORP `AE-P1GBK32CQ001` | Design value |
+| **SWRO Micron Cartridge Filters** | `P1GBK26/27/28AT001` | **`3 × 33,3%`**, kapasitas **`86,7 m³/h`** per vessel, `D 0,457 × H 2,415 m`, tekanan desain `6 kg/cm²(a)`, Carbon Steel `A516 Gr.70` + *rubber lining* `4,8 mm`, koneksi `150 mm` | Design value |
+| **Elemen *Cartridge Filter*** | — | **`22 elemen` per vessel**, tipe *Spiral Wound* **Polypropylene (PP)**, `D 65 × H 1.016 mm`, rating penyaringan **`5 µm` (nominal)** | Design value |
+
+### 2.2 Filosofi Kontrol, Instrumentasi & Interlock (`O&M Vol.1, hal. 16–17, 125–126`)
+
+1. **Proteksi Level FWB (`LS-P1GBK14CL080`)**:
+   - **High Level FWB**: menghentikan *Sea Water Supply Pumps* (`P1GBK02/03AP001`) agar tidak luber.
+   - **Low Level FWB**: mencegah start / menghentikan *SWRO Feed Pumps* (`P1GBK16–19AP001`) dan *Filter Backwash Pumps* untuk mencegah *dry running*.
+2. **Kontrol Otomatis Deklorinasi SBS (`AE-P1GBK32CQ001`)**:
+   - Pompa SBS (`P1GBN70AP001/002`) otomatis *start* saat *SWRO Feed Pumps* beroperasi (syarat: level `P1GBN69BB002` tidak *Low*).
+   - *Auto stroke controller* mengatur laju injeksi SBS di hulu *Cartridge Filter* berdasarkan sinyal **ORP transmitter `AE-P1GBK32CQ001`** dengan setpoint desain **`+300 mV`** (`O&M Vol.1, hal. 17`).
+   - **Interlock Level Rendah**: `LS-P1GBN67CL080` (Low) men-trip agitator *dissolving tank*; `LS-P1GBN69CL080` (Low) men-trip pompa dosing & agitator *dosing tank*.
+3. **Proteksi ΔP *Cartridge Filter* (`DPS-P1GBK25CP080`) & Suhu (`TT-P1GBK32CT001`)**:
+   - ΔP desain **Clean = `0,21 kg/cm²`**; **Dirty / batas penggantian elemen = `0,5 kg/cm²` (`0,5 bar`)** (`TDS hal. 10; O&M hal. 16`).
+   - Pengukuran **SDI** dilakukan secara manual pada titik sampel setelah *SWRO Micron Cartridge Filters* sebelum masuk *High Pressure Pumps*.
 
 ---
 
-## 3. Operation & Maintenance Knowledge *(Kerangka Detail — Tahap 2B)*
+## 3. Operation & Maintenance Knowledge
 
-1. **Operasi Normal & Monitoring**:
-   - Pemantauan level FWB (`P1GBK14BB001`) sebagai penyangga kebutuhan *backwash* DMF/PSF dan umpan SWRO.
-   - Verifikasi kontinyu pembacaan **ORP** dan uji laboratorium *grab sample* **DPD *Free Chlorine* = `0,00 mg/L`** (nol toleransi) di hilir titik injeksi SBS sebelum SWRO.
-   - Pencatatan tren **ΔP *Cartridge Filter*** (`P1GBK26–28AT001`) harian.
-2. **Manajemen Larutan SBS**: Persiapan konsentrasi larutan SBS (*fresh batch* secara berkala karena SBS terdegradasi oleh oksigen udara) dan verifikasi aliran pompa dosing.
-3. **Penggantian Elemen *Cartridge Filter***: Prosedur isolasi housing, *depressurization*, *drain*, inspeksi visual jenis deposit pada elemen lama (warna karat = *iron carryover*, lendir = *biofouling*, gel = *polymer carryover*), pemasangan elemen baru, dan *venting/flushing* sebelum *online*.
+### 3.1 Persiapan & Batas Umur *Batch* Larutan SBS (`O&M Vol.1, hal. 125–126`)
+
+::: {.callout-caution title="Stabilitas Larutan & K3 Penanganan SBS (O&M WTP Vol.1, hal. 126)"}
+Larutan Sodium Bisulphite (`NaHSO₃`) **tidak stabil terhadap udara** karena bereaksi dengan oksigen atmosfer yang menurunkan daya reduksinya:
+
+- **Larutan `< 2% w/w`**: wajib habis digunakan dalam **`3–7 hari`**.
+- **Larutan `< 10% w/w`**: wajib habis digunakan dalam **`7–14 hari`**.
+- **K3 Wajib Operator**: Gunakan *goggles*, sarung tangan, dan masker pelindung pernapasan saat penuangan serbuk SBS; pastikan ventilasi ruang persiapan memadai; hindari menghirup debu SBS dan bersihkan tumpahan serbuk menggunakan *vacuum* (segera bilas kulit/mata dengan air mengalir bila terpapar).
+:::
+
+*(Catatan tambahan dari `O&M Vol.1, hal. 2400`: selain deklorinasi kontinyu, SBS juga dapat dipakai secara khusus sebagai inhibitor pertumbuhan biologis/shock pada `500 ppm` selama `30–60 menit` atau pengawetan/preservation membran pada konsentrasi `1%`.)*
+
+### 3.2 Monitoring Harian & Verifikasi Deklorinasi
+1. **Verifikasi Silang ORP vs *Grab Sample* DPD**: Jangan bergantung semata pada pembacaan *online* ORP (`+300 mV`) karena elektroda ORP dapat mengalami *fouling* atau *drift*. Lakukan uji *grab sample* **DPD *Free Chlorine*** secara rutin di hilir *Cartridge Filter* dengan target mutlak **`0,00 mg/L`**.
+2. **Pemantauan *Cartridge Filter***: Catat ΔP harian dan lakukan uji **SDI-15** di outlet *Cartridge Filter* (target **`SDI < 4`**).
+
+### 3.3 Prosedur Penggantian Elemen *Cartridge Filter* (`P1GBK26–28AT001`)
+Dilaksanakan segera saat ΔP mencapai **`0,5 kg/cm²`** (`DPS-P1GBK25CP080` alarm):
+1. Isolasi vessel terkait, lakukan *depressurization* dan buka *vent* serta *drain valve* manual hingga kosong.
+2. Buka tutup housing dan keluarkan **`22 elemen` PP `5 µm`** lama — **lakukan inspeksi visual/forensik deposit** pada permukaan elemen (cokelat karat = *iron carryover* `FeCl₃`; licin/gel = *polymer carryover*; lendir berbau = *biofouling* FWB; lumpur abu-abu = *breakthrough* DMF/PSF).
+3. Bilas bagian dalam housing, pasang 22 elemen baru dengan kedudukan *seat/O-ring* rapat (mencegah *bypass*), tutup housing, lakukan *filling* & *venting* udara perlahan sebelum kembali *online*.
 
 ---
 
-## 4. Troubleshooting FWB, SBS & Cartridge Filter *(Kerangka Detail — Tahap 2B)*
+## 4. Troubleshooting FWB, Deklorinasi SBS & Cartridge Filter (`EPRI Table 6-10` & CPS)
 
 | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
 |---|---|---|---|
-| **ORP naik / *free chlorine* terdeteksi sebelum SWRO** | Dosis `P1PU` naik, pompa SBS *air-lock*/trip, atau larutan SBS teroksidasi/habis | Uji *grab* DPD *free chlorine* segera & cek aliran pompa SBS | Tingkatkan/pulihkan injeksi SBS; **hentikan umpan SWRO segera jika *free chlorine* lolos** (`O&M WTP hal. 538–550`). |
-| **ΔP *Cartridge Filter* naik cepat** | *Breakthrough* DMF/PSF, *overdosing* `FeCl₃`/polymer (*post-flocculation*), atau *biofouling* di FWB | Inspeksi warna/tekstur deposit elemen & cek SDI/turbidity outlet PSF | Ganti elemen *cartridge*, koreksi dosis koagulasi (@sec-coag-pcf) atau efektivitas *backwash* DMF/PSF (@sec-dmf-psf). |
+| **ORP naik di atas `+300 mV` / DPD *free chlorine* terdeteksi (`> 0,00 mg/L`)** | Dosis `P1PU` naik, pompa SBS `P1GBN70AP001/002` *air-lock*/trip, larutan SBS teroksidasi (lewat batas umur *batch*), atau sinyal `AE-P1GBK32CQ001` *drift* | Uji *grab* DPD *free chlorine* segera, cek *stroke*/aliran pompa SBS, & cek umur *batch* tangki `P1GBN69BB002` | Pulihkan/naikkan injeksi SBS atau siapkan *batch* segar; **hentikan umpan SWRO segera bila *free chlorine* lolos** (`O&M hal. 542–544`). |
+| **ΔP *Cartridge Filter* naik cepat (`≥ 0,5 kg/cm²` dalam hitungan hari)** | *Breakthrough* lumpur DMF/PSF, *overdosing* `FeCl₃` atau polymer (*post-flocculation*), atau *biofouling* di FWB | Inspeksi visual deposit 22 elemen lama & cek SDI/turbidity outlet PSF (`AT-P1GBK14CQ001`) | Ganti 22 elemen PP `5 µm`; koreksi akar masalah di hulu (dosis *jar test* @sec-coag-pcf atau efektivitas *backwash* @sec-dmf-psf). |
+| **SDI outlet *Cartridge Filter* tinggi (`> 4`) meski ΔP masih rendah (`~0,21 kg/cm²`)** | *Bypass* internal elemen (pemasangan tidak rapat / *seal* rusak) atau koloid sangat halus (`< 5 µm`) lolos koagulasi | Cek turbidity outlet PSF vs outlet *Cartridge Filter* & periksa *seating* elemen | Periksa dudukan elemen *cartridge* dan optimasi kembali dosis koagulasi *in-line* (@sec-coag-pcf). |
 
 ---
 
-## 5. Studi Kasus & Tautan Terkait
-- Koordinasi ketat antara perubahan dosis hipoklorinasi `P1PU` (@sec-hypo-operation) dan proteksi oksidasi membran SWRO (@sec-swro).
+## 5. Keterkaitan Studi Kasus
+- Koordinasi operasional antara manajemen dosis hipoklorinasi `P1PU` (@sec-hypo-operation, **CS-01**) dan sistem deklorinasi SBS merupakan kunci mencegah oksidasi membran SWRO (@sec-swro).
+- Lonjakan SDI yang lolos dari pre-treatment dan *cartridge filter* menjadi akar degradasi *salt rejection* membran SWRO **SWC5-LD** pada **CS-04** (@sec-swro, @sec-integrated-troubleshooting).
 
 ---
 
 ## Referensi
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001` (FWB, SBS Dosing & SWRO Cartridge Filter).
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0 (hal. 9, 538–550).
-- `EPRI 1019635` — Section 3 (*Dechlorination*) & Section 6 (*RO Pretreatment*).
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 7–11 (*Filtered Water Basin, SWRO Feed Pumps, SBS Dissolving/Dosing Tank & Pumps, SWRO Micron Cartridge Filters*).
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 16–17, 125–126, 2187–2206, 2400, 2599–2645.
+- `EPRI 1019635` — Section 6 (*Removal of Oxidants and Oxidation Byproducts*, Tables 6-1, 6-4, 6-10) & Section 7 (*Cartridge Filtration*, Table 7-2).
