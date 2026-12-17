@@ -1,37 +1,70 @@
-# Prinsip Pertukaran Ion Mixed Bed Polisher (MBP) {#sec-mbp-general}
+# Prinsip Pertukaran Ion, Klasifikasi & Seleksi Resin, Kinetika & Umur Pakai {#sec-mbp-general}
 
-Air tawar hasil desalinasi *Two-Pass Reverse Osmosis* (**BAB IV**, `TDS < 15 mg/L`) masih mengandung sisa ion terlarut yang terlalu tinggi untuk langsung masuk ke siklus uap-air PLTU bertekanan tinggi (`660 MW`). Tahap **Demineralisasi** melalui **Mixed Bed Polisher (MBP)** berfungsi memoles air *permeate* BWRO hingga mencapai kemurnian sangat tinggi (**konduktivitas `< 0,1 µS/cm`**, **Silika `< 10 ppb`**, **Natrium `< 5 ppb`**; target kemurnian EPRI `Na ≤ 2 ppb`). Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** proses pertukaran ion *mixed bed* menurut **EPRI 1019635 (`Sec. 10` & `Sec. 15`)**.
+Air tawar hasil desalinasi *Two-Pass Reverse Osmosis* (**BAB IV**, `TDS < 15 mg/L`) masih mengandung sisa ion terlarut yang terlalu tinggi untuk langsung masuk ke siklus uap-air PLTU bertekanan tinggi (`660 MW`). Tahap **Demineralisasi** melalui **Mixed Bed Polisher (MBP)** berfungsi memoles air *permeate* BWRO hingga mencapai kemurnian sangat tinggi (**konduktivitas `< 0,1 µS/cm`**, **Silika `< 10 ppb`**, **Natrium `< 5 ppb`**; target kemurnian EPRI `Na ≤ 2 ppb`). Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** mengenai teknologi resin penukar ion secara mendalam menurut **EPRI 1019635 (`Sec. 10` & `Sec. 15`)** dan **Nalco Water Handbook**.
 
 ---
 
-## 1. Mekanisme Pertukaran Ion *Mixed Bed* (`EPRI Sec. 10 & Sec. 15`)
+## 1. Mekanisme Pertukaran Ion & Prinsip *Mixed Bed* (`EPRI Sec. 10.1`)
 
-::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 10 Ion Exchange & Sec. 15 Resin Selection)"}
-1. **Prinsip *Mixed Bed* (`SAC` + `SBA`)**: Berbeda dari kolom kation dan anion terpisah, *Mixed Bed Polisher* mencampurkan secara homogen resin **Strong Acid Cation (SAC, bentuk `H⁺`)** dan **Strong Base Anion (SBA Type I, bentuk `OH⁻`)** di dalam satu vessel. Campuran ini bekerja layaknya ribuan tahap penukar ion seri yang langsung menetralkan ion pelepas menjadi air murni (`H⁺ + OH⁻ → H₂O`), menekan kebocoran ion hingga mendekati konduktivitas air teoritis (`0,055 µS/cm` @ `25 °C`).
-2. **Urutan Afinitas & *Leading Indicator* Silika**: Ion silika (`HSiO₃⁻`) memiliki afinitas paling lemah terhadap resin anion sehingga selalu menjadi parameter pertama yang lolos (*silica breakthrough*) saat resin anion mulai jenuh atau terdegradasi—mendahului kenaikan konduktivitas tajam.
-3. **Umur Pakai Resin (`EPRI Sec. 15`)**: Resin anion SBA Type I umumnya lebih rentan terhadap degradasi termal, oksidatif, dan *organic fouling* dibanding resin kation, dengan batas umur pakai ekonomis tipikal sekitar **≤ 5 tahun** (tergantung beban organik, suhu, dan disiplin regenerasi).
-4. **Kunci Regenerasi *Mixed Bed* (Pemisahan *Interface*)**: Karena resin kation dan anion diregenerasi dengan bahan kimia berlawanan (`HCl` untuk kation; `NaOH` untuk anion), keduanya harus dipisahkan sempurna berdasarkan perbedaan densitas saat *backwash* (kation lebih berat di bawah, anion lebih ringan di atas) tepat sejajar kolektor tengah (*interface*). Kegagalan separasi memicu ***cross-contamination*** yang menyebabkan *prolonged rinse* dan kebocoran `Na⁺`/`Cl⁻` saat kembali *service*.
+Pertukaran ion (*ion exchange*) adalah proses kimia reversibel di mana ion pengotor terlarut dalam air ditukar dengan ion `H⁺` (pada resin kation) dan ion `OH⁻` (pada resin anion) yang terikat pada matriks polimer sintetis berbentuk butiran (*beads*) `[EPRI Sec. 10.1, hal. 10-1..10-2]`:
+
+- **Siklus Kation (`H⁺`)**: $\text{R}-\text{SO}_3\text{H} + \text{Na}^+ \rightleftharpoons \text{R}-\text{SO}_3\text{Na} + \text{H}^+$
+- **Siklus Anion (`OH⁻`)**: $\text{R}-\text{N}(\text{CH}_3)_3\text{OH} + \text{Cl}^- \rightleftharpoons \text{R}-\text{N}(\text{CH}_3)_3\text{Cl} + \text{OH}^-$
+- **Netralisasi instan pada *Mixed Bed***: $\text{H}^+ + \text{OH}^- \rightarrow \text{H}_2\text{O}$
+
+Karena resin kation dan anion tercampur homogen dalam satu vessel, reaksi netralisasi `H⁺ + OH⁻ → H₂O` langsung mendorong kesetimbangan ke arah kanan sehingga bekerja layaknya **ribuan kolom penukar ion seri** dan mampu menekan konduktivitas mendekati air murni teoritis (**`0,055 µS/cm` @ `25 °C`**). Setelah gugus aktifnya jenuh (*exhausted*), resin dikembalikan ke bentuk `H⁺` dan `OH⁻` melalui **regenerasi** menggunakan asam (`HCl` atau `H₂SO₄`) dan basa (`NaOH`).
+
+---
+
+## 2. Klasifikasi, Kimia Polimer & Kriteria Seleksi Resin (`EPRI Sec. 15, Tables 15-1..15-4`)
+
+### 2.1 Resin Kation (*Cation Resins* — `EPRI Sec. 15.2, Table 15-1`)
+Resin **Strong Acid Cation (SAC)** berbahan dasar kopolimer *Styrene Divinylbenzene* (**SDVB**) dengan gugus aktif asam sulfonat (`-HSO₃`) menyisihkan seluruh kation (`Ca²⁺`, `Mg²⁺`, `Na⁺`, `K⁺`, `Fe²⁺`):
+
+- **Tipe *Gel* (paling umum untuk WTP *makeup*)**: Tersedia dengan derajat ikat silang (*crosslinking* DVB) standar **`8%`** (minimum yang direkomendasikan EPRI untuk ketahanan oksidasi normal) dan **`10%`** (ketahanan lebih tinggi terhadap oksidan & *attrition*, namun lebih mahal) `[EPRI hal. 15-2]`.
+- **Tipe *Macroporous* (*Macro-reticular*)**: Memiliki pori diskrit lebih besar, lebih tahan terhadap *osmotic shock*, suhu tinggi, dan stres mekanis (lebih lazim pada *Condensate Polisher* / CPP yang memindahkan resin antar vessel saat regenerasi eksternal), namun kapasitas tukarnya lebih rendah dibanding tipe *gel*.
+- *(Resin **Weak Acid Cation / WAC**, gugus karboksilat `-COOH`, hanya menyisihkan kation yang berasosiasi dengan alkalinitas; jarang dipakai pada sistem berbasis Two-Pass RO seperti CPS.)*
+
+### 2.2 Resin Anion (*Anion Resins* — `EPRI Sec. 15.3, Tables 15-2 & 15-3`)
+Pemilihan resin **Strong Base Anion (SBA)** jauh lebih kritis dibanding kation karena resin anion lebih sensitif terhadap suhu, *organic fouling*, dan penuaan gugus aktif:
+
+| Karakteristik (`EPRI Table 15-2`) | **SBA Type I** *(Dipakai di MBP CPS)* | **SBA Type II** | **SBA Acrylic / Macroporous** |
+|---|---|---|---|
+| **Gugus Aktif (*Quaternary Amine*)** | *Trimethylamine* `(CH₃)₃N⁺—` | *Dimethylethanolamine* `(CH₃)₂(C₂H₄OH)N⁺—` | *Quaternary amine* pada matriks akrilik / pori makro |
+| **Penyisihan Silika (`SiO₂`)** | **Terbaik (Peringkat 1)** — wajib untuk *polishing mixed bed* | Lebih rendah (hindari jika `SiO₂ > 25%` TEA) | Baik |
+| **Efisiensi Regenerasi** | Moderat (butuh `NaOH` lebih tinggi) | **Lebih tinggi** (lebih hemat `NaOH`) | Baik |
+| **Stabilitas Termal (Batas Suhu `OH⁻`)** | **Lebih tinggi** (`49–54 °C` / `120–130 °F`) | Lebih rendah (**maks `35 °C`** / `95 °F`) | Lebih rendah (`~35 °C` untuk akrilik) |
+| **Ketahanan *Organic Fouling*** | *Gel* standar rentan; *Porous Gel/Macroporous* sangat baik | *Gel* rentan; *Macroporous* baik | **Sangat baik** (mudah melepas organik saat regenerasi) |
+| **Umur Pakai Tipikal (`Nalco / EPRI`)** | **`≤ 5 tahun`** (`3–5 tahun`) | **`≤ 3–4 tahun`** | Tergantung beban organik & suhu |
+
+::: {.callout-tip title="Standar & Teori — Mengapa MBP Memakai Gel SAC + Gel SBA Type I (EPRI Sec. 15.4, hal. 15-11)"}
+Pada *polishing mixed bed* di hilir RO (beban ion & organik sudah sangat rendah), **EPRI 1019635** merekomendasikan kombinasi **Strong Acid Gel Cation + Strong Base Gel Type I Anion** untuk menjamin **kebocoran silika (`SiO₂`) dan natrium (`Na⁺`) seminimum mungkin**. Untuk mempermudah pemisahan lapisan saat regenerasi *in-situ*, resin *mixed bed* khusus dipilih dengan **butiran kation cenderung lebih besar (lebih berat)** dan **butiran anion cenderung lebih kecil (lebih ringan)** dalam rentang `16–50 mesh` (`0,30–1,18 mm`).
 :::
 
+### 2.3 *Inert Resin*, Ukuran Butiran & Kinetika Pertukaran Ion (`EPRI Sec. 15.5–15.6`)
+1. ***Inert Resin***: Resin non-fungsional dengan berat jenis tepat di antara kation dan anion (ketebalan minimum **`6 inci` / `15,2 cm`**) yang kadang ditambahkan pada *mixed bed* bermasalah guna membentuk zona penyangga di *interface* dan menekan *cross-contamination*.
+2. **Distribusi *Uniform Particle Size* (UPS) vs *Gaussian***: Resin modern UPS (*Uniformity Coefficient* **`≤ 1,1–1,2`** vs Gaussian `1,4–1,8`) memberikan pemisahan *interface* jauh lebih tajam, ΔP lebih rendah, dan kinetika lebih cepat. *(Catatan `EPRI hal. 15-13`: untuk mengukur distribusi ukuran resin UPS di lab, gunakan **light blocking particle counter**, bukan ayakan sieve konvensional.)*
+3. **Kinetika *Film Diffusion***: Proses pertukaran ion berlangsung dalam 3 langkah: (a) difusi ion menembus lapisan tipis air diam (*Nernst film* — *film diffusion*), (b) difusi masuk ke pori butiran (*particle diffusion*), dan (c) reaksi pertukaran kimia di situs aktif. Pada air berkonduktivitas rendah seperti *permeate* RO, ***film diffusion* merupakan tahap penentu kecepatan reaksi**—sehingga butiran lebih kecil dan aliran yang merata (bebas *channeling*) meningkatkan efisiensi pemolesan.
+
 ---
 
-## 2. Neraca Massa Kapasitas Siklus Resin (*Throughput* vs Konduktivitas)
+## 3. Degradasi, Umur Pakai & Neraca Massa Kapasitas Resin (`EPRI Sec. 10.2 & 10.4; Nalco`)
 
-Secara kuantitatif, volume air yang dapat diproduksi dalam satu siklus regenerasi ($Q$, dalam `m³`) berbanding terbalik dengan beban ion yang masuk ($L$, dalam `eq/m³`):
+1. **Perbedaan Laju Penuaan Kation vs Anion**:
+   - **Resin Kation (SAC)**: Secara kimiawi sangat stabil; penurunan performa normal **`< 3% per tahun`** dengan umur pakai tipikal **`10–15 tahun`** atau lebih `[Nalco Handbook; EPRI hal. 10-5, 10-41]`.
+   - **Resin Anion (SBA)**: Komposisi gugus amina kuaterner secara alami mengalami degradasi bertahap (kehilangan ***salt-splitting / strong base capacity***). Cirinya sangat khas: **daya ikat terhadap asam lemah (`SiO₂` dan `CO₂/HCO₃⁻`) turun terlebih dahulu**, sementara resin masih tampak mampu mengikat anion kuat (`Cl⁻`, `SO₄²⁻`, `NO₃⁻`). Inilah sebabnya **`SiO₂` outlet adalah *leading indicator* pertama degradasi resin anion!** `[Nalco Handbook]`
+2. **Kriteria Penggantian Resin (`EPRI hal. 10-41 & Table 10-8`)**:
+   - Umumnya resin anion mengalami penurunan kapasitas awal ~`10%` pada beberapa regenerasi pertama, lalu menurun perlahan.
+   - **Batas penggantian yang direkomendasikan EPRI**: apabila kapasitas tukar (khususnya *strong base / salt-splitting capacity* pada anion) telah turun hingga **`65%–70%` dari kapasitas awal** (kehilangan **`30%–40%`**) dan tidak dapat dipulihkan lagi melalui *chemical cleaning*.
+3. **Neraca Massa Kapasitas Siklus (*Throughput* vs Konduktivitas)**:
+   $$Q = \frac{E}{L}, \qquad L = k \cdot \kappa$$
+   di mana $Q$ adalah *throughput* air per siklus regenerasi (`m³`), $E$ kapasitas tukar total resin (`eq`), dan $L$ beban ion per `m³` air yang berbanding lurus dengan konduktivitas umpan $\kappa$ (untuk *permeate* RO didominasi `NaCl`, $1\ \mu\text{S/cm} \approx 0{,}0079\ \text{eq/m}^3$). Model ini membuktikan secara kuantitatif berapa porsi penurunan *throughput* yang berasal dari kenaikan beban umpan vs penurunan kapasitas $E$ akibat penuaan resin (@sec-cs05-mbp-resin).
 
-$$Q = \frac{E}{L}, \qquad L = k \cdot \kappa$$
-
-dengan:
-- **$Q$** = kapasitas operasi per siklus regenerasi (`m³/siklus`)
-- **$E$** = kapasitas tukar ion total resin (`eq`), bersifat konstan untuk kondisi resin & regenerasi yang sama
-- **$\kappa$** = konduktivitas air umpan (*inlet* MBP, `µS/cm`) dan **$k$** = faktor konversi konduktivitas ke beban ion (untuk *permeate* RO didominasi `NaCl`, $1\ \mu\text{S/cm} \approx 0{,}0079\ \text{eq/m}^3$)
-
-Persamaan ini menjadi alat diagnostik penting: kenaikan konduktivitas umpan memang menurunkan *throughput* secara proporsional ($Q \propto 1/\kappa$), namun apabila penurunan *throughput* jauh lebih besar daripada prediksi kenaikan konduktivitas, penyebab dominannya adalah **penurunan kapasitas tukar $E$ akibat penuaan/degradasi resin** (@sec-cs05-mbp-resin).
-
-*(Lapisan berikutnya dalam BAB V: Desain Teknis MBP & Sistem Regenerasi CPS pada @sec-mbp-design, Operasi & Regenerasi MBP pada @sec-mbp-operation, serta Troubleshooting & Studi Kasus CS-05 pada @sec-mbp-troubleshooting-case.)*
+*(Lapisan berikutnya dalam BAB V: Desain Teknis MBP & Sistem Regenerasi CPS pada @sec-mbp-design, Operasi, Regenerasi, Chemical Cleaning & Caustic Kill pada @sec-mbp-operation, serta Troubleshooting & Studi Kasus CS-05 pada @sec-mbp-troubleshooting-case.)*
 
 ---
 
 ## Referensi
-- `EPRI 1019635` — Section 10 (*Ion Exchange*, Tables 10-1..10-8) & Section 15 (*Resin Selection Guidelines*).
-- `CPS Note` — `2026-10-13-mbp-resin-capacity-decline.md` (model neraca massa $Q = E/L$).
+- `EPRI 1019635` — Section 10 (*Ion Exchange*, hal. 10-1..10-5, 10-40..10-47) & Section 15 (*Resin Selection Guidelines*, Tables 15-1..15-4, hal. 15-1..15-14).
+- `Nalco Water Handbook` — Catatan sintesis CPS: `~/notes/01-engineering/water-treatment/resin-life-time.md`.
+- `CPS Note` — `2026-10-13-mbp-resin-capacity-decline.md`.

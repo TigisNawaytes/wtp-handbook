@@ -1,36 +1,64 @@
-# Operasi Normal & Siklus Regenerasi Mixed Bed Polisher (P1GB) {#sec-mbp-operation}
+# Operasi, Regenerasi, Chemical Cleaning Resin & Caustic Kill MBP (P1GB) {#sec-mbp-operation}
 
-Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **Mixed Bed Polisher (`P1GBF60/70BB001`)** di WTP CPS (`P1GB`), mencakup pengoperasian normal, pemantauan parameter kualitas outlet (*leading indicator* silika & konduktivitas), serta **6 tahap siklus regenerasi *Mixed Bed*** dan netralisasi limbah.
-
----
-
-## 1. Operasi Normal & Monitoring Kinerja MBP
-
-- **Batas Laju *Service***: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`).
-- **Parameter Pemantauan Utama & Pemicu Regenerasi**:
-  - **Konduktivitas Outlet**: wajib **`< 0,1 µS/cm`**.
-  - **Silika (`SiO₂`) Outlet**: wajib **`< 10 ppb`** (*leading indicator* pertama kejenuhan atau penuaan resin anion — wajib dipantau rutin via lab/online!).
-  - **Natrium (`Na`) Outlet**: jaminan O&M **`< 5 ppb`**; *operating target* EPRI **`≤ 2 ppb`** (@sec-overview).
-  - ***Throughput* Totalizer**: desain **`3.180 m³`** net per siklus (aktual dapat mencapai `5.000–9.000 m³` saat resin sehat & umpan BWRO rendah konduktivitasnya — @sec-cs05-mbp-resin).
-  - **Diferensial Tekanan (ΔP)**: batas desain clean `0,25 kg/cm²`, dirty **`0,8 kg/cm²`**.
-- **Shutdown & *Standby***: Pertahankan vessel dalam kondisi terisi penuh air demin agar resin tidak mengering (*cracking*) dan terhindar dari ingresi `CO₂` udara.
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **Mixed Bed Polisher (`P1GBF60/70BB001`)** di WTP CPS (`P1GB`): prasyarat kualitas influen dan operasi normal, **6 tahap siklus regenerasi *Mixed Bed***, prosedur ***Chemical Cleaning* resin tercemar (*Alkaline Brine* & *HCl Cleaning*)**, teknik ***Caustic Kill*** untuk pemulihan separasi *interface*, serta protokol **analisis laboratorium resin tahunan** menurut **EPRI 1019635 (`Sec. 10.2 & 10.4`)** dan **TDS Rev.1B**.
 
 ---
 
-## 2. Siklus Regenerasi *Mixed Bed* (`TDS Rev.1B, hal. 14–17; EPRI Sec. 10`)
+## 1. Prasyarat Influen, Operasi Normal & Monitoring Kinerja MBP
+
+1. **Batas Kualitas Air Umpan (`EPRI Table 10-1, hal. 10-3`)**: Meskipun umpan MBP di CPS berasal dari *permeate* BWRO (`< 15 mg/L`), tetap pastikan tidak ada *free chlorine* (`< 0,1 ppm`, idealnya `0,00 mg/L`), tidak ada minyak/grease, besi/mangan `< 0,1–0,3 ppm`, dan kekeruhan `< 2 NTU`.
+2. **Batas Laju *Service* & ΔP**: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`). Batas ΔP desain: clean `0,25 kg/cm²`, dirty **`0,8 kg/cm²`**.
+3. **Pemicu Regenerasi & Pemantauan *Leading Indicator***:
+   - **Konduktivitas Outlet**: **`< 0,1 µS/cm`**.
+   - **Silika (`SiO₂`) Outlet**: **`< 10 ppb`** — wajib diambil secara rutin di laboratorium karena `SiO₂` selalu lolos *lebih awal* dibanding konduktivitas saat resin anion jenuh atau menua (@sec-cs05-mbp-resin).
+   - **Natrium (`Na`) Outlet**: jaminan O&M **`< 5 ppb`**; *operating target* EPRI **`≤ 2 ppb`**.
+   - ***Throughput* Totalizer**: desain **`3.180 m³`** net/siklus (aktual lapangan `5.000–9.000 m³` saat resin sehat).
+4. **Shutdown & *Standby***: Pertahankan vessel terisi penuh air demin agar resin tidak mengering/retak (*cracking*) dan terhindar dari penyerapan `CO₂` udara.
+
+---
+
+## 2. Siklus Regenerasi *Mixed Bed* (6 Tahap Utama — `TDS Rev.1B; EPRI Sec. 10`)
 
 | Tahap Regenerasi | Tujuan & Parameter Desain CPS (`TDS Rev.1B`) | Titik Kritis Pengawasan |
 |---|---|---|
-| **1. Backwash & Separasi Resin** | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada laju **`9 m/h` selama `10 menit`** | Pastikan bidang *interface* resin tepat sejajar kolektor tengah (*sight glass*) agar tidak terjadi *cross-contamination* |
-| **2. Injeksi Regeneran (`HCl` & `NaOH`)** | Mengembalikan kation ke bentuk `H⁺` (**`65 kg` HCl 100%** dari `HCl 33%`) & anion ke bentuk `OH⁻` (**`130 kg` NaOH 100%** dari `NaOH 48%`) via pompa `600 L/h` + *Regeneration Pump* `16 m³/h` | Verifikasi konsentrasi & aliran dilusi regeneran; seluruh limbah dialirkan ke **Neutralization Pit (`130,05 m³`)** |
-| **3. Displacement / Slow Rinse** | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas | Hindari laju terlalu cepat sebelum regeneran tersapu bersih |
-| **4. Drain Down & *Air Mixing*** | Menurunkan permukaan air di atas bed lalu mencampur ulang resin kation & anion secara homogen menggunakan **Mixing Air Blower (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion |
-| **5. Refill & *Final / Fast Rinse*** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* setelah **konduktivitas `< 0,1 µS/cm` dan `SiO₂ < 10 ppb`** |
-| **6. Netralisasi Limbah** | Menetralkan limbah asam-basa di **Neutralization Pit (`130,05 m³`)** sebelum dipompa keluar (`46 m³/h`) | Pastikan pH buangan memenuhi baku mutu lingkungan (`pH 6–9`) |
+| **1. Backwash & Separasi Resin** | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada laju **`9 m/h` selama `10 menit`** | Periksa via *sight glass*: bidang *interface* resin wajib tajam dan tepat sejajar kolektor tengah untuk mencegah *cross-contamination*. |
+| **2. Injeksi Regeneran (`HCl` & `NaOH`)** | Mengembalikan kation ke bentuk `H⁺` (**`65 kg` HCl 100%** dari `HCl 33%`) & anion ke bentuk `OH⁻` (**`130 kg` NaOH 100%** dari `NaOH 48%`) via pompa `600 L/h` + *Regeneration Pump* `16 m³/h` | Verifikasi konsentrasi & aliran dilusi; suhu regeneran `NaOH` untuk SBA Type I maksimal **`49 °C` (`120 °F`)** (`≤ 35 °C` untuk Type II — `EPRI hal. 10-4`). |
+| **3. Displacement / Slow Rinse** | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas | Hindari laju terlalu cepat sebelum regeneran tersapu bersih ke *Neutralization Pit*. |
+| **4. Drain Down & *Air Mixing*** | Menurunkan permukaan air di atas bed lalu mencampur ulang resin kation & anion secara homogen menggunakan **Mixing Air Blower (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion (lapisan kation tertinggal di bawah). |
+| **5. Refill & *Final / Fast Rinse*** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* setelah **konduktivitas `< 0,1 µS/cm` dan `SiO₂ < 10 ppb`**. |
+| **6. Netralisasi Limbah** | Menetralkan limbah asam-basa di **Neutralization Pit (`130,05 m³`)** sebelum dipompa keluar (`46 m³/h`) | Pastikan pH buangan memenuhi baku mutu lingkungan (`pH 6–9`). |
+
+---
+
+## 3. *Chemical Cleaning* Resin Tercemar & Prosedur *Caustic Kill* (`EPRI Sec. 10.4, hal. 10-40..10-41`)
+
+Apabila performa resin menurun akibat *fouling* (bukan degradasi polimer permanen), **EPRI Table 10-5** menetapkan metode pembersihan kimia berikut:
+
+| Jenis *Foulant* Resin | Larutan Pembersih (`EPRI Table 10-5`) | Ringkasan Prosedur (`EPRI hal. 10-40..10-41`) |
+|---|---|---|
+| **Organik & Silika (Resin Anion)** | ***Alkaline Brine*** (**`10–15% NaCl` + `0,25–2% NaOH`**) | *Backwash* + *air lancing* `20–30 mnt` → *drain* hingga `2 in` di atas bed → injeksikan 3 *bed volume* larutan pada suhu **`36–49 °C`** (*bed volume* ke-2 direndam **8 jam / semalam** dengan *intermittent air-lancing*) → bilas tuntas → lakukan ***double regeneration***. |
+| **Besi (`Fe`) & Kesadahan (`Ca/Mg/Ba/Sr`)** | **`HCl 10%`** (+ `0,15–0,2%` *corrosion inhibitor*) atau Asam Sitrat / EDTA | *Backwash* `10 mnt` → *drain* hingga `2 in` di atas bed → masukkan 1 *bed volume* `HCl 10%`, agitasi & rendam **5–12 jam** → bilas tuntas. *(Peringatan: cek ketahanan korosi internal vessel SS sebelum kontak dengan `HCl 10%`!)* |
+| **Minyak / *Grease*** | Surfaktan non-ionik khusus resin | Identifikasi & hentikan sumber kebocoran oli (*air blower* / pompa) terlebih dahulu. |
+
+::: {.callout-warning title="Peringatan Penggunaan Hipoklorit & Prosedur Caustic Kill (EPRI hal. 10-40..10-41)"}
+1. **Dilarang memakai `NaOCl` kecuali opsi terakhir**: Klorin merusak ikat silang (*decrosslinking*) baik pada resin kation maupun anion sehingga mempercepat pembengkakan (*swelling*) dan kerusakan permanen.
+2. **Prosedur *Caustic Kill* (*Last Resort* saat *Mixed Bed* Gagal Terpisah)**: Bila resin kation & anion sulit terpisah saat *backwash* (bukan akibat minyak/organik berat), alirkan regeneran `NaOH` selama `5–18 menit` diikuti *fast rinse* hingga seluruh bed jenuh (kation berubah ke bentuk **`Na⁺`** yang paling berat, anion ke bentuk **`OH⁻`** yang paling ringan). Lakukan *backwash* untuk mendapatkan pemisahan tajam, lalu lakukan ***double/triple regeneration* kation** dengan `HCl` dan regenerasi normal anion.
+:::
+
+---
+
+## 4. Inspeksi Internal & Analisis Laboratorium Resin Berkala (`EPRI Sec. 10.4 & Table 10-6`)
+
+1. **Inspeksi Fisik Vessel (*Outage*)**: Periksa integritas *rubber lining `4,8 mm`*, lateral distributor/kolektor tengah & bawah, serta permukaan bed (indikasi *hills & valleys* akibat *channeling* atau kebocoran lateral).
+2. **6 Parameter Uji Laboratorium Sampel Resin (minimal tahunan pada resin usia > 3 tahun)**:
+   - ***Total Exchange Capacity*** & ***Salt-Splitting (Strong Base) Capacity*** (kriteria ganti bila turun `30–40%` / sisa `65–70%`)
+   - ***Percent Regeneration***
+   - ***Resin Attrition*** (`% broken beads`)
+   - ***Moisture Retention / Swelling*** (bila **`> 60%`** pada kation → indikasi *decrosslinkage* akibat oksidasi!)
+   - **Identifikasi *Foulant*** (organik, `Fe`, `SiO₂`, minyak)
 
 ---
 
 ## Referensi
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17.
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 8–10.
-- `EPRI 1019635` — Section 10 (*Ion Exchange Operation & Regeneration*).
+- `EPRI 1019635` — Section 10 (`Table 10-1`, `Table 10-5`, `hal. 10-3..10-4, 10-40..10-42`).
+- `TDS Rev.1B` (`hal. 14–17`) & `O&M Manual WTP Vol.1` (`hal. 8–10`).

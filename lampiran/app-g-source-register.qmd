@@ -21,3 +21,4 @@ Lampiran ini mendokumentasikan seluruh pustaka sumber primer dan sekunder yang m
 |---|---|---|---|
 | `EPRI 1019635` | *Guidelines for Makeup Water Treatment* (17 Bab + Appendix A–F, 198 tabel) | Desember 2010 | `~/references/standards/epri-2010-makeup-water/INDEX.md` |
 | `EPRI 3002016985` | *Comprehensive Cycle Chemistry Guidelines for Fossil Plants* *(rujukan silang siklus uap-air)* | 2020 | `~/references/standards/epri-2020-cycle-chemistry/INDEX.md` |
+| `Kucera (2015)` | Jane Kucera, *Reverse Osmosis: Industrial Processes and Applications* (2nd Ed., Wiley–Scrivener, 17 Bab, 475 hal.) | 2015 | `~/references/standards/kucera-2015-reverse-osmosis/INDEX.md` (`D:\Handbook\Reverse Osmosis.pdf`) |

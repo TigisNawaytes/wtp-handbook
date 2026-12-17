@@ -1,10 +1,26 @@
 # Desain Teknis Mixed Bed Polisher (MBP) & Sistem Regenerasi CPS (P1GB) {#sec-mbp-design}
 
-Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem demineralisasi **Mixed Bed Polisher (MBP — `P1GBF60/70BB001`)** beserta sistem penyimpanan/injeksi regeneran (`HCl` & `NaOH`), *Mixing Air Blower*, dan *Neutralization Pit* di WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 14–17`)** dan **`O&M WTP Vol.1`**.
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem demineralisasi **Mixed Bed Polisher (MBP — `P1GBF60/70BB001`)** beserta sistem penyimpanan/injeksi regeneran (`HCl` & `NaOH`), *Mixing Air Blower*, *Resin Trap*, dan *Neutralization Pit* di WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 14–17`)** dan **`O&M WTP Vol.1`**, lengkap dengan verifikasi rasio resin dan dosis regeneran spesifik terhadap standar **EPRI 1019635**.
 
 ---
 
-## 1. Spesifikasi Vessel & Resin MBP (`P1GBF60BB001` & `P1GBF70BB001`)
+## 1. Diagram Alur Proses Demineralisasi & Regenerasi (`P1GB`)
+
+```mermaid
+flowchart LR
+    FWST["Fresh Water Tank<br/>(&lt;15 mg/L TDS)"] --> PWP["Permeate Water Pumps<br/>2×100% (35 m³/h, 35 mwc)"]
+    PWP --> MBP["Mixed Bed Polisher (2×50%)<br/>P1GBF60/70BB001 (26,5 m³/h/unit)<br/>Kation 0,65 m³ + Anion 1,30 m³"]
+    MBP --> RT["Resin Traps<br/>2×50% (NB 80, 60 µm SS316)"]
+    RT --> DEMIN["Demin Water Storage Tank<br/>(&lt;0,1 µS/cm, SiO₂ &lt;10 ppb)<br/>→ Boiler / CPP (BAB VI)"]
+    HCL["Acid System (HCl 33%)<br/>Tank 30,39 m³ → Inj. 0,5 m³<br/>65 kg HCl 100%/regen"] -.-> MBP
+    NAOH["Caustic System (NaOH 48%)<br/>Tank 30,39 m³ → Inj. 0,5 m³<br/>130 kg NaOH 100%/regen"] -.-> MBP
+    AIR["Mixing Air Blowers<br/>2×100% (150 Nm³/h)"] -.-> MBP
+    MBP -.->|"Limbah Regenerasi"| NPIT["Neutralization Pit<br/>130,05 m³ (RCC)<br/>Pumps 2×100% (46 m³/h)"]
+```
+
+---
+
+## 2. Spesifikasi Vessel, Hidrolika & Resin MBP (`P1GBF60/70BB001`)
 
 | Dimensi Desain | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 14–15`) | Klasifikasi |
 |---|---|---|
@@ -12,15 +28,28 @@ Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sist
 | **Kapasitas & Hidrolika** | Kapasitas net **`26,5 m³/h`** per vessel (`O&M hal. 5`: `25 m³/h`); kecepatan bed **`21 m³/m²/h`**; luas bed **`1,29 m²`**; *output* net antar-regenerasi **`3.180 m³`** | Design value |
 | **Dimensi & Material Vessel** | `D 1,3 m × H 3,4 m`, `ASME Sec. VIII Div. 1`, tekanan desain **`9 kg/cm²(a)`**, Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`**; koneksi `80 mm` | Design value |
 | **Bed Depth, Freeboard & ΔP** | Kedalaman bed **`1,5 m`**; *freeboard* **`100%`** (`1,165 m`); ΔP clean **`0,25 kg/cm²`** / dirty **`0,8 kg/cm²`** | Design value |
-| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`**, volume **`0,65 m³`**/unit, ukuran `630 ± 50 µm`, *operating capacity* **`0,79 eq/L`**, kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
-| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`**, volume **`1,30 m³`**/unit (rasio Anion:Kation = `2:1`), ukuran `600–800 µm`, *operating capacity* **`0,55 eq/L`**, kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
+| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`** (Gel SAC, UPS), volume **`0,65 m³`**/unit, ukuran **`630 ± 50 µm`**, *operating capacity* **`0,79 eq/L`**, kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
+| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`** (Gel SBA Type I, UPS), volume **`1,30 m³`**/unit, ukuran **`600–800 µm`**, *operating capacity* **`0,55 eq/L`**, kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
 | **Resin Traps** | `2 × 50%`, Conical Screen `NB 80`, SS316 (`A240 TP 316`), ukuran mesh **`60 µm`** | Design value |
 | **Backwash & Rinse Desain** | *Backwash* **`9 m/h` / `10 menit`**; *Rinse* **`21 m/h` / `125 menit`** | Design value |
 | **Target Kualitas Outlet** | Konduktivitas **`< 0,1 µS/cm`**, Silika **`< 10 ppb`**, Natrium **`< 5 ppb`** *(target kemurnian EPRI lebih ketat: `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / EPRI Target |
 
+### Verifikasi Rasio Resin & Dosis Regeneran Spesifik CPS (*Calculated Value*)
+
+::: {.callout-tip title="Analisis Engineering Desain MBP CPS vs EPRI 1019635 (Sec. 10.2 & 15.4)"}
+1. **Rasio Volumetrik & Kapasitas Ekivalen Kation : Anion**:
+   - Volume Kation `0,65 m³` vs Anion `1,30 m³` (**rasio volumetrik `1 : 2` atau `33% : 67%`**).
+   - Kapasitas tukar desain Kation = $650\ \text{L} \times 0{,}79\ \text{eq/L} = \mathbf{513{,}5\ \text{eq}}$; Anion = $1.300\ \text{L} \times 0{,}55\ \text{eq/L} = \mathbf{715{,}0\ \text{eq}}$.
+   - Pemberian cadangan kapasitas anion yang lebih besar (+39%) dibanding kation sangat rasional untuk air *permeate* RO yang masih membawa sisa gas **`CO₂`** dan silika (`SiO₂`) yang seluruhnya membebani resin anion.
+2. **Dosis Regeneran Spesifik (*Regenerant Dosage*)**:
+   - **Kation (`HCl`)**: $\frac{65\ \text{kg HCl 100\%}}{0{,}65\ \text{m}^3} = \mathbf{100\ \text{kg HCl / m}^3\ \text{resin}}$ (setara `~197 kg` atau `~169 L` `HCl 33%` per regenerasi).
+   - **Anion (`NaOH`)**: $\frac{130\ \text{kg NaOH 100\%}}{1{,}30\ \text{m}^3} = \mathbf{100\ \text{kg NaOH / m}^3\ \text{resin}}$ (setara `~271 kg` atau `~180 L` `NaOH 48%` per regenerasi).
+   - Dibandingkan rentang tipikal `EPRI hal. 10-4` (`64–96 kg NaOH/m³`), dosis desain CPS (`100 kg/m³`) tergolong **konservatif-tinggi** untuk memastikan tingkat konversi situs aktif tinggi dan kebocoran silika sangat rendah (`< 10 ppb`).
+:::
+
 ---
 
-## 2. Peralatan Sistem Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17`)
+## 3. Peralatan Sistem Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17`)
 
 | Peralatan Pendukung MBP | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 15–17`) | Klasifikasi |
 |---|---|---|
@@ -38,5 +67,6 @@ Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sist
 ---
 
 ## Referensi
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17 (Item 41–54: Mixed Bed Polishers, Acid/Caustic Storage & Injection, Mixing Air Blowers, Regeneration Pumps, Neutralization Pit & Pumps).
+- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17 (Item 41–54).
 - `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5, 8–10.
+- `EPRI 1019635` — Section 10 (`hal. 10-4..10-10`) & Section 15 (`hal. 15-11`).
