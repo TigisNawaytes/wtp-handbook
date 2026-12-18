@@ -1,18 +1,18 @@
 # Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus {#sec-integrated-troubleshooting}
 
-Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya abrasi lapisan aktif membran SWRO akibat lonjakan SDI dari pre-treatment, atau serangan *macrofouling* di kondensor akibat terputusnya kontinuitas *normal dosing* `P1PU`. Bab ini menyatukan **metodologi diagnostik 4 langkah**, **ringkasan matriks troubleshooting lintas unit**, **katalog lengkap Studi Kasus CPS (`CS-01` s.d. `CS-06`)**, serta uraian pembelajaran operasional **CS-06 (*MOH 2022 & 2024*)**.
+Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya abrasi lapisan aktif membran SWRO akibat lonjakan SDI dari pre-treatment, atau serangan *macrofouling* di kondensor akibat terputusnya kontinuitas *normal dosing* `P1PU`. Bab ini menyatukan **metodologi diagnostik 4 langkah**, **ringkasan matriks troubleshooting lintas unit**, **katalog lengkap Studi Kasus CPS (`CS-01` s.d. `CS-06`)**, serta uraian rinci pembelajaran operasional **CS-06 (*MOH 2022 & 2024*)**.
 
 ---
 
 ## 1. Metodologi Diagnostik 4 Langkah
 
-1. **Verifikasi Instrumen & Sampel**: Pastikan pembacaan *analyzer online* (turbidity, ORP, konduktivitas, ΔP, aliran) tidak disebabkan oleh *fouling* sensor, *air-lock*, atau *drift* kalibrasi — konfirmasi dengan *grab sample* laboratorium.
+1. **Verifikasi Instrumen & Sampel**: Pastikan pembacaan *analyzer online* (turbidity, ORP, konduktivitas, ΔP, aliran) tidak disebabkan oleh *fouling* sensor, *air-lock*, saturasi rentang ukur (misalnya `P1GBK06CQ001` pada `20 NTU`), atau *drift* kalibrasi — konfirmasi dengan *grab sample* laboratorium.
 2. **Isolasi Zona Hulu vs Hilir**: Telusuri gejala secara runtut dari hulu ke hilir (*Intake/P1PU → Coagulation → DMF/PSF → FWB/SBS/CF → SWRO → BWRO → MBP → Storage*).
 3. **Cek Batas Proteksi & Kondisi Stop Wajib**: Prioritaskan keselamatan personel dan proteksi aset kritis:
    - **Klorin bebas lolos ke SWRO (`> 0,00 mg/L`)** → **Stop umpan SWRO segera** (@sec-pretreat-troubleshooting-case).
    - **Turbidity air laut `> 50 NTU` menembus DMF** → **Stop WTP segera** (@sec-cs02-high-turbidity).
    - **Aliran air laut `P1PU` `< 8,0 m³/h` atau suhu `> 45 °C`** → **Auto-trip + wajib *seawater flushing* ±5 mnt** (@sec-hypo-operation).
-4. **Uji Hipotesis & Dokumentasi**: Terapkan tindakan korektif sesuai O&M/SOP terverifikasi dan catat efektivitasnya; bila bersifat sistemik atau berulang, dokumentasikan sebagai studi kasus baru di Second Brain dan buku ini.
+4. **Uji Hipotesis & Dokumentasi**: Terapkan tindakan korektif sesuai O&M/SOP terverifikasi dan catat efektivitasnya; bila bersifat sistemik atau berulang, dokumentasikan sebagai studi kasus baru di *Second Brain* dan buku ini.
 
 ---
 
@@ -26,7 +26,7 @@ Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya 
 | **Hypo (`P1PU`)** | Tegangan DC `> 100 V` @ `800 A`, trip aliran/suhu, atau *plugging* pipa PVC | *Scaling* katoda / degradasi `DSA®`, kerak pipa *standby* | **Wajib *flush* `H₂` ±5 mnt**; ganti gen bila `> 100 V` pasca-*cleaning* (@sec-hypo-troubleshooting-case) |
 | **Pre-Treatment (`P1GB`)** | Turbidity outlet `> 1–2 NTU`, SDI `> 4`, ΔP DMF/CF naik, ORP/DPD positif | *Under/overdosing* `FeCl₃`–polymer, konflik rezim media `mesh 8×16`, *batch* SBS tua | **Stop WTP `> 50 NTU`**; **Stop SWRO** bila klorin bebas lolos (@sec-pretreat-troubleshooting-case) |
 | **SWRO & BWRO** | Konduktivitas *permeate* naik / NPF turun / ΔP naik | Abrasi poliamida (`SDI = 5`), *fouling/scaling*, oksidasi klorin, *O-ring* bocor | *Vessel probing* & jadwalkan CIP (@sec-ro-troubleshooting-case) |
-| **MBP & Demin Tank** | *Throughput* resin turun / konduktivitas `> 0,1 µS/cm` | Umur resin anion `> 5 thn`, *cross-contamination* regenerasi, ingresi `CO₂` | Uji resin & pantau `SiO₂`; resirkulasi tangki (@sec-mbp-troubleshooting-case, @sec-demin-storage) |
+| **MBP & Demin Tank** | *Throughput* resin turun / konduktivitas `> 0,1 µS/cm` / pH *Neut Pit* di luar `6–8` | Umur resin anion `> 5 thn`, *cross-contamination* regenerasi, ingresi `CO₂` / stagnasi tangki | Uji resin & pantau `SiO₂`; cek DM Tank tiap level pengisian & resirkulasi (@sec-mbp-troubleshooting-case, @sec-demin-storage) |
 
 ---
 
@@ -39,20 +39,81 @@ Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya 
 | **CS-03** | 2016–2026 (Event Sep 2020) | DMF | **Korelasi *Flow Inlet* vs ΔP DMF & Dampak Pergantian Media `mesh 8×16`** (`2026-11-20-dmf-flow-dp-media-replacement.md`) | `Experience` — Uraian penuh pada @sec-cs03-dmf-media |
 | **CS-04** | Des 2024 – Des 2026 | SWRO | **Kerusakan *Salt Rejection* Membran `SWC5-LD` (`448 → 800 µS/cm`) akibat Lonjakan `SDI = 5` & Evaluasi `TriLite SWHR`** (`2026-12-03-swro-swc5ld-sdi-spike-degradation.md`) | `Open` — Uraian penuh pada @sec-cs04-swro-sdi |
 | **CS-05** | 2019 – Okt 2026 | MBP | **Penurunan Kapasitas Resin MBP A/B (`Samyang` & `Dow`): Pembuktian Neraca Massa vs Umur Resin Anion `> 5 thn`** (`2026-10-13-mbp-resin-capacity-decline.md`) | `Investigating` — Uraian penuh pada @sec-cs05-mbp-resin |
-| **CS-06** | MOH Jun 2022 & Jun 2024 | WTP / Hypo / RO / Demin | **Pembelajaran *Start-Up* Pasca-*Major Overhaul* (SWMP/SDI, Hypochlorination, BWRO Air Gunung, & *High Conductivity Demin*)** | `Lessons` — Uraian di bawah (@sec-cs06-moh-lessons) |
+| **CS-06** | MOH Jun 2022 & Jun 2024 | WTP / Hypo / RO / Demin | **Pembelajaran *Start-Up* Pasca-*Major Overhaul* (`CS-06A`: SWMP/SDI, `CS-06B`: BWRO Air Gunung, `CS-06C`: Hypo Manual, `CS-06D`: *High Conductivity Demin*)** | `Lessons` — Uraian lengkap di bawah (@sec-cs06-moh-lessons) |
 
 ---
 
 ## 4. Studi Kasus CS-06: Pembelajaran *Start-Up* WTP Pasca-*Major Overhaul* (MOH 2022 & 2024) {#sec-cs06-moh-lessons}
 
-Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan penyimpangan kualitas air karena sistem sempat berhenti lama (*stagnant*), perpipaan dibuka/dibersihkan, dan kebutuhan *boiler makeup* melonjak serempak. Empat catatan pengalaman nyata dari MOH Juni 2022 dan Juni 2024 di CPS (`~/notes/07-cases/`) merangkum pelajaran kritis lintas unit:
+Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan penyimpangan kualitas air karena sistem sempat berhenti lama (*stagnant*), perpipaan dan bejana dibuka/dibersihkan, serta kebutuhan *boiler makeup* melonjak serempak. Empat catatan pengalaman nyata dari MOH Juni 2022 dan Juni 2024 di CPS (`~/notes/07-cases/`) merangkum pelajaran kritis lintas unit dari *intake* hingga *Demin Water Storage Tank*.
 
-1. ***Start-Up* SWMP & Kondisioning SDI (`2022-06-swmp-sdi-conditioning`)**: Jangan langsung mengarahkan air hasil *start-up* awal pre-treatment ke SWRO; lakukan pembilasan jalur (*flushing*) dan *backwash* berulang hingga turbidity dan **SDI-15 benar-benar stabil `< 4`** untuk mencegah *fouling*/abrasi dini membran SWRO.
-2. ***Start-Up* Sistem Hipoklorinasi (`2024-06-start-hypochlorination`)**: Pastikan urutan pembilasan air laut (`10 m³/h`), kesiapan jalur *normal dosing* (*Line A/B/C*), dan koordinasi ketat dengan deklorinasi SBS hulu SWRO sebelum menaikkan beban arus DC generator `P1PU`.
-3. **Operasi Darurat BWRO Menggunakan Air Gunung (`2022-06-bwro-mountain-water`)**: Dalam kondisi kontingensi saat air laut / SWRO belum siap beroperasi penuh, BWRO dapat dimanfaatkan memproses sumber air tawar alternatif (air gunung) dengan tetap memastikan filtrasi awal, penyesuaian pH/kimia, dan pemantauan ΔP agar membran `ESPA2` terlindungi.
-4. **Penanganan *High Conductivity Demin Water* (`2024-06-demin-water-high-conductivity`)**: Saat *start-up* pasca-MOH, air di *Demin Water Storage Tank* berisiko mengalami kenaikan konduktivitas akibat stagnasi/ingresi `CO₂` atau kontaminasi jalur—wajib diverifikasi silang dengan outlet MBP dan dilakukan resirkulasi/polishing sebelum digunakan mengisi boiler.
+### 4.1 CS-06A — *Start-Up* SWMP & Kondisioning SDI (MOH Juni 2022)
+
+- **Kronologi & Observasi Lapangan** (`2022-06-swmp-sdi-conditioning.md`):
+  1. Pada saat *start-up* awal *Sea Water Makeup Pump* (SWMP) setelah *flushing* pasca-MOH Juni 2022, kekeruhan air laut berada dalam kondisi sangat baik (**`< 5 NTU`**, *Observed*).
+  2. Namun, saat DMF dan PSF pertama kali masuk layanan (*in-service*), hasil uji **SDI-15 tercatat sekitar `6`** (*Observed*) dengan **kertas membran uji SDI berwarna kuning**—jauh melampaui batas aman umpan SWRO (`SDI < 4`, atau `< 5` batas garansi).
+  3. Untuk menurunkan dan menstabilkan kualitas *treated water* hingga mencapai **SDI `< 5`**, sistem pre-treatment membutuhkan waktu pengkondisian hampir **`16 jam`** (*Observed*).
+- **Analisis Teknis**: Warna kuning pada cakram membran SDI mengindikasikan akumulasi mikroorganisme, biofilm, dan residu organik/besi halus yang tertinggal di dalam bed DMF dan PSF selama periode *stagnant* MOH. Kasus ini memvalidasi secara empiris kaidah `Nalco 4th Ed., Ch. 6 (hal. 6.8)` bahwa kekeruhan air baku atau efluen yang rendah (`< 5 NTU` maupun `< 1 NTU`) **tidak pernah menjamin nilai SDI rendah**, karena partikel koloid dan biofilm berukuran `< 1 µm` tidak terdeteksi oleh turbidimeter.
+- **Tindakan & Pelajaran**: Jangan pernah langsung mengalirkan produk *start-up* awal DMF/PSF ke membran SWRO hanya berdasarkan pembacaan turbidity; wajib lakukan pembilasan (*flushing*) dan *backwash* berulang hingga **SDI-15 benar-benar terkonfirmasi `< 4`**. Keterlambatan pengkondisian SDI ini selanjutnya dipecahkan melalui prosedur pra-klorinasi air laut pada **CS-06C**.
+
+### 4.2 CS-06B — Operasi Darurat BWRO Menggunakan Air Gunung (MOH Juni 2022)
+
+- **Konteks & Karakteristik Umpan Alternatif** (`2022-06-bwro-mountain-water.md`):
+  Pada kondisi kontingensi MOH Juni 2022 saat pasokan air laut / SWRO belum beroperasi penuh, unit BWRO dimanfaatkan untuk memproduksi *fresh water* dan *demin water* menggunakan sumber air tawar eksternal (**air gunung**). Secara operasional, terdapat dua karakteristik utama yang bertolak belakang:
+  - **Kelebihan (*Dissolved Solids* Rendah)**: Konduktivitas *permeate* BWRO mampu mencapai **`4–5 µS/cm`** (*Observed*), lebih murni dibanding operasi normal menggunakan *permeate* SWRO air laut yang umumnya berada di **`8–10 µS/cm`** (*Observed*).
+  - **Risiko (*Colloidal Load* Tinggi)**: Kandungan padatan koloidal air gunung cukup tinggi sehingga membran BWRO (`ESPA2`) sangat rentan mengalami penyumbatan (*blocking/fouling*) bila tidak disertai kontrol filtrasi awal dan pemantauan ΔP yang ketat.
+
+- **Data Analisis Air Teramati (Produksi *Fresh & Demin Water* Berbasis Air Gunung — MOH Juni 2022)**:
+
+| Titik Sampling | Parameter | Nilai Teramati (*Observed*) | Evaluasi Teknis |
+|---|---|---|---|
+| **Inlet BWRO** | Silica (`SiO₂`) | **`900 ppm`** | Beban silika umpan sangat tinggi (satuan `ppm` / `mg/L`), menuntut kewaspadaan *scaling/fouling* koloid silika di konsentrat BWRO. |
+| **Outlet BWRO** | pH | **`5,65`** | Cenderung asam karena gas `CO₂` terlarut lolos melewati membran RO. |
+| **Outlet BWRO** | *Specific Conductivity* (SC) | **`5,24 µS/cm`** | Sangat baik (lebih rendah dari operasi normal berbasis air laut `8–10 µS/cm` dan jauh di bawah batas trip `20 µS/cm`). |
+| **Outlet BWRO** | Silica (`SiO₂`) | **`1.191 ppb`** (`~1,191 ppm`) | Menunjukkan rejeksi silika BWRO sangat efektif dari `900 ppm` menjadi `1.191 ppb` (`~99,87%` terhitung dari data sampel). |
+| **Outlet Mixed Bed (MBP)** | pH | **`6,48`** | Berada di rentang netral aman (`6–8 pH` pada `P1GBK63CQ002`). |
+| **Outlet Mixed Bed (MBP)** | *Specific Conductivity* (SC) | **`0,052 µS/cm`** | Memenuhi standar kemurnian tinggi *boiler makeup* (`< 0,1 µS/cm`; mendekati batas teoretis air ultra-murni `0,055 µS/cm`). |
+| **Outlet Mixed Bed (MBP)** | Silica (`SiO₂`) | **`2 ppb`** | Memenuhi jaminan desain (`< 10 ppb`) dan berada di bawah setpoint alarm *online* (`5 ppb` pada `P1GBK63CQ001`). |
+
+- **Pelajaran Operasional**: Rantai BWRO → MBP terbukti andal menghasilkan air demin sesuai spesifikasi *boiler makeup* (`0,052 µS/cm`, `SiO₂ = 2 ppb`) dari sumber alternatif air gunung dalam situasi darurat. Namun, operasi kontingensi ini wajib memantau tren ΔP BWRO secara ketat dan memastikan pra-filtrasi koloid memadai agar tidak memicu *blocking* dini pada elemen `ESPA2`.
+
+### 4.3 CS-06C — *Start-Up* Manual Sistem Hipoklorinasi `P1PU` (MOH Juni 2024)
+
+- **Kronologi & Eksekusi *Start-Up* Manual** (`2024-06-start-hypochlorination.md`):
+  1. Saat *start-up* MOH Juni 2024, sistem hipoklorinasi **`P1PU`** tidak dapat di-*start* dalam mode otomatis karena **Generator FCV tidak menerima sinyal *feedback* auto**.
+  2. Tim operasi menjalankan *start-up* secara manual terkendali dengan urutan:
+     - Mengalirkan air laut secara normal melewati sel generator menuju *hypo storage tank* dengan mengatur debit inlet generator pada **`13 m³/jam`** (*Observed*) melalui **valve bypass generator** (menjaga aliran aman di atas batas trip minimum `8,0 m³/h` serta memastikan sel terendam penuh).
+     - Melakukan *start* elektrik generator dan menaikkan arus DC secara perlahan (*ramp-up*) hingga beban penuh **`800 A`** (*Observed*) sambil terus memverifikasi perendaman generator.
+     - Menjalankan injeksi manual menggunakan **2 pompa *normal dosing*** menuju area *intake*.
+
+- **Hasil Verifikasi Konsentrasi Klorin (Simulasi 2 Pompa *Normal Dosing* Aktif — MOH Juni 2024)**:
+
+| Lokasi Sampling | *Total Chlorine* (*Observed*) | *Free Residual Chlorine* / FRC (*Observed*) | Status & Evaluasi |
+|---|---:|---:|---|
+| **Intake Area** | **`0,63 ppm`** | **`0,53 ppm`** | Residu aktif tercapai baik di sisi hulu *intake*. |
+| **SWSP** (*Sea Water Supply Pump*) | **`0,63 ppm`** | **`0,46 ppm`** | Melampaui syarat minimum **`> 0,2 ppm`** untuk pengkondisian biologis pra-filtrasi (wajib diimbangi verifikasi deklorinasi SBS `0,00 mg/L` sebelum SWRO). |
+| **Blowdown** | **`0,65 ppm`** | **`0,51 ppm`** | Distribusi residu klorin merata hingga sisi hilir sistem air laut. |
+
+- **Perbaikan Prosedur (*Improvement*)**: Revisi urutan *start-up* WTP pasca-MOH agar **mengkondisikan air laut dengan klorinasi terlebih dahulu**—memastikan residu klorin di **SWSP minimal `> 0,2 ppm`** sebelum men-servis penuh DMF/PSF. Langkah ini menekan pertumbuhan biologis di bed filter sehingga pengkondisian SDI pasca-MOH berlangsung jauh lebih cepat daripada `16 jam` seperti pengalaman **CS-06A**.
+
+### 4.4 CS-06D — Konduktivitas Tinggi *Demin Water Tank* (MOH Juni 2024)
+
+- **Kronologi & Dampak Operasional** (`2024-06-demin-water-high-conductivity.md`):
+  1. Selama persiapan *start-up* MOH Juni 2024, *Demin Water Storage Tank* telah diisi hampir penuh **`~100%`** hingga ketinggian **level `~11 m`** (*Observed*)—sangat mendekati batas atas desain As-Built **`H = 11.190 mm`** (`HH = 11.290 mm`) pada *Level Transmitter* **`P1GHC10CL001` / `P1GHC20CL001`** (@sec-demin-storage).
+  2. Sesaat sebelum air demin hendak dialirkan ke siklus unit, pemeriksaan kualitas menunjukkan konduktivitas air tangki mencapai **`25 µS/cm`** (*Observed*), jauh melampaui batas kemurnian *boiler makeup* (`< 0,1 µS/cm`).
+  3. Akibat kontaminasi baru terdeteksi ketika tangki sudah penuh `~11 m`, **seluruh inventori air demin di dalam tangki terpaksa dibuang (*dump*)**, menimbulkan kehilangan air produksi, tambahan konsumsi bahan kimia & listrik, serta tekanan jadwal kesiapan *makeup* unit.
+- **Perbaikan Prosedur (*Improvement*)**: Ditetapkan aturan operasional baku bahwa **pengecekan konduktivitas (dan verifikasi pH/silika) *Demin Water Storage Tank* wajib dilakukan pada setiap tahapan level pengisian**—bukan hanya satu kali sesaat sebelum air digunakan. Apabila terdeteksi kenaikan konduktivitas sejak level awal (`1–2 m`), penyebab kontaminasi (sisa kotoran/air bilas *overhaul*, katup bocor, atau *drift* outlet MBP `P1GBF62/72CQ001`) dapat segera diisolasi sebelum membuang volume air penuh satu tangki.
+
+::: {.callout-important title="Pengalaman Lapangan — CPS: 4 Prinsip Kunci Start-Up WTP Pasca-MOH (`CS-06A` s.d. `CS-06D`)"}
+1. **Klorinasi Hulu Lebih Dahulu (`CS-06C`)**: Pastikan sistem `P1PU` beroperasi (termasuk prosedur *bypass manual* `13 m³/jam` & *ramp-up* `800 A` bila FCV auto bermasalah) hingga residu klorin di **SWSP `> 0,2 ppm`** sebelum mengkondisikan pre-treatment.
+2. **Jangan Percaya Turbidity Saja untuk Memasuki SWRO (`CS-06A`)**: Meskipun air laut `< 5 NTU`, bed DMF/PSF pasca-*outage* tetap menyimpan biofilm (`SDI ~6`, membran kuning) yang membutuhkan *flushing/backwash* hingga **`16 jam`**; pastikan **SDI-15 `< 4`** (dan DPD `0,00 mg/L`) sebelum SWRO beroperasi.
+3. **Siapkan Skenario Kontingensi Air Alternatif Terukur (`CS-06B`)**: Jalur BWRO → MBP mampu memproduksi air demin ultra-murni (`0,052 µS/cm`, `SiO₂ = 2 ppb`) dari air gunung saat darurat, dengan syarat pengawasan ketat terhadap beban koloid dan ΔP membran `ESPA2`.
+4. **Verifikasi Kualitas *Demin Tank* di Setiap Level Pengisian (`CS-06D`)**: Jangan pernah mengisi *Demin Water Storage Tank* hingga `~11 m` (`H = 11.190 mm`) tanpa verifikasi konduktivitas bertahap; deteksi dini pada level rendah mencegah kejadian *dump* satu tangki penuh (`25 µS/cm`).
+:::
 
 ---
 
 ## Referensi
 - `CPS Notes` — `~/notes/07-cases/index.md` (`2022-06-swmp-sdi-conditioning.md`, `2022-06-bwro-mountain-water.md`, `2024-06-start-hypochlorination.md`, `2024-06-demin-water-high-conductivity.md`).
+- `Instrument Set Point & Alarm List WTP (P1GB)` — `T07119-YL21-P1GB-120001` Rev. 3 (*As-Built*), `P1GHC10/20CL001`, `P1GBF62/72CQ001`, `P1GBK63CQ001/002`.
+- `The Nalco Water Handbook` (4th Ed., Flynn, 2018) — Chapter 6 (hal. 6.8, keterbatasan turbidity terhadap koloid `< 1 µm` & SDI).

@@ -1,46 +1,119 @@
 # Penyimpanan dan Distribusi Air Produk (Demin, Fresh & Potable Water) {#sec-demin-storage}
 
-Air produk keluaran WTP CPS (`P1GB`) didistribusikan ke tiga sistem penyimpanan utama: **Brackish Water Storage Tank (BWST)** sebagai penyangga antar-pass RO, **Fresh Water Storage Tank (FWST)** untuk suplai MBP, *service water*, dan *potable water*, serta **Demineralized Water Storage Tank** untuk memasok *boiler makeup water*. Menjaga kemurnian air demin selama penyimpanan sama pentingnya dengan proses pemurniannya agar tidak terjadi re-kontaminasi sebelum memasuki siklus uap-air.
+Air produk keluaran WTP CPS (`P1GB`) didistribusikan ke tiga sistem penyimpanan utama: **Brackish Water Storage Tank (BWST)** sebagai penyangga antar-pass RO, **Fresh Water Storage Tank (FWST)** untuk suplai MBP, *service water*, dan *potable water*, serta **Demineralized Water Storage Tank** untuk memasok *boiler makeup water*. Selain sistem penyimpanan air produk, area hilir WTP juga dilengkapi **Neutralization Pit** untuk menetralkan limbah regenerasi MBP sebelum dibuang. Menjaga kemurnian air demin selama penyimpanan sama pentingnya dengan proses pemurniannya agar tidak terjadi re-kontaminasi sebelum memasuki siklus uap-air.
 
 ---
 
 ## 1. General Knowledge: Proteksi Kualitas Air Demin di Tangki Penyimpanan (`EPRI Sec. 14`)
 
+Air demineralisasi keluaran *Mixed Bed Polisher* (MBP) memiliki kemurnian ionik sangat tinggi sehingga secara termodinamika bersifat sangat agresif terhadap logam karbon maupun gas-gas atmosfer. Kegagalan dalam merancang, mengoperasikan, atau memantau tangki penyimpanan dapat membatalkan seluruh upaya pemurnian di hulu dalam hitungan jam.
+
 ::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 14, Treated Water Storage, hal. 14-1..14-10)"}
-1. **Ingresi `CO₂` & Kenaikan Konduktivitas**: Air demineralisasi murni sangat agresif dan segera menyerap gas `CO₂` maupun `O₂` dari udara atmosfer. Penyerapan `CO₂` membentuk asam karbonat (`H₂CO₃`) yang menurunkan pH dan menaikkan konduktivitas air demin melampaui **`0,1 µS/cm`**, sementara `O₂` terlarut menjadi risiko korosi saat *cold startup/layup* (`EPRI Table 1-4`: batas `DO ≤ 100 ppb` saat *cold fill*).
-2. **Proteksi Tangki Penyimpanan**: Meliputi *internal lining* anti-korosi, *floating roof* / *diaphragm* / *CO₂ scrubber* atau *nitrogen blanketing* (bila terpasang), serta penyediaan jalur resirkulasi melalui MBP bila kualitas tangki menyimpang.
-3. **Manajemen *Turnover* Air Layanan & Air Minum**: Tangki *fresh/potable water* memerlukan laju pergantian air (*turnover*) yang baik agar tidak terjadi stagnasi dan pertumbuhan mikroorganisme.
+1. **Ingresi `CO₂`, `O₂` & Gas Pembakaran**: Pada tangki beratap tetap (*fixed roof*) yang berventilasi ke atmosfer, air demineralisasi segera menyerap gas `CO₂` (membentuk asam karbonat `H₂CO₃` yang menurunkan pH dan menaikkan konduktivitas melampaui **`0,1 µS/cm`**), `O₂` terlarut (pemicu oksidasi dan transport oksida besi/tembaga saat *cold startup/layup*; batas `EPRI Table 1-4`: **`DO ≤ 100 ppb`** saat *cold fill*), serta berpotensi menyerap `SO₂` pada atmosfer pembangkit batu bara.
+2. **Proteksi Tangki Penyimpanan & Material Konstruksi**: Proteksi terhadap ingresi gas meliputi *floating roof*, *synthetic diaphragm*, atau *nitrogen blanketing* (termasuk *bottom/inlet sparger* untuk menekan `DO`). Material yang direkomendasikan adalah baja karbon berlapis *epoxy-phenolic* (ketebalan film kering minimum **`0,20–0,30 mm`**), aluminium, atau baja tahan karat (`SS 304L`), dilengkapi *overflow piping*, *vacuum breaker*, dan jalur resirkulasi melalui MBP bila kualitas tangki menyimpang.
+3. **Kapasitas Cadangan (*Working Volume*)**: Untuk tangki *demineralized makeup / condensate storage* pembangkit termal, kapasitas kerja minimum yang dapat diterima adalah **`1,89 m³/MW`** (*Recommendation / Design guideline*), sedangkan **`2,84–3,79 m³/MW`** lebih disarankan terutama bagi pembangkit yang tidak memiliki akses cepat ke kontraktor *mobile water treatment*. Inspeksi internal tangki direkomendasikan setiap **`2 tahun`** (`EPRI Sec. 14.4`) dan tangki *storage* secara umum dievaluasi minimal **`1 tahun`** sekali dalam program *performance monitoring* (`EPRI Table 17-7`).
+:::
+
+Selain risiko kimiawi pada air demineralisasi, sistem penyimpanan *fresh water* dan *potable water* pada pembangkit di iklim tropis menghadapi risiko mikrobiologis dan pembentukan biofilm yang memerlukan pengendalian suhu, waktu tinggal (*water age*), dan *flushing* yang disiplin.
+
+::: {.callout-tip title="Standar & Teori — Nalco Water Handbook (4th Ed., Ch. 21, hal. 21.8–21.20)"}
+1. **Dominasi Biofilm & Zona Suhu Tropis (*Legionella*)**: Lebih dari **`90%`** populasi mikroba pada sistem air rekayasa berada di permukaan dinding tangki/pipa dalam bentuk **biofilm**, bukan melayang di air curah (*bulk water*). Berdasarkan acuan US-CDC (`Nalco Table 21.1`), bakteri *Legionella* bertahan tanpa berkembang biak pada `≤ 25 °C`, berkembang lambat pada **`25–30 °C`**, dan **berkembang cepat pada `30–42 °C`** (optimum `~37 °C`).
+2. **Implikasi Suhu Iklim Tropis (`> 25–30 °C`)**: Standar manajemen air merekomendasikan penyimpanan air dingin **`< 20 °C`** dan distribusi **`< 25 °C`**. Apabila temperatur pasokan atau iklim lingkungan menyebabkan suhu air simpanan mendekati atau melampaui **`25 °C`** (terutama **`> 30 °C`** sebagaimana lazim terjadi di wilayah pesisir tropis), **disinfeksi kimia sekunder wajib dipertimbangkan** secara serius (`Ch. 21, hal. 21.8, 21.19`).
+3. **Manajemen *Turnover* & Umur Air (*Water Age*)**: Hindari konfigurasi tangki *multi-linked* dan jalur buntu (*dead legs*). Kapasitas tangki air bersih/minum direkomendasikan tidak melampaui **`24 jam`** konsumsi dengan audit *turnover* harian **setiap tahun**. Tangki harus tertutup rapat, ber-kasa serangga/hama (*insect/vermin screen*), terinsulasi dari paparan panas matahari, dan bebas endapan dasar (`Ch. 21, hal. 21.18, 21.20`).
+4. **Protokol *Flushing* & Peralatan *Idle***: Jalur distribusi yang jarang dipakai wajib dibilas (*flush*) hingga bersih **minimal mingguan** (`hal. 21.19`). Sistem air layanan/pendingin yang *idle* **`> 1 minggu`** wajib menerima dosis biosida saat kembali beroperasi, sedangkan sistem yang *idle* **`> 1 bulan`** wajib menjalani pembersihan dan disinfeksi penuh (acuan *super-chlorination*: **`5 mg/L`** klorin bebas selama **`5–6 jam`**, `hal. 21.13–21.15`).
 :::
 
 ---
 
 ## 2. Technical Design Knowledge: Sistem Penyimpanan & Distribusi CPS (`P1GB`)
 
-| Sistem Penyimpanan | Fungsi & Posisi dalam Alur | Data Terverifikasi (`O&M Vol.1, hal. 5–10`) | Status Verifikasi |
+Berdasarkan dokumen desain konstruksi *As-Built* (`T07119-YL21-P1GB-120001 Rev. 3`) dan *Control Loop & Logic Diagram* (`T07119-YF00-P1GB-120001 Rev. 1`), tiga kelompok tangki penyimpanan air produk di WTP CPS dilengkapi *Level Transmitter* (`LT`) yang terintegrasi dengan *interlock* pompa hilir sebagai berikut:
+
+| Sistem Penyimpanan | Tag KKS `LT` & Rentang (*As-Built*) | Setpoint Level `HH / H / L / LL` (`mm`, *Alarm/Control*) | Fungsi, Aliran & *Interlock* Utama | Status Verifikasi Kapasitas Fisik |
+|---|---|---|---|---|
+| **Brackish Water Storage Tank (BWST) #A & #B** | `P1GHB10CL001` (`0–8.000 mm`) & `P1GHB20CL001` (`0–12.000 mm`) *(PID `GHB-110001`, Fungsi `IC`)* | **`HH = 7.450`** \| **`H = 7.350`** \| **`L = 2.600`** \| **`LL = 700`** | Penyangga antara SWRO Pass 1 (`3×30,3 m³/h`, `< 500 mg/L`) & BWRO Pass 2 (`3×50%` HPP, `18 m³/h`). **Interlock (`Logic Sh. 21`)**: BWRO HPP `P1GBK44/45/46AP001` butuh minimal 1 BWST `≥ 2.600 mm` (*NOT Low*). | Volume fisik tangki (*scope* sipil/BOP Doosan): **Perlu verifikasi (dokumen sipil/BOP Doosan — `VER-05`)** |
+| **Fresh Water Storage Tank (FWST)** | `P1GKB10CL001` (`0–12.000 mm`) *(PID `GKB-110001`, Fungsi `IC`)* | **`HH = 7.600`** \| **`H = 7.500`** \| **`L = 575`** \| **`LL = 450`** | Penyangga keluaran BWRO (`2×14,5 m³/h`, `< 15 mg/L`) → umpan MBP (`2×25–26,5 m³/h`), *Service Water*, & *Potable Water*. **Interlock (`Logic Sh. 21–22`)**: Permeate Pumps `P1GBK54/55AP001` & Potable Pumps `P1GKB20AP001/002` trip pada `< 575 mm`. | Volume fisik tangki (*scope* sipil/BOP Doosan): **Perlu verifikasi (dokumen sipil/BOP Doosan — `VER-05`)** |
+| **Demin Water Storage Tank #A & #B** | `P1GHC10CL001` & `P1GHC20CL001` (`0–19.000 mm`) *(PID `GHC-110001`, Fungsi `IRA`)* | **`HH = 11.290`** \| **`H = 11.190`** \| **`L = 850`** \| **`LL = 490`** | Penyangga *boiler makeup* keluaran MBP (`< 0,1 µS/cm`, `SiO₂ < 10 ppb`, `Na < 5 ppb`) menuju *Condenser* / siklus uap-air (`P1LD`). **Interlock (`Logic Sh. 22`)**: Regen Pumps `P1GBP61/62AP001` butuh minimal 1 DM Tank `≥ 850 mm` (*NOT Low*). | Volume fisik tangki & tipe proteksi `CO₂` (*scope* sipil/BOP Doosan): **Perlu verifikasi (dokumen sipil/BOP Doosan — `VER-05`)** |
+| **Potable Water System** | Pompa `P1GKB20AP001/002`; *Static Mixer* `P1GKB20AM001` | *Analyzer* outlet konstruksi: `P1GKB21CQ001–003` (lihat Sub-bab 2.1) | Desain konstruksi: *remineralization*, *pH correction*, & klorinasi (`O&M`: `5,3 m³/h` handling / `2 m³/h` net; `TDS Rev. 1B` & `PID Sh. 78–81`: pompa `6,9 m³/h` @ `50 mwc`). | **`ALIGN-08` — Terkonfirmasi**: Remineralisasi & klorinasi **tidak beroperasi** di plant aktual (rincian pada Sub-bab 2.1 & @sec-app-verification) |
+
+### 2.1 Desain Konstruksi vs Kondisi Aktual Potable & Service Water (`ALIGN-08`)
+
+Pada dokumen konstruksi asli WTP CPS (`TDS T07119-YT01-P1GB-120001 Rev. 1B`, `Equipment List T07119-XV00-P1GB-120001 Rev. 0`, `Chemical Consumption T07119-XL00-P1GB-120007 Rev. 0`, dan `Instrument Set Point List Rev. 3`), sistem *Potable Water* dirancang untuk mengolah air tawar ber-TDS sangat rendah keluaran FWST melalui **Potable Water Pumps** (`P1GKB20AP001/002`, `2×100%`, Flowserve Horizontal Centrifugal, `6,9 m³/h`, head `50 mwc`, `5,5 kW`, material `SS316L/Duplex SS`) dan **Static Mixer** (`P1GKB20AM001`, `NB 40`, FRP *Bisphenol Resin*) dengan empat unit injeksi kimia kontinu serta tiga *online analyzer* pengendali:
+
+| Subsistem Kimia (*Desain Konstruksi*) | Tag KKS Tangki, Agitator & Pompa (`2×100%`) | Dosis Desain (`ppm`) | Konsentrasi Dosing / Komersial (`%`) | Kapasitas Pompa & Konsumsi Desain (`@ komersial`) | Pengendalian & *Analyzer* Konstruksi |
+|---|---|---:|---|---|---|
+| **Calcium Hydroxide (`Ca(OH)₂`)** | Tank `P1GBN89BB001` (`0,2 m³`), Agitator `P1GBN89AM001`, Pumps `P1GBN90AP001/002` | **`86`** *(Design)* | `5%` / `80%` (*powder*) | `12,5 L/h` (`6 kg/cm²a`); `9,12 kg/h` @ `5%` (`218,88 kg/hari`) | *Flow-paced* terhadap aliran outlet (`P1GKB21CF001`, `SP = 6,9 m³/h`, `Logic Sh. 78–81`) |
+| **Sodium Carbonate (`Na₂CO₃`)** | Tank `P1GBN83BB001` (`0,2 m³`), Agitator `P1GBN83AM001`, Pumps `P1GBN84AP001/002` | **`52`** *(Design)* | `10%` / `99%` (*powder*) | `5,2 L/h` (`6 kg/cm²a`); `2,76 kg/h` @ `10%` (`6,69 kg/hari`) | *Flow-paced* terhadap aliran outlet (`P1GKB21CF001`); *Conductivity* `P1GKB21CQ002` (`0–1.500 µS/cm`, `H = 650 µS/cm`) |
+| **Hydrochloric Acid (`HCl`)** | Tank `P1GBN22BB001` (`0,06 m³`), Pumps `P1GBN23AP001/002` | **`80`** *(Design)* | `33%` / `33%` | `1,7 L/h` (`6 kg/cm²a`); `1,28 kg/h` @ `33%` (`3,84 kg/hari`) | *Feedback* pH Analyzer `P1GKB21CQ003` (`0–14 pH`, `H = 8 / L = 6,5 / SP = 7`, `Logic Sh. 70–71`) |
+| **Sodium Hypochlorite (`NaOCl`)** | Tank `P1GBN95BB001` (`0,06 m³`), Agitator `P1GBN95AM001`, Pumps `P1GBN96AP001/002`, Drum Pumps `P1GBN95AP001/002` | **`3`** *(Design)* | `10%` / `10%` | `1,5 L/h` (`6 kg/cm²a`); `0,16 kg/h` @ `10%` (`3,84 kg/hari`) | *Feedback* Chlorine Analyzer `P1GKB21CQ001` (`0–5 ppm`, `H = 1 / L = 0,5 / SP = 0,5 ppm`, `Logic Sh. 82–83`) |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — ALIGN-08: Kondisi Aktual Plant CPS"}
+Berdasarkan konfirmasi langsung pemilik plant (*plant owner*), **remineralisasi *potable water* (`Ca(OH)₂`, `Na₂CO₃`, `HCl`), remineralisasi *service water*, dan klorinasi *potable water* (`NaOCl`, `P1GBN95BB001`) TIDAK DILAKUKAN dan TIDAK BEROPERASI di plant aktual CPS**.
+
+Implikasi operasional yang wajib dipahami oleh operator dan *engineer*:
+1. Seluruh dokumen desain konstruksi di atas dipertahankan di buku ini semata sebagai referensi *as-built/construction basis* agar tidak menimbulkan kebingungan saat membaca P&ID atau daftar KKS lama.
+2. Seluruh pengelolaan klorinasi aktif di plant CPS berfokus pada sistem elektrokhlorinasi air laut hulu **`P1PU`** (@sec-hypo-design).
+3. Karena air tawar keluaran BWRO/FWST didistribusikan tanpa disinfeksi sekunder di iklim pesisir tropis (`> 25–30 °C`), pengendalian kualitas mikrobiologis jalur *service/potable water* harus mengandalkan **manajemen *turnover* tangki FWST**, **penghindaran stagnasi/*dead legs***, serta ***flushing* berkala** sesuai kaidah `Nalco 4th Ed., Ch. 21`.
+:::
+
+### 2.2 Sistem Netralisasi Limbah WTP (Neutralization Pit `P1GBR70BB001`)
+
+Seluruh aliran limbah asam (`HCl`) dan kaustik (`NaOH`) dari regenerasi *Mixed Bed Polisher* (`P1GBF60/70BB001`) serta buangan kimia area WTP ditampung terlebih dahulu di **Neutralization Pit** sebelum dibuang ke sistem drainase/WWTP agar pH efluen selalu memenuhi baku mutu lingkungan (`pH 6–8`).
+
+::: {.callout-note title="Plant Design Basis — CPS P1GB (Neutralization Pit & Interlock PLC)"}
+- **Bak Netralisasi (`P1GBR70BB001`)**: `1×100%`, bak beton bertulang (*Reinforced Concrete / RCC*) bawah tanah (*Doosan scope*), kapasitas efektif **`130,05 m³`** dengan dimensi `12,75 m × 3,4 m × 3 m` (`L × W × SWD`) (`TDS Rev. 1B, Item 53`).
+- **Sistem Pengadukan Udara (*Air Grid*)**: `P1GBC30BR001` menerima udara dari **Mixing Air Blowers A/B** (`P1GBC30AN001` & `P1GBC31AN001`, `2×100%`) melalui *pneumatic butterfly valve* **`P1GBC44AA051`** (`3 in`, `F.L.`).
+- **Pompa Netralisasi (`P1GBR71AP001` & `P1GBR72AP001`)**: `2×100%` (`1D+1S`), Flowserve *Horizontal Centrifugal*, kapasitas **`46 m³/h`**, head **`30 mwc`**, motor `7,5 kW` (`2.870 rpm`), material casing `SS316 (A744 Gr. CF8M)` dan impeller `Duplex SS (A890 Gr. 3A)` (`TDS Rev. 1B, Item 54`).
+- **Instrumentasi *As-Built* (`T07119-YL21-P1GB-120001 Rev. 3`)**:
+  - **Level Transmitter `P1GBR70CL001`** (`LT`, Fungsi `ICA`): Rentang `0–4.900 mm` — **`HH = 3.000 mm`**, **`H = 2.900 mm`** (*Auto-Start* pompa), **`L = 500 mm`** (*Stop/Trip* pompa).
+  - **Outlet pH Analyzer `P1GBR83CQ001`** (`AT`, Fungsi `ICA`): Rentang `0–14 pH` — **`SP = 7`**, **`L = 6`**, **`H = 8`**.
+- **Logika *Auto-Recirculation* vs *Disposal* (`Logic Sheets 23, 27, 37–38, 47`)**:
+  1. **Pengadukan Udara**: *Mixing Air Blower* `P1GBC30/31AN001` otomatis menyala selama **`30 detik`** setiap kali *Neutralization Pump* berjalan; valve udara `P1GBC44AA051` terbuka otomatis bila blower berjalan dan kedua katup udara MBP (`P1GBF65/75AA051`) dalam posisi tertutup.
+  2. **Mode *Disposal***: Katup pembuangan **`P1GBR84AA051`** (`4 in`, *Diaphragm*, `F.L.`) otomatis terbuka **hanya jika** Pompa Netralisasi berjalan **DAN** pembacaan `P1GBR83CQ001` berada pada rentang **`pH 6–8`**.
+  3. **Mode *Auto-Recirculation* & Koreksi pH**: Apabila `P1GBR83CQ001` berada di luar pita `6–8` (atau `P1GBR84AA051` tertutup/*fault*), katup resirkulasi **`P1GBR85AA051`** (`4 in`, *Diaphragm*, `F.L.`) otomatis terbuka untuk mengembalikan air ke pit. Pada kondisi ini, PLC mengizinkan koreksi pH menggunakan *Acid Injection Pumps* (`P1GBN08AP001/002` via katup `P1GBN10AA052`) bila **`pH > 8`** atau *Caustic Injection Pumps* (`P1GBN35AP001/002` via katup `P1GBN37AA052`) bila **`pH < 6`**.
+:::
+
+::: {.callout-caution title="Peringatan Operasi & Interlock — Neutralization Pit (`Logic Sheet 23`)"}
+1. **Blokir Operasi Saat Regenerasi MBP**: *Neutralization Pumps* (`P1GBR71/72AP001`) ter-*interlock* **tidak dapat dioperasikan (`Trip/Permissive Block`)** apabila **MBP A atau MBP B sedang dalam mode regenerasi aktif**, karena *Acid/Caustic Injection Pumps* dan *Mixing Air Blowers* digunakan bersama (*shared equipment*) oleh sistem regenerasi MBP.
+2. **Larangan *Bypass* Disposal pH Out-of-Spec**: Dilarang memaksa pembukaan *disposal valve* `P1GBR84AA051` secara manual apabila pH pit `< 6` atau `> 8` guna mencegah pelanggaran baku mutu efluen dan kerusakan pipa/bak hilir.
+:::
+
+### 2.3 Benchmark Sistem Penyimpanan CPS vs Standar Industri (`EPRI Sec. 14` & `Nalco Ch. 21`)
+
+| Aspek Evaluasi | Kondisi Desain / Aktual CPS (`P1GB`) | Acuan Standar (`EPRI Sec. 14` & `Nalco Ch. 21`) | Catatan & Arah Penguatan |
 |---|---|---|---|
-| **Brackish Water Storage Tank (BWST)** | Penyangga antara SWRO Pass 1 (`< 500 mg/L`) & BWRO Pass 2 | *Scope* Doosan; menerima `3×30,3 m³/h` SWRO & memasok `3×50%` BWRO HP Pumps (`18 m³/h`) | Tag KKS & kapasitas: **Perlu verifikasi** |
-| **Fresh Water Storage Tank (FWST)** | Penyangga keluaran BWRO (`< 15 mg/L`) → umpan MBP, *Service Water*, & *Potable Water* | Menerima `2×14,5 m³/h` BWRO; memasok MBP (`2×25–26,5 m³/h`) & *Potable* (`5,3 m³/h`) | Tag KKS & kapasitas: **Perlu verifikasi** |
-| **Demin Water Storage Tank** | Penyangga *boiler makeup* keluaran MBP (`< 0,1 µS/cm`, `SiO₂ < 10 ppb`, `Na < 5 ppb`) | Suplai ke *Condenser* / siklus uap-air (CPP `P1LD`) | Tag KKS, kapasitas, & tipe proteksi `CO₂`: **Perlu verifikasi** |
-| **Potable Water System** | Air konsumsi internal plant (standar WHO: *remineralization / pH correction* & *fluoridation*) | Desain handling **`5,3 m³/h`**, kebutuhan net **`2 m³/h`** | **`ALIGN-08`**: Fasilitas injeksi `NaOCl` (`P1GBN95BB001`) di `O&M hal. 803` **tidak terpasang di plant aktual** (@sec-app-verification) |
+| **Kapasitas Cadangan Air Demin** | 2 tangki (`P1GHC10/20CL001`, rentang `0–19.000 mm`, `H = 11.190 mm`); volume fisik & rasio `m³/MW` berstatus **`VER-05`** | `EPRI Sec. 14.2`: min. **`1,89 m³/MW`**, preferensi **`2,84–3,79 m³/MW`** (`~1.247–2.501 m³` untuk 660 MW) | Konfirmasi volume aktual tangki terhadap dokumen sipil Doosan untuk menguji ketahanan stok saat WTP *shutdown* turbidity `> 50 NTU` (`CS-02`). |
+| **Proteksi Level & NPSH Pompa** | Lengkap dengan proteksi 4 tingkat (`HH/H/L/LL`) pada BWST, FWST, dan DM Tank yang ter-*interlock* langsung ke pompa hilir (`Logic Sh. 21–22`) | `EPRI Sec. 14.1 & 14.3`: level minimum wajib menjaga NPSH pompa & mencegah kavitasi serta *overfill* | **Selaras dengan standar**; pastikan kalibrasi *Level Transmitter* rutin agar setpoint `L/LL` akurat. |
+| **Proteksi Ingresi Gas (`CO₂` / `O₂`)** | Tipe proteksi atap/lining DM Tank berstatus **`VER-05`**; konduktivitas tinggi pasca-stagnasi pernah terjadi (**CS-06D**: `25 µS/cm`) | `EPRI Sec. 14.2`: *epoxy-phenolic lining* `0,20–0,30 mm`, *floating roof* atau *N₂ blanketing*; *cold fill* `DO ≤ 100 ppb` | Lakukan uji silang konduktivitas + *degassed conductivity* pada tiap tahap pengisian DM Tank (@sec-cs06-moh-lessons). |
+| **Kontrol Mikroba Air Bersih/Minum Tropis** | Remineralisasi & klorinasi *potable water* tidak beroperasi (`ALIGN-08`); suhu air pesisir tropis umumnya `> 25–30 °C` | `Nalco Ch. 21`: air dingin `> 25–30 °C` berisiko pertumbuhan *Legionella*; disarankan *turnover* `≤ 24 jam`, *flushing* mingguan, & evaluasi disinfeksi sekunder | Perketat jadwal *turnover* FWST, *flushing* jalur jarang dipakai mingguan, dan pembersihan tangki saat *overhaul*. |
+| **Pengendalian Limbah Regenerasi** | *Neutralization Pit* `130,05 m³` + *air grid* + *auto-recirc/disposal* (`pH 6–8`) & koreksi kimia otomatis | Praktik industri baku: netralisasi terisolasi dengan *interlock* pH `6–8` sebelum pembuangan | **Desain protektif baik**; jaga kalibrasi `P1GBR83CQ001` & koordinasi jadwal regenerasi MBP vs pengosongan pit. |
 
 ---
 
 ## 3. Operation, Maintenance & Troubleshooting Penyimpanan (`EPRI Table 14-2`)
 
 ### 3.1 Praktik Operasional Utama
-1. **Manajemen Cadangan Stok Air Demin**: Pertahankan cadangan level aman *Demin Water Storage Tank* untuk mengantisipasi periode *shutdown* WTP saat kekeruhan air laut `> 50 NTU` (@sec-cs02-high-turbidity) maupun lonjakan kebutuhan *makeup* saat *unit start-up* pasca-*Major Overhaul* (MOH).
-2. **Pemantauan Kualitas Penyimpanan**: Lakukan verifikasi rutin konduktivitas, silika, dan pH *Demin Tank*—bedakan kenaikan konduktivitas akibat `CO₂` udara (hilang pada *degassed conductivity*) dari kontaminasi ionik nyata (`Na⁺`/`Cl⁻`/`SiO₂`).
-3. **Inspeksi Saat *Overhaul***: Periksa integritas *internal lining*, *vent filter*, dan kebersihan dasar tangki dari sedimen.
+1. **Manajemen Cadangan Stok Air Demin**: Pertahankan cadangan level aman *Demin Water Storage Tank* (`P1GHC10/20CL001`, jauh di atas batas `L = 850 mm` namun terkendali di bawah `H = 11.190 mm`) untuk mengantisipasi periode *shutdown* WTP saat kekeruhan air laut `> 50 NTU` (@sec-cs02-high-turbidity) maupun lonjakan kebutuhan *makeup* saat *unit start-up* pasca-*Major Overhaul* (MOH).
+2. **Pemantauan Kualitas Penyimpanan Secara Bertahap**: Lakukan verifikasi rutin konduktivitas, silika, dan pH *Demin Tank*—khususnya **pada setiap tahapan kenaikan level pengisian** pasca-*overhaul* agar anomali terdeteksi sejak volume masih kecil (**CS-06D**, @sec-cs06-moh-lessons). Bedakan kenaikan konduktivitas akibat `CO₂` udara (hilang pada *degassed conductivity*) dari kontaminasi ionik nyata (`Na⁺`/`Cl⁻`/`SiO₂`).
+3. **Pengelolaan *Neutralization Pit* Sebelum Regenerasi**: Sebelum memulai regenerasi MBP, pastikan level *Neutralization Pit* (`P1GBR70CL001`) cukup rendah di bawah `H = 2.900 mm` agar mampu menampung seluruh volume limbah regenerasi tanpa memicu *overflow* (`HH = 3.000 mm`), mengingat pompa netralisasi terblokir selama regenerasi berlangsung.
+4. **Inspeksi Saat *Overhaul***: Periksa integritas *internal lining* (gunakan alas kaki bersol lunak dan tangga berbantalan sesuai `EPRI Sec. 14.4` agar *lining* tidak tergores), *vent filter* / *vacuum breaker*, kasa serangga, dan kebersihan dasar tangki dari sedimen setiap *outage* (target `EPRI`: setiap 2 tahun).
 
 ### 3.2 Matriks Troubleshooting Tangki Penyimpanan (`EPRI Table 14-2`)
 
 | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
 |---|---|---|---|
-| **Konduktivitas *Demin Tank* naik (`> 0,1–0,2 µS/cm`) saat outlet MBP normal** | Ingresi `CO₂` atmosfer (stagnasi / gangguan *vent*), kerusakan *lining*, atau kontaminasi balik jalur distribusi | Bandingkan konduktivitas & *degassed conductivity* outlet MBP vs *Demin Tank*; cek kebocoran valve | Resirkulasikan air *Demin Tank* melalui MBP bila melebihi batas *makeup* boiler (**CS-06**); perbaiki *vent/lining* saat *outage*. |
-| **Stok air demin menipis drastis saat musim kekeruhan tinggi** | WTP berulang kali *shutdown* karena turbidity air laut `> 50 NTU` menembus DMF | Pantau tren turbidity SWSP, ΔP DMF, & laju konsumsi *makeup* unit | Maksimalkan produksi saat kekeruhan `< 50 NTU`, minimalkan *blowdown/losses* siklus, dan siapkan skenario kontingensi air eksternal / *Emergency SUF* (@sec-cs02-high-turbidity). |
+| **Konduktivitas *Demin Tank* naik (`> 0,1–0,2 µS/cm` hingga kasus ekstrem `25 µS/cm`) saat outlet MBP normal** | Ingresi `CO₂` atmosfer (stagnasi / gangguan *vent*), kerusakan *lining*, residu kotoran pasca-*overhaul*, atau kontaminasi balik jalur distribusi | Bandingkan konduktivitas & *degassed conductivity* outlet MBP (`P1GBF62/72CQ001`) vs *Demin Tank*; cek kebocoran *valve* & verifikasi sampel pada berbagai level tangki | Resirkulasikan air *Demin Tank* melalui MBP bila memungkinkan; bila kontaminasi terlalu tinggi (seperti **CS-06D**: level `~11 m`, konduktivitas `25 µS/cm`, @sec-cs06-moh-lessons), lakukan *drain/dump* & bilas tangki; terapkan cek konduktivitas pada tiap level pengisian. |
+| **Stok air demin menipis drastis saat musim kekeruhan tinggi** | WTP berulang kali *shutdown* karena turbidity air laut `> 50 NTU` menembus DMF | Pantau tren turbidity SWSP (`P1GBK06CQ001` + *grab* lab), ΔP DMF, level `P1GHC10/20CL001`, & laju konsumsi *makeup* unit | Maksimalkan produksi saat kekeruhan `< 50 NTU`, minimalkan *blowdown/losses* siklus, dan siapkan skenario kontingensi air eksternal / *Emergency SUF* (@sec-cs02-high-turbidity). |
+| **pH outlet *Neutralization Pit* (`P1GBR83CQ001`) di luar spesifikasi (`< 6` atau `> 8`)** | Ketidakseimbangan beban limbah regenerasi asam (`HCl`) vs kaustik (`NaOH`), pencampuran udara (*air grid* `P1GBC30BR001`) belum homogen, atau *drift* probe pH `P1GBR83CQ001` | Verifikasi dengan *grab sample* pH meter lab terkalibrasi; pastikan status *disposal valve* `P1GBR84AA051` = *Closed* & *recirculation valve* `P1GBR85AA051` = *Open*; cek operasi *Mixing Air Blower* `P1GBC30/31AN001` | Pertahankan mode resirkulasi (`P1GBR85AA051`), jalankan *air mixing* via `P1GBC44AA051` hingga homogen, aktifkan dosis koreksi `HCl` (`P1GBN08AP001/02` via `P1GBN10AA052` bila `pH > 8`) atau `NaOH` (`P1GBN35AP001/02` via `P1GBN37AA052` bila `pH < 6`) hingga stabil di **`pH 6–8`** sebelum *disposal* (`P1GBR84AA051`). |
 
 ---
 
 ## Referensi
 - `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5–10, 803.
-- `EPRI 1019635` — Section 1 (`Table 1-4`) & Section 14 (*Treated Water Storage*, hal. 14-1..14-10, Table 14-2).
+- `TDS WTP (P1GB)` — `T07119-YT01-P1GB-120001` Rev. 1B, Items 53–54 & 59–60 (Neutralization Pit, Neutralization Pumps, Potable Water System).
+- `Equipment List WTP (P1GB)` — `T07119-XV00-P1GB-120001` Rev. 0 (Potable Water & Neutralization Systems).
+- `Instrument Set Point & Alarm List WTP (P1GB)` — `T07119-YL21-P1GB-120001` Rev. 3 (*As-Built*), Sr. No. 7, 12, 14, 18, 29, 33–37.
+- `Control Valve List & PLC Logic Diagram WTP (P1GB)` — `T07119-XN00-P1GB-120002` Rev. 2 & `T07119-YF00-P1GB-120001` Rev. 1, Sheets 21–23, 27, 37–38, 47, 70–71, 78–83.
+- `Chemical Consumption List WTP (P1GB)` — `T07119-XL00-P1GB-120007` Rev. 0 (Table 1, Items 7–10).
+- `EPRI 1019635` — Section 1 (`Table 1-4`), Section 14 (*Treated Water Storage*, hal. 14-1..14-10, Table 14-2), & Section 17 (`Table 17-7`).
+- `The Nalco Water Handbook` (4th Ed., Flynn, 2018) — Chapter 21 (*Water Management Programs*, hal. 21.8–21.20, Table 21.1).
