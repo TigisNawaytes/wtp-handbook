@@ -1,12 +1,180 @@
 # Register Equipment dan Tag KKS (P1GB dan P1PU) {#sec-app-kks}
 
-::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
-Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+Lampiran ini adalah register terpadu peralatan dan tag KKS sistem **WTP (`P1GB` — VA Tech WABAG Limited)** serta **Hipoklorinasi (`P1PU` — Severn Trent De Nora LLC)**. Register `P1GB` ditranskripsikan dari `Equipment List for Water Treatment System Rev. 0` (`T07119-XV00-P1GB-120001`, 89 entri peralatan), sedangkan register `P1PU` bersumber dari `O&M Manual Hypochlorination System Rev. 3` (`T07119-CQ02-P1PU-120001`, Vol. 1 & Vol. 3 hal. 69).
 
-- **Sumber utama**: TDS Rev.1B; O&M WTP Vol.1; O&M P1PU Vol.3 hal. 69
+## 1. Sistem Hipoklorinasi (P1PU)
+
+| Peralatan | Tag KKS | Konfigurasi / Spesifikasi Kunci | Sumber |
+|---|---|---|---|
+| Chlorination SW Booster Pumps | `P1PUS20AP001`, `P1PUS21AP001` | `2 × 100%`, kapasitas `31 m³/h`, discharge `2,5 kg/cm²(a)` | `O&M P1PU Vol.1, hal. 7–12; Vol.3, hal. 69` |
+| Self-Cleaning SW Strainers | `P1PUS22AT001`, `P1PUS23AT001` | `2 × 100%`, penyaringan `0,5 mm`, pemantauan ΔP otomatis | `O&M P1PU Vol.1, hal. 7–12; Vol.3, hal. 69` |
+| SEACLOR® NaOCl Generators | `P1PUS24AZ001`, `P1PUS25AZ001` | `2 × 50%`, produksi `20 kg/h Cl₂ av.` @ `800 A` DC, konsentrasi `~2.000 mg/L` | `O&M P1PU Vol.1, hal. 6–12` |
+| Transformer / Rectifiers | `P1PUS26GT001`, `P1PUS27GT001` | `2 × 50%`, input `380 V / 3 ph / 50 Hz`, output `800 A DC / 110 V DC` (`110–800 A`) | `O&M P1PU Vol.1, hal. 7–12` |
+| Hypochlorite Storage Tank | `P1PUS28BB001` | `1 × 100%`, tangki *open-top* berkisi PVC + kanopi hujan (*degassing* `H₂`) | `O&M P1PU Vol.1, hal. 6–12` |
+| Normal Dosing Pumps (*SW Make-up*) | `P1PUS29AP001`, `P1PUS30AP001` | `2 × 100%`, `5 m³/h` per pompa; jalur distribusi PVC ±`1.800 m` (Line A/B/C pasca-PMR 2020) | `O&M P1PU Vol.1, hal. 10; CPS Improvement Paper` |
+| Diffuser Normal Dosing (*SW Make-up Intake*) | `P1PUS40BZ001` | Diffuser injeksi ke *Sea Water Make-up Intake* | `O&M P1PU Vol.1, hal. 10` |
+| Shock Dosing Pumps (*CW Intake*) | `P1PUS31AP001`, `P1PUS32AP001` | `2 × 100%`, `100 m³/h` per pompa | `O&M P1PU Vol.1, hal. 10` |
+| Diffuser Shock Dosing (*CW Intake*) | `P1PUS41BZ001` s.d. `P1PUS41BZ004` | `4` diffuser ke *Circulating Water Intake* | `O&M P1PU Vol.1, hal. 10` |
+| Acid Cleaning Tank | `P1PUS33BB001` | `1 × 100%`, sirkulasi *in-situ* `HCl Free Fluoride ~6% w/w` | `O&M P1PU Vol.1, hal. 10–11` |
+| Acid Cleaning Pumps | `P1PUS34AP001`, `P1PUS35AP001` | `2 × 100%`, sirkulasi larutan *acid cleaning* | `O&M P1PU Vol.1, hal. 10–11; Vol.3, hal. 69` |
+| Fume Absorber (Acid Cleaning) | `P1PUS33BB002` | `1 × 100%`, penyerap uap asam | `O&M P1PU Vol.1, hal. 10–11` |
+| Waste Water Pit & Transfer Pumps | `P1PUS40BB001`, `P1PUS37AP001`, `P1PUS38AP001` | Penampung limbah pencucian & pompa transfer ke sistem limbah | `O&M P1PU Vol.1, hal. 10–11` |
+| Local Control Panel (LCP) | `P1PUS01CJX01` | Panel kendali lokal, sinyal alarm/trip ke DCS | `O&M P1PU Vol.1, hal. 11` |
+| HMI Station | `P1PUS01CKA01` | Stasiun HMI operator `P1PU` | `O&M P1PU Vol.1, hal. 11` |
+| MCC | `P1PUS44GH001` | Motor Control Center sistem hipoklorinasi | `O&M P1PU Vol.1, hal. 11` |
+
+## 2. Register Peralatan WTP (P1GB) — Equipment List Rev. 0
+
+### 2.1 Seawater Intake & Pretreatment Chemical Dosing
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBK02AP001`, `P1GBK03AP001` | Sea Water Supply Pumps | 2 (`2 × 100%`) | `285 m³/h`, head `32 mwc` |
+| `P1GBK06AM001` | Static Mixer (at pretreatment) | 1 | `NB 200`, `285 m³/h`, FRP Bisphenol |
+| `P1GBN50AP001`, `P1GBN50AP002` | Coagulant Unloading Cum Transfer Pumps | 2 (`2 × 100%`) | `10 m³/h`, head `15 mwc` |
+| `P1GBN49BB001` | Coagulant Storage Tank | 1 | `30,39 m³`, FRP Bisphenol, `FeCl₃ 38–42%` |
+| `P1GBN53BB001` | Coagulant Dosing Tank | 1 | `2 m³`, FRP Bisphenol |
+| `P1GBN53AM001` | Agitator for Coagulant Dosing Tank | 1 | 4-blade, `140 rpm` |
+| `P1GBN54AP001`, `P1GBN54AP002` | Coagulant Dosing Pumps | 2 (`2 × 100%`) | `40 L/h`, PVC/Ceramic/PTFE |
+| `P1GBN59BB001` | Polymer Dissolving Tank | 1 | `3,31 m³`, FRP Bisphenol |
+| `P1GBN59AM001` | Agitator for Polymer Dissolving Tank | 1 | 4-blade, `100 rpm` |
+| `P1GBN61BB001` | Polymer Dosing Tank | 1 | `3,31 m³`, FRP Bisphenol |
+| `P1GBN61AM001` | Agitator for Polymer Dosing Tank | 1 | 4-blade, `100 rpm` |
+| `P1GBN62AP001`, `P1GBN62AP002` | Polymer Dosing Pumps | 2 (`2 × 100%`) | `210 L/h`, SS316/PTFE |
+
+### 2.2 Media Filtration (DMF & PSF), Backwash System & Basins
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBB10BB001`, `P1GBB20BB001`, `P1GBB30BB001`, `P1GBB40BB001` | Dual Media Filters (DMF A–D) | 4 (`4 × 33,3%`) | `90 m³/h` per unit, CS `A516 Gr.70` + rubber lining `4,8 mm` |
+| `P1GBB10AT001`, `P1GBB20AT001`, `P1GBB30AT001`, `P1GBB40AT001` | Media Traps (DMF) | 4 (`4 × 33,3%`) | Conical Screen `NB 250`, Monel, mesh `40 µm` |
+| `P1GBB50BB001`, `P1GBB60BB001`, `P1GBB70BB001`, `P1GBB80BB001` | Polishing Sand Filters (PSF A–D) | 4 (`4 × 33,3%`) | `90 m³/h` per unit, CS `A516 Gr.70` + rubber lining `4,8 mm` |
+| `P1GBB50AT001`, `P1GBB60AT001`, `P1GBB70AT001`, `P1GBB80AT001` | Media Traps (PSF) | 4 (`4 × 33,3%`) | Conical Screen `NB 250`, Monel, mesh `40 µm` |
+| `P1GBR12AP001`, `P1GBR13AP001` | Filter Backwash Pumps | 2 (`2 × 100%`) | `286 m³/h`, head `20 mwc`, Duplex SS |
+| `P1GBR40AP001`, `P1GBR41AP001` | Filter Backwash Waste Water Transfer Pumps | 2 (`2 × 100%`) | `54 m³/h`, head `30 mwc`, Duplex SS |
+| `P1GBK14BB001` | Filtered Water Basin | 1 | `1.024,14 m³`, RCC (*Doosan scope*) |
+| `P1GBR10BB001` | Filter Backwash Waste Water Transfer Sump | 1 | `152,08 m³`, RCC (*Doosan scope*) |
+| `P1GBC10AN001`, `P1GBC11AN001` | Air Scouring Blowers | 2 (`2 × 100%`) | *Air scour* DMF/PSF |
+
+### 2.3 SWRO Feed, Pre-RO Dosing & SWRO System
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBK16AP001`, `P1GBK17AP001`, `P1GBK18AP001`, `P1GBK19AP001` | SWRO Feed Pumps | 4 (`4 × 33,3%`) | `91 m³/h`, head `35 mwc`, Duplex SS |
+| `P1GBN67BB001` | SBS Dissolving Tank | 1 | `1,54 m³`, FRP Bisphenol |
+| `P1GBN67AM001` | Agitator for SBS Dissolving Tank | 1 | 4-blade, `100 rpm` |
+| `P1GBN69BB002` | SBS Dosing Tank | 1 | `1,54 m³`, FRP Bisphenol |
+| `P1GBN69AM001` | Agitator for SBS Dosing Tank | 1 | 4-blade, `100 rpm` |
+| `P1GBN70AP001`, `P1GBN70AP002` | SBS Dosing Pumps | 2 (`2 × 100%`) | `13,5 L/h`, PVC/Ceramic/PTFE |
+| `P1GBN75BB001` | Antiscalant Dissolving Tank | 1 | `1,54 m³`, SS316 |
+| `P1GBN75AM001` | Agitator for Antiscalant Dissolving Tank | 1 | 4-blade |
+| `P1GBN77BB001` | Antiscalant Dosing Tank | 1 | `1,54 m³`, SS316 |
+| `P1GBN77AM001` | Agitator for Antiscalant Dosing Tank | 1 | 4-blade |
+| `P1GBN78AP001`, `P1GBN78AP002` | Antiscalant Dosing Pumps | 2 (`2 × 100%`) | Positive Diaphragm |
+| `P1GBN15BB001` | Acid Dosing Tank for SWRO | 1 | `1,54 m³`, FRP Vinyl Ester, `HCl 33%` |
+| `P1GBN16AP001`, `P1GBN16AP002` | Acid Dosing Pumps for SWRO | 2 (`2 × 100%`) | `20 L/h`, PVC/Ceramic/PTFE |
+| `P1GCK30AM001` | Static Mixer (at SWRO Inlet) | 1 | `NB 200`, `273 m³/h`, FRP Bisphenol |
+| `P1GBK26AT001`, `P1GBK27AT001`, `P1GBK28AT001` | SWRO Micron Cartridge Filters | 3 (`3 × 33,3%`) | `86,7 m³/h`, CS `A516 Gr.70` + rubber lining `4,8 mm`, elemen PP `5 µm` |
+| `P1GBK34AP001`, `P1GBK35AP001`, `P1GBK36AP001` | SWRO High Pressure Pumps | 3 (`3 × 33,3%`) | `91 m³/h`, head `420 mwc`, VFD |
+| `P1GBF10BB001`, `P1GBF20BB001`, `P1GBF30BB001` | SWRO Units A/B/C | 3 (`3 × 33,3%`) | `SWC3+`, array `10 × 6` |
+| `P1GBF10AZ001`, `P1GBF20AZ001`, `P1GBF30AZ001` | Energy Recovery Turbine (ERD) | 3 (`3 × 33,3%`) | Turbocharger, efisiensi `78%`, Duplex SS 2205 |
+
+### 2.4 SWRO Outlet Caustic Dosing, BWRO System & RO Cleaning / Flushing (CIP)
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBN41BB001` | Caustic Dosing Tank for Dosing to SWRO Outlet | 1 | `0,5 m³`, FRP Vinyl Ester, `NaOH 48%` |
+| `P1GBN42AP001`, `P1GBN42AP002` | Caustic Dosing Pumps for Dosing to SWRO Outlet | 2 (`2 × 100%`) | `1,7 L/h`, SS316/PTFE |
+| `P1GCF35AM001` | Static Mixer (at SWRO permeate outlet) | 1 | Mencampur kaustik ante-pass |
+| `P1GBK44AP001`, `P1GBK45AP001`, `P1GBK46AP001` | BWRO High Pressure Pumps | 3 (`3 × 50%`) | `18 m³/h`, head `140 mwc` |
+| `P1GBF40BB001`, `P1GBF50BB001` | BWRO Units A/B | 2 (`2 × 50%`) | `ESPA2`, array `2 × 4 + 1 × 4` |
+| `P1GBP20BB001` | RO Cleaning / Flushing Tank | 1 | `4,07 m³`, FRP Bisphenol |
+| `P1GBP21AP001`, `P1GBP22AP001` | RO Cleaning Pumps | 2 (`2 × 100%`) | `85 m³/h`, head `35 mwc` |
+| `P1GBP20AH001` | Electric Heater for RO Cleaning / Flushing Tank | 1 | `15 kW`, SS316, interlock `40 °C` |
+| `P1GBP20AM001` | Agitator for RO Cleaning / Flushing Tank | 1 | 4-blade, `100 rpm` |
+| `P1GBP40AT001` | RO Cleaning Filter | 1 | `85 m³/h`, elemen PP `5 µm` (`21` elemen) |
+| `P1GBK54AP001`, `P1GBK55AP001` | Permeate Water Pumps | 2 (`2 × 100%`) | `35 m³/h`, head `35 mwc` |
+
+### 2.5 Mixed Bed Polishers (MBP), Bulk Acid/Caustic Storage & Regeneration System
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBF60BB001`, `P1GBF70BB001` | Mixed Bed Polishers Units (MBP A/B) | 2 (`2 × 100%`) | `26,5 m³/h` net per unit, CS `A516 Gr.70` + rubber lining `4,8 mm` |
+| `P1GBF60AT001`, `P1GBF70AT001` | Resin Traps (MBP) | 2 (`2 × 100%`) | Conical Screen `NB 80`, SS316, mesh `60 µm` |
+| `P1GBN01BB001` | Acid Storage Tank | 1 | `30,39 m³`, FRP/CS rubber-lined, `HCl 33%` |
+| `P1GBN29BB001` | Caustic Storage Tank | 1 | `30,39 m³`, `NaOH 48%` |
+| `P1GBN07BB001` | Acid Injection Tank (MBP) | 1 | `0,5 m³`, FRP Vinyl Ester |
+| `P1GBN08AP001`, `P1GBN08AP002` | Acid Injection Pumps | 2 (`2 × 100%`) | `600 L/h`, PVC/Ceramic/PTFE |
+| `P1GBN34BB001` | Caustic Injection Tank (MBP) | 1 | `0,5 m³`, FRP Vinyl Ester |
+| `P1GBN35AP001`, `P1GBN35AP002` | Caustic Injection Pumps | 2 (`2 × 100%`) | `600 L/h`, SS316/PTFE |
+| `P1GBC30AN001`, `P1GBC31AN001` | Mixing Air Blower | 2 (`2 × 100%`) | `150 Nm³/h`, head `5 mwc` |
+| `P1GBN02AP001`, `P1GBN02AP002` | Acid Unloading Cum Transfer Pumps | 2 (`2 × 100%`) | `10 m³/h`, FRP Vinyl Ester |
+| `P1GBN30AP001`, `P1GBN30AP002` | Caustic Unloading Cum Transfer Pumps | 2 (`2 × 100%`) | `10 m³/h`, SS316 |
+| `P1GBP61AP001`, `P1GBP62AP001` | Regeneration Pumps | 2 (`2 × 100%`) | `16 m³/h`, head `35 mwc` |
+| `P1GBN01AT501`, `P1GBN22AT501` | Fume Absorbers | 2 (`2 × 100%`) | Penyerap uap asam |
+| `P1GBN29AT501` | CO2 Absorber | 1 | Mencegah karbonasi `NaOH` |
+
+### 2.6 Potable Water System & Remineralization / Disinfection Dosing (Desain Konstruksi)
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — ALIGN-08"}
+Seluruh tag KKS di bawah ini adalah **desain konstruksi asli WABAG**. Pada kondisi aktual plant CPS, **remineralisasi *potable water*, remineralisasi *service water*, dan klorinasi *potable water* tidak dilakukan/tidak beroperasi** (@sec-app-verification, `ALIGN-08`). Register ini dipertahankan untuk keterlacakan dokumen *as-built*.
 :::
 
-## Rencana Struktur Sub-bab
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GKB20AP001`, `P1GKB20AP002` | Potable Water Pumps | 2 (`2 × 100%`) | `6,9 m³/h`, head `50 mwc`, SS316L/Duplex SS |
+| `P1GKB20AM001` | Static Mixer (Potable water system) | 1 | `NB 40`, FRP Bisphenol |
+| `P1GBN89BB001` | Calcium Hydroxide Dosing Tank | 1 | `0,2 m³`, FRP |
+| `P1GBN89AM001` | Agitator for Calcium Hydroxide Dosing Tank | 1 | 4-blade |
+| `P1GBN90AP001`, `P1GBN90AP002` | Calcium Hydroxide Dosing Pumps | 2 (`2 × 100%`) | `12,5 L/h` |
+| `P1GBN83BB001` | Sodium Carbonate Dosing Tank | 1 | `0,2 m³`, FRP |
+| `P1GBN83AM001` | Agitator for Sodium Carbonate Dosing Tank | 1 | 4-blade |
+| `P1GBN84AP001`, `P1GBN84AP002` | Sodium Carbonate Dosing Pumps | 2 (`2 × 100%`) | `5,2 L/h` |
+| `P1GBN22BB001` | Acid Dosing Tank (Potable water) | 1 | `0,06 m³`, FRP |
+| `P1GBN23AP001`, `P1GBN23AP002` | Acid Dosing Pumps (Potable water) | 2 (`2 × 100%`) | `1,7 L/h` |
+| `P1GBN95BB001` | Sodium Hypochlorite Dosing Tank | 1 | `0,06 m³`, FRP |
+| `P1GBN95AM001` | Agitator for Sodium Hypochlorite Dosing Tank | 1 | 4-blade |
+| `P1GBN96AP001`, `P1GBN96AP002` | Sodium Hypochlorite Dosing Pumps | 2 (`2 × 100%`) | `1,5 L/h` |
+| `P1GBN95AP001`, `P1GBN95AP002` | Motorized Drum Pumps | 2 (`2 × 100%`) | Transfer drum `NaOCl` |
 
-- Daftar Equipment & Tag KKS Sistem Hipoklorinasi (P1PU)
-- Daftar Equipment & Tag KKS Sistem WTP (P1GB — Pre-Treatment, RO, MBP, Chemical Dosing)
+### 2.7 Neutralization Pit, Sump / Dewatering & Safety
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1GBR61AP001` | Pump Room Sump Pump | 1 (`1 × 100%`) | Drainase ruang pompa |
+| `P1GBR61AP002` | Trench Dewatering Pump | 1 (`1 × 100%`) | Dewatering trench |
+| `P1GBR70AZ001` | Safety Shower and Eye Wash | 1 | Fasilitas keselamatan kimia |
+| `P1GBR71AP001`, `P1GBR72AP001` | Neutralization Pumps | 2 (`2 × 100%`) | `46 m³/h`, head `30 mwc` |
+| `P1GBR70BB001` | Neutralization Pit | 1 | `130,05 m³`, RCC (*Doosan scope*) |
+| `P1GBC30BR001` | Air Grid for Neutralization Pit | 1 | *Air mixing grid* dari blower `P1GBC30/31AN001` |
+
+### 2.8 Control Panels, Electrical & Utility Air
+
+| Tag KKS | Nama Peralatan | Qty | Catatan |
+|---|---|---:|---|
+| `P1WTS01CJX01` s.d. `P1WTS01CJX06` | PLC Panel | 1 set | Panel PLC WTP (`P1WTS01CJX01~06` pada dokumen asli) |
+| `P1WTS CKA01`, `P1WTS CKA02` | HMI Station | — | Kuantitas kosong pada dokumen asli |
+| `P1WTS CKA03` | Printer Trolleys | — | Kuantitas kosong pada dokumen asli |
+| `P1QBF31AT001` | Air Filter with Regulator | 1 | Suplai *instrument air* |
+| `P1BGS02` | MCC | 1 | Motor Control Center WTP |
+
+### 2.9 Tag Instrumen Level Tangki Penyimpanan Utama
+
+Tangki penyimpanan utama (`BWST`, `FWST`, `Demin Tank`) berada dalam *scope* sipil/BOP Doosan dan tidak tercantum sebagai *equipment item* pada `Equipment List WTP`; tag yang tersedia adalah tag instrumen level dari `Instrument Set Point List Rev. 3 As-Built`.
+
+| Unit | Tag Instrumen Level | Catatan |
+|---|---|---|
+| Brackish Water Storage Tank #A | `P1GHB10CL001` | Rentang `0–8.000 mm` |
+| Brackish Water Storage Tank #B | `P1GHB20CL001` | Rentang `0–12.000 mm` |
+| Fresh Water Storage Tank | `P1GKB10CL001` | Rentang `0–12.000 mm` |
+| Demin Water Storage Tank #A | `P1GHC10CL001` | Rentang `0–19.000 mm` |
+| Demin Water Storage Tank #B | `P1GHC20CL001` | Rentang `0–19.000 mm` |
+
+Volume fisik tangki berstatus **`VER-05`** (dokumen sipil/BOP Doosan belum tersedia). Daftar lengkap setpoint `HH/H/L/LL` lihat @sec-app-controlled-limits.
+
+## Referensi
+
+- `Equipment List for Water Treatment System Rev. 0` — `T07119-XV00-P1GB-120001` (`P122-D0002-001`, VA Tech WABAG, 2010).
+- `Instrument Set Point & Alarm List WTP Rev. 3 (As-Built)` — `T07119-YL21-P1GB-120001` (`P122-J0001-001`, 2010).
+- `TDS WTP Rev. 1B` — `T07119-YT01-P1GB-120001` (spesifikasi & material peralatan).
+- `O&M Manual Hypochlorination System P1PU Rev. 3` — `T07119-CQ02-P1PU-120001`, Vol. 1 & Vol. 3 hal. 69.

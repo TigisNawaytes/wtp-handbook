@@ -2,7 +2,7 @@
 
 ## Prinsip Utama
 1. **Arsitektur Process-Flow BAB + Pola 4 Bab per Lapisan (Model Acuan = BAB II)**:
-   - Struktur utama buku mengikuti alur proses WTP (**BAB I–V** + **Lampiran A–G**).
+   - Struktur utama buku mengikuti alur proses WTP (**BAB I–VI**, 6 BAB + **Lampiran A–G**).
    - **WAJIB mengikuti pola BAB II untuk setiap BAB proses (BAB II, III, IV, dst.)**: pecah tiap BAB proses menjadi **4 file/bab berurutan berdasarkan lapisan pengetahuan**:
      1. **Bab 1 (General Knowledge)**: Teori dasar, mekanisme proses, dan standar `EPRI 1019635`.
      2. **Bab 2 (Technical Design Knowledge)**: 9 dimensi desain plant CPS (`TDS`, `O&M`, PFD, kapasitas, hidrolika, material, *chemical dosing*, I&C/interlock, *operating envelope*, keterbatasan).

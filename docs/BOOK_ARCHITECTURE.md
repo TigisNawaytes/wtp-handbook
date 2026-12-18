@@ -1,7 +1,7 @@
 # Book Architecture — WTP Technical & Operational Handbook (CPS P1GB & P1PU)
 
 ## 1. Model Arsitektur: Process-Flow BAB + 5 Knowledge Layers Inside
-Buku ini menerapkan arsitektur **berbasis alur proses pada tingkat BAB (`BAB I–V`)** dengan **5 lapisan pengetahuan terstruktur di dalam setiap BAB proses**, dilengkapi **Lampiran A–G**. Pola yang sama dapat direplikasi untuk buku seri berikutnya (*Water & Steam Cycle*, *WWTP*, *Environmental*).
+Buku ini menerapkan arsitektur **berbasis alur proses pada tingkat BAB (`BAB I–VI`, 6 BAB)** dengan **5 lapisan pengetahuan terstruktur di dalam setiap BAB proses**, dilengkapi **Lampiran A–G**. Pola yang sama dapat direplikasi untuk buku seri berikutnya (*Water & Steam Cycle*, *WWTP*, *Environmental*).
 
 ### Struktur Folder & BAB
 - `bab-1-fondasi/` — **BAB I: Fondasi Air Baku & Target Kemurnian WTP** (`01-overview-makeup-limits.qmd`, `02-seawater-characteristics.qmd`)
@@ -20,4 +20,4 @@ Setiap BAB proses (BAB II, BAB III, BAB IV, dan seterusnya pada seri buku lain) 
 4. **Bab Lapisan 4 — Troubleshooting & Case Study**: Matriks gejala/penyebab/verifikasi/kondisi *stop*, diikuti studi kasus aktual CPS (`CS-xx`), analisis akar masalah, modifikasi (PMR), dan hasil verifikasi.
 
 ## 3. Prinsip Proporsionalitas
-Pola 4 bab di atas wajib untuk seluruh BAB proses. Pengecualian hanya berlaku untuk BAB fondasi/konteks (misalnya BAB I mengenai profil air laut tidak memiliki prosedur *cleaning/regeneration*) dan BAB penutup/lintas-unit (BAB V).
+Pola 4 bab di atas wajib untuk seluruh BAB proses. Pengecualian hanya berlaku untuk BAB fondasi/konteks (misalnya BAB I mengenai profil air laut tidak memiliki prosedur *cleaning/regeneration*) dan BAB penutup/lintas-unit (BAB VI).

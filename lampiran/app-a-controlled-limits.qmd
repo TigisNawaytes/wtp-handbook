@@ -1,8 +1,6 @@
 # Register Batas Kontrol & Klasifikasi Nilai Numerik {#sec-app-controlled-limits}
 
-Lampiran ini memisahkan secara tegas **klasifikasi nilai numerik** sesuai `docs/TECHNICAL_SOURCE_POLICY.md §5` agar *design value*, *guaranteed value*, *normal operating target*, *operating limit*, *alarm setpoint*, *trip/interlock setpoint*, dan *observed value* tidak pernah tercampur.
-
-*(Akan dilengkapi bertahap hingga mencakup seluruh unit SWRO, BWRO, dan MBP pada Tahap 2B.)*
+Lampiran ini memisahkan secara tegas **klasifikasi nilai numerik** sesuai `docs/TECHNICAL_SOURCE_POLICY.md §5` agar *design value*, *guaranteed value*, *normal operating target*, *operating limit*, *alarm setpoint*, *trip/interlock setpoint*, dan *observed value* tidak pernah tercampur. Seluruh nilai alarm, trip, dan setpoint pada Lampiran ini bersumber dari `Instrument Set Point & Alarm List WTP P1GB Rev. 3 As-Built` (`T07119-YL21-P1GB-120001`) serta `Control Loop & Logic Diagram Rev. 1` (`T07119-YF00-P1GB-120001`), kecuali dinyatakan lain.
 
 ## 1. Kualitas Air Keluaran Bertingkat (`P1GB`) & Target EPRI
 
@@ -32,3 +30,62 @@ Lampiran ini memisahkan secara tegas **klasifikasi nilai numerik** sesuai `docs/
 | Konduktivitas outlet *SW Flushing* pipa | `< 1.000` | µS/cm | Operating acceptance criterion | Line A/B/C *standby* | `[CPS Improvement Paper, hal. 8]` |
 | Free Chlorine umpan membran SWRO | `0` (Nihil) | ppm | **Operating limit (kritis)** | Inlet SWRO | `[O&M WTP Vol.1, hal. 542]` |
 | Turbidity air baku (kondisi DMF aktual) | `> 50` | NTU | Operating stop limit (aktual) | Pre-Treatment / DMF | `[WTP High Turbidity.pptx, Slide 6]` |
+
+## 3. Batas Operasi, Alarm & Trip SWRO & BWRO
+
+| Parameter & Lokasi | Tag Instrumen | Rentang | HH | H | L | LL | Setpoint | Fungsi PLC / Interlock | Klasifikasi |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| SWRO Feed Pump Outlet Conductivity | `P1GBK25CQ002` | `0–100.000 µS/cm` | — | `75.000` | — | — | — | Alarm konduktivitas tinggi & pemicu *auto-divert* umpan SWRO | Alarm / Trip |
+| SWRO Unit A/B/C Outlet Conductivity | `P1GBF14CQ001`, `P1GBF24CQ001`, `P1GBF34CQ001` | `0–1.000 µS/cm` | — | `650` | — | — | — | Alarm & *trip* SWRO HPP A/B/C serta SWRO Feed Pumps | Alarm / Trip |
+| SWRO Feed Pump Outlet pH | `P1GBK25CQ001` | `0–14 pH` | — | — | `7,5` | — | `7,5` | pH rendah memicu *auto-divert* umpan SWRO ke *outfall* | Alarm / Trip |
+| SWRO Permeate Outlet pH | `P1GBF35CQ001` | `0–14 pH` | — | `7,6` | — | — | `7,6` | Kontrol dosis kaustik antar-pass SWRO → BWRO | Control / Alarm |
+| SWRO Micron Cartridge Filter Outlet ORP | `P1GBK32CQ001` | `-1.400 s.d. +1.400 mV` | — | `400` | — | — | `300` | ORP tinggi memicu *auto-divert* & *trip* SWRO HPP serta SWSP | Alarm / Trip |
+| SWRO Micron Cartridge Filter Temperature | `P1GBK32CT001` | `0–50 °C` | — | `35` | `24` | — | — | Alarm suhu umpan SWRO tinggi/rendah | Alarm |
+| SWRO Unit A/B/C Inlet Pressure | `P1GBF10CP001`, `P1GBF20CP001`, `P1GBF30CP001` | `0–100 kg/cm²(g)` | — | `68` | — | — | — | Alarm tekanan inlet SWRO tinggi | Alarm |
+| SWRO Unit A/B/C Reject Pressure | `P1GBF12CP001`, `P1GBF22CP001`, `P1GBF32CP001` | `0–100 kg/cm²(g)` | — | `63,1` | — | — | — | Alarm tekanan *reject* SWRO tinggi | Alarm |
+| SWRO Unit A/B/C Reject Flow | `P1GBF13CF001`, `P1GBF23CF001`, `P1GBF33CF001` | `0–80 m³/h` | — | — | — | — | `58` | Kontrol FCV *reject* SWRO (`±10%`, `10 s`) | Control setpoint |
+| SWRO HPP A/B/C Suction Pressure Switch | `P1GBK34CP080`, `P1GBK35CP080`, `P1GBK36CP080` | `0–2 kg/cm²(g)` | — | — | — | `0,5` | — | *Permissive*/trip SWRO HPP saat tekanan suction rendah-rendah | Trip / Interlock |
+| ΔP SWRO Micron Cartridge Filter Switch | `P1GBK25CP080` | `0–2 kg/cm²` | — | `0,5` | — | — | — | Alarm ΔP tinggi *cartridge filter* | Alarm |
+| Sea Water Supply Flow / PSF Outlet Flow | `P1GBK06CF001`, `P1GBK14CF001` | `0–400 m³/h` | — | `280` | `260` | — | `270` | Kontrol aliran & alarm deviasi aliran pre-treatment | Control / Alarm |
+| BWRO Unit A/B Outlet Conductivity | `P1GBF43CQ001`, `P1GBF53CQ001` | `0–50 µS/cm` | — | `20` | — | — | — | Alarm & *trip* BWRO HPP | Alarm / Trip |
+| ΔP BWRO Unit A/B Switch | `P1GBF40CP080`, `P1GBF50CP080` | `0–4 kg/cm²` | — | `2,5` | — | — | — | Alarm/pemicu *trip* BWRO HPP saat ΔP tinggi | Alarm / Trip |
+| BWRO Unit A/B Reject Flow | `P1GBF42CF001`, `P1GBF52CF001` | `0–5 m³/h` | — | — | — | — | `2,6` | Kontrol FCV *reject* BWRO (`±10%`, `10 s`) | Control setpoint |
+| RO Cleaning/Flushing Tank Level Switch | `P1GBP20CL080` | `0–1.800 mm` | — | — | `900` | — | — | *Permissive* pompa CIP; *interlock* level rendah | Interlock |
+| RO Cleaning/Flushing Tank Temperature Switch | `P1GBP20CT501` | `0–50 °C` | — | `40` | — | — | — | *Interlock* pemanas CIP saat suhu tinggi | Trip / Interlock |
+
+## 4. Batas Operasi, Alarm & Trip MBP
+
+| Parameter & Lokasi | Tag Instrumen | Rentang | HH | H | L | LL | Setpoint | Fungsi PLC / Interlock | Klasifikasi |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| MBP A/B Outlet Conductivity | `P1GBF62CQ001`, `P1GBF72CQ001` | `0–1 µS/cm` | — | `0,1` | — | — | — | Alarm & *trip* kualitas outlet MBP | Alarm / Trip |
+| MBP Outlet Silica Analyzer | `P1GBK63CQ001` | `0–100 ppb` | — | `5` | — | — | — | Alarm dini silika (garansi desain `< 10 ppb`) | Alarm |
+| MBP Outlet pH Analyzer | `P1GBK63CQ002` | `0–14 pH` | — | `8` | `6` | — | — | Alarm pH outlet MBP | Alarm |
+| MBP A/B Differential Pressure Switch | `P1GBF62CP080`, `P1GBF72CP080` | `0–2 kg/cm²` | — | `0,7` | — | — | — | Alarm ΔP tinggi MBP | Alarm |
+| Regeneration Pump Header Flow | `P1GBP81CF001` | `0–30 m³/h` | — | — | — | — | `16` | Kontrol FCV header regenerasi (`±10%`, `10 s`) | Control setpoint |
+| Acid Storage Tank Level | `P1GBN01CL001` | `0–4.500 mm` | `4.300` | `4.200` | `500` | — | — | Alarm level & interlock transfer asam | Alarm / Interlock |
+| Caustic Storage Tank Level | `P1GBN29CL001` | `0–4.500 mm` | `4.300` | `4.200` | `500` | — | — | Alarm level & interlock transfer kaustik | Alarm / Interlock |
+| Acid Injection Tank (MBP) Level Switch | `P1GBN07CL080` | `0–1.200 mm` | — | `900` | `300` | — | — | Alarm level & *permissive* pompa injeksi asam MBP | Alarm / Interlock |
+| Caustic Injection Tank (MBP) Level Switch | `P1GBN34CL080` | `0–1.200 mm` | — | `900` | `300` | — | — | Alarm level & *permissive* pompa injeksi kaustik MBP | Alarm / Interlock |
+
+::: {.callout-note title="Plant Design Basis — Catatan Kebutuhan Verifikasi MBP"}
+Jaminan kualitas outlet MBP pada `O&M WTP Vol.1 hal. 8` adalah konduktivitas `< 0,1 µS/cm` dan silika `< 10 ppb`; *online silica analyzer* `P1GBK63CQ001` disetel alarm dini pada `H = 5 ppb`. Perbedaan notasi *operating capacity* resin antara `TDS Rev.1B` dan `Appendix Q` dicatat sebagai `ALIGN-11` pada @sec-app-verification.
+:::
+
+## 5. Batas Level Tangki Penyimpanan & Neutralization Pit
+
+| Unit / Lokasi | Tag Instrumen | Rentang | HH | H | L | LL | Setpoint | Fungsi PLC / Interlock | Klasifikasi |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| Neutralization Pit Level | `P1GBR70CL001` | `0–4.900 mm` | `3.000` | `2.900` | `500` | — | — | `H` memicu *auto-start* pompa netralisasi; `L` trip pompa; `HH` alarm level tinggi | Alarm / Interlock |
+| Neutralization Pump Outlet pH | `P1GBR83CQ001` | `0–14 pH` | — | `8` | `6` | — | `7` | *Permissive* katup *disposal* hanya pada rentang pH `6–8`; di luar rentang → resirkulasi | Control / Alarm |
+| Brackish Water Storage Tank #A Level | `P1GHB10CL001` | `0–8.000 mm` | `7.450` | `7.350` | `2.600` | `700` | — | `L`/`LL` memicu proteksi pompa BWRO HPP & integritas stok | Alarm / Interlock |
+| Brackish Water Storage Tank #B Level | `P1GHB20CL001` | `0–12.000 mm` | `7.450` | `7.350` | `2.600` | `700` | — | `L`/`LL` memicu proteksi pompa BWRO HPP & integritas stok | Alarm / Interlock |
+| Fresh Water Storage Tank Level | `P1GKB10CL001` | `0–12.000 mm` | `7.600` | `7.500` | `575` | `450` | — | `L`/`LL` memicu *trip* Permeate Water Pumps & Potable Water Pumps | Alarm / Interlock |
+| Demin Water Storage Tank #A Level | `P1GHC10CL001` | `0–19.000 mm` | `11.290` | `11.190` | `850` | `490` | — | `L`/`LL` memicu proteksi pompa regenerasi MBP & pompa makeup | Alarm / Interlock |
+| Demin Water Storage Tank #B Level | `P1GHC20CL001` | `0–19.000 mm` | `11.290` | `11.190` | `850` | `490` | — | `L`/`LL` memicu proteksi pompa regenerasi MBP & pompa makeup | Alarm / Interlock |
+| Filtered Water Basin Level Switch | `P1GBK14CL080` | `0–4.400 mm` | `3.500` *(XG03)* | `3.000` *(XG01)* | `500` *(XG02)* | — | — | Proteksi pompa SWSP/backwash & *permissive* SWRO Feed Pumps | Alarm / Interlock |
+| Filter Backwash WW Sump Level Switch | `P1GBR40CL080` | `0–4.400 mm` | `3.500` *(XG03)* | — | `500` *(XG02)* | — | — | *Auto-start* transfer pump pada `HH`; proteksi pompa pada `L` | Alarm / Interlock |
+| Coagulant Storage Tank Level | `P1GBN49CL001` | `0–4.500 mm` | `4.300` | `4.200` | `500` | — | — | Alarm level & interlock transfer koagulan | Alarm / Interlock |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — Volume Fisik Tangki (`VER-05`)"}
+Seluruh setpoint `HH/H/L/LL` di atas adalah nilai *As-Built* dari `Instrument Set Point & Alarm List Rev. 3`. Volume fisik dan dimensi tangki penyimpanan `BWST`, `FWST`, serta `Demin Water Storage Tank` berada dalam *scope* sipil/BOP Doosan dan belum terdokumentasi pada dokumen WTP WABAG — status **`VER-05`** (@sec-app-verification).
+:::

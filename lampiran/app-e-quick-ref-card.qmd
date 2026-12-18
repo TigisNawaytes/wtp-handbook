@@ -1,12 +1,99 @@
 # Quick Reference Card Operator Lapangan {#sec-app-quick-ref}
 
-::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
-Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+Kartu ringkas ini disusun untuk pemindaian cepat oleh operator lapangan WTP (`P1GB`) dan Hipoklorinasi (`P1PU`). Seluruh angka bersumber dari `Instrument Set Point List Rev. 3 As-Built`, `Control Loop & Logic Diagram Rev. 1`, `TDS Rev. 1B`, dan `O&M P1PU Rev. 3`. Kartu ini **bukan pengganti SOP operasi resmi**; setiap tindakan safety-critical wajib mengikuti SOP yang berlaku dan verifikasi HMI/lapangan.
 
-- **Sumber utama**: Kompilasi BAB II & BAB III (setelah verifikasi SOP/O&M)
+## 1. Setpoint Operasi Normal & Alarm Kritis per Zona
+
+### 1.1 Hipoklorinasi (`P1PU`)
+
+| Parameter | Target Normal | Alarm / Trip | Catatan Operasi |
+|---|---|---|---|
+| Aliran air laut generator | `10,0 ± 10% m³/h` | **Trip `< 8,0 m³/h`** | Jaga aliran konstan; variasi produksi lewat arus DC (`110–800 A`) |
+| Suhu outlet generator | `< 45 °C` | **Trip `> 45 °C`** | Cek *scaling* katoda / aliran pendingin |
+| Produksi `NaOCl` generator | `~2.000 mg/L Cl₂ av.` @ `800 A` | Tegangan DC **`> 100 V` pasca-*acid cleaning*** → jadwalkan ganti generator | Catat produksi & tegangan sebelum/sesudah *cleaning* |
+| Residu klorin CLDC | `0,2–0,4 mg/L` (> `0,2`) | Free Chlorine umpan SWRO wajib **`0,00 mg/L`** | Koordinasi dosis dengan tim WTP; verifikasi DPD |
+| Level tangki hipoklorit `P1PUS28BB001` | — | **HH `9.000 mm`** (stop elektrolisis) / H `8.000` / L `2.000` / **LL `1.000 mm`** (stop pompa dosing) | Perhatikan kehilangan `NaOCl` `13–19%` di tangki *open-top* |
+| ΔP *self-cleaning strainer* | — | H `0,5 kg/cm²` / HH `0,7 kg/cm²` | Cek kebersihan strainer |
+| Batas gas `H₂` (LEL) | Jauh di bawah `4,0% vol` | `4,0% vol` = *safety physical limit* | Wajib *seawater flushing* ±5 mnt pasca ESD/trip |
+
+### 1.2 Pre-Treatment (`P1GB`)
+
+| Parameter | Target Normal | Alarm / Trip | Catatan Operasi |
+|---|---|---|---|
+| Turbidity air baku (SWSP outlet) | — | Alarm online `H = 14 NTU` (range `0–20 NTU`); **batas stop aktual `> 50 NTU`** | Saat > 14 NTU, ambil *grab sample* lab; jangan andalkan analyzer jenuh |
+| Turbidity outlet PSF | Target `< 1 NTU` (jaminan `< 2 NTU`) | Alarm `H = 2 NTU` | Verifikasi turbidimeter lab + SDI-15 |
+| Laju alir SWSP / PSF | `SP = 270 m³/h` | H `280 m³/h` / L `260 m³/h` | Kontrol pompa & dosing proporsional |
+| ΔP DMF / PSF | Clean `0,3 kg/cm²` | Alarm `H = 1,0 kg/cm²` | Pemicu *backwash*: waktu `24 jam` ATAU ΔP `1,0 kg/cm²` |
+| ORP outlet *micron cartridge filter* | `SP = 300 mV` | **H `400 mV`** → *auto-divert* + trip SWRO HPP/SWSP | Verifikasi DPD Free Chlorine `0,00 mg/L` setiap kali ORP naik |
+| pH umpan SWRO | `SP = 7,5` | **L `7,5`** → *auto-divert* | Cek acid dosing / kualitas air baku |
+| Konduktivitas umpan SWRO | — | **H `75.000 µS/cm`** → *auto-divert* | Cek *breakthrough* salinitas |
+| ΔP SWRO *cartridge filter* | Clean `0,3 kg/cm²` / partial `0,5` | Alarm `H = 0,5 kg/cm²` | Inspeksi/ganti elemen `5 µm` |
+| Level Filtered Water Basin | — | H `3.000 mm`, L `500 mm`, HH `3.500 mm` | L menghalangi SWRO Feed Pumps/backwash; HH alarm |
+
+### 1.3 SWRO, BWRO & CIP (`P1GB`)
+
+| Parameter | Target Normal | Alarm / Trip | Catatan Operasi |
+|---|---|---|---|
+| Konduktivitas outlet SWRO A/B/C | `< 500 mg/L TDS` (desain) | **H `650 µS/cm`** → alarm & trip HPP + SWRO Feed Pumps | Cek *vessel probing* bila naik |
+| Konduktivitas outlet BWRO A/B | `< 15 mg/L TDS` (desain) | **H `20 µS/cm`** → alarm & trip BWRO HPP | Cek *vessel probing* BWRO |
+| ΔP BWRO A/B | — | **H `2,5 kg/cm²`** → alarm/trip | Cek *fouling/scaling* |
+| Tekanan inlet / *reject* SWRO | Inlet `~63–68 kg/cm²(g)` (proyeksi desain `63,4–62,0 bar`) | Alarm inlet `H = 68 kg/cm²(g)`; *reject* `H = 63,1 kg/cm²(g)` | Bandingkan tren tekanan ternormalisasi |
+| Tekanan *suction* SWRO HPP | — | **LL `0,5 kg/cm²(g)`** → *permissive*/trip | Cek pompa umpan & sumbatan *cartridge* |
+| Aliran *reject* SWRO / BWRO | SWRO `SP = 58 m³/h`; BWRO `SP = 2,6 m³/h` | Deviasi kontrol `±10%`, `10 s` | Kontrol FCV *reject* |
+| pH permeate SWRO | `SP = 7,6` | H `7,6` | Kontrol kaustik antar-pass |
+| Level tangki CIP | — | **L `900 mm`** → *interlock* pompa/pemanas CIP | Isi tangki sebelum CIP |
+| Suhu tangki CIP | `< 40 °C` | **H `40 °C`** → *interlock* pemanas | Jangan *bypass* proteksi suhu |
+
+### 1.4 MBP, Penyimpanan & Neutralization Pit (`P1GB`)
+
+| Parameter | Target Normal | Alarm / Trip | Catatan Operasi |
+|---|---|---|---|
+| Konduktivitas outlet MBP A/B | `< 0,1 µS/cm` (garansi) | **H `0,1 µS/cm`** → alarm/trip | Cek kualitas resin & regenerasi |
+| Silika outlet MBP | Jaminan `< 10 ppb` | **Alarm `H = 5 ppb`** | Indikator dini kejenuhan resin anion; ambil sampel lab |
+| pH outlet MBP | — | **H `8` / L `6`** | Diagnosis ketidakseimbangan resin |
+| ΔP MBP A/B | Clean `0,25 kg/cm²` | **H `0,7 kg/cm²`** | Pra-batas dirty `0,8 kg/cm²` |
+| Laju header regenerasi MBP | `SP = 16 m³/h` | Deviasi `±10%`, `10 s` | Kontrol FCV regenerasi |
+| Level tangki asam/kaustik storage | — | HH `4.300` / H `4.200` / L `500 mm` | Cek transfer/unloading |
+| Level tangki injeksi asam/kaustik MBP | — | H `900 mm` / L `300 mm` | L memblokir pompa injeksi |
+| Level BWST #A/#B | — | HH `7.450` / H `7.350` / **L `2.600`** / LL `700 mm` | L menghalangi BWRO HPP |
+| Level FWST | — | HH `7.600` / H `7.500` / **L `575`** / LL `450 mm` | L men-trip Permeate & Potable Water Pumps |
+| Level Demin Tank #A/#B | — | HH `11.290` / H `11.190` / **L `850`** / LL `490 mm` | L memblokir pompa regenerasi MBP |
+| Level Neutralization Pit | — | **HH `3.000`** / H `2.900` (auto-start pompa) / **L `500 mm`** (trip pompa) | Pompa netralisasi terblokir saat MBP regenerasi |
+| pH outlet Neutralization Pit | `SP = 7` | **H `8` / L `6`** | *Disposal valve* hanya boleh buka pada pH `6–8`; di luar itu resirkulasi + koreksi kimia |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — Sistem yang Tidak Dioperasikan (`ALIGN-08`)"}
+Analyzer dan pompa *potable water* (`P1GKB21CQ001–003`, dosing `Ca(OH)₂`, `Na₂CO₃`, `HCl`, `NaOCl`) adalah bagian desain konstruksi yang **tidak dioperasikan** di plant aktual. Jangan gunakan setpoint desain tersebut sebagai target operasi harian tanpa konfirmasi pemilik plant.
 :::
 
-## Rencana Struktur Sub-bab
+## 2. Kondisi Stop/Trip Wajib
 
-- Ringkasan Setpoint Operasi Normal & Batas Kritis (P1PU & P1GB)
-- Langkah Respons Cepat Kondisi Abnormal & Kondisi Stop Wajib
+::: {.callout-caution title="Peringatan Operasi & Interlock — Jangan Bypass Proteksi"}
+1. **Generator `P1PU`**: trip otomatis bila aliran air laut **`< 8,0 m³/h`**, suhu outlet **`> 45 °C`**, atau *rectifier/ESD trip*. Setelah trip/ESD, wajib **seawater flushing ±5 menit** untuk membilas sisa gas `H₂` sebelum investigasi/LOTO; dilarang *bypass* interlock aliran rendah atau suhu tinggi (`O&M P1PU hal. 13`).
+2. **Klorin bebas lolos ke SWRO**: ORP *micron filter outlet* **`> 400 mV`** memicu *auto-divert* ke *outfall* (`P1GBK32AA051` tertutup, `P1GBK33AA051` terbuka) dan **trip SWRO HPP + SWSP**. Jangan paksa buka `P1GBK32AA051` sebelum DPD Free Chlorine terverifikasi `0,00 mg/L`.
+3. **Kualitas umpan SWRO off-spec**: pH umpan **`< 7,5`** atau konduktivitas **`> 75.000 µS/cm`** memicu *auto-divert*; konduktivitas outlet SWRO **`> 650 µS/cm`**, BWRO **`> 20 µS/cm`**, atau ΔP BWRO **`> 2,5 kg/cm²`** men-trip HPP terkait.
+4. **Proteksi tangki**: BWST `< 2.600 mm` memblokir BWRO HPP; FWST `< 575 mm` men-trip Permeate & Potable Pumps; Demin Tank `< 850 mm` memblokir pompa regenerasi MBP. Jangan operasikan pompa di bawah level proteksi.
+5. **Neutralization Pit**: `disposal valve` `P1GBR84AA051` hanya boleh terbuka bila pH `P1GBR83CQ001` berada pada **`6–8`** dan pompa netralisasi berjalan. Dilarang memaksa pembuangan saat pH di luar rentang; pompa netralisasi juga terblokir saat MBP sedang regenerasi.
+6. **Kekeruhan air baku**: batas stop aktual WTP adalah **`> 50 NTU`** (keputusan berbasis *grab sample* lab, karena analyzer online jenuh di `20 NTU`). Ikuti prosedur shutdown/start-up WTP resmi.
+7. **Kesehatan elektroliser & kualitas MBP**: tegangan DC **`> 100 V` @ `800 A`** pasca-*acid cleaning* adalah pemicu penjadwalan penggantian generator `P1PU`; silika outlet MBP **`> 5 ppb`** adalah alarm dini sebelum batas jaminan `10 ppb`.
+:::
+
+## 3. Matriks Respons Cepat 1 Menit
+
+| Gejala / Alarm di HMI | Cek 1 Menit Pertama | Aksi Segera | Eskalasi / Tindak Lanjut |
+|---|---|---|---|
+| Generator `P1PU` trip / tegangan DC naik | Aliran generator (`< 8,0 m³/h`?), suhu (`> 45 °C`?), alarm LCP `P1PUS01CJX01`, ΔP strainer | Pastikan *seawater flushing* `H₂` ±5 mnt; jangan restart paksa sebelum penyebab jelas | Cek *scaling*/kebersihan strainer; jadwalkan *acid cleaning* bila perlu |
+| ORP `> 400 mV` / kecurigaan klorin lolos | Status katup divert (`P1GBK32/33AA051`), DPD Free Chlorine outlet CF, dosis SBS & pompa `P1GBN70AP001/002` | Verifikasi DPD; pastikan aliran ter-divert ke *outfall*; jangan kirim ke SWRO hingga `0,00 mg/L` | Koordinasi `P1PU`–`P1GB`, cek pompa/suplei SBS dan kalibrasi analyzer |
+| Turbidity air baku `> 50 NTU` | *Grab sample* lab, tren analyzer, ΔP DMF/PSF | Siapkan penghentian WTP sesuai SOP; optimalkan produksi saat kekeruhan normal & jaga stok Demin | Pantau tangki penyimpanan, siapkan kontingensi (*Emergency SUF*/air eksternal) |
+| ΔP DMF/PSF `≥ 1,0 kg/cm²` | ΔP aktual vs *baseline*, status mode *backwash*, waktu operasi | Jalankan/pastikan siklus *backwash* sesuai SOP; cek *air scour* & laju *backwash* | Inspeksi media/*nozzle* bila ΔP cepat kembali tinggi; cek `VER-03` media `mesh 8×16` |
+| Konduktivitas SWRO `> 650 µS/cm` atau BWRO `> 20 µS/cm` | Trend konduktivitas, tekanan/ΔP, kualitas umpan, status trip HPP | Pastikan HPP terkait berhenti sesuai interlock; jangan *bypass* | *Vessel probing* (`P1GBF10/20/30AA601–610`, `P1GBF40/50AA601–603`), evaluasi CIP/sampling lab |
+| Silika MBP `> 5 ppb` / konduktivitas `> 0,1 µS/cm` | Trend silika & konduktivitas, waktu sejak regenerasi terakhir, ΔP MBP | Verifikasi sampel lab; jadwalkan/evaluasi regenerasi MBP; cek *online analyzer* | Evaluasi kapasitas resin (`CS-05`) & umur resin anion; cek regenerasi/asam-kaustik |
+| Level tangki `L/LL` atau `H/HH` | Level aktual HMI, status pompa terkait, katup transfer | Patuhi interlock pompa; hentikan transfer/pemompaan bila level kritis | Cek kalibrasi level transmitter, kebocoran, atau jadwal regenerasi/pengisian |
+| pH Neutralization Pit `< 6` atau `> 8` | pH analyzer vs *grab sample*, status katup `P1GBR84/85AA051`, status *blower* & level pit | Pastikan mode resirkulasi (bukan *disposal*); aktifkan koreksi pH sesuai urutan PLC | Cek homogenitas *air grid*, kalibrasi `P1GBR83CQ001`, keseimbangan limbah regenerasi |
+
+## Referensi
+
+- `Instrument Set Point & Alarm List WTP P1GB Rev. 3 As-Built` — `T07119-YL21-P1GB-120001`.
+- `Control Loop & Logic Diagram WTP P1GB Rev. 1` — `T07119-YF00-P1GB-120001`.
+- `TDS WTP Rev. 1B` — `T07119-YT01-P1GB-120001`.
+- `O&M Manual Hypochlorination P1PU Rev. 3` — `T07119-CQ02-P1PU-120001`, Vol. 1 & Vol. 3.
+- `O&M Manual WTP Vol. 1` — `T07119-CQ02-P1GB-120001`, Rev. 0.

@@ -1,13 +1,102 @@
 # Spesifikasi Bahan Kimia, Media Filter, Resin dan Material Konstruksi {#sec-app-chem-media}
 
-::: {.callout-note title="Status Sub-bab — Kerangka Terstruktur (Menunggu Pengisian Tahap 2B)"}
-Sub-bab ini telah dipetakan sesuai arsitektur 5 BAB (`docs/BOOK_ARCHITECTURE.md`) dan akan diisi pada tahap penulisan berikutnya dengan rujukan terverifikasi:
+Lampiran ini merangkum spesifikasi dan konsumsi bahan kimia, media filter, resin penukar ion, serta material konstruksi utama sistem **WTP (`P1GB`)** dan **Hipoklorinasi (`P1PU`)** dari dokumen konstruksi resmi (`TDS Rev.1B`, `Appendix Q`, `Appendix M P1GB`, `O&M P1PU`) serta catatan kondisi aktual lapangan CPS.
 
-- **Sumber utama**: TDS Rev.1B; EPRI 1019635 Appendix A & B
+## 1. Spesifikasi & Konsumsi Bahan Kimia Operasi, CIP dan Regenerasi
+
+### 1.1 Sistem Dosing Kontinu WTP (`P1GB`)
+
+Sumber: `Appendix M — Chemical Consumption List P1GB Rev. 0` (`T07119-XL00-P1GB-120007`), Tabel 1 (*Continuous WTP Chemical Dosing Systems*). **Catatan penting:** dokumen `Appendix L — Chemical Consumption.pdf` dan `Appendix M — Chemical Consumption List.pdf` di folder WTP yang sama adalah dokumen `P1GN` (WWTP) dan tidak boleh dipakai untuk WTP; angka di bawah hanya dari `Appendix M - Chemical Consumption 15 of 27.pdf` (`P1GB`).
+
+| No. | Sistem Dosing | Bahan Kimia | Dosis (`ppm`) | Konsentrasi Dosing (`%`) | Laju @ Dosing (`kg/h`) | Konsentrasi Komersial (`%`) | Konsumsi @ Komersial (`kg/hari`) | Catatan |
+|---:|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Acid Dosing System (SWRO) | `HCl` | `28,2` | `33` | `22,21` | `33` | `533,04` | Desain; status operasi aktual `ALIGN-10` |
+| 2 | Caustic Dosing System (SWRO) | `NaOH` | `4` | `48` | `0,76` | `48` | `18,24` | Rayon grade |
+| 3 | Antiscalant Dosing System | `SHMP` | `4,5` | `10` | `11,70` | `65` | `43,20` | Powder |
+| 4 | Coagulant Dosing System | `FeCl₃` | `12` | `10` | `32,15` | `38` | `203,05` | |
+| 5 | Polymer Dosing System | `Polymer` | `0,5` | `0,1` | `133,94` | `100` | `3,21` | Powder |
+| 6 | SBS Dosing System | `NaHSO₃` | `4` | `10` | `10,40` | `64` | `39,00` | Powder |
+| 7 | Sodium Carbonate Dosing System | `Na₂CO₃` | `52` | `10` | `2,76` | `99` | `6,69` | Powder; **desain potable, tidak dioperasikan (`ALIGN-08`)** |
+| 8 | Sodium Hypochlorite Dosing System | `NaOCl` | `3` | `10` | `0,16` | `10` | `3,84` | **Desain potable, tidak dioperasikan (`ALIGN-08`)** |
+| 9 | Acid Dosing System (Potable Water) | `HCl` | `80` | `33` | `1,28` | `33` | `3,84` | **Desain potable, tidak dioperasikan (`ALIGN-08`)** |
+| 10 | Calcium Hydroxide Dosing System | `Ca(OH)₂` | `86` | `5` | `9,12` | `80` | `218,88` | Powder; **desain potable, tidak dioperasikan (`ALIGN-08`)** |
+
+::: {.callout-note title="Plant Design Basis — Bahan Kimia Khusus P1PU"}
+Sistem hipoklorinasi **P1PU** memproduksi larutan `NaOCl` secara *on-site* dari air laut (`~2.000 mg/L Cl₂ av.`), sehingga tidak menggunakan tangki bahan kimia `NaOCl` komersial. Bahan kimia yang digunakan pada `P1PU` adalah **`HCl Free Fluoride ~6% w/w`** untuk *in-situ acid cleaning* elektroliser (`O&M P1PU Vol.1, hal. 10–11`). Klorinasi *potable water* (`P1GBN95BB001`, `NaOCl 3 ppm`) adalah desain konstruksi `P1GB` yang **tidak beroperasi** di plant aktual (`ALIGN-08`).
 :::
 
-## Rencana Struktur Sub-bab
+### 1.2 Bahan Kimia RO Cleaning (CIP) — per 1 Train per 1 Siklus
 
-- Spesifikasi Bahan Kimia Operasi & Cleaning (FeCl3, Polymer, NaOCl, HCl Free Fluoride, SBS, Antiscalant, HCl/NaOH)
-- Spesifikasi Media Filter (Antrasit, Pasir Silika) & Resin Penukar Ion (Amberjet 1000H & Anion)
-- Ringkasan Material Konstruksi Utama (Duplex SS, FRP, CS+RL, Titanium/DSA)
+Sumber: `Appendix M P1GB`, Tabel 2 (*Chemicals for RO Cleaning*).
+
+| Aplikasi | Bahan Kimia | Konsumsi (`kg/cycle`) | Konsentrasi (`%`) | Catatan |
+|---|---|---:|---:|---|
+| *Scaling cleaning* | `HCl` | `21,24` | `33` | Alternatif: `Citric Acid 77 kg` (`100%`) atau `Sodium tripolyphosphate 77 kg` (`100%`, powder) |
+| *Moderate organic foulants* & `CaSO₄` *scaling* | `Na-EDTA` | `31,8` | `100` | Powder |
+| *Heavier organic foulant* | `Na-DDBS` | `1` | `100` | Powder |
+| Penyesuaian pH | `NaOH` | `7,4` | `48` | |
+
+### 1.3 Bahan Kimia Regenerasi Mixed Bed (MBP) — per Siklus 120 Jam
+
+Sumber: `Appendix M P1GB`, Tabel 3 (*Chemicals for MB Regeneration*), Tabel 6 `Appendix Q`.
+
+| Sistem | Bahan Kimia | Konsentrasi Dosing (`%`) | Kebutuhan @ Dosing (`kg/cycle`) | Konsentrasi Komersial (`%`) | Kebutuhan @ Komersial (`kg/cycle`) | Konsumsi @ Komersial (`kg/bulan`) | Catatan |
+|---|---|---:|---:|---:|---:|---:|---|
+| Acid Injection System (MBP) | `HCl` | `33` | `196,97` | `33` | `196,97` | `1.181,82` | Setara `65 kg HCl 100%`; `Appendix Q` menyebut basis suplai `35% HCl` (catatan `ALIGN-11`) |
+| Caustic Injection System (MBP) | `NaOH` | `48` | `270,83` | `48` | `270,83` | `1.624,98` | Rayon grade; setara `130 kg NaOH 100%` (`4,0% @ 32 °C`) |
+
+## 2. Spesifikasi Media Filter & Resin Penukar Ion
+
+### 2.1 Media Filter DMF & PSF
+
+Sumber: `TDS Rev. 1B` item DMF/PSF; kondisi aktual 2020 dari *Completion Report 2020* & `CPS Note: media-filter-backwash-standard.md` (lihat @sec-pretreat-design untuk `VER-03`).
+
+| Unit | Media (Desain) | Volume per Unit | Ukuran Desain | Bed Depth Desain | Kondisi Aktual 2020 | Catatan |
+|---|---|---:|---|---|---|---|
+| Dual Media Filter (DMF A–D) | Antrasit + Pasir Silika | `9,1 m³` | `0,5–0,8 mm` | `1.000 mm` (`sand 600 + anthracite 400`) | Bed **`1.150 mm`**, media **`mesh 8×16`** (`1,18–2,36 mm`) | Selisih kedalaman bed & rezim media dicatat pada `VER-03`; perlu rektifikasi/verifikasi fluidisasi *backwash* |
+| Polishing Sand Filter (PSF A–D) | *Graded silica sand* | `9,1 m³` | `0,5–0,8 mm` | `1.000 mm` | Bed **`1.200 mm`** | |
+| Media Traps DMF/PSF | Conical Screen | — | Mesh `40 µm` | — | Monel `ASTM B127/B164`, `NB 250` | Sumber: `TDS Rev. 1B` |
+
+### 2.2 Resin Mixed Bed Polisher (MBP) & Elemen Membran/Cartridge
+
+| Item | Spesifikasi Desain | Volume / Jumlah | Ukuran / Kapasitas | Kondisi Aktual Lapangan | Catatan |
+|---|---|---|---:|---|---|
+| Resin Kation MBP | Rohm & Haas `Amberjet 1000H` (Gel SAC, UPS) | `0,65 m³`/unit (`650 L`; beli `700 L`) | `630 ± 50 µm`; *operating capacity* `0,79 eq/L` (`TDS`) vs `0,92 eq/L` (`App. Q`) | MBP A: **Samyang**; MBP B: **Dow/Amberlite 4200Cl** | `ALIGN-11`; regenerasi `65 kg HCl 100%` |
+| Resin Anion MBP | Rohm & Haas `Amberjet 4200Cl` (Gel SBA Type I, UPS) | `1,30 m³`/unit (`1.300 L`) | `600–800 µm`; *operating capacity* `0,55 eq/L` (`TDS`) vs `0,50 eq/L` (`App. Q`) | MBP A: **Samyang**; MBP B: **Dow/Amberlite 4200Cl** (+ *top-up* anion Sep 2026) | `ALIGN-11`; regenerasi `130 kg NaOH 100%` |
+| Resin Traps MBP | Conical Screen `NB 80`, SS316 (`A240 TP 316`) | `P1GBF60AT001`, `P1GBF70AT001` | Mesh `60 µm` | — | `TDS Rev. 1B` |
+| Membran SWRO | Hydranautics `SWC3+`, TFC *polyamide* | `10 × 6 = 60` elemen per train; `3` train | `SWC3+`, Recovery `35,0%`, avg flux `13,6 LMH` | — | `Appendix S`; pressure vessel GRP |
+| Membran BWRO | Hydranautics `ESPA2`, TFC *polyamide* | `2 × 4 + 1 × 4 = 12` elemen per unit; `2` unit | `ESPA2`, Recovery `85,0%`, avg flux `32,5 LMH` | — | `Appendix S`; pressure vessel GRP |
+| SWRO Micron Cartridge Filter | Elemen *spiral wound* PP | `22` elemen per vessel (`3 × 33,3%`) | `5 µm nominal`, `Ø 65 × 1.016 mm` | Diganti pada ΔP tinggi (`H = 0,5 kg/cm²`) | `TDS Rev. 1B` item 29 |
+| RO Cleaning Filter | Elemen *spiral wound* PP | `21` elemen (`1 × 100%`) | `5 µm nominal`, `Ø 65 × 1.016 mm` | ΔP clean `0,21` / dirty `0,5 kg/cm²` | `TDS Rev. 1B` item 36 |
+
+## 3. Ringkasan Material Konstruksi Utama & Kompatibilitas Fluida
+
+Sumber utama: `TDS Rev. 1B` (spesifikasi peralatan), `O&M P1PU Vol.1`, serta `EPRI 1019635 Appendix B` sebagai acuan umum kompatibilitas material.
+
+| Komponen / Sistem | Material Konstruksi | Contoh Penerapan di CPS | Catatan Kompatibilitas |
+|---|---|---|---|
+| Vessel & tangki kontak air laut / bahan kimia | Carbon Steel `A516 Gr. 70` + *rubber lining* `4,8 mm` | DMF, PSF, MBP, SWRO cartridge filter, RO cleaning filter, acid/caustic storage tank | Melindungi baja dari korosi klorida & asam/basa |
+| Pompa air laut & tekanan tinggi | Duplex SS `A890 Gr. 3A` (shaft `UNS31803`) | Sea Water Supply Pumps, Filter Backwash Pumps, SWRO Feed Pumps, SWRO/BWRO HPP, Permeate Pumps | Tahan korosi klorida & erosi |
+| ERD Turbocharger | Duplex SS `2205` | `P1GBF10/20/30AZ001` | Tahan tekanan tinggi & air laut pekat |
+| Tangki, *static mixer* & sebagian pompa kimia | FRP (`Bisphenol Resin`) | Coagulant/polymer/SBS/antiscalant tank, static mixer, RO cleaning tank | Tahan kimia oksidator ringan; tidak untuk asam/kaustik pekat |
+| Tangki & pompa asam/kaustik | FRP (`Vinyl Ester Resin`), CPVC/PVC/PTFE | Acid dosing SWRO, acid/caustic injection MBP, transfer pumps | Kompatibel `HCl 33%` & `NaOH 48%` |
+| *Liquid end* pompa dosing | PVC/Ceramic/PTFE atau SS316/PTFE | `FeCl₃`, SBS, HCl (PVC/Ceramic/PTFE); Polymer, kaustik (SS316/PTFE) | Sesuai jenis kimia & konsentrasi |
+| Agitator | SS316 (`A276/A240 Type 316`); CSRL untuk koagulan | Tangki dosing & dissolving | CSRL = *carbon steel rubber lined* |
+| Media trap / resin trap | Monel (`ASTM B127/B164`), SS316 (`A240 TP 316`) | Media trap DMF/PSF (`40 µm`), resin trap MBP (`60 µm`) | Tahan korosi & abrasi butiran |
+| Elektroliser & sistem hipoklorinasi | PVC + FRP (bodi), Titanium (katoda), Titanium berlapis `DSA®` (anoda), PVC (tangki & pipa dosing) | `P1PUS24/25AZ001`, `P1PUS28BB001`, jalur normal dosing ±`1.800 m` | Kompatibel `NaOCl` & air laut; fluoride bebas dilarang pada elektroda titanium |
+| Pressure vessel RO & membran | GRP (vessel), TFC *polyamide* (membran) | SWRO & BWRO | Membran TFC PA tidak toleran klorin bebas (`0 mg/L`) |
+| Elemen cartridge | Polypropylene (PP), *spiral wound* | SWRO cartridge filter & RO cleaning filter | `5 µm nominal` |
+| Basin, sump & Neutralization Pit | RCC (*Reinforced Concrete*) | Filtered Water Basin, Backwash WW Sump, Neutralization Pit | *Scope* sipil/BOP Doosan |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — Perbedaan Data Resin & Media"}
+Perbedaan *operating capacity* resin antara `TDS Rev.1B` (`0,79 / 0,55 eq/L`) dan `Appendix Q` (`0,92 / 0,50 eq/L`) dicatat sebagai **`ALIGN-11`**, sedangkan selisih ukuran/kedalaman media aktual (`mesh 8×16`, bed `1.150/1.200 mm`) vs desain (`0,5–0,8 mm`, `1.000 mm`) dicatat sebagai **`VER-03`** — lihat @sec-app-verification.
+:::
+
+## Referensi
+
+- `TDS WTP Rev. 1B` — `T07119-YT01-P1GB-120001`, item peralatan & material.
+- `Appendix M — Chemical Consumption List P1GB Rev. 0` — `T07119-XL00-P1GB-120007`.
+- `Appendix Q — MB Calculation (Annexure III)` — VA Tech WABAG / Rohm & Haas.
+- `Appendix S — RO Projections` — Hydranautics (`SWC3+`, `ESPA2`).
+- `O&M Manual Hypochlorination P1PU Rev. 3` — `T07119-CQ02-P1PU-120001`.
+- `EPRI 1019635` — Appendix B (material & chemical compatibility guidance).

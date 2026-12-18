@@ -4,16 +4,34 @@ Lampiran ini mendokumentasikan seluruh pustaka sumber primer dan sekunder yang m
 
 ## 1. Dokumen Plant CPS (Otoritas Primer)
 
+Seluruh dokumen konstruksi WTP berasal dari Master Archive O&M Manual Chemist & Environment, Drive Z: `Z:\E&C DATA\18. COMMISSIONING FOLDER\12. OM Manual\12.1 WTP OM\12.1.1 WTP\O&M Water Treatment System REV 0\` (WSL: `/mnt/z/E&C DATA/18. COMMISSIONING FOLDER/12. OM Manual/...`).
+
 | Kode Sitasi | Judul & Nomor Dokumen | Revisi / Tahun | Lokasi Pustaka |
 |---|---|---|---|
 | `TDS Rev.1B` | Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG) | Rev. 1B (2009) | `~/references/om-manual/wtp/01-technical-data-sheet.md` |
 | `O&M WTP Vol.1` | Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Vol. 1 of 27) | Rev. 0 (2011) | `~/references/om-manual/wtp/02-om-manual.md` |
 | `O&M P1PU` | Operation & Maintenance Manual for Hypochlorination System (`T07119-CQ02-P1PU-120001`, Severn Trent De Nora LLC) | Vol. 1–2 Rev. 3 (2011); Vol. 3 Rev. 2 | `~/references/om-manual/hypo/01-om-manual-vol1-2-pid.md`, `02-om-manual-vol3.md` |
+| `Equipment List Rev.0` | Equipment List for Water Treatment System (`T07119-XV00-P1GB-120001`, VA Tech WABAG) | Rev. 0 — For Construction (2010) | `~/references/om-manual/wtp/03-equipment-list.md` |
+| `Instrument Set Point List Rev.3` | Instrument Set Point / Alarm List for Water Treatment System (`T07119-YL21-P1GB-120001`, As-Built, 6 hal.) | Rev. 3 As-Built (2010) | `~/references/om-manual/wtp/04-instrument-setpoint-list.md` |
+| `Control Valve List Rev.2` | Control Valve List for Water Treatment System (`T07119-XN00-P1GB-120002`, 7 hal.) | Rev. 2 (2010) | `~/references/om-manual/wtp/05-control-valve-and-logic-summary.md` |
+| `Valve List Rev.3` | Valve List for Water Treatment System (`T07119-XN00-P1GB-120001`, 16 hal., 784 line items) | Rev. 3 (2009) | `~/references/om-manual/wtp/05-control-valve-and-logic-summary.md` (excerpt *needle sample valves* & PSV) |
+| `Control Loop & Logic Diagram Rev.1` | Control Loop & Logic Diagram WTP (`T07119-YF00-P1GB-120001`, Attach 1 & 2, Sheets 1–86) | Rev. 1 (2010) | `~/references/om-manual/wtp/05-control-valve-and-logic-summary.md` |
+| `Appendix S` | RO Projections — Hydranautics Membrane Solutions Design Software (`Appendix S - RO PROJECTIONS 15 of 27.pdf`, 12 hal.) | 15 Okt 2008 | `~/references/om-manual/wtp/06-ro-projections-and-cip-tsb107.md` |
+| `Hydranautics TSB107.18` / `Appendix N1` | Membrane Cleaning Procedure — *Foulants and Cleaning Procedures for Composite Polyamide RO Membrane Elements* (`Appendix N1 - Membrane Cleaning Procedure1 15 of 27.pdf`, 15 hal.) | Maret 2010 | `~/references/om-manual/wtp/06-ro-projections-and-cip-tsb107.md` |
+| `Appendix Q` | MB Calculation — Annexure III (`Appendix Q - MB CALC 15 of 27.pdf`, 2 hal., VA Tech WABAG / Rohm & Haas) | 2008–2010 | `~/references/om-manual/wtp/07-mb-calculation.md` |
+| `Appendix M P1GB` | Chemical Consumption List for Water Treatment System (`T07119-XL00-P1GB-120007`, 3 hal.) | Rev. 0 — For Construction (2010) | `~/references/om-manual/wtp/08-chemical-consumption-p1gb.md` |
+| `P&ID WTP Rev.5B` | P&ID Water Treatment System (`T07119-XG02-P1GB-120001`) | Rev. 5B | Drive Z WTP archive (PDF) |
+| `GA WTP Rev.3` | General Arrangement Water Treatment System (`T07119-XB00-P1GB-120001`) | Rev. 3 | Drive Z WTP archive (PDF) |
+| `Pipe Line List Rev.2` | Pipe Line List for Water Treatment System (`T07119-XL00-P1GB-120003`) | Rev. 2 | Drive Z WTP archive (PDF) |
 | `CPS Improvement Paper (2024)` | Setyawan, S. et al., *Modification Normal Dosing Line and Normal Dosing Flushing System* | Final (2024) | `Z:\E&C DATA\27. Chemist Document Control\Improvement Award\Normal Dosing Modifiction\` |
 | `CPS Macrofouling Study` | *Macrofouling Cooling Tower (Asian Green Mussels — Perna viridis)* | Internal Study | `Z:\E&C DATA\7. REFERENCE\Macrofouling Cooling Tower (P.Viridis).pptx` |
 | `WTP Operation.pptx` | Setyawan, S., *Water Treatment Management — Cirebon Power Unit 1* | Refreshment Training | `Z:\E&C DATA\7. REFERENCE\19. Refreshment Training - Sigit\WTP Operation.pptx` |
 | `WTP High Turbidity.pptx` | *Increasing of Sea Water Turbidity — WTP Upgrade Requirement* | Internal Study | `Z:\E&C DATA\7. REFERENCE\19. Refreshment Training - Sigit\WTP High Turbidity.pptx` |
 | `CPS Notes` | Catatan teknis & studi kasus Second Brain (`01-engineering/water-treatment/`, `07-cases/`) | 2020–2026 | `~/notes/` (repo `TigisNawaytes/notes`) |
+
+::: {.callout-warning title="Peringatan Dokumen — Jangan Tertukar dengan WWTP (`P1GN`)"}
+Pada folder arsip WTP yang sama terdapat file `Appendix L - Chemical Consumption.pdf`, `Appendix M - Chemical Consumption List 15 of 27.pdf`, dan `Appendix M - Chemical Consumption List.pdf` yang sebenarnya adalah dokumen **`P1GN` (WWTP)**. Data kimia WTP dalam buku ini hanya bersumber dari **`Appendix M - Chemical Consumption 15 of 27.pdf`** (`T07119-XL00-P1GB-120007`).
+:::
 
 ## 2. Standar & Referensi Industri (Otoritas Teori & Best Practice)
 
@@ -22,3 +40,4 @@ Lampiran ini mendokumentasikan seluruh pustaka sumber primer dan sekunder yang m
 | `EPRI 1019635` | *Guidelines for Makeup Water Treatment* (17 Bab + Appendix A–F, 198 tabel) | Desember 2010 | `~/references/standards/epri-2010-makeup-water/INDEX.md` |
 | `EPRI 3002016985` | *Comprehensive Cycle Chemistry Guidelines for Fossil Plants* *(rujukan silang siklus uap-air)* | 2020 | `~/references/standards/epri-2020-cycle-chemistry/INDEX.md` |
 | `Kucera (2015)` | Jane Kucera, *Reverse Osmosis: Industrial Processes and Applications* (2nd Ed., Wiley–Scrivener, 17 Bab, 475 hal.) | 2015 | `~/references/standards/kucera-2015-reverse-osmosis/INDEX.md` (`D:\Handbook\Reverse Osmosis.pdf`) |
+| `Nalco 4th Ed.` | *The Nalco Water Handbook* (4th Ed., Flynn) — Ch. 3, 5, 6, 7, 8, 19, 21 dan 24 | 2018 | `~/references/standards/nalco-4th-ed-wtp-extract.md` (`D:\Handbook\The Nalco water handbook 4th edition.pdf`) |
