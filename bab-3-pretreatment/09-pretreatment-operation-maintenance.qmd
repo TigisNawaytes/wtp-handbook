@@ -23,16 +23,20 @@ Karena pre-treatment CPS memakai skema *in-line coagulation* tanpa bak *clarifie
 - **Syarat Pengaliran ke *Filtered Water Basin*** (`O&M hal. 2187–2190`): Air keluaran PSF hanya diizinkan masuk ke `P1GBK14BB001` setelah turbidity outlet mencapai **`< 1 NTU`**.
 - **Pemantauan Harian**: Catat tren ΔP tiap vessel DMF (`P1GBB12–42CP001`) & PSF, turbidity outlet per vessel, serta **SDI-15** harian; lakukan normalisasi ΔP terhadap aliran (ΔP/flow) untuk memisahkan efek kenaikan debit dari *fouling* murni.
 
-### 2.2 Urutan *Backwash* & *Air Scour* (`Sequence PLC 17 Menit`)
-- **Pemicu *Backwash***: Tercapainya waktu operasi **`24 jam`** ATAU **ΔP tinggi (Alarm H = `1,0 kg/cm²`)**, mana yang tercapai lebih dulu.
-- **Interlock Operasi**: Hanya **satu unit DMF/PSF** yang boleh *backwash* pada satu waktu, dan level FWB (`LS-P1GBK14CL080`) harus **NOT LOW**.
+### 2.2 Urutan *Backwash*, *Air Scour* & *Forward Rinse* (`Logic Diagram Rev. 1, Sheets 1–5 & 9–16`)
+- **Pemicu *Backwash***: Tercapainya waktu operasi **`24 jam`** ATAU **ΔP tinggi (Alarm H = `1,0 kg/cm²` pada `P1GBB12–82CP001`)**, mana yang tercapai lebih dulu.
+- **Interlock Operasi**: Hanya **satu unit DMF/PSF** yang boleh *backwash* pada satu waktu; level FWB (`P1GBK14CL080`) harus **NOT LOW (`> 500 mm`)** dan level *Backwash WW Sump* (`P1GBR40CL080`) harus **NOT HIGH-HIGH (`< 3.500 mm`)** (`Logic Sh. 17`). Selama *air scour*, katup buang udara `P1GBC20AA051` otomatis terbuka apabila *Air Scouring Blower* (`P1GBC10/11AN001`) berjalan sementara seluruh katup *air inlet* tertutup (mencegah *dead-heading*, `Logic Sh. 58`).
 
-| Langkah | Aksi Sequence PLC (`O&M Vol.1, hal. 100–101`) | Parameter Desain (`TDS / As-Built`) | Durasi |
+Berdasarkan verifikasi `Control Loop & Logic Diagram Rev. 1` (Sheets 1–5 untuk DMF dan Sheets 9–16 untuk PSF), siklus pembersihan bertransisi langsung dari **`BackwashModeStep` (`17 menit`)** ke **`ServiceModeStep`** yang mencakup tahap ***Refill* → *Forward Rinse* → *Normal Service***:
+
+| Mode & Langkah PLC | Katup Terbuka & Aksi Peralatan (`DMF / PSF`) | Parameter Desain (`TDS / As-Built`) | Durasi |
 |---|---|---|---|
-| **1. Drain** | Buka *Rinse outlet* + *Air outlet* untuk menurunkan permukaan air di atas bed | Persiapan ruang ekspansi *air scour* | **`2 menit`** |
-| **2. Air Scour** | Buka *Air in/out*, start *Air Scouring Blower* | **`500 Nm³/h`** (`55,1 Nm³/h·m²`) | **`5 menit`** |
-| **3. Water Backwash** | Buka *Backwash in/out*, start *Filter Backwash Pump* | Desain TDS **`30 m/h` (`271 m³/h`)**; pompa rated **`286 m³/h`** (`31,7 m/h`) → volume `45,1–47,7 m³` | **`10 menit`** |
-| **Total Siklus PLC** | — | *(Catatan: TDS juga mensyaratkan step **Rinse `10 m/h × 5 mnt` = `7,5 m³`** — lihat `VER-03` di @sec-pretreat-design)* | **`17 menit`** |
+| **`BackwashModeStep` 1 — Drain** | Buka *Drain/Rinse* (`P1GBB14–44AA051` / `54–84AA051`) + *Air Outlet* (`16–46` / `56–86`) | Menurunkan permukaan air di atas bed untuk ruang ekspansi *air scour* | **`2 menit`** |
+| **`BackwashModeStep` 2 — Air Scour** | Buka *Air Inlet* (`15–45` / `55–85`) + *Air Outlet* (`16–46` / `56–86`), start *Blower* `P1GBC10/11AN001` | **`500 Nm³/h`** (`55,1 Nm³/h·m²` ≈ `0,92 m³/[min·m²]`) | **`5 menit`** |
+| **`BackwashModeStep` 3 — Water Backwash** | Buka *BW Inlet* (`12–42` / `52–82`) + *BW Outlet* (`18–48` / `58–88`), start *BW Pump* `P1GBR12/13AP001` | Desain TDS **`30 m/h` (`271 m³/h`)**; pompa rated **`286 m³/h`** (`31,7 m/h`) → volume `45,1–47,7 m³` | **`10 menit`** |
+| **`ServiceModeStep` 1 — Refill** | Buka *Service Inlet* (`P1GBB10–40AA051` / `50–80AA051`) + *Air Outlet* (`16–46` / `56–86`) | Pengisian ulang vessel dan *venting* udara pasca-*backwash* | Sesuai timer HMI |
+| **`ServiceModeStep` 2 — Forward Rinse** | *Service Inlet* tetap buka; tutup *Air Outlet*; buka ***Drain/Rinse Valve*** (**`P1GBB14–44AA051`** DMF / **`P1GBB54–84AA051`** PSF) sementara *Service Outlet* tetap tertutup | Membuang lonjakan kekeruhan awal (*filter ripening*); basis `TDS Rev. 1B`: **`10 m/h` (`90 m³/h`) × `5 menit` = `7,5 m³`** *(verifikasi timer aktual pada HMI)* | Desain **`5 menit`** |
+| **`ServiceModeStep` 3 — Normal Service** | Tutup *Drain/Rinse Valve*; buka ***Service Outlet*** (**`P1GBB13–43AA051`** DMF / **`P1GBB53–83AA051`** PSF) | Aliran kembali normal menuju tahap berikutnya / FWB (`P1GBK14CQ001 < 1 NTU`) | Kontinu (`≤ 24 jam`) |
 
 ### 2.3 Evaluasi Laju *Backwash* Aktual vs Desain & EPRI
 
@@ -74,7 +78,68 @@ Dilaksanakan segera saat ΔP mencapai **`0,5 kg/cm²`** (`DPS-P1GBK25CP080` alar
 
 ---
 
+## 5. Contoh Perhitungan Praktis (Worked Example 1): Laju Pompa Dosing Pre-Treatment
+
+Contoh berikut mendemonstrasikan metode perhitungan praktis (*Calculated value*) laju alir larutan dosing, kebutuhan produk komersial harian, dan estimasi posisi *stroke* pompa untuk tiga bahan kimia utama pre-treatment (`FeCl₃`, Polymer, dan SBS), sekaligus melakukan verifikasi silang terhadap **`Appendix M — Chemical Consumption List P1GB Rev. 0 (T07119-XL00-P1GB-120007)`** dan kapasitas pompa desain (`TDS Rev. 1B`).
+
+### 5.1 Persamaan Dasar Perhitungan
+
+$$\dot{m}_{\text{aktif}} = \frac{Q \times D}{1.000}$$
+
+$$\dot{m}_{\text{lar}} = \frac{\dot{m}_{\text{aktif}}}{C_{\text{dosing}} / 100} \qquad ; \qquad q_{\text{pompa}} = \frac{\dot{m}_{\text{lar}}}{\rho_{\text{lar}}} \qquad ; \qquad \%\text{Stroke} = \frac{q_{\text{pompa}}}{q_{\text{rated}}} \times 100\%$$
+
+$$\dot{M}_{\text{kom}} = \frac{\dot{m}_{\text{aktif}}}{C_{\text{kom}} / 100} \times 24$$
+
+dengan:
+
+- $Q$ = debit aliran air proses yang diinjeksi (`m³/h`),
+- $D$ = dosis target bahan aktif (`ppm` = `mg/L` = `g/m³`),
+- $\dot{m}_{\text{aktif}}$ = laju massa bahan aktif murni (`kg/h`),
+- $C_{\text{dosing}}$ = konsentrasi larutan kerja di tangki dosing (`% w/w`),
+- $\dot{m}_{\text{lar}}$ = laju massa larutan kerja yang diinjeksikan (`kg/h`),
+- $\rho_{\text{lar}}$ = densitas larutan kerja (`kg/L`; sebagai batas atas volumetrik konservatif dipakai $\rho_{\text{lar}} \approx 1,0\text{ kg/L}$ karena larutan `10%` memiliki *specific gravity* `> 1,0` sehingga debit volumetrik aktual `L/h` sedikit lebih kecil),
+- $q_{\text{pompa}}$, $q_{\text{rated}}$ = estimasi laju volumetrik pompa dan kapasitas terpasang pompa (`L/h`),
+- $C_{\text{kom}}$, $\dot{M}_{\text{kom}}$ = konsentrasi produk komersial (`%`) dan konsumsi produk komersial harian (`kg/hari`).
+
+### 5.2 Langkah Perhitungan & Verifikasi Silang terhadap `Appendix M P1GB`
+
+1. **Koagulan `FeCl₃` (`P1GBN54AP001/002`, rated `40 L/h`)** — *Basis*: $D = 12\text{ ppm}$, $C_{\text{dosing}} = 10\%$, $C_{\text{kom}} = 38\%$.
+   - Pada basis aliran desain `Appendix M` ($Q \approx 267,9\text{ m}^3/\text{h}$):
+     $$\dot{m}_{\text{aktif}} = \frac{267,9 \times 12}{1.000} = 3,215\text{ kg/h} \quad \Rightarrow \quad \dot{m}_{\text{lar}} = \frac{3,215}{0,10} = \mathbf{32,15\text{ kg/h}}$$
+     $$\dot{M}_{\text{kom}} = \frac{3,215}{0,38} \times 24 = \mathbf{203,05\text{ kg/hari}} \quad (\text{atau } 6.091,58\text{ kg/bulan})$$
+   - Pada kapasitas nominal penuh DMF ($Q = 270\text{ m}^3/\text{h}$): $\dot{m}_{\text{lar}} = 32,40\text{ kg/h}$ dan $\dot{M}_{\text{kom}} = 204,63\text{ kg/hari}$.
+   - Estimasi posisi *stroke* konservatif ($\rho_{\text{lar}} \approx 1,0\text{ kg/L}$): $32,15\text{–}32,40\text{ L/h} \div 40\text{ L/h} = \mathbf{80,4\text{–}81,0\%}$ *(margin pompa ~19–20%; semakin longgar pada SG aktual `FeCl₃ 10%` `> 1,0`)*.
+
+2. **Polymer (`P1GBN62AP001/002`, rated `210 L/h`)** — *Basis*: $D = 0,5\text{ ppm}$, $C_{\text{dosing}} = 0,1\%$, $C_{\text{kom}} = 100\%$ (*powder*).
+   - Pada basis aliran `Appendix M` ($Q = 267,88\text{ m}^3/\text{h}$):
+     $$\dot{m}_{\text{aktif}} = \frac{267,88 \times 0,5}{1.000} = 0,13394\text{ kg/h} \quad \Rightarrow \quad \dot{m}_{\text{lar}} = \frac{0,13394}{0,001} = \mathbf{133,94\text{ kg/h}}$$
+     $$\dot{M}_{\text{kom}} = \frac{0,13394}{1,00} \times 24 = \mathbf{3,21\text{ kg/hari}} \quad (\text{atau } 96,44\text{ kg/bulan})$$
+   - Pada $Q = 270\text{ m}^3/\text{h}$: $\dot{m}_{\text{lar}} = 135,00\text{ kg/h}$ ($\dot{M}_{\text{kom}} = 3,24\text{ kg/hari}$).
+   - Estimasi posisi *stroke* ($\rho_{\text{lar}} \approx 1,0\text{ kg/L}$): $133,94\text{–}135,00\text{ L/h} \div 210\text{ L/h} = \mathbf{63,8\text{–}64,3\%}$ *(margin pompa ~36%)*.
+
+3. **Sodium Bisulphite / SBS `NaHSO₃` (`P1GBN70AP001/002`, rated `13,5 L/h`)** — *Basis*: $D = 4\text{ ppm}$, $C_{\text{dosing}} = 10\%$, $C_{\text{kom}} = 64\%$ (*powder*, `Appendix M`), aliran umpan 3 train SWRO $Q = 260,0\text{ m}^3/\text{h}$ (selaras `3 × 86,7 m³/h`).
+   - Perhitungan:
+     $$\dot{m}_{\text{aktif}} = \frac{260,0 \times 4}{1.000} = 1,040\text{ kg/h} \quad \Rightarrow \quad \dot{m}_{\text{lar}} = \frac{1,040}{0,10} = \mathbf{10,40\text{ kg/h}}$$
+     $$\dot{M}_{\text{kom}} = \frac{1,040}{0,64} \times 24 = \mathbf{39,00\text{ kg/hari}} \quad (\text{atau } 1.170,00\text{ kg/bulan})$$
+   - Estimasi posisi *stroke* konservatif ($\rho_{\text{lar}} \approx 1,0\text{ kg/L}$): $10,40\text{ L/h} \div 13,5\text{ L/h} = \mathbf{77,0\%}$ *(margin pompa ~23%)*.
+
+### 5.3 Ringkasan Verifikasi Silang (*Calculated* vs `Appendix M P1GB` vs Pompa Terpasang)
+
+| Bahan Kimia (Pompa) | Dosis / Larutan / Komersial | Basis Aliran ($Q$) | Laju Larutan *Calculated* | Nilai Resmi `Appendix M` | Konsumsi Komersial (`Appendix M`) | Rated Pompa (`TDS Rev. 1B`) | Est. *Stroke* ($\rho \approx 1,0$) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`FeCl₃`** (`P1GBN54AP001/02`) | `12 ppm` / `10%` / `38%` | `267,9 m³/h` *(nom. `270`)* | `32,15 kg/h` *(`32,40`)* | **`32,15 kg/h`** | **`203,05 kg/hari`** | **`40 L/h`** | `80,4–81,0%` |
+| **Polymer** (`P1GBN62AP001/02`) | `0,5 ppm` / `0,1%` / `100%` | `267,9 m³/h` *(nom. `270`)* | `133,94 kg/h` *(`135,00`)* | **`133,94 kg/h`** | **`3,21 kg/hari`** | **`210 L/h`** | `63,8–64,3%` |
+| **SBS (`NaHSO₃`)** (`P1GBN70AP001/02`) | `4 ppm` / `10%` / `64%` | `260,0 m³/h` | `10,40 kg/h` | **`10,40 kg/h`** | **`39,00 kg/hari`** | **`13,5 L/h`** | `77,0%` |
+
+::: {.callout-note title="Catatan Praktik Lapangan — Kalibrasi Volumetric Calibration Column"}
+Ketiga nilai hitungan di atas (*Calculated value*) cocok 100% terhadap dokumen desain `Appendix M P1GB` (`32,15`, `133,94`, dan `10,40 kg/h`) dan menunjukkan seluruh pompa dosing memiliki cadangan kapasitas operasi **`~19–36%`** pada kondisi desain. Dalam operasi rutin di lapangan, operator tetap wajib memverifikasi debit volumetrik nyata (`L/h`) menggunakan ***calibration column*** (*calibration pot*) pada tiap skid pompa karena *specific gravity* aktual larutan `10%` (`> 1,0`), viskositas larutan polymer, serta *backpressure* titik injeksi memengaruhi kurva aktual diafragma.
+:::
+
+---
+
 ## Referensi
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–14, 16–17, 100–101, 125–126, 2187–2190, 2400.
-- `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 6–11.
+- `Control Loop & Logic Diagram Rev. 1` — `T07119-YF00-P1GB-120001` (Sheets 1–5, 9–17, 25, 58).
+- `Appendix M — Chemical Consumption List P1GB Rev. 0` — `T07119-XL00-P1GB-120007` (`P122-B0001-004`).
+- `O&M Manual WTP Vol. 1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–14, 16–17, 100–101, 125–126, 2187–2190, 2400.
+- `TDS Rev. 1B` — `T07119-YT01-P1GB-120001`, hal. 6–11.
 - `CPS Note` — `media-filter-backwash-standard.md`.
