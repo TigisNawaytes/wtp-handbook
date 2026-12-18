@@ -1,6 +1,6 @@
 # Prinsip Membran RO, Anatomi Modul Spiral Wound & Two-Pass Desalinasi {#sec-ro-general}
 
-Setelah padatan tersuspensi dan sisa klorin bebas disisihkan pada tahap pre-treatment (**BAB III**), air laut masih memiliki salinitas sangat tinggi (`TDS ~30.000–36.000 mg/L`). Untuk menurunkan salinitas tersebut hingga tingkat air tawar berkemurnian tinggi (`TDS < 15 mg/L`) sebelum dipoles pada *Mixed Bed Polisher* (**BAB V**), WTP CPS (`P1GB`) menerapkan teknologi **Two-Pass Reverse Osmosis (SWRO → BWRO)**. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** secara mendalam: prinsip transport membran, parameter fundamental, anatomi modul *spiral wound*, mekanisme *fouling/scaling/degradasi*, serta rasional *two-pass RO* menurut **EPRI 1019635 (`Sec. 8`, `Sec. 16`, `Appendix F`)** dan **Jane Kucera (2015, *Reverse Osmosis*, Ch. 2–5)**.
+Setelah padatan tersuspensi dan sisa klorin bebas disisihkan pada tahap pre-treatment (**BAB III**), air laut masih memiliki salinitas sangat tinggi (`TDS ~30.000–36.000 mg/L`). Untuk menurunkan salinitas tersebut hingga tingkat air tawar berkemurnian tinggi (`TDS < 15 mg/L`) sebelum dipoles pada *Mixed Bed Polisher* (**BAB V**), WTP CPS (`P1GB`) menerapkan teknologi **Two-Pass Reverse Osmosis (SWRO → BWRO)**. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** secara mendalam: prinsip transport membran, parameter fundamental, anatomi modul *spiral wound*, mekanisme *fouling/scaling/degradasi*, serta rasional *two-pass RO* menurut **EPRI 1019635 (`Sec. 8`, `Sec. 16`, `Appendix F`)**, **Jane Kucera (2015, *Reverse Osmosis*, Ch. 2–5)**, dan **The Nalco Water Handbook (4th Ed., Ch. 8)**.
 
 ---
 
@@ -22,16 +22,18 @@ Implikasi operasionalnya sangat penting: **menaikkan tekanan operasi akan mening
 
 ---
 
-## 2. Parameter Fundamental & Istilah Kunci RO (`Kucera Ch. 3, hal. 25–47`)
+## 2. Parameter Fundamental & Istilah Kunci RO (`Kucera Ch. 3, hal. 25–47; Nalco 4th Ed., Ch. 8`)
 
 | Parameter | Persamaan / Definisi | Makna Teknis & Implikasi Operasi |
 |---|---|---|
-| ***Recovery* ($Y$)** | $Y = \frac{Q_p}{Q_f} \times 100\%$ | Persentase air umpan yang menjadi *permeate*. Makin tinggi *recovery*, makin pekat aliran *reject* dan makin tinggi risiko *scaling* (`SWRO CPS ≥ 35%`; `BWRO CPS 85%`). |
-| ***Salt Rejection* ($\%R$) & *Salt Passage* ($\%SP$)** | $\%R = \left(1 - \frac{C_p}{C_f}\right) \times 100\%$; $\%SP = 100\% - \%R$ | Ukuran kemampuan membran menolak garam. Penurunan *rejection* menandakan *scaling* parah, degradasi oksidatif/abrasi, atau kebocoran mekanis (*O-ring*). |
-| ***Flux* ($J$)** | $J = \frac{Q_p}{A_{\text{membran}}}$ (`LMH` = $\text{L/m}^2\cdot\text{h}$ atau `gfd`) | Laju produksi per satuan luas permukaan membran. *Flux* terlalu tinggi mempercepat *fouling* dan *concentration polarization* (`EPRI Table 8-7`). |
-| ***Concentration Polarization* & Faktor Beta ($\beta$)** | $\beta = \frac{C_m}{C_b}$ (rasio konsentrasi permukaan membran vs aliran *bulk*) | Akibat air menembus membran sementara garam tertahan, terbentuk lapisan batas garam sangat pekat tepat di permukaan membran. Bila $\beta$ terlalu tinggi (`> 1,2`), kelarutan garam terlampaui di permukaan meski konsentrasi *bulk* tampak aman. |
-| **Tekanan Osmotik ($\Pi$)** | Proporsional terhadap TDS & suhu (`~0,75–0,8 bar` per `1.000 mg/L NaCl`) | Air laut `35.000–39.500 mg/L` memiliki $\Pi \approx 26–30\ \text{bar}$, sehingga SWRO membutuhkan tekanan umpan `~55–70 bar` (di CPS `68,4 kg/cm²a`). |
-| **Silt Density Index (`SDI`)** | Uji penyumbatan filter `0,45 µm` pada `30 psig` selama `15 menit` | Indikator utama potensi *colloidal/particulate fouling* umpan RO (target mutlak `SDI < 4`, ideal `< 3` untuk membran *High Rejection*). |
+| ***Recovery* ($Y$)** | $Y = \frac{Q_p}{Q_f} \times 100\%$ | Persentase air umpan yang menjadi *permeate*. Makin tinggi *recovery*, makin pekat aliran *reject* dan makin tinggi risiko *scaling* (`SWRO CPS ≥ 35%`; `BWRO CPS 85%`; rentang industri umum `50–90%` — `Nalco Ch. 8, hal. 8.4–8.5`). |
+| ***Salt Rejection* ($\%R$) & *Salt Passage* ($\%SP$)** | $\%R = \left(1 - \frac{C_p}{C_f}\right) \times 100\%$; $\%SP = 100\% - \%R$ | Ukuran kemampuan membran menolak garam. Secara tipikal membran RO menolak ion divalen (`Ca²⁺, Mg²⁺`) **`98–99%`**, ion monovalen (`Na⁺, Cl⁻`) **`96–99%`**, dan gas terlarut (`O₂, Cl₂, CO₂`) **`0%`** (`Nalco Ch. 8, Table 8.5`). Penurunan *rejection* menandakan *scaling* parah, degradasi oksidatif/abrasi, atau kebocoran mekanis (*O-ring*). |
+| ***Flux* ($J$)** | $J = \frac{Q_p}{A_{\text{membran}}}$ (`LMH` = $\text{L/m}^2\cdot\text{h}$ atau `gfd`) | Laju produksi per satuan luas permukaan membran. *Flux* terlalu tinggi mempercepat *fouling* dan *concentration polarization* (`EPRI Table 8-7`; `Nalco Table 8.8–8.9`). |
+| ***Concentration Polarization* & Faktor Beta ($\beta$)** | $\beta = \frac{C_m}{C_b}$ (rasio konsentrasi permukaan membran vs aliran *bulk*) | Akibat air menembus membran sementara garam tertahan, terbentuk lapisan batas garam sangat pekat tepat di permukaan membran. Bila $\beta$ terlalu tinggi (`> 1,2` untuk air umpan baku), kelarutan garam terlampaui di permukaan meski konsentrasi *bulk* tampak aman (`Kucera Ch. 9.6`; `EPRI Sec. 8`). |
+| **Tekanan Osmotik ($\Pi$)** | Proporsional terhadap TDS & suhu (`~4 kPa` / `0,6–1,1 psi` per `100 mg/L TDS`, atau `~0,75–0,8 bar` per `1.000 mg/L NaCl`) | Air payau `1.500 mg/L` memiliki $\Pi \approx 103\ \text{kPa}\ (\sim 15\ \text{psi})$, sedangkan air laut `35.000–39.500 mg/L` memiliki $\Pi \approx 2,4–3,0\ \text{MPa}\ (24–30\ \text{bar})$, sehingga SWRO membutuhkan tekanan umpan `~55–70 bar` (di CPS desain `68,4 kg/cm²a`) `[Nalco Ch. 8, hal. 8.27]`. |
+| **Indeks *Scaling* (`LSI` & `S&DSI`)** | *Langelier Saturation Index* (`LSI`) & *Stiff–Davis Saturation Index* (`S&DSI`) | Indikator kecenderungan presipitasi kerak `CaCO₃` pada aliran konsentrat. Batas konsentrat RO: **`LSI < 0,0`** tanpa *antiscalant* atau **`LSI < +2,5`** dengan *antiscalant*. Untuk air laut / *brine* ber-TDS tinggi (`> 10.000 mg/L`), digunakan **`S&DSI`** (rentang efektif **`-2,0` s/d `+2,0`**) yang memperhitungkan kekuatan ionik tinggi `[Nalco Ch. 8, Tables 8.12 & 8.14; Ch. 15, hal. 15.18; Ch. 34, hal. 34.22]`. |
+| **Silt Density Index (`SDI₁₅`)** | Uji penyumbatan filter `0,45 µm` pada `30 psig` selama `15 menit` (`ASTM D4189`) | Indikator utama potensi *colloidal/particulate fouling* umpan RO (syarat garansi umum `< 5`; target mutlak CPS `SDI < 4`, *best practice* **`< 3`** untuk membran *High Rejection* — `Nalco Table 8.11 & 8.14`). |
+| **Normalisasi Kinerja (`ASTM D4516-00`)** | Konversi data aktual ($Q_p$, $\%SP$, $\Delta P$) ke kondisi standar *baseline* | Standar industri untuk menetralkan variasi suhu, tekanan, dan salinitas air umpan agar tren *fouling/scaling/degradasi* terdeteksi objektif. Pada suhu setara, tekanan operasi dan aliran *permeate* aktual seharusnya berada dalam **`±15%`** dari proyeksi desain pabrikan `[Nalco Ch. 8, hal. 8.36–8.37, 8.53; EPRI Eq. 8-11 & 8-14]`. |
 
 ---
 
@@ -46,13 +48,22 @@ Hampir seluruh pembangkit modern—termasuk SWRO dan BWRO di WTP CPS—menggunak
 
 | Karakteristik | *Cellulose Acetate* (CA — Generasi Lama) | *TFC Polyamide* (Digunakan di CPS `P1GB`) |
 |---|---|---|
-| **Rentang pH Operasi** | Sempit (`pH 4–6`, rentan hidrolisis) | **Luas** (kontinyu `pH 2–11`; CIP `pH 1–13` pada `25 °C`) |
+| **Rentang pH Operasi** | Sempit (`pH 4–6`, rentan hidrolisis; CIP `pH 3–7`) | **Luas** (kontinyu `pH 2–11` / `3–10`; CIP `pH 1–13` pada `25 °C`) |
+| **Suhu Maksimum Operasi** | `35 °C` (`95 °F`) | **`45 °C` (`113 °F`)** *(menurun pada tekanan sangat tinggi)* |
 | **Salt Rejection & Fluks** | Lebih rendah; butuh tekanan lebih tinggi | **Sangat tinggi** (`99,5–99,85%`) dengan fluks optimal |
-| **Toleransi Klorin Bebas** | Toleran hingga `~1 ppm` | **Nol toleransi (`0,00 mg/L`)** — wajib deklorinasi SBS |
-| **Ketahanan Biologis** | Mudah didegradasi bakteri (*biodegradable*) | Tahan degradasi biologis (tetapi tetap dapat mengalami *biofouling* permukaan) |
+| **Toleransi Klorin Bebas** | Toleran kontinu hingga **`1,0 mg/L`** | **Nol toleransi kontinu (`0` / `< 0,02 mg/L`)**; kumulatif **`200–1.000 mg/L·jam`** — wajib deklorinasi SBS |
+| **Ketahanan Biologis** | Mudah didegradasi bakteri (*biodegradable*) | Tahan degradasi biologis (tetapi tetap dapat mengalami *biofouling* permukaan; organik/biofouling menyumbang **`~50%`** kegagalan membran) |
+
+::: {.callout-note title="Standar & Teori — Batas Oksidator, Logam Katalitik & Potensi Scaling Umpan RO (Nalco 4th Ed., Ch. 8)"}
+Selain kekeruhan (`< 1 NTU`) dan `SDI₁₅` (`< 5` garansi; *best practice* `< 3`), **Nalco 4th Ed., Ch. 8 (`hal. 8.41–8.50, Tables 8.11–8.14`)** menetapkan batasan kimia kritis bagi perlindungan membran *TFC Polyamide*:
+
+- **Paparan Oksidan & Katalis Logam Transisi**: Batas paparan kumulatif klorin bebas membran poliamida hanya **`200–1.000 mg/L·jam`** sebelum *salt passage* berlipat ganda (kerusakan nyata teramati dalam **`200 jam`** pada `1 mg/L` klorin bebas). Keberadaan logam transisi (**`Fe, Mn, Co < 0,05 mg/L`**) mengkatalisis oksidasi membran secara drastis bila ada oksidator; selain itu `Fe` dan `Al` (`< 0,05 mg/L`) bereaksi dengan silika membentuk silikat tak larut meski di bawah batas saturasi silika.
+- **Batas *Scaling* Sulfat & Silika**: Ion **`Ba` dan `Sr` `< 0,05 mg/L`** ($K_{sp}(\text{BaSO}_4) = 1,1 \times 10^{-10}$, $K_{sp}(\text{SrSO}_4) = 3,2 \times 10^{-7}$ — kerak sulfat sangat sulit dibersihkan secara kimia); silika terlarut (**`SiO₂`**) pada konsentrat dijaga **`< 200 mg/L`** (`140–200 mg/L`, tipikal layak `160–180 mg/L`, kelarutan terendah di `pH 6–9` & suhu rendah).
+- **Kontaminan Organik, Sulfida & Pelarut**: `TOC < 3 mg/L`, *True Color* `< 3 APHA`, **`H₂S < 0,1 mg/L`** (mencegah presipitasi sulfur elemental lengket), mikroba konsentrat `< 1.000 CFU/mL`, serta pelarut hidrokarbon **`0,0 mg/L`** (keton, aldehida, ester, dan hidrokarbon aromatik melarutkan/mengembangkan lapisan penyangga *polysulfone* — `Kucera Ch. 9.1.4`).
+:::
 
 ### 3.2 Anatomi Modul *Spiral Wound* (`8" × 40"`) & Titik Kritis Kegagalan Mekanis
-Pada modul *spiral wound*, beberapa amplop (*leaves*) membran digulung mengitari pipa pengumpul *permeate* berlubang (*permeate tube*) `[Kucera Ch. 4.3.3, hal. 68–80]`:
+Pada modul *spiral wound* (`8" × 40"`, luas membran tipikal **`32–41 m²`** atau **`345–440 ft²`** — `Nalco Ch. 8, hal. 8.30`), beberapa amplop (*leaves*) membran digulung mengitari pipa pengumpul *permeate* berlubang (*permeate tube*) `[Kucera Ch. 4.3.3, hal. 68–80]`:
 
 - ***Feed Channel Spacer*** (jaring plastik di sisi umpan, ketebalan tipikal **`28 mil`** standar vs **`34 mil`** *Low Differential / LD*): Menciptakan turbulensi untuk menekan *concentration polarization*. *Spacer* `34 mil` menurunkan ΔP dan lebih tahan penyumbatan hidrolik, namun **tidak menyaring partikel koloid** agar tidak menggores permukaan poliamida (@sec-cs04-swro-sdi).
 - ***Permeate Carrier*** & ***Glue Lines***: Kain pengalir *permeate* di dalam amplop yang disegel lem di ketiga sisinya. Jika **tekanan balik *permeate* (*permeate backpressure*) melampaui tekanan sisi *concentrate* sebesar `> 10–15 psi` (`0,7–1,0 bar`)**, lem penyegel dapat sobek dan membran mengalami ***delamination*** (menggelembung/melepuh) sehingga air laut langsung bocor ke *permeate* `[Kucera hal. 314, 343–346]`.
@@ -76,5 +87,7 @@ Pada modul *spiral wound*, beberapa amplop (*leaves*) membran digulung mengitari
 ---
 
 ## Referensi
-- `Kucera (2015)` — Jane Kucera, *Reverse Osmosis: Industrial Processes and Applications* (2nd Ed., Wiley–Scrivener), Ch. 2–5 (`hal. 19–104`), Ch. 17 (`hal. 421`).
-- `EPRI 1019635` — Section 8 (*Reverse Osmosis and Nanofiltration*, Tables 8-1..8-7), Section 16 (*Membrane Selection*), dan Appendix F (*Two-Pass RO*).
+- `Kucera (2015)` — Jane Kucera, *Reverse Osmosis: Industrial Processes and Applications* (2nd Ed., Wiley–Scrivener), Ch. 2–5 (`hal. 19–104`), Ch. 9 (`hal. 242–248`), Ch. 17 (`hal. 421`).
+- `EPRI 1019635` — Section 8 (*Reverse Osmosis and Nanofiltration*, Tables 8-1..8-7, Eqs. 8-11 & 8-14), Section 16 (*Membrane Selection*), dan Appendix F (*Two-Pass RO*).
+- `Nalco 4th Ed.` — Daniel J. Flynn (Ed.), *The Nalco Water Handbook* (4th Ed., McGraw-Hill, 2018), Ch. 8 (*Membrane Separation*, hal. 8.4–8.55, Tables 8.5–8.15), Ch. 15 (`hal. 15.18`), dan Ch. 34 (`hal. 34.22`).
+- `ASTM D4516-00` — *Standard Practice for Standardizing Reverse Osmosis Performance Data*.

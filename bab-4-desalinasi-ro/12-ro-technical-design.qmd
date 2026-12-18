@@ -1,6 +1,6 @@
 # Desain Teknis Sistem Desalinasi SWRO, ERD, CIP & BWRO CPS (P1GB) {#sec-ro-design}
 
-Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem desalinasi membran *Two-Pass Reverse Osmosis* WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 9–14`)** dan **`O&M WTP Vol.1`**, mencakup diagram alur proses, neraca hidrolika dan *equipment sizing* **SWRO (Pass 1) + ERD Turbocharger + Antiscalant**, **Caustic Dosing Antar-Pass**, **RO Cleaning (CIP) System**, **BWRO (Pass 2)**, serta evaluasi desain terhadap standar **EPRI 1019635** dan **Kucera (2015, Ch. 6 & 13.2.4)**.
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem desalinasi membran *Two-Pass Reverse Osmosis* WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 9–14`)**, **`O&M WTP Vol.1`**, serta dokumen as-built/konstruksi **`Equipment List Rev. 0`**, **`Instrument Set Point List Rev. 3 As-Built`**, **`Control Valve List Rev. 2`**, **`Control Loop & Logic Diagram Rev. 1`**, **`Appendix S` (*Hydranautics RO Projections*)**, dan **`Appendix M P1GB` (*Chemical Consumption*)**. Pembahasan mencakup diagram alur proses, neraca hidrolika dan *equipment sizing* **SWRO (Pass 1) + ERD Turbocharger + Acid/Antiscalant**, **Caustic Dosing Antar-Pass**, **RO Cleaning (CIP) System**, **BWRO (Pass 2)**, matriks alarm/interlock PLC terverifikasi (**`VER-04 Resolved`**), serta *benchmark* desain terhadap **EPRI 1019635**, **Kucera (2015)**, dan **Nalco 4th Ed. (`Ch. 8`)**.
 
 ---
 
@@ -8,80 +8,182 @@ Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sist
 
 ```mermaid
 flowchart LR
-    CF["SWRO Cartridge Filter<br/>3×33,3% (5 µm PP)"] --> AS["Antiscalant 4,50 ppm<br/>P1GBN78AP001/002"]
-    AS --> HPP["SWRO HP Pumps<br/>3×33,3% (91 m³/h, 43 kg/cm²a)"]
-    HPP --> ERD["ERD Turbocharger<br/>Eff. 78% (43 → 68,4 kg/cm²a)"]
-    ERD --> SWRO["SWRO Pass 1 (3 Train)<br/>Array 10×6 = 180 Elemen<br/>Permeate 3×30,3 m³/h (&lt;500 mg/L)"]
+    SM1["Static Mixer SWRO Inlet<br/>P1GCK30AM001"] --> CF["SWRO Cartridge Filters<br/>P1GBK26/27/28AT001<br/>3×33,3% (5 µm PP)"]
+    ACID["Acid Dosing SWRO (ALIGN-10)<br/>P1GBN15BB001 · P1GBN16AP001/002<br/>HCl 33% (28,2 ppm)"] --> SM1
+    AS["Antiscalant SHMP (4,50 ppm)<br/>P1GBN75/77BB001 · P1GBN78AP001/002"] --> SM1
+    CF --> HPP["SWRO HP Pumps<br/>P1GBK34/35/36AP001<br/>3×33,3% (91 m³/h, 43 kg/cm²a)"]
+    HPP --> ERD["ERD Turbochargers<br/>P1GBF10/20/30AZ001<br/>Eff. 78% (43 → 68,4 kg/cm²a)"]
+    ERD --> SWRO["SWRO Pass 1 (3 Train)<br/>P1GBF10/20/30BB001<br/>10×6 = 180 Elemen · 3×30,3 m³/h"]
+    CIP["RO Cleaning (CIP) Skid<br/>P1GBP20BB001/AH001/AM001<br/>P1GBP21/22AP001 · P1GBP40AT001"] -.->|"P1GBF10/20/30AA051"| SWRO
     SWRO -->|"Reject 56,4 m³/h (64,3 kg/cm²a)"| ERD
     ERD -->|"Final Reject (4 kg/cm²a)"| DIS["Outfall / Discharge"]
-    SWRO --> CAUSTIC["Caustic Antar-Pass<br/>NaOH 48% (1,7 L/h)"]
-    CAUSTIC --> BWST["Brackish Water<br/>Storage Tank (Doosan)"]
-    BWST --> BWHP["BWRO HP Pumps<br/>3×50% (18 m³/h, 140 mwc)"]
-    BWHP --> BWRO["BWRO Pass 2 (2 Train)<br/>Array 2×4 + 1×4 = 24 Elemen<br/>Permeate 2×14,5 m³/h (&lt;15 mg/L)"]
-    BWRO -.->|"Reject Resirkulasi"| FWB["Filtered Water Basin<br/>P1GBK14BB001"]
-    BWRO --> FWST["Fresh Water Tank → MBP (BAB V)"]
+    SWRO --> SM2["Static Mixer SWRO Outlet<br/>P1GCF35AM001"]
+    CAUSTIC["Caustic Antar-Pass<br/>P1GBN41BB001 · P1GBN42AP001/002<br/>NaOH 48% (4 ppm / 1,7 L/h)"] --> SM2
+    SM2 --> BWST["Brackish Water Storage Tanks<br/>P1GHB10/20 (Doosan)"]
+    BWST --> BWHP["BWRO HP Pumps<br/>P1GBK44/45/46AP001<br/>3×50% (18 m³/h, 140 mwc)"]
+    BWHP --> BWRO["BWRO Pass 2 (2 Train)<br/>P1GBF40/50BB001<br/>2×4 + 1×4 = 24 Elemen · 2×14,5 m³/h"]
+    BWRO -.->|"Reject Resirkulasi (2,6 m³/h/train)"| FWB["Filtered Water Basin<br/>P1GBK14BB001"]
+    BWRO --> FWST["Fresh Water Tank (P1GKB10)"]
+    FWST --> PWP["Permeate Water Pumps<br/>P1GBK54/55AP001 → MBP (BAB V)"]
 ```
+
+*(Diagram alur proses disusun dari `Equipment List Rev. 0`, `TDS Rev.1B`, dan `Control Valve List Rev. 2`; bukan pengganti P&ID as-built.)*
 
 ---
 
 ## 2. Desain SWRO (Pass 1), ERD Turbocharger & Injeksi Kimia (`TDS Rev.1B, hal. 9–12`)
 
-| Peralatan / Parameter | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 9–12`) | Klasifikasi |
+| Peralatan / Parameter | Spesifikasi Resmi CPS (`TDS Rev.1B`, `Equipment List Rev. 0`, `Appendix M P1GB`) | Klasifikasi |
 |---|---|---|
-| **Antiscalant Dosing System** | Dissolving Tank `P1GBN75BB001` (`1,54 m³`, SS316) + Dosing Tank `P1GBN77BB001` (`1,54 m³`, SS316) + Pumps `P1GBN78AP001/002` (`2×100%`); konsentrasi **`10%`**, dosis desain **`4,50 ppm`** proporsional aliran | Design value |
-| **SWRO High Pressure Pumps** | **`3 × 33,3%`**, Flowserve Horizontal Multistage, **`91,0 m³/h`**, head **`420 mwc`** (`~43,0 kg/cm²a`), **`180 kW @ 2.975 rpm`**, Duplex SS `A890 Gr.3A` / shaft `UNS31803` | Design value |
-| **Energy Recovery Turbines (ERD)** | **`3 × 33,3%`**, tipe **Turbocharger**, efisiensi **`78%`**, Duplex SS `2205`; menaikkan tekanan umpan dari **`43,0 → 68,4 kg/cm²(a)`** (`86,7 m³/h`) memanfaatkan energi *reject* **`64,3 → 4,0 kg/cm²(a)`** (`56,4 m³/h`) | Design value |
-| **SWRO Units (Pass 1)** | **`3 × 33,3%`** (`3 Train`), umpan **`86,7 m³/h`**/train, *permeate* **`30,3 m³/h`**/train (total **`91 m³/h`**), *recovery* **`≥ 35%`**, *salt rejection* desain **`99%`**, *permeate* TDS **`< 500 mg/L`** | Design / Guaranteed |
+| **Acid Dosing for SWRO** *(lihat `ALIGN-10`)* | Acid Dosing Tank **`P1GBN15BB001`** + Acid Dosing Pumps **`P1GBN16AP001/002`** (`2×100%`) + *Static Mixer SWRO Inlet* **`P1GCK30AM001`**; kimia **`HCl 33%`**, dosis desain **`28,2 ppm`** (`22,21 kg/h`; `533,04 kg/hari`) untuk menurunkan pH umpan `7,9 → 7,5` | Design value |
+| **Antiscalant Dosing System** | Dissolving Tank **`P1GBN75BB001`** (`1,54 m³`, SS316) & Agitator **`P1GBN75AM001`** + Dosing Tank **`P1GBN77BB001`** (`1,54 m³`, SS316) & Agitator **`P1GBN77AM001`** + Pumps **`P1GBN78AP001/002`** (`2×100%`); kimia **`SHMP`** (*Sodium Hexametaphosphate*, serbuk komersial `65%`, larutan `10%`), dosis desain **`4,50 ppm`** (`11,70 kg/h` @ 10%; `43,20 kg/hari` komersial) proporsional aliran | Design value |
+| **SWRO High Pressure Pumps** | **`P1GBK34AP001`, `P1GBK35AP001`, `P1GBK36AP001`** (`3 × 33,3%`, VFD `P1GBK34/35/36GU001`), Flowserve Horizontal Multistage, **`91,0 m³/h`**, head **`420 mwc`** (`~43,0 kg/cm²a`), **`180 kW @ 2.975 rpm`**, Duplex SS `A890 Gr.3A` / shaft `UNS31803` | Design value |
+| **Energy Recovery Turbines (ERD)** | **`P1GBF10AZ001`, `P1GBF20AZ001`, `P1GBF30AZ001`** (`3 × 33,3%`), tipe **Turbocharger**, efisiensi **`78%`**, Duplex SS `2205`; menaikkan tekanan umpan dari **`43,0 → 68,4 kg/cm²(a)`** (`86,7 m³/h`) memanfaatkan energi *reject* **`64,3 → 4,0 kg/cm²(a)`** (`56,4 m³/h`) | Design value |
+| **SWRO Units (Pass 1)** | **`P1GBF10BB001`, `P1GBF20BB001`, `P1GBF30BB001`** (`3 × 33,3%` / `3 Train`), umpan **`86,7 m³/h`**/train, *permeate* **`30,33 m³/h`**/train (total **`91 m³/h`**), *recovery* **`≥ 35%`**, *salt rejection* desain **`99%`**, *permeate* TDS **`< 500 mg/L`** | Design / Guaranteed |
 | **Array & Pressure Vessels SWRO** | **1 stage**, array **`10 × 6`** (`10` pressure vessel/train × `6` elemen/vessel = `60` elemen/train; **total `180` elemen**); vessel **CODELINE** GRP `8" × 263,15"`, koneksi `40 mm` | Design value |
 | **Membran SWRO** | **Hydranautics `SWC3+`** (basis desain, `8" × 40"`, Spiral Wound TFC Polyamide); *riwayat aktual*: diganti **`SWC5-LD`** (Des 2024, spacer `34 mil`) → evaluasi penggantian **`Samyang TriLite SWHR-8040`** (@sec-cs04-swro-sdi) | Design vs Observed |
-| **Caustic Dosing (Antar-Pass SWRO Outlet)** | Tank `0,5 m³` (`D 0,8 × H 1,0 + 0,2 m`, FRP Vinyl Ester, `NaOH 48%`) + `2 × 100%` Positive Diaphragm Pumps **`1,7 L/h`**, `6 kg/cm²(a)`, `0,37 kW`, SS316/PTFE — untuk konversi `CO₂ → HCO₃⁻` sebelum BWRO | Design value |
+| **Caustic Dosing (Antar-Pass SWRO Outlet)** | Tank **`P1GBN41BB001`** (`0,5 m³`, `D 0,8 × H 1,0 + 0,2 m`, FRP Vinyl Ester) + Pumps **`P1GBN42AP001/002`** (`2 × 100%`, Positive Diaphragm **`1,7 L/h`**, `6 kg/cm²a`, `0,37 kW`, SS316/PTFE) + *Static Mixer SWRO Permeate Outlet* **`P1GCF35AM001`**; kimia **`NaOH 48%` (*Rayon grade*)**, dosis desain **`4 ppm`** (`0,76 kg/h`; `18,24 kg/hari`) untuk konversi `CO₂ → HCO₃⁻` sebelum BWRO | Design value |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — ALIGN-10: Status Operasi Aktual Acid Dosing SWRO (P1GBN15/16)"}
+Dokumen desain konstruksi (`Equipment List Rev. 0`, `Appendix S`, dan `Appendix M P1GB`) secara eksplisit menyediakan sistem **Acid Dosing for SWRO** (`P1GBN15BB001`, `P1GBN16AP001/002`, *Static Mixer* `P1GCK30AM001`) dengan injeksi **`28,2 ppm HCl`** (`533,04 kg/hari HCl 33%` pada `25 °C`) untuk menurunkan pH air laut umpan dari **`7,9 → 7,5`** guna menekan potensi kerak `CaCO₃` (menurunkan `LSI` konsentrat dari ~`1,9` menjadi `1,42–1,56`).
+Namun, pada banyak plant SWRO modern, injeksi asam sering tidak dioperasikan secara harian (*idle*) dan pengendalian `CaCO₃` diandalkan sepenuhnya pada *antiscalant* guna menghindari risiko korosi, *safety* penanganan asam, dan lonjakan `CO₂` ke Pass 2. Status operasi harian aktual sistem `P1GBN15BB001`/`P1GBN16AP001–002` di CPS (aktif kontinu vs *idle* mengandalkan *antiscalant* saja) dicatat sebagai **`ALIGN-10`** untuk konfirmasi lapangan terhadap *logsheet* kimia harian.
+:::
 
 ### Analisis Singkat Desain Hidrolika & Fluks SWRO CPS (*Calculated Value*)
-- **Estimasi *Average Design Flux***: Dengan `60` elemen `8" × 40"` per train (luas membran tipikal `~37,2 m²` / `400 ft²` per elemen → total luas ~`2.232 m²`/train) dan produksi `30,3 m³/h` (`30.300 L/h`), *average flux* desain berada di kisaran **`~13,6 LMH` (`~8,0 gfd`)** — sangat konservatif dan tepat berada di dalam rekomendasi *EPRI Table 8-7* (`7–10 gfd` untuk air laut dengan filtrasi konvensional).
-- **Keseimbangan Energi ERD**: Tanpa ERD Turbocharger, pompa bertekanan tinggi harus memasok seluruh `68,4 kg/cm²(a)`. Dengan memulihkan tekanan *reject* `64,3 → 4,0 kg/cm²(a)` (`efisiensi 78%`), ERD menyumbang *boost* **`+25,4 kg/cm²`** sehingga pompa HP cukup bekerja pada `43,0 kg/cm²(a)` (~37% penghematan energi pompa!).
+- **Verifikasi *Average Design Flux***: Dengan `60` elemen `8" × 40"` per train (luas membran tipikal `~37,2 m²` / `400 ft²` per elemen → total luas ~`2.232 m²`/train) dan produksi `30,33 m³/h` (`30.330 L/h`), *average flux* desain resmi adalah **`13,6 LMH` (`~8,0 gfd`)** — tepat menyamai rekomendasi `EPRI Table 8-7` untuk air laut dengan filtrasi membran/sumur air asin (`8 gfd` / `13,6 LMH`, `SDI < 3`), namun sedikit lebih tinggi dibanding batas konservatif *Seawater Open Intake* (`7 gfd` / `11,9 LMH`, `SDI < 5`). Implikasinya: menjaga `SDI < 3` pada pre-treatment mutlak diperlukan.
+- **Keseimbangan Energi ERD**: Tanpa ERD Turbocharger (`P1GBF10/20/30AZ001`), pompa bertekanan tinggi harus memasok seluruh `68,4 kg/cm²(a)`. Dengan memulihkan tekanan *reject* `64,3 → 4,0 kg/cm²(a)` (`efisiensi 78%`), ERD menyumbang *boost* **`+25,4 kg/cm²`** sehingga pompa HP (`P1GBK34/35/36AP001`) cukup bekerja pada `43,0 kg/cm²(a)` (~37% penghematan energi pompa).
+
+### Proyeksi Desain Resmi Hydranautics SWRO (`Appendix S`, 25 / 30 / 31,5 °C)
+
+Dokumen **`Appendix S` (*Hydranautics Membrane Solutions Design Software*, 15 Okt 2008)** memodelkan kinerja 1 train SWRO (`SWC3+`, array `10 × 6 = 60` elemen, umpan `86,7 m³/h` → *permeate* `30,33 m³/h`, *recovery* `35,0%`, *average flux* `13,6 LMH`, basis penuaan membran **`3,0 tahun`**, *flux decline* **`9,1%/tahun`**, kenaikan *salt passage* **`10,0%/tahun`**, *permeate throttling* `1,5 bar`, TDS air baku `42.732,7 mg/L`, pH baku `7,9` → umpan terasidifikasi `7,5`):
+
+| Parameter Proyeksi SWRO (`SWC3+`, `10×6`) | `25,0 °C` (`77 °F`) | `30,0 °C` (`86 °F`) | `31,5 °C` (`89 °F`) | Klasifikasi |
+|---|---:|---:|---:|---|
+| **Tekanan Umpan (*Feed Pressure*)** (`bar`) | `63,4` | `62,0` | `61,7` | Design value |
+| **Tekanan Pompa Rekomendasi** (`bar`) | `66,1` | `64,4` | `64,0` | Design value |
+| **Tekanan Konsentrat (*Concentrate*)** (`bar`) | `62,1` | `60,7` | `60,3` | Design value |
+| **ΔP Total per Vessel (6 Elemen)** (`bar`) | `1,3` | `1,3` | `1,4` | Design value |
+| **Faktor Polarisasi Konsentrasi ($\beta$)** *(rata-rata / Elemen 1)* | `1,04` / `1,09` | `1,04` / `1,09` | `1,04` / `1,09` | Design value |
+| **Dosis `HCl` (100% basis)** (`ppm`) | `28,2` | `27,9` | `27,8` | Design value |
+| **`CO₂` Terlarut Umpan Terasidifikasi** (`mg/L`) | `6,93` | `6,58` | `6,49` | Design value |
+| **TDS *Permeate* SWRO** (`mg/L`) | **`305,3`** | **`355,8`** | **`372,2`** | Design value |
+| **pH *Permeate* / pH Konsentrat** | `5,8` / `7,7` | `5,9` / `7,7` | `5,9` / `7,7` | Design value |
+| **TDS Konsentrat (*Reject*)** (`mg/L`) | `65.611,2` | `65.584,1` | `65.575,2` | Design value |
+| **Tekanan Osmotik (Umpan / Konsentrat)** (`bar`) | `31,2` / `47,8` | `31,7` / `48,6` | `31,9` / `48,9` | Design value |
+| **Saturasi `BaSO₄ / Ksp` Konsentrat** (`%`) | **`642%`** | **`573%`** | **`556%`** | Design value |
+| **Saturasi `CaSO₄` / `SiO₂` Konsentrat** (`%`) | `56%` / `2%` | `54%` / `2%` | `54%` / `2%` | Design value |
+| **`LSI` / `S&DSI` Konsentrat** | `1,42` / `0,39` | `1,53` / `0,48` | `1,56` / `0,51` | Design value |
+
+*(Catatan teknis `Appendix S`: Kejenuhan `BaSO₄` pada konsentrat mencapai **`556–642%`** dan `LSI` konsentrat `1,42–1,56` meskipun telah diasidifikasi, sehingga injeksi *antiscalant* yang efektif mutlak wajib beroperasi secara kontinu untuk mencegah kerak sulfat dan karbonat pada elemen ekor.)*
 
 ---
 
 ## 3. Desain Sistem RO Cleaning / CIP (`TDS Rev.1B, hal. 12–13`)
 
-| Peralatan CIP RO | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 12–13`) | Klasifikasi |
-|---|---|---|
-| **RO Cleaning / Flushing Tank** | `1 × 100%`, **`4,07 m³`** (`D 1,8 × H 1,6 + 0,2 m`, FRP Bisphenol); konsentrasi asam/basa **`< 2%`**; **Electric Immersion Heater `15 kW`** (SS316); agitator 4-blade `100 rpm` (`2,2 kW`, SS316) | Design value |
-| **RO Cleaning Filter** | `1 × 100%`, **`85 m³/h`**, `D 0,457 × H 2,415 m`, `6 kg/cm²(a)`, CS `A516 Gr.70` + *rubber lining* `4,8 mm`; **`21 elemen`** PP Spiral Wound **`5 µm` nominal** (`65 × 1.016 mm`); ΔP clean `0,21` / dirty **`0,5 kg/cm²`** | Design value |
-| **RO Cleaning Pumps** | `2 × 100%`, Flowserve Horizontal Centrifugal, **`85 m³/h`**, head `35 mwc` (`~3,5 bar`), `15 kW @ 2.905 rpm`, casing SS316 (`CF8M`), impeller Duplex SS `A890 Gr.3A` | Design value |
+| Peralatan CIP RO | Tag KKS Resmi (`Equipment List Rev. 0` / `Control Valve List Rev. 2`) | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 12–13`) | Klasifikasi |
+|---|---|---|---|
+| **RO Cleaning / Flushing Tank** | **`P1GBP20BB001`** | `1 × 100%`, **`4,07 m³`** (`D 1,8 × H 1,6 + 0,2 m`, FRP Bisphenol); konsentrasi asam/basa **`< 2%`** | Design value |
+| **Electric Immersion Heater** | **`P1GBP20AH001`** | `1 × 100%`, **`15 kW`**, material SS316; *auto-interlock* temperatur tinggi `40 °C` (`P1GBP20CT501`) | Design value |
+| **CIP Tank Agitator** | **`P1GBP20AM001`** | `1 × 100%`, 4-blade `100 rpm` (`2,2 kW`, SS316); *interlock* level rendah `900 mm` (`P1GBP20CL080`) | Design value |
+| **RO Cleaning Filter** | **`P1GBP40AT001`** | `1 × 100%`, **`85 m³/h`**, `D 0,457 × H 2,415 m`, `6 kg/cm²(a)`, CS `A516 Gr.70` + *rubber lining* `4,8 mm`; **`21 elemen`** PP Spiral Wound **`5 µm` nominal** (`65 × 1.016 mm`); ΔP clean `0,21` / dirty **`0,5 kg/cm²`** | Design value |
+| **RO Cleaning Pumps** | **`P1GBP21AP001`, `P1GBP22AP001`** | `2 × 100%`, Flowserve Horizontal Centrifugal, **`85 m³/h`**, head `35 mwc` (`~3,5 bar`), `15 kW @ 2.905 rpm`, casing SS316 (`CF8M`), impeller Duplex SS `A890 Gr.3A` | Design value |
+| **RO Cleaning Isolation Valves** | **`P1GBF10AA051`, `P1GBF20AA051`, `P1GBF30AA051`** | `3` unit (untuk SWRO Unit A/B/C), *Pneumatic ON-OFF Butterfly* (`DEMBLA PD 500`), `6"`, `600#`, Duplex `A351 Gr. CD3MN / A995 Gr. 4A`, *Fail Lock* (`F.L.`) | Design value |
 
-::: {.callout-tip title="Verifikasi Kecukupan Sizing CIP Skid CPS vs Kucera (2015, Ch. 13.2.4, hal. 326)"}
-- **Volume Tangki CIP (`4,07 m³`)**: Volume *hold-up* satu *pressure vessel* `8"` berisi 6 elemen sekitar **`52,2 gal` (`~0,198 m³`)**. Untuk 1 train SWRO (`10` vessel), volume *hold-up* vessel adalah **`~1,98 m³`** ditambah volume perpipaan/filter → kapasitas tangki **`4,07 m³`** sangat memadai untuk menampung volume sirkulasi penuh tanpa *starving* pompa.
-- **Laju Pompa CIP (`85 m³/h`)**: Untuk 10 vessel SWRO paralel, `85 m³/h` setara **`8,5 m³/h` per vessel (`~37,4 gpm/vessel`)** pada tekanan maksimum `~3,5 bar` (`~50 psig`) — tepat memenuhi standar sirkulasi CIP **`35–40 gpm/vessel` (`≤ 50 psig`)** pada `Kucera Ch. 13.2.2 & 13.2.4`.
+::: {.callout-tip title="Verifikasi Kecukupan Sizing CIP Skid CPS vs Kucera (2015, Ch. 13.2.4) & Hydranautics TSB107.18"}
+- **Volume Tangki CIP (`P1GBP20BB001`, `4,07 m³`)**: Volume *hold-up* satu *pressure vessel* `8"` berisi 6 elemen sekitar **`52,2 gal` (`~0,198 m³`)** → `~1,98 m³` per train SWRO (`10` vessel). Menurut `Hydranautics TSB107.18 Table 6`, kebutuhan larutan dasar 60 elemen `8" × 40"` adalah **`2,04 m³`** (*normal fouling*, `34 L/elemen`) hingga **`4,08 m³`** (*heavy fouling*, `68 L/elemen`) → kapasitas tangki **`4,07 m³`** tepat memenuhi kebutuhan sirkulasi penuh 1 train SWRO.
+- **Laju Pompa CIP (`P1GBP21/22AP001`, `85 m³/h`)**: Untuk 10 vessel SWRO paralel, `85 m³/h` setara **`8,5 m³/h` per vessel (`~37,4 gpm/vessel`)** pada tekanan maksimum `~3,5 bar` (`~50 psig`) — tepat memenuhi standar sirkulasi CIP **`35–40 gpm/vessel` (`≤ 50 psig`)** pada `Kucera Ch. 13.2.2 & 13.2.4` maupun **`24–40 gpm/vessel` (`≤ 60 psig / 4 bar`)** pada `Hydranautics TSB107.18 Table 5`.
 :::
 
 ---
 
 ## 4. Desain BWRO (Pass 2) & Permeate Transfer (`TDS Rev.1B, hal. 13–14`)
 
-| Peralatan / Parameter | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 13–14`) | Klasifikasi |
+| Peralatan / Parameter | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 13–14`, `Equipment List Rev. 0`) | Klasifikasi |
 |---|---|---|
-| **BWRO High Pressure Pumps** | **`3 × 50%`**, Flowserve Horizontal Centrifugal, **`18 m³/h`**, head **`140 mwc`** (`~14 kg/cm²`), `18,5 kW @ 2.900 rpm`, casing/shaft SS316L, impeller Duplex SS `A890 Gr.3A` | Design value |
-| **BWRO Units (Pass 2)** | **`2 × 50%`** (`2 Train`), umpan **`17,1 m³/h`**/train, *permeate* **`14,5 m³/h`**/train (`~28–29 m³/h` total), *recovery* **`85%`**, *salt rejection* desain **`98,5%`**, *permeate* TDS **`< 15 mg/L`**; *reject* diresirkulasi ke FWB (`P1GBK14BB001`) | Design / Guaranteed |
+| **BWRO High Pressure Pumps** | **`P1GBK44AP001`, `P1GBK45AP001`, `P1GBK46AP001`** (`3 × 50%`), Flowserve Horizontal Centrifugal, **`18 m³/h`**, head **`140 mwc`** (`~14 kg/cm²`), `18,5 kW @ 2.900 rpm`, casing/shaft SS316L, impeller Duplex SS `A890 Gr.3A` | Design value |
+| **BWRO Units (Pass 2)** | **`P1GBF40BB001`, `P1GBF50BB001`** (`2 × 50%` / `2 Train`), umpan **`17,1 m³/h`**/train, *permeate* **`14,50 m³/h`**/train (`~29 m³/h` total), *recovery* **`85,0%`**, *salt rejection* desain **`98,5%`**, *permeate* TDS **`< 15 mg/L`**; *reject* (`2,6 m³/h`/train) diresirkulasi ke FWB (`P1GBK14BB001`) | Design / Guaranteed |
 | **Array & Pressure Vessels BWRO** | **2 stages**, array **`2 × 4 + 1 × 4`** (`2` vessel Stage 1 + `1` vessel Stage 2 = `3` vessel/train × `4` elemen/vessel = `12` elemen/train; **total `24` elemen**); vessel **CODELINE** GRP `8" × 179,15"` | Design value |
 | **Membran BWRO** | **Hydranautics `ESPA2`** / setara, `8" × 40"`, Spiral Wound TFC Polyamide | Design value |
-| **Permeate Water Pumps** | `2 × 100%`, Flowserve, **`35 m³/h`**, head `35 mwc`, `7,5 kW @ 2.870 rpm`, SS316L / Duplex SS | Design value |
+| **Permeate Water Pumps** | **`P1GBK54AP001`, `P1GBK55AP001`** (`2 × 100%`), Flowserve, **`35 m³/h`**, head `35 mwc`, `7,5 kW @ 2.870 rpm`, SS316L / Duplex SS | Design value |
+
+### Proyeksi Desain Resmi Hydranautics BWRO (`Appendix S`, 25 / 30 / 31,5 °C)
+
+Basis pemodelan **`Appendix S`** untuk 1 train BWRO (`ESPA2`, array `2 × 4 + 1 × 4 = 12` elemen, umpan *SWRO permeate* **`17,1 m³/h`**, TDS umpan `500,7 mg/L`, pH umpan **`7,6`** pasca-injeksi kaustik antar-pass, *permeate* **`14,50 m³/h`**, *recovery* **`85,0%`**, *average flux* **`32,5 LMH`**, penuaan **`3,0 tahun`**, *flux decline* **`5,3%/tahun`**, kenaikan *salt passage* **`5,0%/tahun`**, *permeate throttling* `1,5 bar`):
+
+| Parameter Proyeksi BWRO (`ESPA2`, `2×4 + 1×4`) | `25,0 °C` (`77 °F`) | `30,0 °C` (`86 °F`) | `31,5 °C` (`89 °F`) | Klasifikasi |
+|---|---:|---:|---:|---|
+| **Tekanan Umpan (*Feed Pressure*)** (`bar`) | `12,0` | `10,8` | `10,5` | Design value |
+| **Tekanan Pompa Rekomendasi** (`bar`) | `14,0` | `12,8` | `12,5` | Design value |
+| **Tekanan Konsentrat Stage 1-1 / Stage 1-2** (`bar`) | `11,3` / `10,6` | `10,1` / `9,4` | `9,8` / `9,1` | Design value |
+| **Fluks Stage 1-1 / Stage 1-2** (`LMH`) | `34,8` / `28,0` | `35,2` / `27,2` | `35,3` / `27,0` | Design value |
+| **Faktor $\beta$ Stage 1-1 / Stage 1-2** | `1,32` / `1,32` | `1,32` / `1,30` | `1,33` / `1,30` | Design value |
+| **Debit *Permeate* Stage 1-1 / Stage 1-2** (`m³/h`) | `10,3` / `4,2` | `10,5` / `4,0` | `10,5` / `4,0` | Design value |
+| **Debit Konsentrat Stage 1-2 (Final *Reject*)** (`m³/h`) | `2,6` | `2,6` | `2,6` | Design value |
+| **TDS *Permeate* BWRO** (`mg/L`) | **`5,7`** | **`6,8`** | **`7,1`** | Design value |
+| **pH *Permeate* / pH Konsentrat** | `6,1` / `8,3` | `6,1` / `8,3` | `6,1` / `8,3` | Design value |
+| **TDS Konsentrat BWRO** (`mg/L`) | `3.305,5` | `3.299,6` | `3.297,7` | Design value |
+| **`LSI` / `S&DSI` Konsentrat** *(semua sulfat & `SiO₂` = `0%`)* | `-0,55` / `-0,63` | `-0,45` / `-0,51` | `-0,42` / `-0,48` | Design value |
 
 ---
 
-## 5. Filosofi Instrumentasi, Proteksi & Item Verifikasi (`Kucera Ch. 6.10; VER-04`)
+## 5. Filosofi Instrumentasi, Proteksi & Interlock PLC SWRO, BWRO & CIP (`Kucera Ch. 6.10; VER-04 Resolved`)
 
 1. **Instrumentasi Kunci Skid RO (`EPRI Table 8-8; Kucera Ch. 6.5 & 6.10`)**:
    - *Feed*, *interstage* (untuk BWRO 2-stage), dan *concentrate pressure* untuk memantau ΔP per tahap secara terpisah (membedakan *fouling* Stage 1 vs *scaling* Stage 2).
-   - *Flow transmitter* umpan & *permeate* (menghitung *recovery* & *NPF*), *conductivity analyzer* umpan & *permeate* (menghitung *salt passage*), *temperature transmitter* (`TT-P1GBK32CT001`), dan *ORP/pH* hulu.
-   - **Akses *Profiling* & *Probing***: Setiap *pressure vessel* memerlukan port sampel *permeate* agar *conductivity profiling* dan *element probing* dapat dieksekusi saat investigasi kebocoran (@sec-ro-troubleshooting-case).
-   - **Proteksi *Permeate Backpressure***: Keberadaan tangki penyangga (BWST dan FWST) berfungsi sebagai *pressure break* agar tekanan balik *permeate* tidak pernah melebihi tekanan *concentrate* (`> 10–15 psi`) yang dapat merobek *glue line* / memicu *delamination*.
-2. **Item Verifikasi Lanjutan (`VER-04`)**: Daftar lengkap *alarm/trip setpoint* detail RO (`O&M Sec. 1.12`), *RO Projection Sheet* aktual pasca-pergantian membran, serta SOP CIP resmi CPS masih tercatat pada `VER-04` (@sec-app-verification) dan dapat dilengkapi dari arsip `Z:\E&C DATA\18. COMMISSIONING FOLDER\12. OM Manual\12.1 WTP OM\12.1.1 WTP\`.
+   - *Flow transmitter* umpan, *permeate*, & *reject* (menghitung *recovery* & *NPF*), *conductivity analyzer* umpan & *permeate* (menghitung *salt passage*), *temperature transmitter* (`P1GBK32CT001`), dan *ORP/pH* hulu.
+   - **Akses *Profiling* & *Probing***: Setiap *pressure vessel* dilengkapi *needle sample valve* (`P1GBF10/20/30AA601–AA610` untuk SWRO; `P1GBF40/50AA601–AA603` untuk BWRO) agar *conductivity profiling* dan *element probing* dapat dieksekusi saat investigasi kebocoran (@sec-ro-troubleshooting-case).
+   - **Proteksi *Permeate Backpressure***: Keberadaan tangki penyangga (BWST `P1GHB10/20` dan FWST `P1GKB10`) berfungsi sebagai *pressure break* agar tekanan balik *permeate* tidak pernah melebihi tekanan *concentrate* (`> 10–15 psi`) yang dapat merobek *glue line* / memicu *delamination*.
+2. **Status `VER-04` (`Resolved`)**: Seluruh celah dokumen sebelumnya pada `VER-04` (*RO Projection Sheet* `Appendix S`, *Instrument Set Point List Rev. 3 As-Built*, *Control Loop & Logic Diagram Rev. 1*, *Chemical Consumption List `Appendix M`*, serta protokol CIP pabrikan *Hydranautics `TSB107.18`*) **telah diverifikasi dan berstatus `Resolved`** (@sec-app-verification). Berikut ringkasan resmi alarm, setpoint, dan interlock PLC untuk SWRO, BWRO, dan CIP:
+
+### Tabel Alarm, Setpoint & Interlock PLC SWRO, BWRO & CIP (`Instrument Set Point List Rev. 3 As-Built` & `Logic Diagram Rev. 1`)
+
+| Tag KKS | Layanan / Parameter | Fungsi (`I/C/A/Z`) | Rentang | Alarm / Trip / Setpoint | Aksi Interlock PLC (`T07119-YF00-P1GB-120001 Rev. 1`) | Klasifikasi |
+|---|---|---|---|---|---|---|
+| **`P1GBK25CQ002`** | SWRO Feed Pump Outlet Conductivity | `IA` (`AI`) | `0–100.000 µS/cm` | **`H = 75.000 µS/cm`** | Menutup `P1GBK32AA051` (ke HPP) & membuka *divert* ke *outfall* `P1GBK33AA051` *(Sh. 19)* | Alarm / Interlock |
+| **`P1GBK25CQ001`** | SWRO Feed Pump Outlet pH | `IYCA` (`AI`) | `0–14 pH` | **`L = 7,5`**; **`SP = 7,5`** | pH Low (`< 7,5`) menutup `P1GBK32AA051` & *divert* `P1GBK33AA051` *(Sh. 19)* | Control / Alarm |
+| **`P1GBK32CQ001`** | SWRO Micron Cart. Filter Outlet ORP | `IYCA` (`AI`) | `-1.400..+1.400 mV` | **`SP = 300 mV`**; **`H = 400 mV`** | Kontrol *stroke* SBS (`P1GBN70AP001/02`); ORP High (`> 400 mV`) menutup `P1GBK32AA051`, *divert* `P1GBK33AA051`, & **trip SWRO HPP A/B/C + SWSP** *(Sh. 19–20, 56)* | Control / Trip |
+| **`P1GBK32CT001`** | SWRO Micron Cart. Filter Temp. | `IA` (`AI`) | `0–50 °C` | **`L = 24 °C`**; **`H = 35 °C`** | Indikasi & alarm suhu umpan SWRO (basis koreksi TCF normalisasi) | Alarm |
+| **`P1GBK34/35/36CP080`** | SWRO HPP A/B/C Suction Pressure Switch | `CA` (`DI`) | `0–2 kg/cm²(g)` | **`LL = 0,5 kg/cm²(g)`** | **Trip** & blok *start* SWRO HPP (`P1GBK34/35/36AP001`) terkait *(Sh. 19–20)* | Trip |
+| **`P1GBF10/20/30CP001`** | SWRO Unit A/B/C Inlet Pressure | `IA` (`AI`) | `0–100 kg/cm²(g)` | **`H = 68 kg/cm²(g)`** | Alarm tekanan masuk tinggi SWRO | Alarm |
+| **`P1GBF12/22/32CP001`** | SWRO Unit A/B/C Reject Pressure | `IA` (`AI`) | `0–100 kg/cm²(g)` | **`H = 63,1 kg/cm²(g)`** | Alarm tekanan konsentrat tinggi SWRO | Alarm |
+| **`P1GBF14/24/34CQ001`** | SWRO Unit A/B/C Permeate Conductivity | **`IZA`** (`AI`) | `0–1.000 µS/cm` | **`H = 650 µS/cm`** | **Trip SWRO HPP terkait (`P1GBK34/35/36AP001`)** & blok *SWRO Feed Pumps* (`P1GBK16–19AP001`) *(Sh. 19–20)* | Trip (`IZA`) |
+| **`P1GBF13/23/33CF001`** | SWRO A/B/C Reject Flow → FCV `AA081` | `YIC` (`AI`) | `0–80 m³/h` | **`SP = 58 m³/h`** *(deviasi `±10%, 10 s`)* | Loop PID mengatur FCV `P1GBF13/23/33AA081`; VFD HPP (`P1GBK34/35/36GU001`) menjaga aliran total (`Perm + Rej`) = `86,7 m³/h` *(Sh. 62–64, 84–86)* | Control target |
+| **`P1GBF35CQ001`** | SWRO Outlet pH (Antar-Pass) | `IYC` (`AI`) | `0–14 pH` | **`H = 7,6`**; **`SP = 7,6`** | Loop PID *stroke* injeksi kaustik antar-pass *(Sh. 68–69)*\* | Control target |
+| **`P1GBF43/53CQ001`** | BWRO Unit A/B Outlet Conductivity | **`IZA`** (`AI`) | `0–50 µS/cm` | **`H = 20 µS/cm`** | **Trip BWRO HPP A/B/C (`P1GBK44/45/46AP001`)** *(Sh. 21)* | Trip (`IZA`) |
+| **`P1GBF40/50CP080`** | BWRO Unit A/B ΔP Switch | `CA` (`DI`) | `0–4 kg/cm²` | **`H = 2,5 kg/cm²`** | **Trip BWRO HPP A/B/C (`P1GBK44/45/46AP001`)** *(Sh. 21)* | Trip |
+| **`P1GBF42/52CF001`** | BWRO A/B Reject Flow → FCV `AA081` | `YIC` (`AI`) | `0–5 m³/h` | **`SP = 2,6 m³/h`** *(deviasi `±10%, 10 s`)* | Loop PID mengatur FCV `P1GBF42/52AA081` (resirkulasi ke FWB) *(Sh. 65–66)* | Control target |
+| **`P1GBP20CL080`** | RO Cleaning / Flushing Tank Level Switch | **`IZA`** (`DI`) | `0–1.800 mm` | **`L = 900 mm`** | **Trip** RO Cleaning Pumps (`P1GBP21/22AP001`), Heater (`P1GBP20AH001`), & Agitator (`P1GBP20AM001`) *(Sh. 25, 35, 56)* | Trip (`IZA`) |
+| **`P1GBP20CT501`** | RO Cleaning / Flushing Tank Temp. Switch | `IA` (`DI`) | `0–50 °C` | **`H = 40 °C`** | Memutus *auto run* Electric Heater (`P1GBP20AH001`) untuk proteksi suhu membran *(Sh. 56)* | Alarm / Interlock |
+
+*\*Catatan dokumentasi `Logic Diagram Rev. 1`: Pada analog loop Sheets 68–69, sinyal kontrol `P1GBF35CQ001` tergambar menuju label `P1GBN16AP001/02`, sementara `Equipment List Rev. 0` dan digital logic Sheet 28 menetapkan pompa kaustik outlet SWRO adalah **`P1GBN42AP001/02`** (otomatis *start* saat SWRO HPP A/B/C *running*; pompa `P1GBN16AP001/02` adalah Acid Dosing SWRO). Konfirmasi *wiring/mapping* HMI aktual disarankan saat inspeksi pemeliharaan instrumen.*
+
+---
+
+## 6. Benchmark Desain Sistem Desalinasi RO CPS vs Standar Industri
+
+Tabel berikut membandingkan basis desain dan kondisi aktual sistem *Two-Pass RO* CPS terhadap acuan **`EPRI 1019635` (`Sec. 8` & `Appendix F`)**, **`Kucera (2015)` (`Ch. 6, 9, 10, 13`)**, dan **`Nalco 4th Ed.` (`Ch. 8`)**:
+
+| Parameter Desain | Desain CPS (`TDS` / `Appendix S` / `Appendix M`) | Aktual Lapangan CPS (*Observed*) | Standar Industri (`EPRI` • `Kucera` • `Nalco`) | Evaluasi & Implikasi Operasi |
+|---|---|---|---|---|
+| ***Average Flux* SWRO** | **`13,6 LMH`** (`8,0 gfd`) pada `30,33 m³/h` (`60` elemen `SWC3+`) | Sesuai desain; sempat diganti `SWC5-LD` (`34 mil`), evaluasi ke `TriLite SWHR` (`28 mil`) | `EPRI Table 8-7`: **`7 gfd` (`11,9 LMH`)** *Open Intake* (`SDI < 5`); **`8 gfd` (`13,6 LMH`)** *Seawater MF/Well* (`SDI < 3`) | Desain CPS tepat di batas `SDI < 3`; disiplin pre-treatment (`SDI < 3`) menjadi syarat mutlak agar laju *fouling*/abrasi terkendali (**CS-04**). |
+| ***Average Flux* BWRO** | **`32,5 LMH`** (`~19,1 gfd`) — Stage 1: `34,8–35,3 LMH`, Stage 2: `27,0–28,0 LMH` | Beroperasi pada *RO permeate* bersih (`TDS < 500 mg/L`) | `EPRI Table 8-7 & App. F`: **`18–20 gfd`** (`30,6–34 LMH`); `Kucera Table 9.1` & `Nalco Table 8.8`: **`21–25 gfd`** (`36–42 LMH`, konservatif `22 gfd`) | **Sangat baik / konservatif**: berada di dalam rentang `EPRI` dan lebih longgar dari batas atas `Kucera`/`Nalco`, mendukung umur panjang membran Pass 2 (`≥ 5 tahun`). |
+| ***Recovery* SWRO & BWRO** | SWRO **`35,0%`** (`1 stage`); BWRO **`85,0%`** (`2 stage`, *reject* resirkulasi ke FWB) | SWRO `~35%`; BWRO `~85%` | `EPRI App. F`: Pass-2 tipikal **`80% ± 1%`** (resirkulasi *reject* ke hulu Pass-1); `Nalco Ch. 8`: `50–90%` umum, resirkulasi *reject* Pass-2 dianjurkan | *Recovery* SWRO `35%` sangat aman terhadap tekanan osmotik; *recovery* BWRO `85%` sedikit lebih agresif dari contoh `EPRI` (`80%`), namun seluruh indeks saturasi konsentrat BWRO tetap negatif (`LSI -0,42..-0,55`, sulfat `0%`). |
+| **Faktor *Concentration Polarization* ($\beta$)** | SWRO **`1,04`** (Elemen 1: `1,09`); BWRO **`1,32`** (Stage 1: `1,32–1,33`; Stage 2: `1,30–1,32`) | Mengikuti *recovery* & debit desain | `EPRI Sec. 8`: **`< 1,2`** sistem umum, **`1,3–1,4`** layak untuk Pass-2; `Kucera Table 9.4`: `1,18` konservatif / `1,2` maks (air baku), **`1,30` konservatif / `1,40` tipikal / `1,70` maks** (*RO Permeate*) | **Memenuhi seluruh standar**: $\beta$ SWRO sangat rendah (`1,04`), sedangkan $\beta$ BWRO (`1,30–1,33`) tepat pada batas konservatif `Kucera` & `EPRI` untuk *RO Permeate* (`min conc. flow 2,6 m³/h > 2,3 m³/h` `Nalco Table 8.9`). |
+| **ΔP Nominal & Batas Maksimum** | SWRO desain **`1,3–1,4 bar`** (`Appendix S`); BWRO interlock trip **`2,5 kg/cm²`** (`P1GBF40/50CP080`) | SWRO `SWC3+`: **`1,74 kg/cm²`** (`28 mil`); `SWC5-LD`: **`0,91 kg/cm²`** (`34 mil`) | `Kucera Ch. 11.3.1.3` & `Nalco Ch. 8`: nominal **`3–4 psi/elemen`** (**`1,2–1,7 bar`** per 6-elemen vessel), maks absolut **`50 psig` (`3,4 bar`)** per 6-elemen vessel | Baseline ΔP CPS konsisten dengan standar industri; proteksi trip BWRO `2,5 kg/cm²` konservatif di bawah batas mekanis `telescoping` (`3,4 bar`). |
+| ***Sizing* RO Cleaning (CIP) Skid** | Tank **`4,07 m³`** (`P1GBP20BB001`), Pump **`85 m³/h`** (`37,4 gpm/vessel` SWRO), `35 mwc` (`~3,5 bar`), Filter `5 µm`, Heater `15 kW` (`TS H = 40 °C`) | Tersedia & terintegrasi valve isolasi `P1GBF10/20/30AA051` | `Kucera Ch. 13.2.2–13.2.4`: **`35–40 gpm/vessel`**, `≤ 50 psig`; `TSB107.18 Table 5–6`: `24–40 gpm/vessel`, `≤ 4 bar`, volume `2,04–4,08 m³`; `Nalco Ch. 8`: `35–40 gpm`, `≤ 60 psig` | **Sangat memadai**: baik volume tangki maupun kapasitas pompa berada tepat di titik optimum rekomendasi pabrikan dan literatur. |
+| **Pretreatment Kimia, *Antiscalant* & pH Antar-Pass** | `HCl 28,2 ppm` (`pH 7,9 → 7,5`, `ALIGN-10`) + **`SHMP 4,50 ppm`** + `NaOH 48% 4 ppm` antar-pass (`SP pH 7,6`) | Dosis *antiscalant* & status operasi *acid dosing* SWRO (`ALIGN-10`) perlu konfirmasi lapangan | `Nalco Ch. 8`: `LSI < +2,5` dgn *antiscalant*, `S&DSI -2,0..+2,0`, waspada `BaSO₄` & AOC; `EPRI App. F`: pH Pass-2 target **`8,6 ± 0,2`** untuk konversi `CO₂` optimal | `BaSO₄` konsentrat SWRO mencapai `556–642%` → kinerja *antiscalant* krusial (catat bahwa *SHMP* generasi lama berisiko terhidrolisis menjadi ortofosfat/nutrien *biofouling* bila disimpan lama dibanding *phosphonate/polymer* modern); target pH BWRO CPS `7,6` lebih moderat dibanding `EPRI` (`8,6`), cukup selama beban `CO₂` ke MBP tetap terkendali. |
 
 ---
 
 ## Referensi
 - `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 9–14 (Item 23–40: Antiscalant, SWRO, ERD, Caustic, RO Cleaning, BWRO, Permeate Pumps).
+- `Equipment List Rev. 0` — `T07119-XV00-P1GB-120001` (*O&M WTP Rev. 0*, hal. 3–5).
+- `Instrument Set Point List Rev. 3 As-Built` — `T07119-YL21-P1GB-120001` (*O&M WTP Rev. 0*, hal. 5–6, Sr. No. 1–94).
+- `Control Valve List Rev. 2` — `T07119-XN00-P1GB-120002` & `Control Loop & Logic Diagram Rev. 1` — `T07119-YF00-P1GB-120001` (*O&M WTP Rev. 0*, Sheets 19–86).
+- `Appendix S` — *Hydranautics RO Projections* (`Cirebon SWRO SWC3+` & `Cirebon BWRO ESPA2`, `25 / 30 / 31,5 °C`, *O&M WTP Rev. 0*).
+- `Appendix M P1GB` — `T07119-XL00-P1GB-120007 Rev. 0` (*Chemical Consumption List for WTP*, *O&M WTP Rev. 0*).
+- `Appendix N1` — *Hydranautics Technical Service Bulletin `TSB107.18`* (March 2010, Tables 4–6).
 - `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5, 8–10, 16–18.
-- `Kucera (2015)` — Ch. 6 (*RO Skids*, hal. 105–131) & Ch. 13.2.4 (*Cleaning Equipment Sizing*, hal. 324–326).
-- `EPRI 1019635` — Section 8 (`Tables 8-7 & 8-8`).
+- `Kucera (2015)` — Ch. 6 (`hal. 105–131`), Ch. 9 (`hal. 237–254`, Tables 9.1–9.4), Ch. 10, Ch. 11 (`hal. 295–296`), dan Ch. 13.2 (`hal. 316–326`).
+- `EPRI 1019635` — Section 8 (`Tables 8-7 & 8-8`, hal. 8-47..8-53) & Appendix F (`hal. F-6`).
+- `Nalco 4th Ed.` — Ch. 8 (`hal. 8.30–8.53`, Tables 8.8–8.15).

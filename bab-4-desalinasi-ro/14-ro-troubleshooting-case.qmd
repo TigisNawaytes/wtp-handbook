@@ -1,6 +1,6 @@
 # Troubleshooting, Profiling, Probing, Membrane Autopsy & Studi Kasus CS-04 {#sec-ro-troubleshooting-case}
 
-Bab ini melengkapi rangkaian **BAB IV** dengan **matriks diagnostik 8 pola berbasis data ternormalisasi**, **teknik investigasi lapangan (*Mass Balance*, *Vacuum Decay*, *Vessel Profiling & Element Probing*)**, **metode *Membrane Autopsy* (*Visual*, *Rhodamine B*, *Methylene Blue*, *Fujiwara Test*)** menurut **Kucera (2015, Ch. 14)** dan **EPRI 1019635 (`Tables 8-15 & 8-16`)**, serta **Studi Kasus CS-04** mengenai kerusakan *salt rejection* membran SWRO `SWC5-LD` di PLTU Cirebon (`1 × 660 MW`).
+Bab ini melengkapi rangkaian **BAB IV** dengan **matriks diagnostik 8 pola berbasis data ternormalisasi** (dilengkapi referensi **Hydranautics `TSB107.18` Table 1**), **teknik investigasi lapangan (*Mass Balance*, *Vacuum Decay*, *Vessel Profiling & Element Probing* beserta tag KKS *needle sample valve* resmi CPS)**, **metode *Membrane Autopsy* (*Visual*, *Rhodamine B*, *Methylene Blue*, *Fujiwara Test*)** menurut **Kucera (2015, Ch. 14)**, **EPRI 1019635 (`Tables 8-15 & 8-16`)**, dan **Nalco 4th Ed. (`Ch. 8`)**, serta **Studi Kasus CS-04** mengenai kerusakan *salt rejection* membran SWRO `SWC5-LD` di PLTU Cirebon (`1 × 660 MW`).
 
 ---
 
@@ -21,21 +21,42 @@ Dengan menggabungkan tren **NPF**, **NSP**, **ΔP**, dan **lokasi kejadian** (*1
 
 *\*Dapat ikut naik sebagai efek sekunder bila lapisan foulant mengganggu aliran cross-flow dan menaikkan concentration polarization.*
 
+::: {.callout-note title="Standar & Teori — Sidik Jari Diagnostik Tambahan (Hydranautics TSB107.18, Appendix N1 Table 1)"}
+Buletin teknis resmi pabrikan membran terpasang (**Hydranautics `TSB107.18`, Table 1**) membedakan beberapa pola halus yang melengkapi matriks 8 pola di atas:
+
+1. ***Glue Line Leaks* — Dua Lokasi Berbeda**:
+   - Akibat ***permeate backpressure*** saat *service* atau *standby* → paling parah pada ***1st stage / lead elements*** (ΔP & *feed pressure* normal–turun, *salt passage* naik).
+   - Akibat ***permeate valve* tertutup** saat *cleaning/flushing* → muncul pada ***tail element*** di suatu *stage* (ΔP & *feed pressure* terukur naik karena *fouling* sebelumnya, disertai kenaikan *salt passage*).
+2. ***Metal Oxide Fouling* (`Fe, Mn, Cu, Ni, Zn`) vs *Colloidal Fouling***: Keduanya terkonsentrasi di ***1st stage lead elements***, namun oksida logam memicu **kenaikan cepat (*rapid increase*)** secara serempak pada ΔP, *feed pressure*, dan *salt passage*, sedangkan koloid naik bertahap (*gradual*).
+3. ***Antiscalant Fouling*** (akibat *overfeed* atau reaksi inkompatibilitas dengan koagulan kationik hulu): Paling parah pada ***2nd stage*** (ΔP normal–naik, *feed pressure* naik, *salt passage* normal–naik).
+4. ***Organic Fouling* (NOM Terlarut)**: Di seluruh *stage*, ΔP naik bertahap dan *feed pressure* meningkat, namun *salt passage* justru dapat **menurun sementara** akibat efek penyumbatan pori mikro oleh molekul organik sebelum *concentration polarization* mendominasi.
+:::
+
 ---
 
 ## 2. Teknik Investigasi Lapangan & *Membrane Autopsy* (`Kucera Ch. 14.5–14.8, hal. 339–351`)
 
 ### 2.1 *Mass Balance* & *Vacuum Decay Integrity Test*
 - ***Mass Balance* Spesies *Foulant*** (`Kucera hal. 339`): Bandingkan laju massa spesies tertentu (mis. `Fe`, `Al`, `SiO₂`, `Ca`) pada umpan ($Q_f C_f$) terhadap jumlah keluarannya ($Q_p C_p + Q_c C_c$). Jika massa keluaran lebih kecil dari massa masuk, spesies tersebut terkonfirmasi mengendap di dalam modul membran.
-- ***Vacuum Decay Test* (`ASTM D3923 / D6908`, `Kucera hal. 339`)**: Isolasi vessel/elemen dan tarik vakum; laju penurunan vakum **`> 100 mbar/menit`** menandakan kebocoran mekanis internal modul.
+- ***Vacuum Decay Test* (`ASTM D3923 / D6908`, `Kucera hal. 339; Nalco 4th Ed., Ch. 8, hal. 8.54`)**: Isolasi vessel/elemen yang telah dikeringkan sebagian lalu tarik vakum; laju penurunan vakum **`> 10 kPa/menit`** (**`> 100 mbar/menit`** atau **`> 1,5 psi/menit`**) menandakan kebocoran mekanis internal modul (*glue line* sobek atau cacat lembaran membran).
 
-### 2.2 *Vessel Profiling* & *Element Probing* (`Kucera Ch. 14.7, hal. 340–342`)
+### 2.2 *Vessel Profiling* & *Element Probing* (`Kucera Ch. 14.7, hal. 340–342; Nalco Ch. 8, hal. 8.54`)
 Digunakan segera saat konduktivitas *permeate* train naik:
-1. ***Vessel Profiling***: Ukur konduktivitas *permeate* tiap *pressure vessel* menggunakan *hand-held conductivity meter* lalu plot sebagai diagram batang. Vessel dengan konduktivitas menonjol dipilih untuk *probing* (sedangkan kenaikan merata di seluruh vessel menyingkirkan dugaan kebocoran lokal *O-ring* — seperti pada **CS-04**).
-2. ***Element Probing***: Masukkan selang kecil (*Tygon*/SS) menembus saluran *permeate* hingga ujung *concentrate* vessel, lalu tarik keluar bertahap setiap **`40 inci` (`~1 m`, panjang 1 elemen)** sambil mencatat konduktivitas di tiap sambungan interconnector:
+1. ***Vessel Profiling***: Ukur konduktivitas *permeate* tiap *pressure vessel* melalui *needle sample valve* resmi CPS menggunakan *hand-held conductivity meter*, lalu plot sebagai diagram batang. Vessel dengan konduktivitas menonjol dipilih untuk *probing* (sedangkan kenaikan merata di seluruh vessel menyingkirkan dugaan kebocoran lokal *O-ring* — seperti pada **CS-04**).
+2. ***Element Probing***: Masukkan selang kecil (`6,4 mm` / `0,25 in`, *Tygon*/SS) menembus saluran *permeate* hingga ujung *concentrate* vessel, lalu tarik keluar bertahap setiap **`20 inci` (`0,5 m`)** hingga **`40 inci` (`~1 m`, panjang 1 elemen)** sambil mencatat konduktivitas di tiap titik dan sambungan *interconnector*:
    - **Kurva Nominal**: konduktivitas naik landai bertahap dari ujung *feed* ke ujung *concentrate*.
-   - **Kebocoran *O-Ring* / *Brine Seal***: muncul **lonjakan tajam lokal (*spike*)** tepat di satu titik sambungan lalu turun kembali.
+   - **Kebocoran *O-Ring* / *Brine Seal***: muncul **lonjakan tajam lokal (*spike*)** tepat di kelipatan `1 m` (`40 in`, titik sambungan *interconnector*) lalu turun kembali; lonjakan di tengah panjang elemen menandakan kerusakan fisik lembaran membran.
    - ***Scaling***: konduktivitas menanjak curam dan terus meningkat menuju elemen paling ujung (*tail element*).
+
+#### Daftar Resmi *Needle Sample Valve* untuk *Vessel Profiling* CPS (`Valve List Rev. 3`, hal. 16)
+
+| Unit RO (KKS) | Tag KKS *Needle Sample Valve* | Jumlah Port | Spesifikasi Teknis (`T07119-XN00-P1GB-120001 Rev. 3`) |
+|---|---|---:|---|
+| **SWRO Unit A** (`P1GBF10BB001`) | `P1GBF10AA601` s/d `P1GBF10AA610` | `10` (1/vessel) | *Needle Valve* `800#`, *BDK*, `ASTM A276 Gr. SS316L`, `6 × 6 mm` *Threaded NPT*, desain `3,00 kg/cm²(a)` / `45 °C` |
+| **SWRO Unit B** (`P1GBF20BB001`) | `P1GBF20AA601` s/d `P1GBF20AA610` | `10` (1/vessel) | Sama seperti di atas |
+| **SWRO Unit C** (`P1GBF30BB001`) | `P1GBF30AA601` s/d `P1GBF30AA610` | `10` (1/vessel) | Sama seperti di atas |
+| **BWRO Unit A** (`P1GBF40BB001`) | `P1GBF40AA601` s/d `P1GBF40AA603` | `3` (1/vessel) | Sama seperti di atas *(2 port Stage 1 + 1 port Stage 2)* |
+| **BWRO Unit B** (`P1GBF50BB001`) | `P1GBF50AA601` s/d `P1GBF50AA603` | `3` (1/vessel) | Sama seperti di atas *(2 port Stage 1 + 1 port Stage 2)* |
 
 ### 2.3 *Membrane Autopsy* (Uji Destruktif Penentu Akar Masalah Final) (`Kucera Ch. 14.8, hal. 342–351`)
 Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**elemen pertama (*lead*, menangkap *particulate/colloidal/biofouling*)** dan **elemen terakhir (*tail*, menangkap *scaling*)**—ke laboratorium *autopsy* dalam 2 hari (**JANGAN dilakukan CIP sebelum dikirim!**):
@@ -58,7 +79,7 @@ Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**eleme
 ### 3.1 Kronologi & Gejala (*Observed*)
 1. **Desember 2024**: Membran SWRO diganti dari tipe *High Rejection* (`SWC3+`) ke tipe *Low Differential* (**`SWC5-LD`**, *feed spacer* `34 mil`). *Baseline* awal menunjukkan penurunan ΔP drastis dari `1,74 → 0,91 kg/cm²` (`−48%`), dengan *trade-off* kenaikan konduktivitas *permeate* dari `340 → 448 µS/cm` (`+32%`).
 2. **2026**: Terjadi gangguan sesaat pada pre-treatment hulu (SWMP/koagulasi/DMF) yang meloloskan umpan dengan **`SDI = 5`**. Meskipun pre-treatment berhasil dinormalkan kembali (`SDI ~3`), konduktivitas *permeate* SWRO melonjak permanen hingga **`~800 µS/cm`** (`+78%` *salt passage* pada usia 2 tahun).
-3. **Desember 2026 (*Vessel Profiling*)**: Uji *profiling* seluruh *pressure vessel* menunjukkan kenaikan konduktivitas terjadi **serempak dan merata di seluruh vessel**—menyingkirkan dugaan kebocoran lokal *O-ring/interconnector* (Kasus 3) dan mengarah kuat ke degradasi merata lapisan aktif (Kasus 2).
+3. **Desember 2026 (*Vessel Profiling*)**: Uji *profiling* seluruh *pressure vessel* (melalui 10 *needle sample valves* `P1GBF10/20/30AA601–AA610` per train) menunjukkan kenaikan konduktivitas terjadi **serempak dan merata di seluruh vessel**—menyingkirkan dugaan kebocoran lokal *O-ring/interconnector* (Kasus 3) dan mengarah kuat ke degradasi merata lapisan aktif (Kasus 2). Nilai `~800 µS/cm` tersebut juga telah melampaui batas alarm/trip desain *outlet conductivity* SWRO (`P1GBF14/24/34CQ001`, `H = 650 µS/cm` — @sec-ro-design).
 
 ### 3.2 Analisis Akar Masalah (*Root Cause Analysis*)
 - **Spacer `34 mil` melindungi hidrolika, bukan lapisan aktif**: *Channel* longgar mencegah penyumbatan aksial sehingga **ΔP tetap rendah** (`~0,9–1,0 kg/cm²`), tetapi koloid keras saat `SDI = 5` tetap menyapu permukaan lapisan aktif poliamida (`0,1–0,2 µm`).
@@ -84,4 +105,7 @@ Membran SWRO **bukan filter pengorbanan** saat pre-treatment terganggu. Disiplin
 ## Referensi
 - `Kucera (2015)` — Ch. 14 (*Troubleshooting, Profiling, Probing & Membrane Autopsy*, hal. 331–352, Table 14.1).
 - `EPRI 1019635` — `Tables 8-15 & 8-16` (*Troubleshooting Reverse Osmosis Systems*).
+- `Nalco 4th Ed.` — Ch. 8 (`hal. 8.52–8.55`: *Profiling, Probing, Vacuum Decay Test & Autopsy*).
+- `Hydranautics TSB107.18` — `Appendix N1` (`O&M WTP Rev. 0`, *Membrane Cleaning Procedure*, March 2010, Table 1).
+- `Valve List for WTP Rev. 3` — `T07119-XN00-P1GB-120001` (`hal. 16`, Sr. No. 778–782: *RO Permeate Sample Valves*).
 - `CPS Note` — `2026-12-03-swro-swc5ld-sdi-spike-degradation.md`.
