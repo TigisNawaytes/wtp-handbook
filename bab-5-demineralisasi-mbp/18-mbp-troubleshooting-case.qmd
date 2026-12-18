@@ -4,26 +4,26 @@ Bab ini melengkapi rangkaian **BAB V** dengan **matriks troubleshooting *Mixed B
 
 ---
 
-## 1. Matriks Troubleshooting Kinerja *Mixed Bed Polisher* (`EPRI Table 10-7, hal. 10-44`)
+## 1. Matriks Troubleshooting Kinerja *Mixed Bed Polisher* (`EPRI Table 10-7, hal. 10-44; Nalco Ch. 7`)
 
 | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
 |---|---|---|---|
-| **Konduktivitas outlet tinggi (`> 0,1 µS/cm`)** | Regenerasi tidak sempurna, **pemisahan resin buruk saat *backwash***, *organic/iron fouling* resin anion, atau kebocoran valve *bypass* | Cek posisi *interface* di *sight glass*, kualitas regeneran, & *tightness* valve | Perbaiki prosedur separasi/*air mixing* (`150 Nm³/h`), cek valve *passing*, atau lakukan *alkaline brine cleaning* (@sec-mbp-operation). |
+| **Konduktivitas outlet tinggi (`P1GBF62/72CQ001 > 0,1 µS/cm`, `IZA`)** | Regenerasi tidak sempurna, **pemisahan resin buruk saat *backwash***, *organic/iron fouling* resin anion, atau kebocoran valve *bypass* | Cek posisi *interface* di *sight glass*, kualitas regeneran, & *tightness* katup `P1GBF60/70`–`62/72AA051` | Perbaiki prosedur separasi/*air mixing* (`P1GBC30/31AN001`, `150 Nm³/h`), cek valve *passing*, atau lakukan *alkaline brine cleaning* (@sec-mbp-operation). |
 | **Kebocoran Natrium (`Na⁺`) tinggi** | **Volume resin kation berlebih** (sehingga puncak kation melewati kolektor tengah dan ikut terkena **`NaOH`** saat regenerasi!), separasi buruk, atau regenerasi kurang | Cek level *interface* kation–anion di *sight glass* & pH/Na saat *final rinse* | Sesuaikan volume kation agar *interface* tepat pada kolektor tengah; evaluasi *caustic kill* bila separasi kronis. |
-| **Kebocoran Klorida / Sulfat (`Cl⁻`/`SO₄²⁻`) tinggi** | **Volume resin kation terlalu sedikit** (sehingga dasar anion turun di bawah kolektor tengah dan ikut terkena **`HCl`**!), separasi buruk, atau **lapisan kation tertinggal di dasar vessel** (gagal *air mix*) | Cek level *interface* & periksa *bed lock* / tekanan udara *Mixing Air Blower* (`150 Nm³/h`) | Tambahkan resin kation hingga *interface* tepat; pastikan *drain down* & *air mixing* merata. |
-| **Silika (`SiO₂`) lolos lebih awal sementara konduktivitas masih normal** | Degradasi *strong base (salt-splitting) capacity* resin anion (penuaan `> 5 thn`), regenerasi `NaOH` kurang/terlalu dingin, atau *silica fouling* | Uji *grab* `SiO₂` outlet MBP & cek umur resin + suhu/dosis `NaOH` | Segera regenerasi unit; bila berulang pada *throughput* pendek → uji lab resin & jadwalkan penggantian resin anion (@sec-cs05-mbp-resin). |
-| **Siklus operasi (*throughput*) memendek tajam** | **Penuaan resin anion (`> 5 thn`)**, kenaikan konduktivitas umpan BWRO (FWST), *channeling*, atau kehilangan resin | Cek tanggal pasang resin, korelasi *throughput* vs konduktivitas FWST, & cek *resin trap* | Pisahkan efek beban vs umur dengan model $Q = E/L$; uji kapasitas resin di laboratorium. |
+| **Kebocoran Klorida / Sulfat (`Cl⁻`/`SO₄²⁻`) tinggi** | **Volume resin kation terlalu sedikit** (sehingga dasar anion turun di bawah kolektor tengah dan ikut terkena **`HCl`**!), separasi buruk, atau **lapisan kation tertinggal di dasar vessel** (gagal *air mix*) | Cek level *interface* & periksa *bed lock* / tekanan udara *Mixing Air Blower* (`P1GBC30/31AN001`, `150 Nm³/h`) | Tambahkan resin kation hingga *interface* tepat; pastikan *drain down* & *air mixing* merata. |
+| **Silika (`SiO₂`) lolos lebih awal sementara konduktivitas masih normal** | Degradasi *strong base (salt-splitting) capacity* resin anion (penuaan `> 3–5 thn`), regenerasi `NaOH` kurang/terlalu dingin (`32 °C`), atau *silica fouling* — sesuai **`Nalco Ch. 7, hal. 7.49`**, *breakthrough* `SiO₂` selalu muncul pada **`85–95%`** siklus sebelum konduktivitas di `100%` | Pantau *early alarm* online silica analyzer **`P1GBK63CQ001` (`H = 5 ppb`)**, konfirmasi *grab* lab `SiO₂`, cek umur resin & suhu/dosis `NaOH` | Segera regenerasi unit saat `SiO₂` mendekati `5–10 ppb`; bila berulang pada *throughput* pendek → lakukan ***4-quadrant core sampling*** & ***elution profile*** (`Nalco Ch. 7, hal. 7.39–7.47`) lalu jadwalkan penggantian resin anion (@sec-cs05-mbp-resin). |
+| **Siklus operasi (*throughput*) memendek tajam** | **Penuaan resin anion (`> 3–5 thn`)**, kenaikan konduktivitas umpan BWRO (FWST), *channeling*, atau kehilangan resin | Cek tanggal pasang resin, korelasi *throughput* vs konduktivitas FWST, & cek *resin trap* `P1GBF60/70AT001` | Pisahkan efek beban vs umur dengan model $Q = E/L$ (Worked Example 3 pada @sec-mbp-operation); uji kapasitas resin di laboratorium. |
 
 ---
 
-## 2. Diagnosis Masalah Spesifik Resin (`EPRI Table 10-8, hal. 10-45..10-47`)
+## 2. Diagnosis Masalah Spesifik Resin (`EPRI Table 10-8, hal. 10-45..10-47; Nalco Ch. 7`)
 
-| Temuan / Gejala pada Resin | Akar Masalah Khas (`EPRI Table 10-8`) | Tindakan Korektif & Batas Ganti |
+| Temuan / Gejala pada Resin | Akar Masalah Khas (`EPRI Table 10-8; Nalco Ch. 7`) | Tindakan Korektif & Batas Ganti |
 |---|---|---|
-| ***Salt-Splitting Capacity* Anion turun `> 30–40%`** | Degradasi termal (`NaOH` > `49 °C` Type I / `> 35 °C` Type II), penuaan alami (`> 5 thn`), atau *organic fouling* berat | Lakukan uji *alkaline brine cleaning*; bila kapasitas tetap **`< 65–70%` awal** → **ganti resin anion**. |
-| ***High Moisture Retention* (`> 60%` pada kation — *Swelled Resin*)** | **Serangan oksidatif (*decrosslinking*)** akibat klorin bebas, oksigen terlarut berkatalis besi, atau klorat tinggi dalam `NaOH` | Periksa deklorinasi hulu & mutu `NaOH`; waspadai produk pecahan kation yang ikut mengotori resin anion! |
-| ***Resin Attrition* (`% broken beads` tinggi) & ΔP naik `> 0,8 kg/cm²`** | *Swelling* berlebih, *water hammer*, atau *osmotic shock* | Buang *resin fines* melalui *backwash* & bersihkan *resin trap `60 µm`*; cegah *water hammer*. |
-| **Butiran resin utuh (*whole beads*) ditemukan di *Resin Trap*** | **Kebocoran mekanis *bottom collector* / lateral strainer** | Segera isolasi vessel, keluarkan resin, dan perbaiki *bottom collector* sebelum terjadi kehilangan resin masif. |
+| ***Salt-Splitting Capacity* Anion turun `> 30–40%`** | Degradasi termal (`NaOH` `> 49–50 °C` Type I / `> 35 °C` Type II), penuaan alami (`> 3–5 thn`), atau *organic fouling* berat | Lakukan uji *alkaline brine cleaning*; bila kapasitas tetap **`< 65–70%` awal** → **ganti resin anion**. |
+| ***High Moisture Retention* (`WRC > 60%` pada kation vs baseline baru `46–56%` — *Swelled Resin*)** | **Serangan oksidatif (*decrosslinking*)** akibat klorin bebas, oksigen terlarut berkatalis besi, atau klorat tinggi dalam `NaOH` (`Nalco Ch. 7, hal. 7.45`) | Periksa deklorinasi hulu & mutu `NaOH` (*Rayon Grade*); waspadai produk pecahan kation yang ikut mengotori resin anion! |
+| ***Resin Attrition* (`% broken beads` tinggi; SAC normal `< 3%/thn`) & ΔP naik (`P1GBF62/72CP080 > 0,7–0,8 kg/cm²`)** | *Swelling* berlebih, *water hammer*, atau *osmotic shock* | Buang *resin fines* melalui *backwash* & bersihkan *resin trap `P1GBF60/70AT001` (`60 µm`)*; cegah *water hammer*. |
+| **Butiran resin utuh (*whole beads*) ditemukan di *Resin Trap* (`P1GBF60/70AT001`)** | **Kebocoran mekanis *bottom collector* / lateral strainer** | Segera isolasi vessel, keluarkan resin, dan perbaiki *bottom collector* sebelum terjadi kehilangan resin masif. |
 | ***Organic Fouling* berulang pada anion** | Lolosnya organik alami (TOC) atau *carryover* **polimer koagulan ionik** dari pre-treatment | Lakukan *alkaline brine cleaning*; perbaiki kontrol dosis koagulan/polymer di hulu (**BAB III**). |
 
 ---
@@ -47,15 +47,17 @@ Dugaan awal di lapangan mengira penurunan kapasitas operasional MBP A (**Samyang
 
 ![Korelasi negatif signifikan antara konduktivitas inlet MBP dan kapasitas per siklus (n = 169 siklus).](../assets/capacity-vs-inlet-cond.png)
 
-1. **Korelasi Konduktivitas Nyata tetapi Bukan Penyebab Dominan**: Regresi dari `169` siklus menunjukkan korelasi negatif sangat signifikan ($r = -0{,}446$, $p = 1{,}2 \times 10^{-9}$; slope `−467` hingga `−752 m³` per `1 µS/cm`), tervalidasi oleh model neraca massa $Q = E/L$ (`−1.232 m³` atau `−22,2%` untuk kenaikan `2 µS/cm`, @sec-mbp-general). Namun karena **BWRO meredam lonjakan konduktivitas SWRO**, kenaikan aktual inlet MBP pada 2026 hanya **`~1,3 µS/cm`** (`6,5 → 7,8 µS/cm`), yang hanya menjelaskan **`~600–1.000 m³`** (~¼ dari penurunan total `~3.000 m³`).
-2. **Akar Masalah Dominan — Umur Resin**: Sekitar ¾ penurunan kapasitas disebabkan oleh **penuaan/degradasi resin** — resin Samyang di MBP A berusia **±5,4 tahun** (Okt 2026), sudah melampaui batas umur tipikal resin anion SBA Type I (**`≤ 5 tahun`**).
+1. **Korelasi Konduktivitas Nyata tetapi Bukan Penyebab Dominan**: Regresi dari `169` siklus menunjukkan korelasi negatif sangat signifikan ($r = -0{,}446$, $p = 1{,}2 \times 10^{-9}$; slope `−467` hingga `−752 m³` per `1 µS/cm`), tervalidasi oleh model neraca massa $Q = E/L$ (lihat dekomposisi langkah demi langkah pada *Worked Example 3* di @sec-mbp-operation serta model @sec-mbp-general). Namun karena **BWRO meredam lonjakan konduktivitas SWRO**, kenaikan aktual inlet MBP pada 2026 hanya **`~1,3 µS/cm`** (`6,5 → 7,8 µS/cm`), yang hanya menjelaskan **`~600–1.000 m³`** (~¼ dari penurunan total `~3.000 m³`; batas atas teoretis rasio proporsional `1.156 m³`).
+2. **Akar Masalah Dominan — Umur Resin & Degradasi *Salt-Splitting Capacity***: Sekitar ¾ penurunan kapasitas disebabkan oleh **penuaan/degradasi resin** — resin Samyang di MBP A berusia **±5,4 tahun** (Okt 2026), telah melampaui umur pakai tipikal resin anion SBA Type I (**`3–5 tahun`** menurut `Nalco 4th Ed., Ch. 7, hal. 7.30, 7.45`). Sesuai mekanisme kegagalan kimia SBA (`Nalco Ch. 7, hal. 7.49`), kehilangan *salt-splitting capacity* akan menampakkan **`SiO₂` breakthrough pada `85–95%` siklus** jauh sebelum konduktivitas melonjak di `100%` — sehingga *online silica analyzer* **`P1GBK63CQ001`** (`early alarm H = 5 ppb`) menjadi garda deteksi dini paling krusial di CPS.
 
-::: {.callout-important title="Pembelajaran Utama (CS-05)"}
-Evaluasi penurunan kapasitas MBP wajib memisahkan **efek beban ionik** vs **umur resin**: selalu verifikasi konduktivitas aktual *inlet* MBP (setelah diredam BWRO), periksa tanggal pasang resin, lakukan uji lab *salt-splitting capacity* & *moisture retention*, dan jadikan pemantauan rutin **`SiO₂` outlet MBP** sebagai *leading indicator* degradasi resin anion.
+::: {.callout-important title="Pengalaman Lapangan — CPS: Pembelajaran Utama (CS-05)"}
+Evaluasi penurunan kapasitas MBP wajib memisahkan **efek beban ionik** vs **umur resin**: selalu verifikasi konduktivitas aktual *inlet* MBP (setelah diredam BWRO), periksa tanggal pasang resin, manfaatkan *early alarm* online silica analyzer **`P1GBK63CQ001` (`H = 5 ppb`)** sebagai *leading indicator* (`SiO₂` breakthrough di `85–95%` siklus sebelum konduktivitas di `100%`, `Nalco Ch. 7`), serta bakukan **annual 4-quadrant core sampling** (uji *salt-splitting capacity* & *water retention capacity*, hindari kerokan permukaan atas bed) dan **annual regeneration elution profile** (`Nalco Ch. 7, hal. 7.39–7.47`) mulai usia resin `> 3 tahun`.
 :::
 
 ---
 
 ## Referensi
 - `EPRI 1019635` — `Tables 10-7 & 10-8` (*Troubleshooting Mixed Bed & Specific Ion Exchange Resin Problems*, hal. 10-44..10-47).
+- `The Nalco Water Handbook` (4th Edition, 2018) — Chapter 7 (`hal. 7.30, 7.39–7.51`: *Expected Length of Service*, *Annual 4-Quadrant Core Sampling*, *Elution Profile*, & *SiO₂ Breakthrough*).
+- `Instrument Set Point / Alarm List (P1GB)` — `T07119-YL21-P1GB-120001` Rev. 3 As-Built (`P1GBK63CQ001`, `P1GBF62/72CQ001`, `P1GBF62/72CP080`).
 - `CPS Notes` — `2026-10-13-mbp-resin-capacity-decline.md` & `resin-life-time.md`.

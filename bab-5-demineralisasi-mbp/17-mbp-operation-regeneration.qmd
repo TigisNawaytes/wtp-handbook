@@ -1,64 +1,124 @@
 # Operasi, Regenerasi, Chemical Cleaning Resin & Caustic Kill MBP (P1GB) {#sec-mbp-operation}
 
-Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **Mixed Bed Polisher (`P1GBF60/70BB001`)** di WTP CPS (`P1GB`): prasyarat kualitas influen dan operasi normal, **6 tahap siklus regenerasi *Mixed Bed***, prosedur ***Chemical Cleaning* resin tercemar (*Alkaline Brine* & *HCl Cleaning*)**, teknik ***Caustic Kill*** untuk pemulihan separasi *interface*, serta protokol **analisis laboratorium resin tahunan** menurut **EPRI 1019635 (`Sec. 10.2 & 10.4`)** dan **TDS Rev.1B**.
+Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** untuk **Mixed Bed Polisher (`P1GBF60/70BB001`)** di WTP CPS (`P1GB`): prasyarat kualitas influen dan operasi normal, **6 tahap siklus regenerasi *Mixed Bed*** (terpetakan pada matriks katup 12 langkah PLC), prosedur ***Chemical Cleaning* resin tercemar (*Alkaline Brine* & *HCl Cleaning*)**, teknik ***Caustic Kill*** untuk pemulihan separasi *interface*, protokol **analisis laboratorium resin tahunan**, serta **Worked Example 3** perhitungan konsumsi regeneran komersial dan simulasi *throughput* siklus menurut **EPRI 1019635 (`Sec. 10.2 & 10.4`)**, **The Nalco Water Handbook (4th Ed., `Ch. 7`)**, **`TDS Rev.1B`**, **`Appendix Q`**, dan **`Appendix M`**.
 
 ---
 
 ## 1. Prasyarat Influen, Operasi Normal & Monitoring Kinerja MBP
 
 1. **Batas Kualitas Air Umpan (`EPRI Table 10-1, hal. 10-3`)**: Meskipun umpan MBP di CPS berasal dari *permeate* BWRO (`< 15 mg/L`), tetap pastikan tidak ada *free chlorine* (`< 0,1 ppm`, idealnya `0,00 mg/L`), tidak ada minyak/grease, besi/mangan `< 0,1–0,3 ppm`, dan kekeruhan `< 2 NTU`.
-2. **Batas Laju *Service* & ΔP**: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`). Batas ΔP desain: clean `0,25 kg/cm²`, dirty **`0,8 kg/cm²`**.
+2. **Batas Laju *Service* & ΔP**: Operasikan pada laju desain **`≤ 26,5 m³/h`** per vessel (`21 m/h`; `14 BV/h`). Batas ΔP desain: clean `0,25–0,26 kg/cm²`, alarm `DPIS` **`P1GBF62/72CP080`** pada **`H = 0,7 kg/cm²`**, dirty **`0,8 kg/cm²`**.
 3. **Pemicu Regenerasi & Pemantauan *Leading Indicator***:
-   - **Konduktivitas Outlet**: **`< 0,1 µS/cm`**.
-   - **Silika (`SiO₂`) Outlet**: **`< 10 ppb`** — wajib diambil secara rutin di laboratorium karena `SiO₂` selalu lolos *lebih awal* dibanding konduktivitas saat resin anion jenuh atau menua (@sec-cs05-mbp-resin).
-   - **Natrium (`Na`) Outlet**: jaminan O&M **`< 5 ppb`**; *operating target* EPRI **`≤ 2 ppb`**.
-   - ***Throughput* Totalizer**: desain **`3.180 m³`** net/siklus (aktual lapangan `5.000–9.000 m³` saat resin sehat).
+   - **Konduktivitas Outlet (`P1GBF62/72CQ001`, `IZA`)**: **`< 0,1 µS/cm`** (alarm & trip pada `H = 0,1 µS/cm`).
+   - **Silika (`SiO₂`) Outlet (`P1GBK63CQ001`, `IRA`)**: garansi **`< 10 ppb`** dengan *early warning alarm* **`H = 5 ppb`** — wajib diverifikasi rutin di laboratorium karena `SiO₂` selalu lolos lebih awal (`85–95%` dari siklus) dibanding konduktivitas (`100%`) saat resin anion jenuh atau menua (`Nalco 4th Ed., Ch. 7, hal. 7.49`; @sec-cs05-mbp-resin).
+   - **pH & Natrium (`Na`) Outlet**: pH **`P1GBK63CQ002`** pada rentang **`6–8`**; jaminan O&M Natrium **`< 5 ppb`** (*operating target* EPRI **`≤ 2 ppb`**).
+   - ***Throughput* Totalizer**: desain **`3.180 m³`** net/siklus (`3.209 m³` gross; aktual lapangan `5.000–9.000 m³` saat resin sehat).
 4. **Shutdown & *Standby***: Pertahankan vessel terisi penuh air demin agar resin tidak mengering/retak (*cracking*) dan terhindar dari penyerapan `CO₂` udara.
 
 ---
 
-## 2. Siklus Regenerasi *Mixed Bed* (6 Tahap Utama — `TDS Rev.1B; EPRI Sec. 10`)
+## 2. Siklus Regenerasi *Mixed Bed* (6 Tahap Utama — `TDS Rev.1B; Logic Diagram Rev. 1; Appendix Q; EPRI Sec. 10`)
 
-| Tahap Regenerasi | Tujuan & Parameter Desain CPS (`TDS Rev.1B`) | Titik Kritis Pengawasan |
-|---|---|---|
-| **1. Backwash & Separasi Resin** | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada laju **`9 m/h` selama `10 menit`** | Periksa via *sight glass*: bidang *interface* resin wajib tajam dan tepat sejajar kolektor tengah untuk mencegah *cross-contamination*. |
-| **2. Injeksi Regeneran (`HCl` & `NaOH`)** | Mengembalikan kation ke bentuk `H⁺` (**`65 kg` HCl 100%** dari `HCl 33%`) & anion ke bentuk `OH⁻` (**`130 kg` NaOH 100%** dari `NaOH 48%`) via pompa `600 L/h` + *Regeneration Pump* `16 m³/h` | Verifikasi konsentrasi & aliran dilusi; suhu regeneran `NaOH` untuk SBA Type I maksimal **`49 °C` (`120 °F`)** (`≤ 35 °C` untuk Type II — `EPRI hal. 10-4`). |
-| **3. Displacement / Slow Rinse** | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas | Hindari laju terlalu cepat sebelum regeneran tersapu bersih ke *Neutralization Pit*. |
-| **4. Drain Down & *Air Mixing*** | Menurunkan permukaan air di atas bed lalu mencampur ulang resin kation & anion secara homogen menggunakan **Mixing Air Blower (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion (lapisan kation tertinggal di bawah). |
-| **5. Refill & *Final / Fast Rinse*** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* setelah **konduktivitas `< 0,1 µS/cm` dan `SiO₂ < 10 ppb`**. |
-| **6. Netralisasi Limbah** | Menetralkan limbah asam-basa di **Neutralization Pit (`130,05 m³`)** sebelum dipompa keluar (`46 m³/h`) | Pastikan pH buangan memenuhi baku mutu lingkungan (`pH 6–9`). |
+Pada PLC WTP (`T07119-YF00-P1GB-120001 Rev. 1`, Sheets 49–53, 55, 57), keenam tahap utama regenerasi dieksekusi melalui **12 langkah sekuens katup otomatis (`Regen Step 1–12`)** sebelum kembali ke `Service Step 1–2`:
+
+| Tahap Regenerasi & Langkah PLC | Tag KKS SOV Kunci (`Logic Diagram Rev. 1`) | Tujuan & Parameter Desain CPS (`TDS Rev.1B` & `Appendix Q`) | Titik Kritis Pengawasan |
+|---|---|---|---|
+| **1. Backwash & Separasi Resin** (`Regen Step 1–3`) | *Step 1 (Mid-Coll)*: `P1GBF68/78AA051–052` + `P1GBF61/71AA051`; *Step 2 (BW)*: **`P1GBF66/76AA051`** + **`P1GBF61/71AA051`**; *Step 3 (Settling)*: seluruh katup tertutup | Memisahkan resin kation (`0,65 m³`, bawah) dan anion (`1,30 m³`, atas) pada **`9 m/h` selama `10 menit`** (volume air *backwash* desain **`5,9 m³`**) | Periksa via *sight glass*: bidang *interface* wajib tajam dan tepat sejajar kolektor tengah untuk mencegah *cross-contamination*; ekspansi minimum kation `≥ 50%` & anion `~75%` (`Nalco Ch. 7, hal. 7.12`). |
+| **2. Injeksi Regeneran (`NaOH` & `HCl`)** (`Regen Step 4–5`) | *Step 4 (Caustic In)*: **`P1GBN38AA051/052`** (`F.C.`) + `P1GBN37AA051` + air dilusi `P1GBN38AA053`; *Step 5 (Acid In)*: **`P1GBF63/73AA051`** (`F.C.`) + `P1GBN10AA051` + air dilusi `P1GBN11AA051` | Mengembalikan anion ke `OH⁻` (**`130 kg` NaOH 100%** @ **`4,0% NaOH, 32 °C`**, air dilusi **`3,0 m³`**) & kation ke `H⁺` (**`65 kg` HCl 100%** @ **`5,0% HCl`**, air dilusi **`1,1 m³`**) via pompa `P1GBN08/35AP001–002` (`600 L/h`) + *Regen Pump* `P1GBP61/62AP001` (`16 m³/h`, FCV `P1GBP81AA081`) | Pastikan konsentrasi dilusi tepat (`5,0% HCl` mencegah *osmotic shock*; `4,0% NaOH @ 32 °C`), air dilusi berkualitas demin, dan suhu `NaOH` untuk SBA Type I tidak melampaui **`49–50 °C`** (`EPRI hal. 10-4; Nalco Ch. 7, hal. 7.26`). |
+| **3. Displacement / Slow Rinse** (`Regen Step 6–7`) | *Step 6 (Caustic Disp.)*: **`P1GBN38AA051/052`**; *Step 7 (Acid Disp.)*: **`P1GBF63/73AA051`** (pompa injeksi kimia berhenti, air demin dilusi tetap mengalir) | Mendorong sisa regeneran perlahan melewati bed agar kontak kimia tuntas: volume desain **`3,9 m³`** (anion, `~3,0 BV`) & **`2,0 m³`** (kation, `~3,1 BV`) | Melampaui syarat minimum *slow rinse* **`> 1 BV`** (`Nalco Ch. 7, hal. 7.14`); hindari laju terlalu cepat sebelum regeneran tersapu bersih ke *Neutralization Pit*. |
+| **4. Drain Down & *Air Mixing*** (`Regen Step 8–10`) | *Step 8 (Drain)*: **`P1GBF64/74AA051`** + `P1GBF61/71AA051` + `P1GBF67/77AA051`; *Step 9 (Vent)*: `P1GBF61/71AA051` + `P1GBF67/77AA051`; *Step 10 (Air Mix)*: **`P1GBF65/75AA051`** + `P1GBF61/71AA051` + `P1GBF67/77AA051` | Menurunkan permukaan air hingga elevasi konstan di atas bed lalu mencampur ulang resin kation & anion secara homogen memakai **Mixing Air Blower `P1GBC30/31AN001` (`150 Nm³/h`)** | Pencampuran tidak merata menyebabkan *final rinse* berkepanjangan dan kebocoran ion (lapisan kation tertinggal di bawah); pastikan *reject valve* `P1GBC40AA051` menutup saat *air mix* aktif. |
+| **5. Refill & *Final / Fast Rinse*** (`Regen Step 11–12` → `Service Step 2`) | *Step 11 (Refill)*: **`P1GBF60/70AA051`** + `P1GBF67/77AA051`; *Step 12 (Fast Rinse)*: **`P1GBF60/70AA051`** + **`P1GBF64/74AA051`** → *Service*: **`P1GBF60/70AA051`** + **`P1GBF62/72AA051`** | Membilas bed pada laju **`21 m/h`** (desain maks **`125 menit`**, volume air *fast rinse* desain **`44,1 m³`**) menuju *drain/recirculation* | Baru boleh diarahkan ke *Demin Water Storage Tank* via `P1GBF62/72AA051` setelah **`P1GBF62/72CQ001 < 0,1 µS/cm`** dan **`P1GBK63CQ001 < 5–10 ppb`** `SiO₂`. |
+| **6. Netralisasi Limbah** (`Neutralization Pit`) | Air Grid **`P1GBC44AA051`**; Koreksi pH `P1GBN10AA052` (`HCl`) / `P1GBN37AA052` (`NaOH`); Buang **`P1GBR84AA051`** / Resirkulasi **`P1GBR85AA051`** | Menetralkan limbah regenerasi (`TDS waste 129 meq/L`) di **Neutralization Pit `P1GBR70BB001` (`130,05 m³`)** sebelum dipompa **`P1GBR71/72AP001` (`46 m³/h`)** | Interlock PLC memblokir pompa netralisasi selama regenerasi MBP berjalan dan hanya membuka `P1GBR84AA051` bila `P1GBR83CQ001` berada pada **`pH 6–8`** (baku mutu lingkungan `pH 6–9`). |
+
+::: {.callout-note title="Plant Design Basis — Ringkasan Neraca Air Regenerasi MBP (Appendix Q — Annexure III)"}
+Total kebutuhan air per satu siklus regenerasi desain adalah **`60,0 m³`** (*backwash* `5,9 m³` + dilusi `HCl` `1,1 m³` + dilusi `NaOH` `3,0 m³` + *displacement* `HCl` `2,0 m³` + *displacement* `NaOH` `3,9 m³` + *fast rinse* `44,1 m³`). Terhadap *output* net desain **`3.180 m³`**, rasio air regenerasi adalah **`1,89%`** (*calculated value*) — sangat efisien dan jauh lebih rendah dari batas anggaran ideal **`3–5%`** menurut `Nalco 4th Ed., Ch. 7, hal. 7.69–7.70`.
+:::
 
 ---
 
-## 3. *Chemical Cleaning* Resin Tercemar & Prosedur *Caustic Kill* (`EPRI Sec. 10.4, hal. 10-40..10-41`)
+## 3. *Chemical Cleaning* Resin Tercemar & Prosedur *Caustic Kill* (`EPRI Sec. 10.4, hal. 10-40..10-41; Nalco Ch. 7`)
 
-Apabila performa resin menurun akibat *fouling* (bukan degradasi polimer permanen), **EPRI Table 10-5** menetapkan metode pembersihan kimia berikut:
+Apabila performa resin menurun akibat *fouling* (bukan degradasi polimer permanen), **EPRI Table 10-5** (selaras dengan **`Nalco 4th Ed., Ch. 7, Table 7.7, hal. 7.51–7.52`**) menetapkan metode pembersihan kimia berikut:
 
-| Jenis *Foulant* Resin | Larutan Pembersih (`EPRI Table 10-5`) | Ringkasan Prosedur (`EPRI hal. 10-40..10-41`) |
+| Jenis *Foulant* Resin | Larutan Pembersih (`EPRI Table 10-5; Nalco Table 7.7`) | Ringkasan Prosedur (`EPRI hal. 10-40..10-41`) |
 |---|---|---|
-| **Organik & Silika (Resin Anion)** | ***Alkaline Brine*** (**`10–15% NaCl` + `0,25–2% NaOH`**) | *Backwash* + *air lancing* `20–30 mnt` → *drain* hingga `2 in` di atas bed → injeksikan 3 *bed volume* larutan pada suhu **`36–49 °C`** (*bed volume* ke-2 direndam **8 jam / semalam** dengan *intermittent air-lancing*) → bilas tuntas → lakukan ***double regeneration***. |
-| **Besi (`Fe`) & Kesadahan (`Ca/Mg/Ba/Sr`)** | **`HCl 10%`** (+ `0,15–0,2%` *corrosion inhibitor*) atau Asam Sitrat / EDTA | *Backwash* `10 mnt` → *drain* hingga `2 in` di atas bed → masukkan 1 *bed volume* `HCl 10%`, agitasi & rendam **5–12 jam** → bilas tuntas. *(Peringatan: cek ketahanan korosi internal vessel SS sebelum kontak dengan `HCl 10%`!)* |
+| **Organik & Silika (Resin Anion)** | ***Alkaline Brine* / *Brine Squeeze*** (**`10–15% NaCl` + `0,25–2% NaOH`**) | *Backwash* + *air lancing* `20–30 mnt` → *drain* hingga `2 in` di atas bed → injeksikan 3 *bed volume* larutan pada suhu **`36–49 °C`** (*bed volume* ke-2 direndam **8 jam / semalam** dengan *intermittent air-lancing*) → bilas tuntas → lakukan ***double regeneration***. |
+| **Besi (`Fe³⁺`) & Kesadahan (`Ca/Mg/Ba/Sr`)** | **`HCl 10%`** (+ `0,15–0,2%` *corrosion inhibitor*) atau Asam Sitrat / *Sodium Citrate* / EDTA | *Backwash* `10 mnt` → *drain* hingga `2 in` di atas bed → masukkan 1 *bed volume* `HCl 10%`, agitasi & rendam **5–12 jam** → bilas tuntas. *(Peringatan: cek ketahanan korosi internal vessel SS sebelum kontak dengan `HCl 10%`!)* |
 | **Minyak / *Grease*** | Surfaktan non-ionik khusus resin | Identifikasi & hentikan sumber kebocoran oli (*air blower* / pompa) terlebih dahulu. |
 
-::: {.callout-warning title="Peringatan Penggunaan Hipoklorit & Prosedur Caustic Kill (EPRI hal. 10-40..10-41)"}
+::: {.callout-warning title="Peringatan Operasi & Interlock — Penggunaan Hipoklorit & Prosedur Caustic Kill (EPRI hal. 10-40..10-41)"}
 1. **Dilarang memakai `NaOCl` kecuali opsi terakhir**: Klorin merusak ikat silang (*decrosslinking*) baik pada resin kation maupun anion sehingga mempercepat pembengkakan (*swelling*) dan kerusakan permanen.
 2. **Prosedur *Caustic Kill* (*Last Resort* saat *Mixed Bed* Gagal Terpisah)**: Bila resin kation & anion sulit terpisah saat *backwash* (bukan akibat minyak/organik berat), alirkan regeneran `NaOH` selama `5–18 menit` diikuti *fast rinse* hingga seluruh bed jenuh (kation berubah ke bentuk **`Na⁺`** yang paling berat, anion ke bentuk **`OH⁻`** yang paling ringan). Lakukan *backwash* untuk mendapatkan pemisahan tajam, lalu lakukan ***double/triple regeneration* kation** dengan `HCl` dan regenerasi normal anion.
 :::
 
 ---
 
-## 4. Inspeksi Internal & Analisis Laboratorium Resin Berkala (`EPRI Sec. 10.4 & Table 10-6`)
+## 4. Inspeksi Internal & Analisis Laboratorium Resin Berkala (`EPRI Sec. 10.4 & Table 10-6; Nalco Ch. 7`)
 
 1. **Inspeksi Fisik Vessel (*Outage*)**: Periksa integritas *rubber lining `4,8 mm`*, lateral distributor/kolektor tengah & bawah, serta permukaan bed (indikasi *hills & valleys* akibat *channeling* atau kebocoran lateral).
-2. **6 Parameter Uji Laboratorium Sampel Resin (minimal tahunan pada resin usia > 3 tahun)**:
-   - ***Total Exchange Capacity*** & ***Salt-Splitting (Strong Base) Capacity*** (kriteria ganti bila turun `30–40%` / sisa `65–70%`)
-   - ***Percent Regeneration***
-   - ***Resin Attrition*** (`% broken beads`)
-   - ***Moisture Retention / Swelling*** (bila **`> 60%`** pada kation → indikasi *decrosslinkage* akibat oksidasi!)
-   - **Identifikasi *Foulant*** (organik, `Fe`, `SiO₂`, minyak)
+2. **Program Analisis Laboratorium & Audit Tahunan Resin (minimal tahunan pada resin usia `> 3 tahun`)**:
+   - **Teknik Sampling Wajib (`Nalco Ch. 7, hal. 7.39–7.40`)**: Ambil **beberapa *core sample* vertikal dari setiap kuadran bed** (*4-quadrant core sampling*) setelah regenerasi normal lalu kompositkan; **jangan mengambil sampel kerokan permukaan atas bed** karena tidak representatif dan dipenuhi pecahan butir (*fines*).
+   - **6 Parameter Uji Laboratorium**: (a) ***Total Exchange Capacity (TCW)*** & ***Salt-Splitting (Strong Base) Capacity (SSC)*** (kriteria ganti EPRI bila turun `30–40%` / sisa `65–70%`); (b) ***Percent Regeneration***; (c) ***Resin Attrition*** (`% broken beads`, normal SAC `< 3%/thn`); (d) ***Water Retention Capacity (WRC) / Swelling*** (baseline gel SAC `H⁺` baru **`46–56%`**, bila **`> 60%`** → indikasi *decrosslinkage* oksidatif!); (e) **Kandungan Logam (`Fe`, `Al`)**; (f) **Identifikasi *Foulant*** (organik, `SiO₂`, minyak) & pengamatan mikroskopis.
+   - ***Annual Regeneration Elution Profile* (`Nalco Ch. 7, hal. 7.46–7.47`)**: Lakukan *elution study* berjangka sepanjang injeksi dan bilas regeneran untuk mendeteksi *channeling* atau *early regenerant breakthrough* secara dini.
+
+---
+
+## 5. Contoh Perhitungan Praktis (Worked Example 3): Konsumsi Regeneran & Simulasi Throughput Siklus
+
+Contoh perhitungan berikut mendemonstrasikan dua perhitungan kunci bagi *Chemist Engineer* CPS (*seluruh hasil berklasifikasi **Calculated value***).
+
+### 5.1 Konversi Dosis Regeneran Murni ke Bahan Kimia Komersial (`Appendix Q` → `Appendix M P1GB`)
+
+**Diketahui (Basis Desain CPS `P1GB`):**
+
+- Volume resin per vessel: $V_{\text{kation}} = 0{,}65\ \text{m}^3$ (`650 L`) dan $V_{\text{anion}} = 1{,}30\ \text{m}^3$ (`1.300 L`).
+- Dosis regeneran spesifik desain: $D_{\text{HCl}} = 100\ \text{kg HCl 100\%}/\text{m}^3$ dan $D_{\text{NaOH}} = 100\ \text{kg NaOH 100\%}/\text{m}^3$.
+- Konsentrasi suplai komersial (`T07119-XL00-P1GB-120007 Rev. 0`): `HCl` **`33% wt`** dan `NaOH` **`48% wt` (*Rayon Grade*)**.
+- Interval regenerasi desain: **`120 jam/siklus`** (`30 hari × 24 jam / 120 jam = 6 siklus/bulan = 72 siklus/tahun`).
+
+**Langkah Perhitungan:**
+
+1. **Kebutuhan `HCl 33%` komersial**:
+   $$m_{\text{HCl},100\%} = 0{,}65\ \text{m}^3 \times 100\ \text{kg/m}^3 = 65{,}00\ \text{kg HCl 100\%/siklus}$$
+   $$m_{\text{HCl},33\%} = \frac{65{,}00\ \text{kg}}{0{,}33} = \mathbf{196{,}97\ \text{kg HCl 33\%/siklus}}$$
+   - Konsumsi bulanan (`6 siklus/bulan`): $196{,}97 \times 6 = \mathbf{1.181{,}82\ \text{kg/bulan}}$
+   - Konsumsi tahunan (`72 siklus/tahun`): $196{,}97 \times 72 = \mathbf{14.181{,}84\ \text{kg/tahun}}$
+2. **Kebutuhan `NaOH 48% Rayon Grade` komersial**:
+   $$m_{\text{NaOH},100\%} = 1{,}30\ \text{m}^3 \times 100\ \text{kg/m}^3 = 130{,}00\ \text{kg NaOH 100\%/siklus}$$
+   $$m_{\text{NaOH},48\%} = \frac{130{,}00\ \text{kg}}{0{,}48} = \mathbf{270{,}83\ \text{kg NaOH 48\%/siklus}}$$
+   - Konsumsi bulanan (`6 siklus/bulan`): $270{,}83 \times 6 = \mathbf{1.624{,}98\ \text{kg/bulan}}$
+   - Konsumsi tahunan (`72 siklus/tahun`): $270{,}83 \times 72 = \mathbf{19.499{,}76\ \text{kg/tahun}}$
+
+*(Seluruh angka perhitungan di atas cocok tepat hingga dua angka desimal terhadap **`Appendix M — Chemical Consumption List P1GB` (`T07119-XL00-P1GB-120007 Rev. 0`, Table 3)**.)*
+
+### 5.2 Simulasi Neraca Massa *Throughput* Siklus ($Q = E/L$) — Pemisahan Efek Beban vs Penuaan Resin (`CS-05`)
+
+**Asumsi & Data Masukan:**
+
+- Persamaan neraca massa: $Q = E / L$, dengan $L = k \cdot \kappa$ (beban ionik per `m³` sebanding dengan konduktivitas influen $\kappa$).
+- **Basis Desain (`Appendix Q`)**: beban total anion $L_{\text{desain}} = 0{,}202\ \text{eq/m}^3$ pada $\kappa_{\text{desain}} = 24\ \mu\text{S/cm}$ (rasio efektif $k_{\text{desain}} = 0{,}202 / 24 = 0{,}00842\ \text{eq/(m}^3\cdot\mu\text{S/cm)}$ termasuk kontribusi `CO₂` & `SiO₂`), kapasitas kerja anion $E_{\text{desain}} = 647\ \text{eq}$ → $Q_{\text{gross}} \approx 647 / 0{,}202 = 3.203\ \text{m}^3$ (*Appendix Q*: `3.209 m³` gross / **`3.180 m³` net**).
+- **Data Aktual MBP A — Samyang (`CS-05`, @sec-cs05-mbp-resin)**:
+  - Tahun 2025: $\kappa_1 = 6{,}5\ \mu\text{S/cm}$, *throughput* aktual rata-rata $Q_1 = \mathbf{6.934\ \text{m}^3/\text{siklus}}$.
+  - Tahun 2026: $\kappa_2 = 7{,}8\ \mu\text{S/cm}$ (kenaikan `+1,3 µS/cm` atau `+20%`), *throughput* aktual rata-rata turun menjadi $Q_{2,\text{aktual}} = \mathbf{3.835\ \text{m}^3/\text{siklus}}$ ($\Delta Q_{\text{total}} = -3.099\ \text{m}^3/\text{siklus}$ atau `-44,7%`).
+
+**Langkah Simulasi:**
+
+1. **Prediksi *Throughput* 2026 jika Hanya Dipengaruhi Kenaikan Beban Konduktivitas ($E$ Konstan)**:
+   $$Q_{2,\text{beban saja}} = Q_1 \times \frac{\kappa_1}{\kappa_2} = 6.934 \times \frac{6{,}5}{7{,}8} = \mathbf{5.778\ \text{m}^3/\text{siklus}}$$
+   $$\Delta Q_{\text{beban}} = 6.934 - 5.778 = \mathbf{1.156\ \text{m}^3/\text{siklus}} \quad (-16{,}7\%)$$
+   *(Sebagai pembanding, pada kondisi desain sehat penuh $E = 647\ \text{eq}$ dengan $k_{\text{desain}} = 0{,}00842$, *throughput* pada `7,8 µS/cm` semestinya mencapai $647 / (7{,}8 \times 0{,}00842) \approx \mathbf{9.850\ \text{m}^3/\text{siklus}}$.)*
+2. **Kuantifikasi Porsi Penurunan Akibat Penuaan Resin (*Aging Loss*)**:
+   $$\Delta Q_{\text{penuaan}} = Q_{2,\text{beban saja}} - Q_{2,\text{aktual}} = 5.778 - 3.835 = \mathbf{1.943\ \text{m}^3/\text{siklus}}$$
+   $$\text{Sisa Kapasitas Efektif (2026 vs 2025)} = \frac{E_2}{E_1} = \frac{3.835}{5.778} = \mathbf{66{,}4\%} \quad (\text{kehilangan } \mathbf{33{,}6\%})$$
+3. **Interpretasi Engineering**:
+   - Kenaikan konduktivitas influen `6,5 → 7,8 µS/cm` hanya menjelaskan paling banyak `~1.156 m³` (`37,3%` dari penurunan total 2025→2026; dan berdasarkan regresi empiris `n = 169` siklus pada @sec-cs05-mbp-resin, hanya `~600–1.000 m³` atau `~¼` penurunan).
+   - Sebagian besar penurunan (**`~63–75%`**) berasal dari **hilangnya kapasitas tukar efektif resin anion** akibat penuaan (usia `±5,4 tahun` > umur tipikal SBA Type I `3–5 tahun`), di mana rasio kapasitas efektif relatif 2026 terhadap 2025 (`66,4%`) telah memasuki **ambang penggantian resin EPRI (`65–70%`)**.
 
 ---
 
 ## Referensi
-- `EPRI 1019635` — Section 10 (`Table 10-1`, `Table 10-5`, `hal. 10-3..10-4, 10-40..10-42`).
+- `EPRI 1019635` — Section 10 (`Table 10-1`, `Table 10-5`, `Table 10-6`, `hal. 10-3..10-4, 10-40..10-42`).
+- `The Nalco Water Handbook` (4th Edition, 2018) — Chapter 7 (`Table 7.7`, `hal. 7.12–7.14, 7.26, 7.39–7.52, 7.69–7.70`).
 - `TDS Rev.1B` (`hal. 14–17`) & `O&M Manual WTP Vol.1` (`hal. 8–10`).
+- `Control Valve List Rev. 2` (`T07119-XN00-P1GB-120002`), `Control Loop & Logic Diagram Rev. 1` (`T07119-YF00-P1GB-120001`, Sheets 21–23, 27, 37–43, 47, 49–55, 57, 67), & `Instrument Set Point List Rev. 3 As-Built` (`T07119-YL21-P1GB-120001`).
+- `Appendix Q — MB Calculation (Annexure III)` & `Appendix M — Chemical Consumption List P1GB` (`T07119-XL00-P1GB-120007` Rev. 0).

@@ -1,6 +1,6 @@
 # Desain Teknis Mixed Bed Polisher (MBP) & Sistem Regenerasi CPS (P1GB) {#sec-mbp-design}
 
-Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem demineralisasi **Mixed Bed Polisher (MBP — `P1GBF60/70BB001`)** beserta sistem penyimpanan/injeksi regeneran (`HCl` & `NaOH`), *Mixing Air Blower*, *Resin Trap*, dan *Neutralization Pit* di WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 14–17`)** dan **`O&M WTP Vol.1`**, lengkap dengan verifikasi rasio resin dan dosis regeneran spesifik terhadap standar **EPRI 1019635**.
+Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sistem demineralisasi **Mixed Bed Polisher (MBP — `P1GBF60/70BB001`)** beserta sistem penyimpanan/injeksi regeneran (`HCl` & `NaOH`), *Mixing Air Blower*, *Resin Trap*, *Neutralization Pit*, serta filosofi I&C/interlock PLC di WTP PLTU Cirebon (`P1GB`, **VA Tech WABAG Limited**) berdasarkan **`TDS Rev.1B` (`hal. 14–17`)**, **`O&M WTP Vol.1`**, **`Equipment List Rev. 0`**, **`Appendix Q — MB Calculation`**, **`Instrument Set Point List Rev. 3 As-Built`**, dan **`Control Loop & Logic Diagram Rev. 1`**, lengkap dengan *benchmark* terhadap **EPRI 1019635** dan **The Nalco Water Handbook (4th Ed.)**.
 
 ---
 
@@ -8,65 +8,156 @@ Bab ini menyajikan **lapisan desain teknis (*Technical Design Knowledge*)** sist
 
 ```mermaid
 flowchart LR
-    FWST["Fresh Water Tank<br/>(&lt;15 mg/L TDS)"] --> PWP["Permeate Water Pumps<br/>2×100% (35 m³/h, 35 mwc)"]
-    PWP --> MBP["Mixed Bed Polisher (2×50%)<br/>P1GBF60/70BB001 (26,5 m³/h/unit)<br/>Kation 0,65 m³ + Anion 1,30 m³"]
-    MBP --> RT["Resin Traps<br/>2×50% (NB 80, 60 µm SS316)"]
-    RT --> DEMIN["Demin Water Storage Tank<br/>(&lt;0,1 µS/cm, SiO₂ &lt;10 ppb)<br/>→ Boiler / CPP (BAB VI)"]
-    HCL["Acid System (HCl 33%)<br/>Tank 30,39 m³ → Inj. 0,5 m³<br/>65 kg HCl 100%/regen"] -.-> MBP
-    NAOH["Caustic System (NaOH 48%)<br/>Tank 30,39 m³ → Inj. 0,5 m³<br/>130 kg NaOH 100%/regen"] -.-> MBP
-    AIR["Mixing Air Blowers<br/>2×100% (150 Nm³/h)"] -.-> MBP
-    MBP -.->|"Limbah Regenerasi"| NPIT["Neutralization Pit<br/>130,05 m³ (RCC)<br/>Pumps 2×100% (46 m³/h)"]
+    FWST["Fresh Water Tank<br/>P1GKB10CL001 (&lt;15 mg/L TDS)"] --> PWP["Permeate Water Pumps<br/>P1GBK54/55AP001<br/>2×100% (35 m³/h, 35 mwc)"]
+    PWP --> MBP["Mixed Bed Polishers<br/>P1GBF60/70BB001 (26,5 m³/h/unit)<br/>Kation 0,65 m³ + Anion 1,30 m³"]
+    MBP --> RT["Resin Traps<br/>P1GBF60/70AT001<br/>NB 80, 60 µm SS316"]
+    RT --> DEMIN["Demin Water Tanks A/B<br/>P1GHC10/20CL001<br/>(&lt;0,1 µS/cm, SiO₂ &lt;10 ppb)"]
+    HCL["Acid System (HCl 33%)<br/>Tank P1GBN01BB001 (30,39 m³) + Fume P1GBN01AT501<br/>Transfer P1GBN02AP001/002 → Inj. P1GBN07BB001 / P1GBN08AP001–002"] -.->|"65 kg HCl 100% @ 5%"| MBP
+    NAOH["Caustic System (NaOH 48%)<br/>Tank P1GBN29BB001 (30,39 m³) + CO₂ Abs. P1GBN29AT501<br/>Transfer P1GBN30AP001/002 → Inj. P1GBN34BB001 / P1GBN35AP001–002"] -.->|"130 kg NaOH 100% @ 4%"| MBP
+    REGP["Regeneration Pumps<br/>P1GBP61/62AP001 (16 m³/h)<br/>FCV P1GBP81AA081"] -.->|"Air Dilusi & Bilas"| MBP
+    AIR["Mixing Air Blowers<br/>P1GBC30/31AN001 (150 Nm³/h)"] -.->|"Air Mix"| MBP
+    AIR -.->|"Air Grid P1GBC30BR001"| NPIT
+    MBP -.->|"Limbah Regenerasi"| NPIT["Neutralization Pit<br/>P1GBR70BB001 (130,05 m³ RCC)<br/>Pumps P1GBR71/72AP001 (46 m³/h)"]
 ```
+
+*(Skema proses konseptual buatan penulis berdasarkan `TDS Rev.1B` dan tag KKS resmi as-built dari `Equipment List T07119-XV00-P1GB-120001 Rev. 0`; bukan pengganti P&ID resmi `T07119-XG02-P1GB-120001`.)*
 
 ---
 
 ## 2. Spesifikasi Vessel, Hidrolika & Resin MBP (`P1GBF60/70BB001`)
 
-| Dimensi Desain | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 14–15`) | Klasifikasi |
+| Dimensi Desain | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 14–15; Equipment List Rev. 0`) | Klasifikasi |
 |---|---|---|
-| **Tag KKS & Konfigurasi** | **`P1GBF60BB001`** (MBP A) & **`P1GBF70BB001`** (MBP B); `2 × 50%` (`O&M hal. 10` menyebut `2×100%` — lihat `ALIGN-02`) | Design value |
-| **Kapasitas & Hidrolika** | Kapasitas net **`26,5 m³/h`** per vessel (`O&M hal. 5`: `25 m³/h`); kecepatan bed **`21 m³/m²/h`**; luas bed **`1,29 m²`**; *output* net antar-regenerasi **`3.180 m³`** | Design value |
-| **Dimensi & Material Vessel** | `D 1,3 m × H 3,4 m`, `ASME Sec. VIII Div. 1`, tekanan desain **`9 kg/cm²(a)`**, Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`**; koneksi `80 mm` | Design value |
-| **Bed Depth, Freeboard & ΔP** | Kedalaman bed **`1,5 m`**; *freeboard* **`100%`** (`1,165 m`); ΔP clean **`0,25 kg/cm²`** / dirty **`0,8 kg/cm²`** | Design value |
-| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`** (Gel SAC, UPS), volume **`0,65 m³`**/unit, ukuran **`630 ± 50 µm`**, *operating capacity* **`0,79 eq/L`**, kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
-| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`** (Gel SBA Type I, UPS), volume **`1,30 m³`**/unit, ukuran **`600–800 µm`**, *operating capacity* **`0,55 eq/L`**, kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
-| **Resin Traps** | `2 × 50%`, Conical Screen `NB 80`, SS316 (`A240 TP 316`), ukuran mesh **`60 µm`** | Design value |
-| **Backwash & Rinse Desain** | *Backwash* **`9 m/h` / `10 menit`**; *Rinse* **`21 m/h` / `125 menit`** | Design value |
-| **Target Kualitas Outlet** | Konduktivitas **`< 0,1 µS/cm`**, Silika **`< 10 ppb`**, Natrium **`< 5 ppb`** *(target kemurnian EPRI lebih ketat: `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / EPRI Target |
+| **Tag KKS & Konfigurasi** | **`P1GBF60BB001`** (MBP A) & **`P1GBF70BB001`** (MBP B); `TDS`: `2 × 50%`, sedangkan `O&M hal. 10` & `Equipment List Rev. 0` menyebut `2 × 100%` (lihat `ALIGN-02`) | Design value |
+| **Permeate Water Pumps (Hulu)** | **`P1GBK54AP001`**, **`P1GBK55AP001`**; `2 × 100%`, **`35 m³/h`**, head **`35 mwc`** | Design value |
+| **Kapasitas & Hidrolika** | Kapasitas net **`26,5 m³/h`** per vessel (`26,7 m³/h` gross; `O&M hal. 5`: `25 m³/h`); kecepatan bed **`21 m³/m²/h`** (`14 BV/h`); luas bed **`1,29 m²`**; *output* net antar-regenerasi **`3.180 m³`** (`3.209 m³` gross) | Design value |
+| **Dimensi, Material & PSV Vessel** | `D 1,3 m × H 3,4 m`, `ASME Sec. VIII Div. 1`, tekanan desain **`9 kg/cm²(a)`**, Carbon Steel `A516 Gr. 70` + *rubber lining* **`4,8 mm`**; koneksi `80 mm`; PSV **`P1GBF67AA191`** / **`P1GBF77AA191`** (`8,00 kg/cm²a`, PVC `40 × 25 mm`) | Design value |
+| **Bed Depth, Freeboard & ΔP** | Kedalaman bed nominal **`1,5 m`** (`1.515 mm` *shrunk* / `1.777 mm` *swollen* / `1.675 mm` *end-of-run*); *freeboard* **`100%`** (`1,165 m`); ΔP clean **`0,25 kg/cm²`** (`26 kPa` di `App. Q`) / dirty **`0,8 kg/cm²`** (alarm `DPIS` **`0,7 kg/cm²`**) | Design / Alarm |
+| **Resin Kation (Desain)** | **Rohm & Haas `Amberjet 1000H`** (Gel SAC, UPS), volume **`0,65 m³`**/unit (`650 L`; *volume to purchase* `700 L`), ukuran **`630 ± 50 µm`**, *operating capacity* **`0,79 eq/L`** (`TDS`) / **`0,92 eq/L`** (`App. Q` — lihat `ALIGN-11`), kebutuhan **`65 kg` HCl 100%** per regenerasi | Design value |
+| **Resin Anion (Desain)** | **Rohm & Haas `Amberjet 4200Cl`** (Gel SBA Type I, UPS), volume **`1,30 m³`**/unit (`1.300 L`), ukuran **`600–800 µm`**, *operating capacity* **`0,55 eq/L`** (`TDS`) / **`0,50 eq/L`** (`App. Q` — lihat `ALIGN-11`), kebutuhan **`130 kg` NaOH 100%** per regenerasi *(aktual lapangan: MBP A **Samyang**, MBP B **Dow/Amberlite 4200Cl**)* | Design vs Observed |
+| **Resin Traps** | **`P1GBF60AT001`** (MBP A) & **`P1GBF70AT001`** (MBP B), Conical Screen `NB 80`, SS316 (`A240 TP 316`), ukuran mesh **`60 µm`** | Design value |
+| **Backwash & Rinse Desain** | *Backwash* **`9 m/h` / `10 menit`** (`5,9 m³`); *Fast Rinse* **`21 m/h` / `125 menit`** (`44,1 m³`) | Design value |
+| **Target Kualitas Outlet** | Konduktivitas **`< 0,1 µS/cm`**, Silika **`< 10 ppb`** (alarm dini `P1GBK63CQ001` **`H = 5 ppb`**), Natrium **`< 5 ppb`** *(target kemurnian EPRI lebih ketat: `Na ≤ 2 ppb` — lihat @sec-overview & @sec-app-controlled-limits)* | Guaranteed / Alarm / EPRI Target |
 
 ### Verifikasi Rasio Resin & Dosis Regeneran Spesifik CPS (*Calculated Value*)
 
-::: {.callout-tip title="Analisis Engineering Desain MBP CPS vs EPRI 1019635 (Sec. 10.2 & 15.4)"}
+::: {.callout-tip title="Standar & Teori — Analisis Engineering Desain MBP CPS vs EPRI 1019635 (Sec. 10.2 & 15.4)"}
 1. **Rasio Volumetrik & Kapasitas Ekivalen Kation : Anion**:
    - Volume Kation `0,65 m³` vs Anion `1,30 m³` (**rasio volumetrik `1 : 2` atau `33% : 67%`**).
-   - Kapasitas tukar desain Kation = $650\ \text{L} \times 0{,}79\ \text{eq/L} = \mathbf{513{,}5\ \text{eq}}$; Anion = $1.300\ \text{L} \times 0{,}55\ \text{eq/L} = \mathbf{715{,}0\ \text{eq}}$.
-   - Pemberian cadangan kapasitas anion yang lebih besar (+39%) dibanding kation sangat rasional untuk air *permeate* RO yang masih membawa sisa gas **`CO₂`** dan silika (`SiO₂`) yang seluruhnya membebani resin anion.
+   - Kapasitas tukar desain basis `TDS Rev.1B`: Kation = $650\ \text{L} \times 0{,}79\ \text{eq/L} = \mathbf{513{,}5\ \text{eq}}$; Anion = $1.300\ \text{L} \times 0{,}55\ \text{eq/L} = \mathbf{715{,}0\ \text{eq}}$ (basis `Appendix Q`: Kation `599 eq` @ `0,92 eq/L`; Anion `647 eq` @ `0,50 eq/L`).
+   - Pemberian cadangan kapasitas anion yang lebih besar dibanding kation sangat rasional untuk air *permeate* RO tanpa *degasifier* yang masih membawa sisa gas **`CO₂`** (`0,014 meq/L` bebas + `0,004 meq/L` `HCO₃⁻`) dan silika (`SiO₂`), yang seluruhnya membebani resin anion.
 2. **Dosis Regeneran Spesifik (*Regenerant Dosage*)**:
-   - **Kation (`HCl`)**: $\frac{65\ \text{kg HCl 100\%}}{0{,}65\ \text{m}^3} = \mathbf{100\ \text{kg HCl / m}^3\ \text{resin}}$ (setara `~197 kg` atau `~169 L` `HCl 33%` per regenerasi).
-   - **Anion (`NaOH`)**: $\frac{130\ \text{kg NaOH 100\%}}{1{,}30\ \text{m}^3} = \mathbf{100\ \text{kg NaOH / m}^3\ \text{resin}}$ (setara `~271 kg` atau `~180 L` `NaOH 48%` per regenerasi).
+   - **Kation (`HCl`)**: $\frac{65\ \text{kg HCl 100\%}}{0{,}65\ \text{m}^3} = \mathbf{100\ \text{kg HCl / m}^3\ \text{resin}}$ (setara **`196,97 kg`** `HCl 33%` per regenerasi sesuai `Appendix M P1GB`).
+   - **Anion (`NaOH`)**: $\frac{130\ \text{kg NaOH 100\%}}{1{,}30\ \text{m}^3} = \mathbf{100\ \text{kg NaOH / m}^3\ \text{resin}}$ (setara **`270,83 kg`** `NaOH 48% Rayon Grade` per regenerasi sesuai `Appendix M P1GB`).
    - Dibandingkan rentang tipikal `EPRI hal. 10-4` (`64–96 kg NaOH/m³`), dosis desain CPS (`100 kg/m³`) tergolong **konservatif-tinggi** untuk memastikan tingkat konversi situs aktif tinggi dan kebocoran silika sangat rendah (`< 10 ppb`).
+:::
+
+### Parameter Kalkulasi Desain Wabag–Rohm & Haas (`Appendix Q — Annexure III`)
+
+Lembar kalkulasi resmi *Calculation of a Demineralisation Plant with Rohm and Haas Ion Exchange Resins* (**`Appendix Q — MB Calculation, Annexure III`**) menetapkan dasar perhitungan neraca ionik, dimensi bed, kebutuhan regeneran, dan volume air regenerasi untuk sistem *working mixed bed* tanpa *degasifier* di CPS (`P1GB`):
+
+| Parameter Kalkulasi (`Appendix Q — Annexure III`) | Kation (`Amberjet 1000 H`) | Anion (`Amberjet 4200 Cl`) | Gabungan / Vessel | Klasifikasi |
+|---|---:|---:|---:|---|
+| **Basis Air Umpan (BWRO *Permeate*)** | Total Kation **`0,187 meq/L`** (`Na 0,170`, `Mg+Fe 0,006`, `K 0,005`, `NH₄ 0,004`, `Ca 0,002`) | Total Anion **`0,187 meq/L`** (`Cl 0,179`, `HCO₃ 0,004`, `NO₃ 0,003`, `SO₄ 0,001`) + Free `CO₂` `0,014` + `SiO₂` `0,0010` = **`0,202 meq/L`** | Suhu **`32 °C`**, `pH 5,80`, organik `0 mg/L as KMnO₄`, konduktivitas pendekatan **`24 µS/cm` @ `25 °C`** | Design value |
+| **Laju Alir & Siklus Operasi** | Waktu servis **`120,0 jam`** | Waktu servis **`120,0 jam`** | **`26,5 m³/h` net** (`26,7 m³/h` gross); **`14 BV/h`** (`21 m/h`); *output* **`3.180 m³` net** (`3.209 m³` gross) | Design value |
+| **Volume Resin & Beban Ionik** | **`650 L`** (basis bentuk `Na`; beli `700 L`); *ionic load* **`599 eq`** | **`1.300 L`** (basis bentuk `Cl`); *ionic load* **`647 eq`** | Total **`1.950 L`** (`1,95 m³`) | Design value |
+| ***Operating Capacity* & *Safety Factor*** | **`0,92 eq/L R`** (*SF* **`0,77`**) | **`0,50 eq/L R`** (*SF* **`0,98`**) | — | Design value |
+| **Regeneran, Konsentrasi & Suhu Injeksi** | `HCl` **`5,0%`** (`100 g/L R`, `65 kg 100%`) | `NaOH` **`4,0% @ 32 °C`** (`100 g/L R`, `130 kg 100%`) | Konsumsi: `20,4 g HCl/m³` & `40,9 g NaOH/m³` | Design value |
+| **Rasio & Ekses Regeneran** | **`297%`** teori (ekses `1.182 eq`) | **`503%`** teori (ekses `2.603 eq`) | — | Design value |
+| **Kebutuhan Air Regenerasi** | Dilusi **`1,1 m³`**; *Displacement* **`2,0 m³`** | Dilusi **`3,0 m³`**; *Displacement* **`3,9 m³`** | *Backwash* **`5,9 m³`**; *Fast rinse* **`44,1 m³`**; **Total `60,0 m³`/siklus** (*TDS waste* `129 meq/L`) | Design value |
+| **Kedalaman Bed (*Shrunk / Swollen / End-of-Run*)** | `505` / `534` / `515 mm` | `1.010` / `1.243` / `1.160 mm` | **`1.515`** / **`1.777`** / **`1.675 mm`** (`D = 1.300 mm`, `A = 1,29 m²`) | Design value |
+| **Hilang Tekan (*Pressure Drop*) Desain** | — | — | **`26 kPa`** (`≈ 0,26 bar` atau `0,265 kg/cm²`) | Design value |
+
+::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis — ALIGN-11: Perbedaan Notasi Operating Capacity Resin (TDS Rev.1B vs Appendix Q)"}
+Terdapat perbedaan minor pada pencatatan *operating capacity* desain antar dua dokumen konstruksi resmi VA Tech WABAG:
+
+- **`TDS Rev.1B` (`hal. 14`)**: mencatat *operating capacity* kation **`0,79 eq/L`** (`513,5 eq`) dan anion **`0,55 eq/L`** (`715,0 eq`).
+- **`Appendix Q — MB Calculation (Annexure III)`**: mencatat *operating capacity* kation **`0,92 eq/L`** (`599 eq`, *safety factor* `0,77`) dan anion **`0,50 eq/L`** (`647 eq`, *safety factor* `0,98`) pada referensi bentuk ionik `Na` & `Cl`.
+
+Perbedaan ini bersumber dari perbedaan basis konversi bentuk ionik dan *safety factor* pada pemodelan perangkat lunak Rohm & Haas terhadap beban desain `3.209 m³` gross (`0,187` / `0,202 meq/L`), **tanpa mengubah parameter fisik maupun operasional utama**: kedua dokumen identik 100% pada volume resin (**`650 L` kation / `1.300 L` anion**), dosis regeneran murni (**`65 kg HCl` / `130 kg NaOH` 100%**), dan *output* net desain (**`3.180 m³`**). *(Catatan tambahan: Section 4 `Appendix Q` mencantumkan basis suplai `35% HCl`, sedangkan `TDS Rev.1B` dan `Appendix M — Chemical Consumption List P1GB` menetapkan konsentrasi komersial **`33% HCl`** sehingga kebutuhan komersialnya adalah `65 / 0,33 = 196,97 kg/siklus`.)*
 :::
 
 ---
 
-## 3. Peralatan Sistem Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17`)
+## 3. Peralatan Sistem Regenerasi & Neutralization Pit (`TDS Rev.1B, hal. 15–17; Equipment List Rev. 0`)
 
-| Peralatan Pendukung MBP | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 15–17`) | Klasifikasi |
-|---|---|---|
-| **Acid Storage Tank (`HCl 33%`)** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm` | Design value |
-| **Caustic Storage Tank (`NaOH 48%`)** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm` | Design value |
-| **Acid Unloading / Transfer Pumps** | `2 × 100%`, Chemtrol Ind., **`10 m³/h`**, head `15 mwc`, `1,5 kW @ 2.900 rpm`, FRP Vinyl Ester / shaft SS316 | Design value |
-| **Caustic Unloading / Transfer Pumps** | `2 × 100%`, Flowserve, **`10 m³/h`**, head `15 mwc`, `2,2 kW @ 1.405 rpm`, SS316 / impeller Duplex SS | Design value |
-| **Acid & Caustic Injection Tanks (MBP)** | Masing-masing `1 × 100%`, **`0,5 m³`** (*retention* 1 hari, `D 0,8 × H 1,0 + 0,2 m`), FRP Vinyl Ester (`HCl 33%` & `NaOH 48%`) | Design value |
-| **Acid & Caustic Injection Pumps** | Masing-masing `2 × 100%`, Positive Diaphragm **`600 L/h`**, `5 kg/cm²(a)`, `0,75 kW` (Acid: PVC/Ceramic/PTFE; Caustic: SS316/PTFE) | Design value |
-| **Mixing Air Blowers** | `2 × 100%`, Everest Twin Lobe, **`150 Nm³/h`**, head `5 mwc`, `5,5 kW @ 1.450 rpm`, Cast Iron `A48 Gr.30` | Design value |
-| **Regeneration Pumps** | `2 × 100%`, Flowserve, **`16 m³/h`**, head `35 mwc`, `3,7 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
-| **Neutralization Pit (Scope Doosan)** | `1 × 100%`, underground RCC, **`130,05 m³`** (`12,75 × 3,4 × 3,0 m`) | Design value |
-| **Neutralization Pumps** | `2 × 100%`, Flowserve, **`46 m³/h`**, head `30 mwc`, `7,5 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
+| Peralatan Pendukung MBP | Tag KKS Resmi (`Equipment List Rev. 0`) | Spesifikasi Resmi CPS (`TDS Rev.1B, hal. 15–17`) | Klasifikasi |
+|---|---|---|---|
+| **Acid Storage Tank (`HCl 33%`) & Fume Absorbers** | **`P1GBN01BB001`**; Fume Absorbers **`P1GBN01AT501`**, **`P1GBN22AT501`** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm`; Fume Absorber `2 × 100%` (solenoid air servis `P1GHB52AA051/052`, `F.C.`) | Design value |
+| **Caustic Storage Tank (`NaOH 48%`) & `CO₂` Absorber** | **`P1GBN29BB001`**; `CO₂` Absorber **`P1GBN29AT501`** | `1 × 100%`, **`30,39 m³`** (*retention* `30 hari`, `D 3,0 × H 4,3 + 0,2 m`), CS `A516 Gr.70` + *rubber lining* `4,8 mm`; `CO₂` Absorber `1 × 100%` mencegah karbonasi `NaOH` | Design value |
+| **Acid Unloading / Transfer Pumps** | **`P1GBN02AP001`**, **`P1GBN02AP002`** | `2 × 100%`, Chemtrol Ind., **`10 m³/h`**, head `15 mwc`, `1,5 kW @ 2.900 rpm`, FRP Vinyl Ester / shaft SS316 | Design value |
+| **Caustic Unloading / Transfer Pumps** | **`P1GBN30AP001`**, **`P1GBN30AP002`** | `2 × 100%`, Flowserve, **`10 m³/h`**, head `15 mwc`, `2,2 kW @ 1.405 rpm`, SS316 / impeller Duplex SS | Design value |
+| **Acid & Caustic Injection Tanks (MBP)** | **`P1GBN07BB001`** (Acid), **`P1GBN34BB001`** (Caustic) | Masing-masing `1 × 100%`, **`0,5 m³`** (*retention* 1 hari, `D 0,8 × H 1,0 + 0,2 m`), FRP Vinyl Ester (`HCl 33%` & `NaOH 48%`) | Design value |
+| **Acid & Caustic Injection Pumps** | **`P1GBN08AP001/002`** (Acid), **`P1GBN35AP001/002`** (Caustic) | Masing-masing `2 × 100%`, Positive Diaphragm **`600 L/h`**, `5 kg/cm²(a)`, `0,75 kW` (Acid: PVC/Ceramic/PTFE, PSV `P1GBN12AA191` `7,0 kg/cm²a`; Caustic: SS316/PTFE, PSV `P1GBN39AA191` `8,5 kg/cm²a`) | Design value |
+| **Mixing Air Blowers** | **`P1GBC30AN001`**, **`P1GBC31AN001`** | `2 × 100%`, Everest Twin Lobe, **`150 Nm³/h`**, head `5 mwc`, `5,5 kW @ 1.450 rpm`, Cast Iron `A48 Gr.30` (PSV `P1GBC30/31AA191` `1,75 kg/cm²a`) | Design value |
+| **Regeneration Pumps** | **`P1GBP61AP001`**, **`P1GBP62AP001`** | `2 × 100%`, Flowserve, **`16 m³/h`**, head `35 mwc`, `3,7 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
+| **Neutralization Pit & Air Grid** | **`P1GBR70BB001`**; Air Grid **`P1GBC30BR001`**; Safety Shower **`P1GBR70AZ001`** | `1 × 100%`, underground RCC (Scope Doosan), **`130,05 m³`** (`12,75 × 3,4 × 3,0 m`), dilengkapi *air mixing grid* | Design value |
+| **Neutralization Pumps** | **`P1GBR71AP001`**, **`P1GBR72AP001`** | `2 × 100%`, Flowserve, **`46 m³/h`**, head `30 mwc`, `7,5 kW @ 2.870 rpm`, SS316 / Duplex SS | Design value |
+
+---
+
+## 4. Filosofi I&C, Alarm, Setpoint & Interlock PLC MBP
+
+Pengendalian dan proteksi sistem MBP pada PLC WTP (`P1WTS01CJX01~06`) ditetapkan dalam **`Instrument Set Point List Rev. 3 As-Built` (`T07119-YL21-P1GB-120001`)**, **`Control Valve List Rev. 2` (`T07119-XN00-P1GB-120002`)**, dan **`Control Loop & Logic Diagram Rev. 1` (`T07119-YF00-P1GB-120001`)**.
+
+### 4.1 Daftar Instrumen, Alarm & Setpoint Kunci MBP (`Rev. 3 As-Built`)
+
+| Tag KKS Instrumen | Deskripsi & Tipe | Rentang Operasi | Fungsi PLC | HH | H | L | LL | Setpoint | Klasifikasi |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| **`P1GBF62CQ001`**, **`P1GBF72CQ001`** | MBP A/B Outlet Conductivity (`AT`, `AI`) | `0–1 µS/cm` | **`IZA`** *(Ind., Trip, Alarm)* | — | **`0,1`** | — | — | — | Alarm / Trip |
+| **`P1GBK63CQ001`** | MBP Outlet Silica Analyzer (`AT`, `AI`) | `0–100 ppb` | **`IRA`** *(Ind., Rec., Alarm)* | — | **`5`** | — | — | — | Alarm *(2× lebih ketat dari garansi `10 ppb`)* |
+| **`P1GBK63CQ002`** | MBP Outlet pH Analyzer (`AT`, `AI`) | `0–14 pH` | **`IRA`** | — | **`8`** | **`6`** | — | — | Alarm |
+| **`P1GBF62CP080`**, **`P1GBF72CP080`** | MBP A/B Differential Pressure Switch (`DPIS`, `DI`) | `0–2 kg/cm²` | **`CA`** *(Control, Alarm)* | — | **`0,7`** | — | — | — | Alarm *(pra-batas dirty `0,8 kg/cm²`)* |
+| **`P1GBP81CF001`** / **`P1GBP81AA081`** | Regen Pump Header Flow (`FT`, `AI`) & Globe FCV (PID Sh. 67) | `0–30 m³/h` | **`YIC`** *(Dev. `±10%`, `10 s`)* | — | — | — | — | **`16`** | Normal control setpoint |
+| **`P1GBN01CL001`**, **`P1GBN29CL001`** | Acid & Caustic Storage Tank Level (`LT`, `AI`) | `0–4.500 mm` | **`ICA`** | **`4.300`** | **`4.200`** | **`500`** | — | — | Alarm / Interlock |
+| **`P1GBN07CL080`**, **`P1GBN34CL080`** | Acid & Caustic Injection Tank (MBP) Level Switches (`LS`, `DI`) | `0–1.200 mm` | **`IZA`** (`XG01` / `XG02`) | — | **`900`** | **`300`** | — | — | Alarm / Trip |
+| **`P1GBR70CL001`** | Neutralization Pit Level (`LT`, `AI`) | `0–4.900 mm` | **`ICA`** | **`3.000`** | **`2.900`** | **`500`** | — | — | Alarm / Auto-start |
+| **`P1GBR83CQ001`** | Neutralization Pump Outlet pH (`AT`, `AI`) | `0–14 pH` | **`ICA`** | — | **`8`** | **`6`** | — | **`7`** | Control / Alarm |
+
+### 4.2 Ringkasan Interlock PLC & Filosofi *Fail-Safe* Katup Regenerasi (`Logic Diagram Rev. 1`)
+
+::: {.callout-warning title="Peringatan Operasi & Interlock — Proteksi Pompa, Blower, Netralisasi & Katup Fail-Close Bahan Kimia"}
+1. **Proteksi Kualitas Outlet (`IZA` & *Early Warning* Silika)**:
+   - Konduktivitas outlet MBP A/B (**`P1GBF62/72CQ001`**) memiliki fungsi **`IZA` (`H = 0,1 µS/cm`)** untuk mencegah air *off-spec* masuk ke *Demin Water Storage Tank* (`P1GHC10/20CL001`).
+   - *Online Silica Analyzer* (**`P1GBK63CQ001`**) disetel pada **`H = 5 ppb`** — **dua kali lebih ketat daripada garansi kontrak `10 ppb`** — guna menangkap *breakthrough* silika dini (`85–95%` dari siklus) sebelum konduktivitas melonjak.
+2. **Interlock Pompa & *Blower* Pendukung (`Sheets 21–23, 27, 47, 55`)**:
+   - **Permeate Water Pumps (`P1GBK54/55AP001`, Sh. 21)**: Auto-start bila salah satu MBP A/B berada pada `ServiceModeStep (1–2)` atau `RegenerationModeStep (1–2)`; *permissive/trip* pada *Fresh Water Tank Low* (`P1GKB10CL001 < 575 mm`).
+   - **Regeneration Pumps (`P1GBP61/62AP001`, Sh. 22)**: Auto-start saat regenerasi MBP aktif; *permissive* minimal satu *Demin Tank* tidak *Low* (`P1GHC10/20CL001 < 850 mm`) dan FCV `P1GBP81AA081` sehat/Auto (`SP 16 m³/h`).
+   - **Acid & Caustic Injection Pumps (`P1GBN08AP001/02`, Sh. 27; `P1GBN35AP001/02`, Sh. 47)**: Trip pada level tangki injeksi *Low* (`P1GBN07/34CL080XG02 = 300 mm`). Beroperasi dalam **mode ganda yang saling di-*interlock* eksklusif**: *(a) Jalur Regenerasi MBP* mewajibkan katup ke *Neutralization Pit* tertutup serta katup *mixing tee* bahan kimia & air dilusi terbuka; *(b) Jalur Koreksi pH Neutralization Pit* hanya aktif saat *Neutralization Pump* berjalan dan `P1GBR83CQ001` keluar rentang `6–8 pH`, dengan katup *mixing tee* MBP wajib tertutup.
+   - **Mixing Air Blowers (`P1GBC30/31AN001`, Sh. 23) & Reject Valve (`P1GBC40AA051`, Sh. 55)**: Auto-start saat regenerasi MBP atau selama `30 detik` saat *Neutralization Pump* berjalan; *reject valve* `P1GBC40AA051` otomatis membuka ke ventilasi bila *blower* beroperasi sementara seluruh katup udara hilir (`P1GBF65/75AA051` & `P1GBC44AA051`) tertutup untuk mencegah *dead-heading*.
+   - **Neutralization Pumps (`P1GBR71/72AP001`, Sh. 23)**: Diblokir selama regenerasi MBP A/B berlangsung dan pada level `< 500 mm`; auto-start pada `> 2.900 mm`. Katup buang `P1GBR84AA051` hanya membuka bila `P1GBR83CQ001` berada di **`pH 6–8`**; di luar rentang tersebut, aliran dialihkan resirkulasi melalui `P1GBR85AA051`.
+3. **Filosofi *Fail-Close* (`F.C.`) Katup Bahan Kimia vs *Fail-Lock* (`F.L.`) Katup Proses Air (`Control Valve List Rev. 2`)**:
+   - Seluruh katup pneumatik *diaphragm* (BDK) pada jalur asam dan kaustik — termasuk **MBP A/B Acid Inlet (`P1GBF63/73AA051`)**, **MBP A/B Caustic Inlet (`P1GBN38AA051/052`)**, katup pengisian tangki injeksi (`P1GBN04AA051`, `P1GBN32AA051`), katup outlet pompa injeksi ke *mixing tee* & *Neutralization Pit* (`P1GBN10AA051/052`, `P1GBN37AA051/052`), serta katup air dilusi *mixing tee* (`P1GBN11AA051`, `P1GBN38AA053`) — didesain **`Fail Close (F.C.)`**. Saat terjadi kehilangan udara instrumen atau daya kontrol, seluruh injeksi kimia korosif langsung terisolasi untuk mencegah kontaminasi resin maupun bahaya K3.
+   - Sebaliknya, katup proses air & udara MBP (`P1GBF60/70AA051` *Service In*, `62/72AA051` *Service Out*, `64/74AA051` *Rinse Out*, `66/76AA051` *BW In*, `61/71AA051` *BW Out*, `68/78AA051–052` *Mid-Collector In/Out*, `65/75AA051` *Air In*, `67/77AA051` *Air Rel*) serta FCV `P1GBP81AA081` didesain **`Fail Lock (F.L.)`** agar perubahan posisi mendadak tidak memicu *water hammer* atau gangguan bed resin.
+:::
+
+---
+
+## 5. Benchmark Desain & Manajemen Resin MBP CPS vs Standar Industri
+
+Tabel berikut mengevaluasi secara konstruktif posisi desain dan praktik lapangan MBP CPS (`P1GB`) terhadap pedoman **`EPRI 1019635` (`Sec. 10 & 15`)** dan **`The Nalco Water Handbook (4th Ed., Ch. 7 & Ch. 33)`**:
+
+| Parameter Evaluasi | Desain CPS (`TDS` / `App. Q` / `I&C`) | Aktual Lapangan CPS | Standar Industri (`EPRI Sec. 10 & 15` • `Nalco Ch. 7`) | Evaluasi Engineering |
+|---|---|---|---|---|
+| **Kecepatan Linier & Laju Spesifik** | **`21 m/h`** / **`14 BV/h`** (`26,5 m³/h` net) | Beroperasi `≤ 26,5 m³/h` per vessel | *Nalco Ch. 7 & 33*: demin air baku konvensional `~12 m/h` (`5 gpm/ft²`); *condensate polisher* `> 122 m/h` (`> 50 gpm/ft²`) | **Optimal** untuk *polishing mixed bed* di hilir BWRO (`TDS < 15 mg/L`): cukup cepat secara ekonomis namun menjaga waktu kontak difusi film. |
+| **Rasio Volumetrik Kation : Anion** | **`0,65 : 1,30 m³`** (**`1 : 2`** / `33% : 67%`) | MBP A: **Samyang**; MBP B: **Dow / Amberlite 4200Cl** (+ *top-up* anion Sep 2026) | *EPRI Sec. 15.4*: komposisi menyesuaikan rasio beban kation vs anion termasuk `CO₂` & `SiO₂` | **Sangat rasional** — tanpa *degasifier*, seluruh `CO₂` bebas & `SiO₂` permeate BWRO membebani resin anion sehingga cadangan anion `2×` volume kation tepat. |
+| **Dosis & Konsentrasi Regeneran** | **`100 kg/m³`** (`5,0% HCl` @ `297%` teori; `4,0% NaOH` @ `503%` teori) | Mengikuti sekuens PLC (`196,97 kg HCl 33%`; `270,83 kg NaOH 48%`) | *EPRI hal. 10-4*: `64–96 kg NaOH/m³`; *Nalco Ch. 7*: `5% wt HCl`, ekses `NaOH 200–300%` | **Konservatif-tinggi** — memberi margin tinggi untuk menekan kebocoran `SiO₂ < 10 ppb` dan `Na < 5 ppb`, meski biaya kimia sedikit lebih tinggi dari batas minimum EPRI. |
+| **Suhu Regeneran `NaOH`** | **`32 °C`** (tanpa *inline heater* khusus) | Ambient tropis (`~30–34 °C`) | *EPRI & Nalco Ch. 7*: batas aman SBA Type I **`≤ 49–50 °C`** (`120–122 °F`); `NaOH` hangat `49 °C` meningkatkan kapasitas elusi `SiO₂` | **Aman dari degradasi termal**, tetapi pada resin anion menua (`> 4–5 thn`) tidak tersedia pemanasan regeneran untuk mendongkrak efisiensi elusi silika. |
+| **Anggaran Air Regenerasi & *Fast Rinse*** | Total **`60,0 m³`/siklus** (*backwash* `5,9`, dilusi `4,1`, *displacement* `5,9`, *fast rinse* **`44,1 m³`**) = **`1,89%`** dari `3.180 m³` net | Saat resin sehat (`5.000–9.000 m³`/siklus) → **`~0,7–1,2%`** | *Nalco Ch. 7, hal. 7.69–7.70*: total air regenerasi ideal **`3–5%`** dari *throughput* servis | **Sangat efisien** (jauh di bawah batas `3–5%`) berkat beban ion influen BWRO yang jauh lebih rendah daripada desain `24 µS/cm`. |
+| **Batas ΔP & Proteksi Fisik Bed** | Clean `0,25–0,26 bar`; alarm `DPIS` **`0,7 kg/cm²`** (`P1GBF62/72CP080`); dirty **`0,8 kg/cm²`** | Pemantauan ΔP rutin & inspeksi *resin trap `60 µm`* | *EPRI Table 10-8*: kenaikan ΔP `> 0,8 kg/cm²` menandakan *fines/attrition* atau *swelling* | **Selaras** — alarm `0,7 kg/cm²` memberikan peringatan dini sebelum mencapai batas dirty desain `0,8 kg/cm²`. |
+| **Target Kualitas & Deteksi Dini `SiO₂`** | `Cond < 0,1 µS/cm` (`IZA`); `SiO₂ < 10 ppb` (alarm **`5 ppb`** pada `P1GBK63CQ001`); `Na < 5 ppb` | Verifikasi *grab* lab rutin + online analyzer | *EPRI Table 1-4*: `Na ≤ 2 ppb`; *Nalco Ch. 7*: polishing MB `< 0,055 µS/cm`, `SiO₂ < 10 ppb`, breakthrough `SiO₂` di **`85–95%`** run | **Proaktif** pada alarm `SiO₂ 5 ppb`; tetap disarankan mengadopsi `Na ≤ 2 ppb` sebagai *internal operating target* (@sec-app-controlled-limits). |
+| **Umur Pakai & Program Audit Resin** | Resin UPS `Amberjet 1000H` / `4200Cl` | MBP A (Samyang) mencapai **`±5,4 tahun`** (Okt 2026) → penurunan kapasitas (`CS-05`) | *Nalco Ch. 7*: SAC **`10–15 thn`** (`< 3%/thn` atrisi), SBA Type I **`3–5 thn`** (Type II `2–3 thn`); wajib *annual 4-quadrant core sampling* & *elution profile* | **Peluang peningkatan**: membakukan *annual 4-quadrant core sampling* (uji WRC, SSC) & *elution profile* mulai usia resin `> 3 tahun` untuk mencegah penurunan kapasitas mendadak. |
 
 ---
 
 ## Referensi
 - `TDS Rev.1B` — `T07119-YT01-P1GB-120001`, hal. 14–17 (Item 41–54).
 - `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 5, 8–10.
+- `Equipment List WTP (P1GB)` — `T07119-XV00-P1GB-120001` Rev. 0 (For Construction, `10.03.05`).
+- `Appendix Q — MB Calculation (Annexure III)` — VA Tech WABAG / Rohm & Haas Demineralisation Plant Calculation (`P1GB`).
+- `Appendix M — Chemical Consumption List (P1GB)` — `T07119-XL00-P1GB-120007` Rev. 0 (`10.03.10`).
+- `Instrument Set Point / Alarm List (P1GB)` — `T07119-YL21-P1GB-120001` Rev. 3 As-Built (`10.12.17`).
+- `Control Valve List (P1GB)` — `T07119-XN00-P1GB-120002` Rev. 2 (`09.11.03`) & `Valve List` `T07119-XN00-P1GB-120001` Rev. 3 (`09.11.04`).
+- `Control Loop & Logic Diagram (P1GB)` — `T07119-YF00-P1GB-120001` Rev. 1 (`11.01.17`, Sheets 21–23, 27, 37–43, 47, 49–55, 57, 67).
 - `EPRI 1019635` — Section 10 (`hal. 10-4..10-10`) & Section 15 (`hal. 15-11`).
+- `The Nalco Water Handbook` (4th Edition, 2018) — Chapter 7 (`hal. 7.12–7.70`) & Chapter 33 (`hal. 33.19–33.20`).
