@@ -581,6 +581,45 @@ main.content .quarto-figure figcaption {
   border-top: 1px solid var(--wtp-border-subtle);
 }
 
+// Draw.io & Technical SVG Diagrams (Dark-Mode Safe White Canvas + Lightbox Zoom)
+.wtp-svg-diagram {
+  background-color: #ffffff !important;
+  color-scheme: light;
+  border: 1px solid var(--wtp-border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem 0.85rem;
+  margin: 1.35rem 0 1.65rem;
+  box-shadow: var(--wtp-shadow-xs);
+}
+
+.wtp-svg-diagram .quarto-figure {
+  background-color: #ffffff !important;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wtp-svg-diagram img {
+  width: 100%;
+  height: auto;
+  background-color: #ffffff;
+  color-scheme: light;
+  cursor: zoom-in;
+}
+
+.wtp-svg-diagram figcaption {
+  color: #475569 !important;
+  border-top-color: #e2e8f0 !important;
+}
+
+.glightbox-container .gslide-image img[src$=".svg"] {
+  background-color: #ffffff !important;
+  color-scheme: light;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
 // ============================================================================
 // 8. LEFT SIDEBAR NAVIGATION & RIGHT MARGIN TOC
 // ============================================================================

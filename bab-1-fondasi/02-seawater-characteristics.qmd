@@ -58,6 +58,14 @@ Selain komposisi kimia pada tabel desain, dinamika kualitas air baku WTP `P1GB` 
 
 Kombinasi perairan laut dangkal dan pengaruh muara Sungai Kanci–Citemu ini menjadi latar belakang langsung dari tingginya fluktuasi kekeruhan aktual yang terekam pada data historis 10 tahun berikut.
 
+::: {.callout-tip title="Standar & Teori — Variabilitas Estuari & Perairan Pesisir (Nalco 4th Ed., Ch. 2–3)"}
+Berbeda dari air laut lepas (*open ocean*) yang komposisinya relatif seragam (`TDS 34.000–36.000 mg/L`, sekitar `97% NaCl`), ***The Nalco Water Handbook* (`4th Ed., Ch. 2, hal. 2.13; Ch. 3, hal. 3.6–3.9; Ch. 14, hal. 14.27`)** menegaskan bahwa kualitas air di zona pertemuan sungai dan laut (*Water Quality When River Meets Ocean* — estuari dan delta) bersifat **tidak terprediksi (*unpredictable*)** karena dipengaruhi debit sungai, siklus pasang surut (*tidal conditions*), dan morfologi teluk:
+
+- **Ayunan salinitas & padatan akibat pasang surut dan musim**: Pasang naik memperlambat atau membalikkan aliran sungai (intrusi salinitas paling tajam pada musim kemarau), sedangkan hujan lebat dan banjir mengencerkan salinitas secara tiba-tiba sambil membawa lonjakan padatan tersuspensi (*runoff*) dan bahan organik alami (`Nalco 4th Ed., Ch. 3, hal. 3.4, 3.7`). Sebagai contoh empiris fluktuasi estuari pada `Table 3.4 (hal. 3.8)`, konduktivitas air estuari dapat berayun ekstrem dari `100 µS/cm` hingga `8.920 µS/cm` secara musiman—bahkan lebih dari `2–10×` dalam satu hari.
+- **Siklus diurnal perairan permukaan bernutrien**: Pada perairan pesisir tropis yang menerima nutrien organik dari muara sungai, aktivitas fotosintesis alga diurnal (siang hari konsumsi `CO₂` sehingga pH meningkat; malam hari sebaliknya) turut memengaruhi kestabilan pH dan efektivitas koagulasi di WTP (`Nalco 4th Ed., Ch. 3, hal. 3.8–3.9`).
+- **Implikasi langsung bagi operasi pre-treatment**: Pada sumber air pesisir yang sangat fluktuatif, penyesuaian dosis koagulan dan bahan kimia pre-treatment **harus berbasis karakteristik air baku (*raw water*) secara proaktif**, bukan menunggu perubahan kualitas air olahan (*finished water*) (`Nalco 4th Ed., Ch. 3, hal. 3.4`).
+:::
+
 ---
 
 ## Realitas Lapangan: Tren Kekeruhan Air Laut Cirebon (2016–2026) {#sec-cs02-high-turbidity}
@@ -84,6 +92,19 @@ Berdasarkan data pemantauan historis selama **10 tahun (2016–2026; 2.243 titik
 Rentang kekeruhan air baku pada dokumen desain (`2 – 14 NTU`, `O&M hal. 5`) tidak mencerminkan kondisi musim puncak kekeruhan aktual di perairan Cirebon yang dapat melampaui **1.000 NTU** (tercatat hingga **`2.908 NTU`** pada data historis SWSP 2016–2026). Karena pre-treatment CPS memakai skema ***In-Line Coagulation*** tanpa bak *clarifier* (@sec-pretreat-general & @sec-pretreat-design), setiap periode kekeruhan tinggi menuntut penyesuaian dosis koagulan/polymer berbasis *jar test*, peningkatan kesiagaan frekuensi *backwash* DMF/PSF, serta pemantauan ketat SDI sebelum SWRO.
 :::
 
+### Benchmark Kualitas Air Laut Cirebon vs Pedoman Umpan RO (`Kucera Ch. 7` & `Nalco Ch. 8`)
+
+Untuk memetakan seberapa besar beban penyisihan yang harus ditanggung oleh tahap pre-treatment CPS (`P1GB`), tabel berikut membandingkan profil air laut Cirebon (desain dan aktual lapangan) terhadap pedoman baku mutu air umpan membran *Reverse Osmosis* poliamida (TFC) menurut **Kucera (2015, Ch. 7)** dan **Nalco (4th Ed., Ch. 8)**:
+
+| Parameter | Air Laut Cirebon (Desain & Aktual CPS) | Pedoman Umpan RO (`Kucera Ch. 7, Table 7.1` & `Nalco Ch. 8, Table 8.11–8.14`) | Implikasi Rekayasa pada Pre-Treatment CPS |
+|---|---|---|---|
+| **Silt Density Index (`SDI₁₅`)** | Tidak dirinci pada air baku mentah (tinggi saat musim keruh); jaminan outlet *Cartridge Filter* CPS **`< 4`** `[O&M hal. 8]` | Syarat garansi pabrikan **`< 5`**; *best practice* **`< 3`** (`ASTM D4189`) | Menuntut koagulasi *in-line* (`FeCl₃`/polymer) dan filtrasi 2-tahap (DMF → PSF) yang stabil agar koloid `< 0,45 µm` tidak menembus ke SWRO. |
+| **Turbidity** | Desain **`2–14 NTU`** (`O&M hal. 5`); aktual SWSP median `6,2 NTU`, *baseline* `15–30 NTU`, puncak **`> 1.000–2.908 NTU`**; jaminan outlet PSF **`< 2 NTU`** (aktual rata-rata `0,14 NTU`) | Syarat garansi **`< 1 NTU`**; *best practice* **`< 0,5 NTU`** *(peringatan `Nalco Ch. 6, hal. 6.8` & `Kucera hal. 137`: turbidity `< 1 NTU` **tidak menjamin SDI rendah**)* | Kinerja aktual PSF (`~0,14 NTU`) wajib dipertahankan jauh di bawah jaminan kontrak (`< 2 NTU`) agar memenuhi garansi membran RO (`< 1 NTU`); hentikan WTP bila air baku `> 50 NTU`. |
+| **Total Organic Carbon (`TOC`)** | Desain **`< 0,20 – 21,8 mg/L`** `[O&M hal. 5]` (puncak dipicu limpasan muara sungai) | **`< 3 mg/L`** *(organik & biofouling menyumbang ~50% kegagalan autopsi membran RO — `Nalco Ch. 8, hal. 8.42`)* | Saat puncak limpasan sungai (`TOC > 3 mg/L`), risiko *organic/biofouling* dan pembentukan THM meningkat tajam; optimasi dosis koagulan dan kontrol klorinasi hulu menjadi krusial. |
+| **Total Iron (`Fe`)** | Desain **`0,13–0,15 mg/L`** (`Fe²⁺/Fe³⁺ < 0,04 mg/L`); `Mn < 0,02 mg/L` `[O&M hal. 5]` | **`< 0,05 mg/L`** untuk `Fe`, `Mn`, `Al` *(mencegah fouling oksida logam, silikat logam, dan katalisis oksidasi membran PA)* | Meskipun `Fe` terlarut alami air laut rendah, **overdosis koagulan `FeCl₃` (*iron carryover*)** harus dicegah ketat agar `Fe` umpan SWRO tetap `< 0,05 mg/L`. |
+| **Suhu Air (*Temperature*)** | Kontrak `25–31,5 °C` (desain `30 °C`), sampel aktual **`30–34 °C`** `[O&M hal. 5, 7]` | Membran PA (TFC): **`< 45 °C`** (membran CA: `< 35 °C`) | Aman di bawah batas integritas termal membran PA (`< 45 °C`), namun suhu tropis `> 25 °C` mempercepat *biofouling* dan menaikkan *salt passage* SWRO (`ALIGN-05`). |
+| **Klorin Bebas (*Free Chlorine*)** | Diinjeksikan di hulu *intake* oleh `P1PU` (`0,2–0,4 mg/L` CLDC) | **`0 (< 0,02) mg/L`** untuk membran PA (TFC) (`< 1,0 mg/L` untuk CA) | Wajib deklorinasi tuntas dengan `SBS` di hulu SWRO dengan kontrol ORP ketat (**BAB II** & **BAB III**). |
+
 ---
 
 ## Panduan Troubleshooting Hulu (Air Baku & Suplai Air Laut)
@@ -99,5 +120,7 @@ Rentang kekeruhan air baku pada dokumen desain (`2 – 14 NTU`, `O&M hal. 5`) ti
 - `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`), hal. 3 (*Sea Water Supply Pumps*).
 - `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.2 (*Inlet Sea Water Quality*, hal. 5–7), Sec. 1.4 (*Sea Water Supply Pumps*, hal. 9, 12).
 - `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 2 (*Supply Water Characterization*, Table 2-1 & 2-2, hal. 2-2..2-4); Section 3 (*Sec. 3.1*, hal. 3-2).
+- `Nalco 4th Ed.` — *The Nalco Water Handbook*, 4th Edition (Flynn, D. J., McGraw-Hill, 2018), Ch. 2 (*Water Sources*, hal. 2.13), Ch. 3 (*Water Quality When River Meets Ocean*, hal. 3.4, 3.6–3.9, Table 3.4), Ch. 6 (*Turbidity vs SDI*, hal. 6.8), Ch. 8 (*Membrane Feedwater Guidelines*, Tables 8.6, 8.11–8.14, hal. 8.29, 8.41–8.50), & Ch. 14 (*Seawater TDS*, hal. 14.27).
+- `Kucera (2015)` — Kucera, J., *Reverse Osmosis: Industrial Processes and Applications* (2nd Ed., Wiley-Scrivener, 2015), Ch. 7 (*Water Quality Guidelines*, Table 7.1, Sec. 7.1–7.5 & 7.10, hal. 135–141, 152–153).
 - `CPS Note` — *Turbidity Air Laut & Efektivitas Media Filter (SWSP, DMF, PSF) 2016–2026* (`~/notes/01-engineering/water-treatment/seawater-turbidity-media-filter.md`).
 - `CPS Training — WTP High Turbidity` — *Increasing of Sea Water Turbidity — WTP Upgrade Requirement*, PT. Cirebon Power Services (`Z:\E&C DATA\7. REFERENCE\19. Refreshment Training - Sigit\WTP High Turbidity.pptx`, Slides 1–11).

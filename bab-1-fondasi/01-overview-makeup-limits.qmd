@@ -56,10 +56,18 @@ WTP PLTU Cirebon (1 × 660 MW, sub-supplier **VA Tech WABAG Limited**) dirancang
 
 1. **Demineralized Water** — untuk *boiler makeup* (keluaran MBP).
 2. **Fresh / Service Water** — untuk kebutuhan operasional umum plant (keluaran BWRO / tangki *Fresh Water*).
-3. **Potable Water** — untuk konsumsi air bersih di area plant (dari *Fresh Water* melalui *remineralization / pH correction* & *fluoridation* sesuai standar WHO, desain handling **5,3 m³/h**, kebutuhan net **2 m³/h**) `[O&M WTP Vol.1, hal. 5–6, 10]`.
+3. **Potable Water** — untuk konsumsi air bersih di area plant. Sesuai basis desain WABAG (`O&M WTP Vol.1, hal. 5–6, 10; Appendix M P1GB`), jalur *potable water* dirancang mengambil aliran dari *Fresh Water* (desain handling **5,3 m³/h**, kebutuhan net **2 m³/h**) melalui tahap **remineralisasi / penyesuaian pH** menggunakan `Ca(OH)₂` (`86 ppm`), `Na₂CO₃` (`52 ppm`), dan `HCl` (`80 ppm`), serta disinfeksi `NaOCl` (`3 ppm`) sesuai standar WHO. Namun, **di kondisi aktual plant CPS, remineralisasi *potable water*, remineralisasi *service water*, dan klorinasi *potable water* tidak dilakukan** (`ALIGN-08`, @sec-demin-storage).
 :::
 
 ### Diagram Alur Proses Besar (`P1GB`)
+
+**1. Skematik Alur Proses Keseluruhan (PFD Bergaya P&ID)**
+
+::: {.wtp-svg-diagram .column-body-outset}
+![Diagram skematik alur proses keseluruhan WTP CPS (`P1GB`), mencakup jalur air laut, pre-treatment filtrasi 2-tahap (DMF & PSF), *Two-Pass Reverse Osmosis* (SWRO–BWRO), *Mixed Bed Polisher* (MBP), tangki penyimpanan, serta sistem injeksi bahan kimia (ilustrasi skematik bergaya P&ID buatan penulis menggunakan draw.io — **klik gambar untuk memperbesar layar penuh**; bukan gambar *as-built* resmi).](../assets/wtp-overall-flow-process.svg){#fig-wtp-overall-flow}
+:::
+
+**2. Diagram Alir Ringkas & Tag KKS Peralatan Utama**
 
 ```{mermaid}
 flowchart LR
@@ -98,7 +106,7 @@ Menurut **EPRI 1019635 (`Sec. 4, hal. 4-6`)**, skema *in-line coagulation* umum 
 | 3 | **SWRO (Pass 1)** | 3 Train | 30,3 m³/h per train (**91 m³/h** total net) | 24 jam/hari | Recovery desain **35%**, dilengkapi *Hydraulic Turbocharger* (ERD) `[O&M hal. 5, 9]` |
 | 4 | **BWRO (Pass 2)** | 2 Train | 14,0–14,5 m³/h per train (**28 m³/h** total net) | 24 jam/hari | Recovery desain **85%**; *reject* diresirkulasi ke *Filtered Water Basin* `[O&M hal. 5, 10]` |
 | 5 | **Mixed Bed Polisher (MBP)** | 2 Unit | 25 m³/h (O&M) / 26,5 m³/h (TDS) per unit | 120 jam/siklus | Menghasilkan *Demin Water* `[O&M hal. 5; TDS Rev.1B]` |
-| 6 | **Potable Water System** | — | 2 m³/h net (design handling 5,3 m³/h) | 24 jam/hari | Post-treatment sesuai standar WHO `[O&M hal. 5–6]` |
+| 6 | **Potable Water System** | — | 2 m³/h net (design handling 5,3 m³/h) | 24 jam/hari | Desain: remineralisasi (`Ca(OH)₂`, `Na₂CO₃`, `HCl`) & `NaOCl` standar WHO; **aktual CPS tidak dioperasikan** (`ALIGN-08`, @sec-demin-storage) `[O&M hal. 5–6; Appendix M P1GB]` |
 
 ::: {.callout-warning title="Catatan Penyelarasan & Verifikasi Teknis (ALIGN-01 & ALIGN-02)"}
 1. **Penyelarasan angka kapasitas SWRO & pre-treatment (`O&M Vol.1, hal. 5`)**: Pada bagian narasi Sec. 1.1 tercantum kapasitas *permeate* 6.000 m³/hari (3 × 2.000 m³/hari) dan produk filtrasi bruto 689 m³/h, sementara tabel *Design Conditions* (Sec. 1.2) pada halaman yang sama merinci kapasitas net **SWRO 30,3 m³/h per train (91 m³/h total ≈ 2.184 m³/hari)** dan **pre-treatment 270 m³/h**. Secara neraca massa, angka pada tabel Sec. 1.2 konsisten dengan kapasitas *Sea Water Supply Pumps* 285 m³/h (`TDS Rev.1B, hal. 3`) dan *recovery* SWRO 35% (`270 × 0,35 = 94,5 m³/h`), sehingga **270 m³/h (pre-treatment)** dan **91 m³/h (SWRO)** digunakan sebagai acuan kapasitas operasional harian.
@@ -189,4 +197,5 @@ Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering
 ## Referensi Bab
 - `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG), hal. 1–20.
 - `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.1–1.4, hal. 5–14.
+- `Appendix M P1GB` — Chemical Consumption List for Water Treatment System (`T07119-XL00-P1GB-120007`, Rev. 0, VA Tech WABAG), Table 1 (*Continuous WTP Chemical Dosing Systems*).
 - `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-1..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); serta Section 4 (*In-Line Coagulation*, hal. 4-6).
