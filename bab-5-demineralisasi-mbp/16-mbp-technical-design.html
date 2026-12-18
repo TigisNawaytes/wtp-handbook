@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB) – WTP Technical &amp; Operational Handbook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../bab-5-demineralisasi-mbp/17-mbp-operation-regeneration.html" rel="next">
+<link href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html" rel="prev">
+<link href="../assets/wtp-logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-966fcc9e719f9e2dfd05d0d31508a28f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-db947ce84d4f8f5bdc07f2f1c2a50578.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-966fcc9e719f9e2dfd05d0d31508a28f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-06f2d4c77bf7dedee3d2769f08ea32fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-773d55906d5928bfb15c2184f26236eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-06f2d4c77bf7dedee3d2769f08ea32fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "Cari bab, KKS, topik...",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html">BAB V — Sistem Demineralisasi: Mixed Bed Polisher (MBP)</a></li><li class="breadcrumb-item"><a href="../bab-5-demineralisasi-mbp/16-mbp-technical-design.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/wtp-logo.svg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/wtp-logo.svg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">WTP Technical &amp; Operational Handbook</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kata Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB I — Fondasi Air Baku &amp; Target Kemurnian WTP</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-1-fondasi/01-overview-makeup-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gambaran Umum WTP &amp; Target Kemurnian Makeup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-1-fondasi/02-seawater-characteristics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Karakteristik &amp; Dinamika Air Baku Air Laut</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB II — Sistem Hipoklorinasi &amp; Kontrol Biologis (P1PU)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/03-biocontrol-macrofouling-chemistry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mikroorganisme Biofouling, Macrofouling &amp; Kimia Klorinasi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/04-p1pu-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Desain Sistem Hipoklorinasi SEACLOR (P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/05-p1pu-operation-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Operasi, Manajemen Injeksi &amp; Acid Cleaning Hipoklorinasi (P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/06-p1pu-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Troubleshooting dan Studi Kasus Hipoklorinasi (P1PU)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB III — Pre-Treatment: Koagulasi, Filtrasi Media &amp; Deklorinasi</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/07-pretreatment-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prinsip Koagulasi In-Line, Filtrasi Media, Deklorinasi &amp; Cartridge Filter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/08-pretreatment-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Desain Teknis Sistem Pre-Treatment CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/09-pretreatment-operation-maintenance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Operasi, Jar Test, Backwash &amp; Maintenance Pre-Treatment (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/10-pretreatment-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Troubleshooting dan Studi Kasus Pre-Treatment (P1GB)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB IV — Sistem Desalinasi Membran: SWRO &amp; BWRO</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/11-ro-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Prinsip Membran RO, Anatomi Modul Spiral Wound &amp; Two-Pass Desalinasi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/12-ro-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Desain Teknis Sistem Desalinasi SWRO, ERD, CIP &amp; BWRO CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/13-ro-operation-cip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Operasi, Data Monitoring &amp; Normalisasi, Flushing, CIP &amp; Lay-Up Membran RO (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/14-ro-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Troubleshooting, Profiling, Probing, Membrane Autopsy &amp; Studi Kasus CS-04</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">BAB V — Sistem Demineralisasi: Mixed Bed Polisher (MBP)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Prinsip Pertukaran Ion, Klasifikasi &amp; Seleksi Resin, Kinetika &amp; Umur Pakai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/16-mbp-technical-design.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/17-mbp-operation-regeneration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Operasi, Regenerasi, Chemical Cleaning Resin &amp; Caustic Kill MBP (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/18-mbp-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Troubleshooting Mixed Bed, Diagnosis Kerusakan Resin &amp; Studi Kasus CS-05</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB VI — Penyimpanan, Monitoring Kinerja &amp; Troubleshooting Terpadu</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/19-demin-storage-distribution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Penyimpanan dan Distribusi Air Produk (Demin, Fresh &amp; Potable Water)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/20-performance-monitoring-kpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance Monitoring, Analitik dan KPI WTP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/21-integrated-troubleshooting-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Lampiran — Technical References</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-a-controlled-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Register Batas Kontrol &amp; Klasifikasi Nilai Numerik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-b-kks-equipment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Register Equipment dan Tag KKS (P1GB dan P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-c-chemicals-media.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Spesifikasi Bahan Kimia, Media Filter, Resin dan Material Konstruksi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-d-verification-register.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Register Penyelarasan &amp; Verifikasi Teknis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-e-quick-ref-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Quick Reference Card Operator Lapangan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glosarium Istilah Teknis WTP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-g-source-register.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Register Sumber Dokumen &amp; Source Mapping Matrix</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">Daftar Isi Sub-bab</h2>
+   
+  <ul>
+  <li><a href="#diagram-alur-proses-demineralisasi-regenerasi-p1gb" id="toc-diagram-alur-proses-demineralisasi-regenerasi-p1gb" class="nav-link active" data-scroll-target="#diagram-alur-proses-demineralisasi-regenerasi-p1gb"><span class="header-section-number">16.1</span> 1. Diagram Alur Proses Demineralisasi &amp; Regenerasi (<code>P1GB</code>)</a></li>
+  <li><a href="#spesifikasi-vessel-hidrolika-resin-mbp-p1gbf6070bb001" id="toc-spesifikasi-vessel-hidrolika-resin-mbp-p1gbf6070bb001" class="nav-link" data-scroll-target="#spesifikasi-vessel-hidrolika-resin-mbp-p1gbf6070bb001"><span class="header-section-number">16.2</span> 2. Spesifikasi Vessel, Hidrolika &amp; Resin MBP (<code>P1GBF60/70BB001</code>)</a>
+  <ul class="collapse">
+  <li><a href="#verifikasi-rasio-resin-dosis-regeneran-spesifik-cps-calculated-value" id="toc-verifikasi-rasio-resin-dosis-regeneran-spesifik-cps-calculated-value" class="nav-link" data-scroll-target="#verifikasi-rasio-resin-dosis-regeneran-spesifik-cps-calculated-value"><span class="header-section-number">16.2.1</span> Verifikasi Rasio Resin &amp; Dosis Regeneran Spesifik CPS (<em>Calculated Value</em>)</a></li>
+  <li><a href="#parameter-kalkulasi-desain-wabagrohm-haas-appendix-q-annexure-iii" id="toc-parameter-kalkulasi-desain-wabagrohm-haas-appendix-q-annexure-iii" class="nav-link" data-scroll-target="#parameter-kalkulasi-desain-wabagrohm-haas-appendix-q-annexure-iii"><span class="header-section-number">16.2.2</span> Parameter Kalkulasi Desain Wabag–Rohm &amp; Haas (<code>Appendix Q — Annexure III</code>)</a></li>
+  </ul></li>
+  <li><a href="#peralatan-sistem-regenerasi-neutralization-pit-tds-rev.1b-hal.-1517-equipment-list-rev.-0" id="toc-peralatan-sistem-regenerasi-neutralization-pit-tds-rev.1b-hal.-1517-equipment-list-rev.-0" class="nav-link" data-scroll-target="#peralatan-sistem-regenerasi-neutralization-pit-tds-rev.1b-hal.-1517-equipment-list-rev.-0"><span class="header-section-number">16.3</span> 3. Peralatan Sistem Regenerasi &amp; Neutralization Pit (<code>TDS Rev.1B, hal. 15–17; Equipment List Rev. 0</code>)</a></li>
+  <li><a href="#filosofi-ic-alarm-setpoint-interlock-plc-mbp" id="toc-filosofi-ic-alarm-setpoint-interlock-plc-mbp" class="nav-link" data-scroll-target="#filosofi-ic-alarm-setpoint-interlock-plc-mbp"><span class="header-section-number">16.4</span> 4. Filosofi I&amp;C, Alarm, Setpoint &amp; Interlock PLC MBP</a>
+  <ul class="collapse">
+  <li><a href="#daftar-instrumen-alarm-setpoint-kunci-mbp-rev.-3-as-built" id="toc-daftar-instrumen-alarm-setpoint-kunci-mbp-rev.-3-as-built" class="nav-link" data-scroll-target="#daftar-instrumen-alarm-setpoint-kunci-mbp-rev.-3-as-built"><span class="header-section-number">16.4.1</span> 4.1 Daftar Instrumen, Alarm &amp; Setpoint Kunci MBP (<code>Rev. 3 As-Built</code>)</a></li>
+  <li><a href="#ringkasan-interlock-plc-filosofi-fail-safe-katup-regenerasi-logic-diagram-rev.-1" id="toc-ringkasan-interlock-plc-filosofi-fail-safe-katup-regenerasi-logic-diagram-rev.-1" class="nav-link" data-scroll-target="#ringkasan-interlock-plc-filosofi-fail-safe-katup-regenerasi-logic-diagram-rev.-1"><span class="header-section-number">16.4.2</span> 4.2 Ringkasan Interlock PLC &amp; Filosofi <em>Fail-Safe</em> Katup Regenerasi (<code>Logic Diagram Rev. 1</code>)</a></li>
+  </ul></li>
+  <li><a href="#benchmark-desain-manajemen-resin-mbp-cps-vs-standar-industri" id="toc-benchmark-desain-manajemen-resin-mbp-cps-vs-standar-industri" class="nav-link" data-scroll-target="#benchmark-desain-manajemen-resin-mbp-cps-vs-standar-industri"><span class="header-section-number">16.5</span> 5. Benchmark Desain &amp; Manajemen Resin MBP CPS vs Standar Industri</a></li>
+  <li><a href="#referensi" id="toc-referensi" class="nav-link" data-scroll-target="#referensi"><span class="header-section-number">16.6</span> Referensi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html">BAB V — Sistem Demineralisasi: Mixed Bed Polisher (MBP)</a></li><li class="breadcrumb-item"><a href="../bab-5-demineralisasi-mbp/16-mbp-technical-design.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mbp-design" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB)</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Bab ini menyajikan <strong>lapisan desain teknis (<em>Technical Design Knowledge</em>)</strong> sistem demineralisasi <strong>Mixed Bed Polisher (MBP — <code>P1GBF60/70BB001</code>)</strong> beserta sistem penyimpanan/injeksi regeneran (<code>HCl</code> &amp; <code>NaOH</code>), <em>Mixing Air Blower</em>, <em>Resin Trap</em>, <em>Neutralization Pit</em>, serta filosofi I&amp;C/interlock PLC di WTP PLTU Cirebon (<code>P1GB</code>, <strong>VA Tech WABAG Limited</strong>) berdasarkan <strong><code>TDS Rev.1B</code> (<code>hal. 14–17</code>)</strong>, <strong><code>O&amp;M WTP Vol.1</code></strong>, <strong><code>Equipment List Rev. 0</code></strong>, <strong><code>Appendix Q — MB Calculation</code></strong>, <strong><code>Instrument Set Point List Rev. 3 As-Built</code></strong>, dan <strong><code>Control Loop &amp; Logic Diagram Rev. 1</code></strong>, lengkap dengan <em>benchmark</em> terhadap <strong>EPRI 1019635</strong> dan <strong>The Nalco Water Handbook (4th Ed.)</strong>.</p>
+<hr>
+<section id="diagram-alur-proses-demineralisasi-regenerasi-p1gb" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="diagram-alur-proses-demineralisasi-regenerasi-p1gb"><span class="header-section-number">16.1</span> 1. Diagram Alur Proses Demineralisasi &amp; Regenerasi (<code>P1GB</code>)</h2>
+<pre class="mermaid"><code>flowchart LR
+    FWST["Fresh Water Tank&lt;br/&gt;P1GKB10CL001 (&amp;lt;15 mg/L TDS)"] --&gt; PWP["Permeate Water Pumps&lt;br/&gt;P1GBK54/55AP001&lt;br/&gt;2×100% (35 m³/h, 35 mwc)"]
+    PWP --&gt; MBP["Mixed Bed Polishers&lt;br/&gt;P1GBF60/70BB001 (26,5 m³/h/unit)&lt;br/&gt;Kation 0,65 m³ + Anion 1,30 m³"]
+    MBP --&gt; RT["Resin Traps&lt;br/&gt;P1GBF60/70AT001&lt;br/&gt;NB 80, 60 µm SS316"]
+    RT --&gt; DEMIN["Demin Water Tanks A/B&lt;br/&gt;P1GHC10/20CL001&lt;br/&gt;(&amp;lt;0,1 µS/cm, SiO₂ &amp;lt;10 ppb)"]
+    HCL["Acid System (HCl 33%)&lt;br/&gt;Tank P1GBN01BB001 (30,39 m³) + Fume P1GBN01AT501&lt;br/&gt;Transfer P1GBN02AP001/002 → Inj. P1GBN07BB001 / P1GBN08AP001–002"] -.-&gt;|"65 kg HCl 100% @ 5%"| MBP
+    NAOH["Caustic System (NaOH 48%)&lt;br/&gt;Tank P1GBN29BB001 (30,39 m³) + CO₂ Abs. P1GBN29AT501&lt;br/&gt;Transfer P1GBN30AP001/002 → Inj. P1GBN34BB001 / P1GBN35AP001–002"] -.-&gt;|"130 kg NaOH 100% @ 4%"| MBP
+    REGP["Regeneration Pumps&lt;br/&gt;P1GBP61/62AP001 (16 m³/h)&lt;br/&gt;FCV P1GBP81AA081"] -.-&gt;|"Air Dilusi &amp; Bilas"| MBP
+    AIR["Mixing Air Blowers&lt;br/&gt;P1GBC30/31AN001 (150 Nm³/h)"] -.-&gt;|"Air Mix"| MBP
+    AIR -.-&gt;|"Air Grid P1GBC30BR001"| NPIT
+    MBP -.-&gt;|"Limbah Regenerasi"| NPIT["Neutralization Pit&lt;br/&gt;P1GBR70BB001 (130,05 m³ RCC)&lt;br/&gt;Pumps P1GBR71/72AP001 (46 m³/h)"]</code></pre>
+<p><em>(Skema proses konseptual buatan penulis berdasarkan <code>TDS Rev.1B</code> dan tag KKS resmi as-built dari <code>Equipment List T07119-XV00-P1GB-120001 Rev. 0</code>; bukan pengganti P&amp;ID resmi <code>T07119-XG02-P1GB-120001</code>.)</em></p>
+<hr>
+</section>
+<section id="spesifikasi-vessel-hidrolika-resin-mbp-p1gbf6070bb001" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="spesifikasi-vessel-hidrolika-resin-mbp-p1gbf6070bb001"><span class="header-section-number">16.2</span> 2. Spesifikasi Vessel, Hidrolika &amp; Resin MBP (<code>P1GBF60/70BB001</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensi Desain</th>
+<th>Spesifikasi Resmi CPS (<code>TDS Rev.1B, hal. 14–15; Equipment List Rev. 0</code>)</th>
+<th>Klasifikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tag KKS &amp; Konfigurasi</strong></td>
+<td><strong><code>P1GBF60BB001</code></strong> (MBP A) &amp; <strong><code>P1GBF70BB001</code></strong> (MBP B); <code>TDS</code>: <code>2 × 50%</code>, sedangkan <code>O&amp;M hal. 10</code> &amp; <code>Equipment List Rev. 0</code> menyebut <code>2 × 100%</code> (lihat <code>ALIGN-02</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Permeate Water Pumps (Hulu)</strong></td>
+<td><strong><code>P1GBK54AP001</code></strong>, <strong><code>P1GBK55AP001</code></strong>; <code>2 × 100%</code>, <strong><code>35 m³/h</code></strong>, head <strong><code>35 mwc</code></strong></td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Kapasitas &amp; Hidrolika</strong></td>
+<td>Kapasitas net <strong><code>26,5 m³/h</code></strong> per vessel (<code>26,7 m³/h</code> gross; <code>O&amp;M hal. 5</code>: <code>25 m³/h</code>); kecepatan bed <strong><code>21 m³/m²/h</code></strong> (<code>14 BV/h</code>); luas bed <strong><code>1,29 m²</code></strong>; <em>output</em> net antar-regenerasi <strong><code>3.180 m³</code></strong> (<code>3.209 m³</code> gross)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Dimensi, Material &amp; PSV Vessel</strong></td>
+<td><code>D 1,3 m × H 3,4 m</code>, <code>ASME Sec. VIII Div. 1</code>, tekanan desain <strong><code>9 kg/cm²(a)</code></strong>, Carbon Steel <code>A516 Gr. 70</code> + <em>rubber lining</em> <strong><code>4,8 mm</code></strong>; koneksi <code>80 mm</code>; PSV <strong><code>P1GBF67AA191</code></strong> / <strong><code>P1GBF77AA191</code></strong> (<code>8,00 kg/cm²a</code>, PVC <code>40 × 25 mm</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Bed Depth, Freeboard &amp; ΔP</strong></td>
+<td>Kedalaman bed nominal <strong><code>1,5 m</code></strong> (<code>1.515 mm</code> <em>shrunk</em> / <code>1.777 mm</code> <em>swollen</em> / <code>1.675 mm</code> <em>end-of-run</em>); <em>freeboard</em> <strong><code>100%</code></strong> (<code>1,165 m</code>); ΔP clean <strong><code>0,25 kg/cm²</code></strong> (<code>26 kPa</code> di <code>App. Q</code>) / dirty <strong><code>0,8 kg/cm²</code></strong> (alarm <code>DPIS</code> <strong><code>0,7 kg/cm²</code></strong>)</td>
+<td>Design / Alarm</td>
+</tr>
+<tr class="even">
+<td><strong>Resin Kation (Desain)</strong></td>
+<td><strong>Rohm &amp; Haas <code>Amberjet 1000H</code></strong> (Gel SAC, UPS), volume <strong><code>0,65 m³</code></strong>/unit (<code>650 L</code>; <em>volume to purchase</em> <code>700 L</code>), ukuran <strong><code>630 ± 50 µm</code></strong>, <em>operating capacity</em> <strong><code>0,79 eq/L</code></strong> (<code>TDS</code>) / <strong><code>0,92 eq/L</code></strong> (<code>App. Q</code> — lihat <code>ALIGN-11</code>), kebutuhan <strong><code>65 kg</code> HCl 100%</strong> per regenerasi</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Resin Anion (Desain)</strong></td>
+<td><strong>Rohm &amp; Haas <code>Amberjet 4200Cl</code></strong> (Gel SBA Type I, UPS), volume <strong><code>1,30 m³</code></strong>/unit (<code>1.300 L</code>), ukuran <strong><code>600–800 µm</code></strong>, <em>operating capacity</em> <strong><code>0,55 eq/L</code></strong> (<code>TDS</code>) / <strong><code>0,50 eq/L</code></strong> (<code>App. Q</code> — lihat <code>ALIGN-11</code>), kebutuhan <strong><code>130 kg</code> NaOH 100%</strong> per regenerasi <em>(aktual lapangan: MBP A <strong>Samyang</strong>, MBP B <strong>Dow/Amberlite 4200Cl</strong>)</em></td>
+<td>Design vs Observed</td>
+</tr>
+<tr class="even">
+<td><strong>Resin Traps</strong></td>
+<td><strong><code>P1GBF60AT001</code></strong> (MBP A) &amp; <strong><code>P1GBF70AT001</code></strong> (MBP B), Conical Screen <code>NB 80</code>, SS316 (<code>A240 TP 316</code>), ukuran mesh <strong><code>60 µm</code></strong></td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Backwash &amp; Rinse Desain</strong></td>
+<td><em>Backwash</em> <strong><code>9 m/h</code> / <code>10 menit</code></strong> (<code>5,9 m³</code>); <em>Fast Rinse</em> <strong><code>21 m/h</code> / <code>125 menit</code></strong> (<code>44,1 m³</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Target Kualitas Outlet</strong></td>
+<td>Konduktivitas <strong><code>&lt; 0,1 µS/cm</code></strong>, Silika <strong><code>&lt; 10 ppb</code></strong> (alarm dini <code>P1GBK63CQ001</code> <strong><code>H = 5 ppb</code></strong>), Natrium <strong><code>&lt; 5 ppb</code></strong> <em>(target kemurnian EPRI lebih ketat: <code>Na ≤ 2 ppb</code> — lihat <a href="../bab-1-fondasi/01-overview-makeup-limits.html" class="quarto-xref"><span>Bab 1</span></a> &amp; <a href="../lampiran/app-a-controlled-limits.html" class="quarto-xref"><span>Lampiran A</span></a>)</em></td>
+<td>Guaranteed / Alarm / EPRI Target</td>
+</tr>
+</tbody>
+</table>
+<section id="verifikasi-rasio-resin-dosis-regeneran-spesifik-cps-calculated-value" class="level3" data-number="16.2.1">
+<h3 data-number="16.2.1" class="anchored" data-anchor-id="verifikasi-rasio-resin-dosis-regeneran-spesifik-cps-calculated-value"><span class="header-section-number">16.2.1</span> Verifikasi Rasio Resin &amp; Dosis Regeneran Spesifik CPS (<em>Calculated Value</em>)</h3>
+<div class="callout callout-style-default callout-tip callout-titled" title="Standar &amp; Teori — Analisis Engineering Desain MBP CPS vs EPRI 1019635 (Sec. 10.2 &amp; 15.4)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Standar &amp; Teori — Analisis Engineering Desain MBP CPS vs EPRI 1019635 (Sec. 10.2 &amp; 15.4)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Rasio Volumetrik &amp; Kapasitas Ekivalen Kation : Anion</strong>:
+<ul>
+<li>Volume Kation <code>0,65 m³</code> vs Anion <code>1,30 m³</code> (<strong>rasio volumetrik <code>1 : 2</code> atau <code>33% : 67%</code></strong>).</li>
+<li>Kapasitas tukar desain basis <code>TDS Rev.1B</code>: Kation = <span class="math inline">\(650\ \text{L} \times 0{,}79\ \text{eq/L} = \mathbf{513{,}5\ \text{eq}}\)</span>; Anion = <span class="math inline">\(1.300\ \text{L} \times 0{,}55\ \text{eq/L} = \mathbf{715{,}0\ \text{eq}}\)</span> (basis <code>Appendix Q</code>: Kation <code>599 eq</code> @ <code>0,92 eq/L</code>; Anion <code>647 eq</code> @ <code>0,50 eq/L</code>).</li>
+<li>Pemberian cadangan kapasitas anion yang lebih besar dibanding kation sangat rasional untuk air <em>permeate</em> RO tanpa <em>degasifier</em> yang masih membawa sisa gas <strong><code>CO₂</code></strong> (<code>0,014 meq/L</code> bebas + <code>0,004 meq/L</code> <code>HCO₃⁻</code>) dan silika (<code>SiO₂</code>), yang seluruhnya membebani resin anion.</li>
+</ul></li>
+<li><strong>Dosis Regeneran Spesifik (<em>Regenerant Dosage</em>)</strong>:
+<ul>
+<li><strong>Kation (<code>HCl</code>)</strong>: <span class="math inline">\(\frac{65\ \text{kg HCl 100\%}}{0{,}65\ \text{m}^3} = \mathbf{100\ \text{kg HCl / m}^3\ \text{resin}}\)</span> (setara <strong><code>196,97 kg</code></strong> <code>HCl 33%</code> per regenerasi sesuai <code>Appendix M P1GB</code>).</li>
+<li><strong>Anion (<code>NaOH</code>)</strong>: <span class="math inline">\(\frac{130\ \text{kg NaOH 100\%}}{1{,}30\ \text{m}^3} = \mathbf{100\ \text{kg NaOH / m}^3\ \text{resin}}\)</span> (setara <strong><code>270,83 kg</code></strong> <code>NaOH 48% Rayon Grade</code> per regenerasi sesuai <code>Appendix M P1GB</code>).</li>
+<li>Dibandingkan rentang tipikal <code>EPRI hal. 10-4</code> (<code>64–96 kg NaOH/m³</code>), dosis desain CPS (<code>100 kg/m³</code>) tergolong <strong>konservatif-tinggi</strong> untuk memastikan tingkat konversi situs aktif tinggi dan kebocoran silika sangat rendah (<code>&lt; 10 ppb</code>).</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="parameter-kalkulasi-desain-wabagrohm-haas-appendix-q-annexure-iii" class="level3" data-number="16.2.2">
+<h3 data-number="16.2.2" class="anchored" data-anchor-id="parameter-kalkulasi-desain-wabagrohm-haas-appendix-q-annexure-iii"><span class="header-section-number">16.2.2</span> Parameter Kalkulasi Desain Wabag–Rohm &amp; Haas (<code>Appendix Q — Annexure III</code>)</h3>
+<p>Lembar kalkulasi resmi <em>Calculation of a Demineralisation Plant with Rohm and Haas Ion Exchange Resins</em> (<strong><code>Appendix Q — MB Calculation, Annexure III</code></strong>) menetapkan dasar perhitungan neraca ionik, dimensi bed, kebutuhan regeneran, dan volume air regenerasi untuk sistem <em>working mixed bed</em> tanpa <em>degasifier</em> di CPS (<code>P1GB</code>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter Kalkulasi (<code>Appendix Q — Annexure III</code>)</th>
+<th style="text-align: right;">Kation (<code>Amberjet 1000 H</code>)</th>
+<th style="text-align: right;">Anion (<code>Amberjet 4200 Cl</code>)</th>
+<th style="text-align: right;">Gabungan / Vessel</th>
+<th>Klasifikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Basis Air Umpan (BWRO <em>Permeate</em>)</strong></td>
+<td style="text-align: right;">Total Kation <strong><code>0,187 meq/L</code></strong> (<code>Na 0,170</code>, <code>Mg+Fe 0,006</code>, <code>K 0,005</code>, <code>NH₄ 0,004</code>, <code>Ca 0,002</code>)</td>
+<td style="text-align: right;">Total Anion <strong><code>0,187 meq/L</code></strong> (<code>Cl 0,179</code>, <code>HCO₃ 0,004</code>, <code>NO₃ 0,003</code>, <code>SO₄ 0,001</code>) + Free <code>CO₂</code> <code>0,014</code> + <code>SiO₂</code> <code>0,0010</code> = <strong><code>0,202 meq/L</code></strong></td>
+<td style="text-align: right;">Suhu <strong><code>32 °C</code></strong>, <code>pH 5,80</code>, organik <code>0 mg/L as KMnO₄</code>, konduktivitas pendekatan <strong><code>24 µS/cm</code> @ <code>25 °C</code></strong></td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Laju Alir &amp; Siklus Operasi</strong></td>
+<td style="text-align: right;">Waktu servis <strong><code>120,0 jam</code></strong></td>
+<td style="text-align: right;">Waktu servis <strong><code>120,0 jam</code></strong></td>
+<td style="text-align: right;"><strong><code>26,5 m³/h</code> net</strong> (<code>26,7 m³/h</code> gross); <strong><code>14 BV/h</code></strong> (<code>21 m/h</code>); <em>output</em> <strong><code>3.180 m³</code> net</strong> (<code>3.209 m³</code> gross)</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Volume Resin &amp; Beban Ionik</strong></td>
+<td style="text-align: right;"><strong><code>650 L</code></strong> (basis bentuk <code>Na</code>; beli <code>700 L</code>); <em>ionic load</em> <strong><code>599 eq</code></strong></td>
+<td style="text-align: right;"><strong><code>1.300 L</code></strong> (basis bentuk <code>Cl</code>); <em>ionic load</em> <strong><code>647 eq</code></strong></td>
+<td style="text-align: right;">Total <strong><code>1.950 L</code></strong> (<code>1,95 m³</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong><em>Operating Capacity</em> &amp; <em>Safety Factor</em></strong></td>
+<td style="text-align: right;"><strong><code>0,92 eq/L R</code></strong> (<em>SF</em> <strong><code>0,77</code></strong>)</td>
+<td style="text-align: right;"><strong><code>0,50 eq/L R</code></strong> (<em>SF</em> <strong><code>0,98</code></strong>)</td>
+<td style="text-align: right;">—</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Regeneran, Konsentrasi &amp; Suhu Injeksi</strong></td>
+<td style="text-align: right;"><code>HCl</code> <strong><code>5,0%</code></strong> (<code>100 g/L R</code>, <code>65 kg 100%</code>)</td>
+<td style="text-align: right;"><code>NaOH</code> <strong><code>4,0% @ 32 °C</code></strong> (<code>100 g/L R</code>, <code>130 kg 100%</code>)</td>
+<td style="text-align: right;">Konsumsi: <code>20,4 g HCl/m³</code> &amp; <code>40,9 g NaOH/m³</code></td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Rasio &amp; Ekses Regeneran</strong></td>
+<td style="text-align: right;"><strong><code>297%</code></strong> teori (ekses <code>1.182 eq</code>)</td>
+<td style="text-align: right;"><strong><code>503%</code></strong> teori (ekses <code>2.603 eq</code>)</td>
+<td style="text-align: right;">—</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Kebutuhan Air Regenerasi</strong></td>
+<td style="text-align: right;">Dilusi <strong><code>1,1 m³</code></strong>; <em>Displacement</em> <strong><code>2,0 m³</code></strong></td>
+<td style="text-align: right;">Dilusi <strong><code>3,0 m³</code></strong>; <em>Displacement</em> <strong><code>3,9 m³</code></strong></td>
+<td style="text-align: right;"><em>Backwash</em> <strong><code>5,9 m³</code></strong>; <em>Fast rinse</em> <strong><code>44,1 m³</code></strong>; <strong>Total <code>60,0 m³</code>/siklus</strong> (<em>TDS waste</em> <code>129 meq/L</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Kedalaman Bed (<em>Shrunk / Swollen / End-of-Run</em>)</strong></td>
+<td style="text-align: right;"><code>505</code> / <code>534</code> / <code>515 mm</code></td>
+<td style="text-align: right;"><code>1.010</code> / <code>1.243</code> / <code>1.160 mm</code></td>
+<td style="text-align: right;"><strong><code>1.515</code></strong> / <strong><code>1.777</code></strong> / <strong><code>1.675 mm</code></strong> (<code>D = 1.300 mm</code>, <code>A = 1,29 m²</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Hilang Tekan (<em>Pressure Drop</em>) Desain</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>26 kPa</code></strong> (<code>≈ 0,26 bar</code> atau <code>0,265 kg/cm²</code>)</td>
+<td>Design value</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Catatan Penyelarasan &amp; Verifikasi Teknis — ALIGN-11: Perbedaan Notasi Operating Capacity Resin (TDS Rev.1B vs Appendix Q)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Catatan Penyelarasan &amp; Verifikasi Teknis — ALIGN-11: Perbedaan Notasi Operating Capacity Resin (TDS Rev.1B vs Appendix Q)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Terdapat perbedaan minor pada pencatatan <em>operating capacity</em> desain antar dua dokumen konstruksi resmi VA Tech WABAG:</p>
+<ul>
+<li><strong><code>TDS Rev.1B</code> (<code>hal. 14</code>)</strong>: mencatat <em>operating capacity</em> kation <strong><code>0,79 eq/L</code></strong> (<code>513,5 eq</code>) dan anion <strong><code>0,55 eq/L</code></strong> (<code>715,0 eq</code>).</li>
+<li><strong><code>Appendix Q — MB Calculation (Annexure III)</code></strong>: mencatat <em>operating capacity</em> kation <strong><code>0,92 eq/L</code></strong> (<code>599 eq</code>, <em>safety factor</em> <code>0,77</code>) dan anion <strong><code>0,50 eq/L</code></strong> (<code>647 eq</code>, <em>safety factor</em> <code>0,98</code>) pada referensi bentuk ionik <code>Na</code> &amp; <code>Cl</code>.</li>
+</ul>
+<p>Perbedaan ini bersumber dari perbedaan basis konversi bentuk ionik dan <em>safety factor</em> pada pemodelan perangkat lunak Rohm &amp; Haas terhadap beban desain <code>3.209 m³</code> gross (<code>0,187</code> / <code>0,202 meq/L</code>), <strong>tanpa mengubah parameter fisik maupun operasional utama</strong>: kedua dokumen identik 100% pada volume resin (<strong><code>650 L</code> kation / <code>1.300 L</code> anion</strong>), dosis regeneran murni (<strong><code>65 kg HCl</code> / <code>130 kg NaOH</code> 100%</strong>), dan <em>output</em> net desain (<strong><code>3.180 m³</code></strong>). <em>(Catatan tambahan: Section 4 <code>Appendix Q</code> mencantumkan basis suplai <code>35% HCl</code>, sedangkan <code>TDS Rev.1B</code> dan <code>Appendix M — Chemical Consumption List P1GB</code> menetapkan konsentrasi komersial <strong><code>33% HCl</code></strong> sehingga kebutuhan komersialnya adalah <code>65 / 0,33 = 196,97 kg/siklus</code>.)</em></p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="peralatan-sistem-regenerasi-neutralization-pit-tds-rev.1b-hal.-1517-equipment-list-rev.-0" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="peralatan-sistem-regenerasi-neutralization-pit-tds-rev.1b-hal.-1517-equipment-list-rev.-0"><span class="header-section-number">16.3</span> 3. Peralatan Sistem Regenerasi &amp; Neutralization Pit (<code>TDS Rev.1B, hal. 15–17; Equipment List Rev. 0</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Peralatan Pendukung MBP</th>
+<th>Tag KKS Resmi (<code>Equipment List Rev. 0</code>)</th>
+<th>Spesifikasi Resmi CPS (<code>TDS Rev.1B, hal. 15–17</code>)</th>
+<th>Klasifikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Acid Storage Tank (<code>HCl 33%</code>) &amp; Fume Absorbers</strong></td>
+<td><strong><code>P1GBN01BB001</code></strong>; Fume Absorbers <strong><code>P1GBN01AT501</code></strong>, <strong><code>P1GBN22AT501</code></strong></td>
+<td><code>1 × 100%</code>, <strong><code>30,39 m³</code></strong> (<em>retention</em> <code>30 hari</code>, <code>D 3,0 × H 4,3 + 0,2 m</code>), CS <code>A516 Gr.70</code> + <em>rubber lining</em> <code>4,8 mm</code>; Fume Absorber <code>2 × 100%</code> (solenoid air servis <code>P1GHB52AA051/052</code>, <code>F.C.</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Caustic Storage Tank (<code>NaOH 48%</code>) &amp; <code>CO₂</code> Absorber</strong></td>
+<td><strong><code>P1GBN29BB001</code></strong>; <code>CO₂</code> Absorber <strong><code>P1GBN29AT501</code></strong></td>
+<td><code>1 × 100%</code>, <strong><code>30,39 m³</code></strong> (<em>retention</em> <code>30 hari</code>, <code>D 3,0 × H 4,3 + 0,2 m</code>), CS <code>A516 Gr.70</code> + <em>rubber lining</em> <code>4,8 mm</code>; <code>CO₂</code> Absorber <code>1 × 100%</code> mencegah karbonasi <code>NaOH</code></td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Acid Unloading / Transfer Pumps</strong></td>
+<td><strong><code>P1GBN02AP001</code></strong>, <strong><code>P1GBN02AP002</code></strong></td>
+<td><code>2 × 100%</code>, Chemtrol Ind., <strong><code>10 m³/h</code></strong>, head <code>15 mwc</code>, <code>1,5 kW @ 2.900 rpm</code>, FRP Vinyl Ester / shaft SS316</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Caustic Unloading / Transfer Pumps</strong></td>
+<td><strong><code>P1GBN30AP001</code></strong>, <strong><code>P1GBN30AP002</code></strong></td>
+<td><code>2 × 100%</code>, Flowserve, <strong><code>10 m³/h</code></strong>, head <code>15 mwc</code>, <code>2,2 kW @ 1.405 rpm</code>, SS316 / impeller Duplex SS</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Acid &amp; Caustic Injection Tanks (MBP)</strong></td>
+<td><strong><code>P1GBN07BB001</code></strong> (Acid), <strong><code>P1GBN34BB001</code></strong> (Caustic)</td>
+<td>Masing-masing <code>1 × 100%</code>, <strong><code>0,5 m³</code></strong> (<em>retention</em> 1 hari, <code>D 0,8 × H 1,0 + 0,2 m</code>), FRP Vinyl Ester (<code>HCl 33%</code> &amp; <code>NaOH 48%</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Acid &amp; Caustic Injection Pumps</strong></td>
+<td><strong><code>P1GBN08AP001/002</code></strong> (Acid), <strong><code>P1GBN35AP001/002</code></strong> (Caustic)</td>
+<td>Masing-masing <code>2 × 100%</code>, Positive Diaphragm <strong><code>600 L/h</code></strong>, <code>5 kg/cm²(a)</code>, <code>0,75 kW</code> (Acid: PVC/Ceramic/PTFE, PSV <code>P1GBN12AA191</code> <code>7,0 kg/cm²a</code>; Caustic: SS316/PTFE, PSV <code>P1GBN39AA191</code> <code>8,5 kg/cm²a</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Mixing Air Blowers</strong></td>
+<td><strong><code>P1GBC30AN001</code></strong>, <strong><code>P1GBC31AN001</code></strong></td>
+<td><code>2 × 100%</code>, Everest Twin Lobe, <strong><code>150 Nm³/h</code></strong>, head <code>5 mwc</code>, <code>5,5 kW @ 1.450 rpm</code>, Cast Iron <code>A48 Gr.30</code> (PSV <code>P1GBC30/31AA191</code> <code>1,75 kg/cm²a</code>)</td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Regeneration Pumps</strong></td>
+<td><strong><code>P1GBP61AP001</code></strong>, <strong><code>P1GBP62AP001</code></strong></td>
+<td><code>2 × 100%</code>, Flowserve, <strong><code>16 m³/h</code></strong>, head <code>35 mwc</code>, <code>3,7 kW @ 2.870 rpm</code>, SS316 / Duplex SS</td>
+<td>Design value</td>
+</tr>
+<tr class="odd">
+<td><strong>Neutralization Pit &amp; Air Grid</strong></td>
+<td><strong><code>P1GBR70BB001</code></strong>; Air Grid <strong><code>P1GBC30BR001</code></strong>; Safety Shower <strong><code>P1GBR70AZ001</code></strong></td>
+<td><code>1 × 100%</code>, underground RCC (Scope Doosan), <strong><code>130,05 m³</code></strong> (<code>12,75 × 3,4 × 3,0 m</code>), dilengkapi <em>air mixing grid</em></td>
+<td>Design value</td>
+</tr>
+<tr class="even">
+<td><strong>Neutralization Pumps</strong></td>
+<td><strong><code>P1GBR71AP001</code></strong>, <strong><code>P1GBR72AP001</code></strong></td>
+<td><code>2 × 100%</code>, Flowserve, <strong><code>46 m³/h</code></strong>, head <code>30 mwc</code>, <code>7,5 kW @ 2.870 rpm</code>, SS316 / Duplex SS</td>
+<td>Design value</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="filosofi-ic-alarm-setpoint-interlock-plc-mbp" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="filosofi-ic-alarm-setpoint-interlock-plc-mbp"><span class="header-section-number">16.4</span> 4. Filosofi I&amp;C, Alarm, Setpoint &amp; Interlock PLC MBP</h2>
+<p>Pengendalian dan proteksi sistem MBP pada PLC WTP (<code>P1WTS01CJX01~06</code>) ditetapkan dalam <strong><code>Instrument Set Point List Rev. 3 As-Built</code> (<code>T07119-YL21-P1GB-120001</code>)</strong>, <strong><code>Control Valve List Rev. 2</code> (<code>T07119-XN00-P1GB-120002</code>)</strong>, dan <strong><code>Control Loop &amp; Logic Diagram Rev. 1</code> (<code>T07119-YF00-P1GB-120001</code>)</strong>.</p>
+<section id="daftar-instrumen-alarm-setpoint-kunci-mbp-rev.-3-as-built" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="daftar-instrumen-alarm-setpoint-kunci-mbp-rev.-3-as-built"><span class="header-section-number">16.4.1</span> 4.1 Daftar Instrumen, Alarm &amp; Setpoint Kunci MBP (<code>Rev. 3 As-Built</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag KKS Instrumen</th>
+<th>Deskripsi &amp; Tipe</th>
+<th>Rentang Operasi</th>
+<th>Fungsi PLC</th>
+<th style="text-align: right;">HH</th>
+<th style="text-align: right;">H</th>
+<th style="text-align: right;">L</th>
+<th style="text-align: right;">LL</th>
+<th style="text-align: right;">Setpoint</th>
+<th>Klasifikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>P1GBF62CQ001</code></strong>, <strong><code>P1GBF72CQ001</code></strong></td>
+<td>MBP A/B Outlet Conductivity (<code>AT</code>, <code>AI</code>)</td>
+<td><code>0–1 µS/cm</code></td>
+<td><strong><code>IZA</code></strong> <em>(Ind., Trip, Alarm)</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>0,1</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm / Trip</td>
+</tr>
+<tr class="even">
+<td><strong><code>P1GBK63CQ001</code></strong></td>
+<td>MBP Outlet Silica Analyzer (<code>AT</code>, <code>AI</code>)</td>
+<td><code>0–100 ppb</code></td>
+<td><strong><code>IRA</code></strong> <em>(Ind., Rec., Alarm)</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>5</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm <em>(2× lebih ketat dari garansi <code>10 ppb</code>)</em></td>
+</tr>
+<tr class="odd">
+<td><strong><code>P1GBK63CQ002</code></strong></td>
+<td>MBP Outlet pH Analyzer (<code>AT</code>, <code>AI</code>)</td>
+<td><code>0–14 pH</code></td>
+<td><strong><code>IRA</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>8</code></strong></td>
+<td style="text-align: right;"><strong><code>6</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm</td>
+</tr>
+<tr class="even">
+<td><strong><code>P1GBF62CP080</code></strong>, <strong><code>P1GBF72CP080</code></strong></td>
+<td>MBP A/B Differential Pressure Switch (<code>DPIS</code>, <code>DI</code>)</td>
+<td><code>0–2 kg/cm²</code></td>
+<td><strong><code>CA</code></strong> <em>(Control, Alarm)</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>0,7</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm <em>(pra-batas dirty <code>0,8 kg/cm²</code>)</em></td>
+</tr>
+<tr class="odd">
+<td><strong><code>P1GBP81CF001</code></strong> / <strong><code>P1GBP81AA081</code></strong></td>
+<td>Regen Pump Header Flow (<code>FT</code>, <code>AI</code>) &amp; Globe FCV (PID Sh. 67)</td>
+<td><code>0–30 m³/h</code></td>
+<td><strong><code>YIC</code></strong> <em>(Dev. <code>±10%</code>, <code>10 s</code>)</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>16</code></strong></td>
+<td>Normal control setpoint</td>
+</tr>
+<tr class="even">
+<td><strong><code>P1GBN01CL001</code></strong>, <strong><code>P1GBN29CL001</code></strong></td>
+<td>Acid &amp; Caustic Storage Tank Level (<code>LT</code>, <code>AI</code>)</td>
+<td><code>0–4.500 mm</code></td>
+<td><strong><code>ICA</code></strong></td>
+<td style="text-align: right;"><strong><code>4.300</code></strong></td>
+<td style="text-align: right;"><strong><code>4.200</code></strong></td>
+<td style="text-align: right;"><strong><code>500</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm / Interlock</td>
+</tr>
+<tr class="odd">
+<td><strong><code>P1GBN07CL080</code></strong>, <strong><code>P1GBN34CL080</code></strong></td>
+<td>Acid &amp; Caustic Injection Tank (MBP) Level Switches (<code>LS</code>, <code>DI</code>)</td>
+<td><code>0–1.200 mm</code></td>
+<td><strong><code>IZA</code></strong> (<code>XG01</code> / <code>XG02</code>)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>900</code></strong></td>
+<td style="text-align: right;"><strong><code>300</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm / Trip</td>
+</tr>
+<tr class="even">
+<td><strong><code>P1GBR70CL001</code></strong></td>
+<td>Neutralization Pit Level (<code>LT</code>, <code>AI</code>)</td>
+<td><code>0–4.900 mm</code></td>
+<td><strong><code>ICA</code></strong></td>
+<td style="text-align: right;"><strong><code>3.000</code></strong></td>
+<td style="text-align: right;"><strong><code>2.900</code></strong></td>
+<td style="text-align: right;"><strong><code>500</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Alarm / Auto-start</td>
+</tr>
+<tr class="odd">
+<td><strong><code>P1GBR83CQ001</code></strong></td>
+<td>Neutralization Pump Outlet pH (<code>AT</code>, <code>AI</code>)</td>
+<td><code>0–14 pH</code></td>
+<td><strong><code>ICA</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>8</code></strong></td>
+<td style="text-align: right;"><strong><code>6</code></strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>7</code></strong></td>
+<td>Control / Alarm</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ringkasan-interlock-plc-filosofi-fail-safe-katup-regenerasi-logic-diagram-rev.-1" class="level3" data-number="16.4.2">
+<h3 data-number="16.4.2" class="anchored" data-anchor-id="ringkasan-interlock-plc-filosofi-fail-safe-katup-regenerasi-logic-diagram-rev.-1"><span class="header-section-number">16.4.2</span> 4.2 Ringkasan Interlock PLC &amp; Filosofi <em>Fail-Safe</em> Katup Regenerasi (<code>Logic Diagram Rev. 1</code>)</h3>
+<div class="callout callout-style-default callout-warning callout-titled" title="Peringatan Operasi &amp; Interlock — Proteksi Pompa, Blower, Netralisasi &amp; Katup Fail-Close Bahan Kimia">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Peringatan Operasi &amp; Interlock — Proteksi Pompa, Blower, Netralisasi &amp; Katup Fail-Close Bahan Kimia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Proteksi Kualitas Outlet (<code>IZA</code> &amp; <em>Early Warning</em> Silika)</strong>:
+<ul>
+<li>Konduktivitas outlet MBP A/B (<strong><code>P1GBF62/72CQ001</code></strong>) memiliki fungsi <strong><code>IZA</code> (<code>H = 0,1 µS/cm</code>)</strong> untuk mencegah air <em>off-spec</em> masuk ke <em>Demin Water Storage Tank</em> (<code>P1GHC10/20CL001</code>).</li>
+<li><em>Online Silica Analyzer</em> (<strong><code>P1GBK63CQ001</code></strong>) disetel pada <strong><code>H = 5 ppb</code></strong> — <strong>dua kali lebih ketat daripada garansi kontrak <code>10 ppb</code></strong> — guna menangkap <em>breakthrough</em> silika dini (<code>85–95%</code> dari siklus) sebelum konduktivitas melonjak.</li>
+</ul></li>
+<li><strong>Interlock Pompa &amp; <em>Blower</em> Pendukung (<code>Sheets 21–23, 27, 47, 55</code>)</strong>:
+<ul>
+<li><strong>Permeate Water Pumps (<code>P1GBK54/55AP001</code>, Sh. 21)</strong>: Auto-start bila salah satu MBP A/B berada pada <code>ServiceModeStep (1–2)</code> atau <code>RegenerationModeStep (1–2)</code>; <em>permissive/trip</em> pada <em>Fresh Water Tank Low</em> (<code>P1GKB10CL001 &lt; 575 mm</code>).</li>
+<li><strong>Regeneration Pumps (<code>P1GBP61/62AP001</code>, Sh. 22)</strong>: Auto-start saat regenerasi MBP aktif; <em>permissive</em> minimal satu <em>Demin Tank</em> tidak <em>Low</em> (<code>P1GHC10/20CL001 &lt; 850 mm</code>) dan FCV <code>P1GBP81AA081</code> sehat/Auto (<code>SP 16 m³/h</code>).</li>
+<li><strong>Acid &amp; Caustic Injection Pumps (<code>P1GBN08AP001/02</code>, Sh. 27; <code>P1GBN35AP001/02</code>, Sh. 47)</strong>: Trip pada level tangki injeksi <em>Low</em> (<code>P1GBN07/34CL080XG02 = 300 mm</code>). Beroperasi dalam <strong>mode ganda yang saling di-<em>interlock</em> eksklusif</strong>: <em>(a) Jalur Regenerasi MBP</em> mewajibkan katup ke <em>Neutralization Pit</em> tertutup serta katup <em>mixing tee</em> bahan kimia &amp; air dilusi terbuka; <em>(b) Jalur Koreksi pH Neutralization Pit</em> hanya aktif saat <em>Neutralization Pump</em> berjalan dan <code>P1GBR83CQ001</code> keluar rentang <code>6–8 pH</code>, dengan katup <em>mixing tee</em> MBP wajib tertutup.</li>
+<li><strong>Mixing Air Blowers (<code>P1GBC30/31AN001</code>, Sh. 23) &amp; Reject Valve (<code>P1GBC40AA051</code>, Sh. 55)</strong>: Auto-start saat regenerasi MBP atau selama <code>30 detik</code> saat <em>Neutralization Pump</em> berjalan; <em>reject valve</em> <code>P1GBC40AA051</code> otomatis membuka ke ventilasi bila <em>blower</em> beroperasi sementara seluruh katup udara hilir (<code>P1GBF65/75AA051</code> &amp; <code>P1GBC44AA051</code>) tertutup untuk mencegah <em>dead-heading</em>.</li>
+<li><strong>Neutralization Pumps (<code>P1GBR71/72AP001</code>, Sh. 23)</strong>: Diblokir selama regenerasi MBP A/B berlangsung dan pada level <code>&lt; 500 mm</code>; auto-start pada <code>&gt; 2.900 mm</code>. Katup buang <code>P1GBR84AA051</code> hanya membuka bila <code>P1GBR83CQ001</code> berada di <strong><code>pH 6–8</code></strong>; di luar rentang tersebut, aliran dialihkan resirkulasi melalui <code>P1GBR85AA051</code>.</li>
+</ul></li>
+<li><strong>Filosofi <em>Fail-Close</em> (<code>F.C.</code>) Katup Bahan Kimia vs <em>Fail-Lock</em> (<code>F.L.</code>) Katup Proses Air (<code>Control Valve List Rev. 2</code>)</strong>:
+<ul>
+<li>Seluruh katup pneumatik <em>diaphragm</em> (BDK) pada jalur asam dan kaustik — termasuk <strong>MBP A/B Acid Inlet (<code>P1GBF63/73AA051</code>)</strong>, <strong>MBP A/B Caustic Inlet (<code>P1GBN38AA051/052</code>)</strong>, katup pengisian tangki injeksi (<code>P1GBN04AA051</code>, <code>P1GBN32AA051</code>), katup outlet pompa injeksi ke <em>mixing tee</em> &amp; <em>Neutralization Pit</em> (<code>P1GBN10AA051/052</code>, <code>P1GBN37AA051/052</code>), serta katup air dilusi <em>mixing tee</em> (<code>P1GBN11AA051</code>, <code>P1GBN38AA053</code>) — didesain <strong><code>Fail Close (F.C.)</code></strong>. Saat terjadi kehilangan udara instrumen atau daya kontrol, seluruh injeksi kimia korosif langsung terisolasi untuk mencegah kontaminasi resin maupun bahaya K3.</li>
+<li>Sebaliknya, katup proses air &amp; udara MBP (<code>P1GBF60/70AA051</code> <em>Service In</em>, <code>62/72AA051</code> <em>Service Out</em>, <code>64/74AA051</code> <em>Rinse Out</em>, <code>66/76AA051</code> <em>BW In</em>, <code>61/71AA051</code> <em>BW Out</em>, <code>68/78AA051–052</code> <em>Mid-Collector In/Out</em>, <code>65/75AA051</code> <em>Air In</em>, <code>67/77AA051</code> <em>Air Rel</em>) serta FCV <code>P1GBP81AA081</code> didesain <strong><code>Fail Lock (F.L.)</code></strong> agar perubahan posisi mendadak tidak memicu <em>water hammer</em> atau gangguan bed resin.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="benchmark-desain-manajemen-resin-mbp-cps-vs-standar-industri" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="benchmark-desain-manajemen-resin-mbp-cps-vs-standar-industri"><span class="header-section-number">16.5</span> 5. Benchmark Desain &amp; Manajemen Resin MBP CPS vs Standar Industri</h2>
+<p>Tabel berikut mengevaluasi secara konstruktif posisi desain dan praktik lapangan MBP CPS (<code>P1GB</code>) terhadap pedoman <strong><code>EPRI 1019635</code> (<code>Sec. 10 &amp; 15</code>)</strong> dan <strong><code>The Nalco Water Handbook (4th Ed., Ch. 7 &amp; Ch. 33)</code></strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter Evaluasi</th>
+<th>Desain CPS (<code>TDS</code> / <code>App. Q</code> / <code>I&amp;C</code>)</th>
+<th>Aktual Lapangan CPS</th>
+<th>Standar Industri (<code>EPRI Sec. 10 &amp; 15</code> • <code>Nalco Ch. 7</code>)</th>
+<th>Evaluasi Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Kecepatan Linier &amp; Laju Spesifik</strong></td>
+<td><strong><code>21 m/h</code></strong> / <strong><code>14 BV/h</code></strong> (<code>26,5 m³/h</code> net)</td>
+<td>Beroperasi <code>≤ 26,5 m³/h</code> per vessel</td>
+<td><em>Nalco Ch. 7 &amp; 33</em>: demin air baku konvensional <code>~12 m/h</code> (<code>5 gpm/ft²</code>); <em>condensate polisher</em> <code>&gt; 122 m/h</code> (<code>&gt; 50 gpm/ft²</code>)</td>
+<td><strong>Optimal</strong> untuk <em>polishing mixed bed</em> di hilir BWRO (<code>TDS &lt; 15 mg/L</code>): cukup cepat secara ekonomis namun menjaga waktu kontak difusi film.</td>
+</tr>
+<tr class="even">
+<td><strong>Rasio Volumetrik Kation : Anion</strong></td>
+<td><strong><code>0,65 : 1,30 m³</code></strong> (<strong><code>1 : 2</code></strong> / <code>33% : 67%</code>)</td>
+<td>MBP A: <strong>Samyang</strong>; MBP B: <strong>Dow / Amberlite 4200Cl</strong> (+ <em>top-up</em> anion Sep 2026)</td>
+<td><em>EPRI Sec. 15.4</em>: komposisi menyesuaikan rasio beban kation vs anion termasuk <code>CO₂</code> &amp; <code>SiO₂</code></td>
+<td><strong>Sangat rasional</strong> — tanpa <em>degasifier</em>, seluruh <code>CO₂</code> bebas &amp; <code>SiO₂</code> permeate BWRO membebani resin anion sehingga cadangan anion <code>2×</code> volume kation tepat.</td>
+</tr>
+<tr class="odd">
+<td><strong>Dosis &amp; Konsentrasi Regeneran</strong></td>
+<td><strong><code>100 kg/m³</code></strong> (<code>5,0% HCl</code> @ <code>297%</code> teori; <code>4,0% NaOH</code> @ <code>503%</code> teori)</td>
+<td>Mengikuti sekuens PLC (<code>196,97 kg HCl 33%</code>; <code>270,83 kg NaOH 48%</code>)</td>
+<td><em>EPRI hal. 10-4</em>: <code>64–96 kg NaOH/m³</code>; <em>Nalco Ch. 7</em>: <code>5% wt HCl</code>, ekses <code>NaOH 200–300%</code></td>
+<td><strong>Konservatif-tinggi</strong> — memberi margin tinggi untuk menekan kebocoran <code>SiO₂ &lt; 10 ppb</code> dan <code>Na &lt; 5 ppb</code>, meski biaya kimia sedikit lebih tinggi dari batas minimum EPRI.</td>
+</tr>
+<tr class="even">
+<td><strong>Suhu Regeneran <code>NaOH</code></strong></td>
+<td><strong><code>32 °C</code></strong> (tanpa <em>inline heater</em> khusus)</td>
+<td>Ambient tropis (<code>~30–34 °C</code>)</td>
+<td><em>EPRI &amp; Nalco Ch. 7</em>: batas aman SBA Type I <strong><code>≤ 49–50 °C</code></strong> (<code>120–122 °F</code>); <code>NaOH</code> hangat <code>49 °C</code> meningkatkan kapasitas elusi <code>SiO₂</code></td>
+<td><strong>Aman dari degradasi termal</strong>, tetapi pada resin anion menua (<code>&gt; 4–5 thn</code>) tidak tersedia pemanasan regeneran untuk mendongkrak efisiensi elusi silika.</td>
+</tr>
+<tr class="odd">
+<td><strong>Anggaran Air Regenerasi &amp; <em>Fast Rinse</em></strong></td>
+<td>Total <strong><code>60,0 m³</code>/siklus</strong> (<em>backwash</em> <code>5,9</code>, dilusi <code>4,1</code>, <em>displacement</em> <code>5,9</code>, <em>fast rinse</em> <strong><code>44,1 m³</code></strong>) = <strong><code>1,89%</code></strong> dari <code>3.180 m³</code> net</td>
+<td>Saat resin sehat (<code>5.000–9.000 m³</code>/siklus) → <strong><code>~0,7–1,2%</code></strong></td>
+<td><em>Nalco Ch. 7, hal. 7.69–7.70</em>: total air regenerasi ideal <strong><code>3–5%</code></strong> dari <em>throughput</em> servis</td>
+<td><strong>Sangat efisien</strong> (jauh di bawah batas <code>3–5%</code>) berkat beban ion influen BWRO yang jauh lebih rendah daripada desain <code>24 µS/cm</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>Batas ΔP &amp; Proteksi Fisik Bed</strong></td>
+<td>Clean <code>0,25–0,26 bar</code>; alarm <code>DPIS</code> <strong><code>0,7 kg/cm²</code></strong> (<code>P1GBF62/72CP080</code>); dirty <strong><code>0,8 kg/cm²</code></strong></td>
+<td>Pemantauan ΔP rutin &amp; inspeksi <em>resin trap <code>60 µm</code></em></td>
+<td><em>EPRI Table 10-8</em>: kenaikan ΔP <code>&gt; 0,8 kg/cm²</code> menandakan <em>fines/attrition</em> atau <em>swelling</em></td>
+<td><strong>Selaras</strong> — alarm <code>0,7 kg/cm²</code> memberikan peringatan dini sebelum mencapai batas dirty desain <code>0,8 kg/cm²</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Target Kualitas &amp; Deteksi Dini <code>SiO₂</code></strong></td>
+<td><code>Cond &lt; 0,1 µS/cm</code> (<code>IZA</code>); <code>SiO₂ &lt; 10 ppb</code> (alarm <strong><code>5 ppb</code></strong> pada <code>P1GBK63CQ001</code>); <code>Na &lt; 5 ppb</code></td>
+<td>Verifikasi <em>grab</em> lab rutin + online analyzer</td>
+<td><em>EPRI Table 1-4</em>: <code>Na ≤ 2 ppb</code>; <em>Nalco Ch. 7</em>: polishing MB <code>&lt; 0,055 µS/cm</code>, <code>SiO₂ &lt; 10 ppb</code>, breakthrough <code>SiO₂</code> di <strong><code>85–95%</code></strong> run</td>
+<td><strong>Proaktif</strong> pada alarm <code>SiO₂ 5 ppb</code>; tetap disarankan mengadopsi <code>Na ≤ 2 ppb</code> sebagai <em>internal operating target</em> (<a href="../lampiran/app-a-controlled-limits.html" class="quarto-xref"><span>Lampiran A</span></a>).</td>
+</tr>
+<tr class="even">
+<td><strong>Umur Pakai &amp; Program Audit Resin</strong></td>
+<td>Resin UPS <code>Amberjet 1000H</code> / <code>4200Cl</code></td>
+<td>MBP A (Samyang) mencapai <strong><code>±5,4 tahun</code></strong> (Okt 2026) → penurunan kapasitas (<code>CS-05</code>)</td>
+<td><em>Nalco Ch. 7</em>: SAC <strong><code>10–15 thn</code></strong> (<code>&lt; 3%/thn</code> atrisi), SBA Type I <strong><code>3–5 thn</code></strong> (Type II <code>2–3 thn</code>); wajib <em>annual 4-quadrant core sampling</em> &amp; <em>elution profile</em></td>
+<td><strong>Peluang peningkatan</strong>: membakukan <em>annual 4-quadrant core sampling</em> (uji WRC, SSC) &amp; <em>elution profile</em> mulai usia resin <code>&gt; 3 tahun</code> untuk mencegah penurunan kapasitas mendadak.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="referensi" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="referensi"><span class="header-section-number">16.6</span> Referensi</h2>
+<ul>
+<li><code>TDS Rev.1B</code> — <code>T07119-YT01-P1GB-120001</code>, hal. 14–17 (Item 41–54).</li>
+<li><code>O&amp;M Manual WTP Vol.1</code> — <code>T07119-CQ02-P1GB-120001</code> Rev.&nbsp;0, hal. 5, 8–10.</li>
+<li><code>Equipment List WTP (P1GB)</code> — <code>T07119-XV00-P1GB-120001</code> Rev.&nbsp;0 (For Construction, <code>10.03.05</code>).</li>
+<li><code>Appendix Q — MB Calculation (Annexure III)</code> — VA Tech WABAG / Rohm &amp; Haas Demineralisation Plant Calculation (<code>P1GB</code>).</li>
+<li><code>Appendix M — Chemical Consumption List (P1GB)</code> — <code>T07119-XL00-P1GB-120007</code> Rev.&nbsp;0 (<code>10.03.10</code>).</li>
+<li><code>Instrument Set Point / Alarm List (P1GB)</code> — <code>T07119-YL21-P1GB-120001</code> Rev.&nbsp;3 As-Built (<code>10.12.17</code>).</li>
+<li><code>Control Valve List (P1GB)</code> — <code>T07119-XN00-P1GB-120002</code> Rev.&nbsp;2 (<code>09.11.03</code>) &amp; <code>Valve List</code> <code>T07119-XN00-P1GB-120001</code> Rev.&nbsp;3 (<code>09.11.04</code>).</li>
+<li><code>Control Loop &amp; Logic Diagram (P1GB)</code> — <code>T07119-YF00-P1GB-120001</code> Rev.&nbsp;1 (<code>11.01.17</code>, Sheets 21–23, 27, 37–43, 47, 49–55, 57, 67).</li>
+<li><code>EPRI 1019635</code> — Section 10 (<code>hal. 10-4..10-10</code>) &amp; Section 15 (<code>hal. 15-11</code>).</li>
+<li><code>The Nalco Water Handbook</code> (4th Edition, 2018) — Chapter 7 (<code>hal. 7.12–7.70</code>) &amp; Chapter 33 (<code>hal. 33.19–33.20</code>).</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<div id="wtp-reading-progress" aria-hidden="true">
+  <div id="wtp-reading-progress-bar"></div>
+</div>
+
+<button id="wtp-back-to-top" type="button" aria-label="Kembali ke atas halaman" title="Kembali ke atas">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const main = document.getElementById("quarto-document-content");
+  const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  const rootOffset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+
+  // 1. Enhance Sidebar Header with Plant Badge & Relative PDF Download Link
+  const sidebarHeader = document.querySelector("#quarto-sidebar .sidebar-header");
+  if (sidebarHeader && !sidebarHeader.querySelector(".wtp-sidebar-meta")) {
+    const metaRow = document.createElement("div");
+    metaRow.className = "wtp-sidebar-meta";
+    const pdfHref = rootOffset + "WTP-Technical---Operational-Handbook.pdf";
+    metaRow.innerHTML =
+      '<span class="wtp-plant-pill"><i class="bi bi-shield-check"></i> CPS P1GB &bull; 660 MW</span>' +
+      '<a class="wtp-pdf-btn" href="' + pdfHref + '" target="_blank" rel="noopener" title="Buka / Unduh Edisi PDF">' +
+      '<i class="bi bi-file-earmark-pdf"></i><span>PDF</span></a>';
+    sidebarHeader.appendChild(metaRow);
+  }
+
+  if (main) {
+    // 2. Wrap Content Tables in Responsive Card Containers
+    const tables = main.querySelectorAll("table");
+    tables.forEach(function (tbl) {
+      if (tbl.closest(".wtp-table-card")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "wtp-table-card";
+      tbl.parentNode.insertBefore(wrapper, tbl);
+      wrapper.appendChild(tbl);
+    });
+
+    // 3. Semantic Inline Code Badges (Citations, KKS Tags, Alignment IDs)
+    const inlineCodes = main.querySelectorAll(":not(pre) > code");
+    inlineCodes.forEach(function (codeEl) {
+      if (codeEl.closest("pre")) return;
+      const txt = (codeEl.textContent || "").trim();
+      if (/^\[.+\]$/.test(txt)) {
+        codeEl.classList.add("wtp-cite-chip");
+      } else if (/^ALIGN-\d+/i.test(txt) || /^GAP-\d+/i.test(txt)) {
+        codeEl.classList.add("wtp-align-chip");
+      } else if (/^P1[A-Z0-9–\-/]+/.test(txt)) {
+        codeEl.classList.add("wtp-kks-chip");
+      }
+    });
+
+    // 4. Add Reading Time & Document Badge on Chapter Headers
+    const titleHeader = main.querySelector("#title-block-header");
+    const isCoverPage = !!main.querySelector("#title-block-header .subtitle");
+    if (titleHeader) {
+      if (isCoverPage) {
+        titleHeader.classList.add("wtp-hero-cover");
+        const titleBox = titleHeader.querySelector(".quarto-title");
+        if (titleBox && !titleBox.querySelector(".wtp-cover-eyebrow")) {
+          const eyebrow = document.createElement("div");
+          eyebrow.className = "wtp-cover-eyebrow";
+          eyebrow.innerHTML =
+            '<span class="wtp-eyebrow-tag">DOKUMEN TEKNIS &amp; OPERASIONAL</span>' +
+            '<span class="wtp-eyebrow-sep">&bull;</span>' +
+            '<span class="wtp-eyebrow-plant">PLTU CIREBON UNIT 1 (1 &times; 660 MW) &mdash; KKS P1GB</span>';
+          titleBox.insertBefore(eyebrow, titleBox.firstChild);
+        }
+      } else {
+        titleHeader.classList.add("wtp-chapter-header");
+        const rawWords = (main.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+        const readMins = Math.max(1, Math.round(rawWords / 190));
+        if (rawWords > 80 && !titleHeader.querySelector(".wtp-reading-meta")) {
+          const readMeta = document.createElement("div");
+          readMeta.className = "wtp-reading-meta";
+          readMeta.innerHTML =
+            '<span><i class="bi bi-clock"></i> Estimasi baca ~' + readMins + ' menit</span>' +
+            '<span class="wtp-meta-dot">&bull;</span>' +
+            '<span><i class="bi bi-cpu"></i> Sistem WTP <code class="wtp-kks-chip">P1GB</code></span>';
+          titleHeader.appendChild(readMeta);
+        }
+      }
+    }
+  }
+
+  // 5. Enhance Bottom Previous / Next Chapter Pagination Cards
+  const prevLink = document.querySelector(".nav-page-previous .pagination-link");
+  if (prevLink && !prevLink.querySelector(".wtp-nav-eyebrow")) {
+    const label = document.createElement("span");
+    label.className = "wtp-nav-eyebrow";
+    label.innerHTML = '<i class="bi bi-arrow-left"></i> Bagian Sebelumnya';
+    prevLink.insertBefore(label, prevLink.firstChild);
+  }
+
+  const nextLink = document.querySelector(".nav-page-next .pagination-link");
+  if (nextLink && !nextLink.querySelector(".wtp-nav-eyebrow")) {
+    const label = document.createElement("span");
+    label.className = "wtp-nav-eyebrow";
+    label.innerHTML = 'Bagian Berikutnya <i class="bi bi-arrow-right"></i>';
+    nextLink.insertBefore(label, nextLink.firstChild);
+  }
+
+  // 6. Top Reading Progress Bar & Back-to-Top Button
+  const progressBar = document.getElementById("wtp-reading-progress-bar");
+  const backToTopBtn = document.getElementById("wtp-back-to-top");
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (progressBar) {
+      const pct = docHeight > 40 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(2) + "%";
+    }
+    if (backToTopBtn) {
+      if (scrollTop > 380) {
+        backToTopBtn.classList.add("is-visible");
+      } else {
+        backToTopBtn.classList.remove("is-visible");
+      }
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  window.addEventListener("resize", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 7. Preserve Legible Scale on Wide Multi-Unit Mermaid Process Flow Diagrams
+  function tuneMermaidDiagrams() {
+    if (!main) return;
+    const svgs = main.querySelectorAll(".cell-output-display svg");
+    svgs.forEach(function (svg) {
+      if (svg.dataset.wtpTuned) return;
+      const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/);
+      if (vb.length === 4) {
+        const vbWidth = parseFloat(vb[2]);
+        if (!isNaN(vbWidth) && vbWidth > 1050) {
+          const targetMin = Math.round(Math.min(vbWidth * 0.72, 1680));
+          svg.style.minWidth = targetMin + "px";
+          svg.style.maxWidth = "none";
+          const card = svg.closest(".cell-output-display");
+          if (card) {
+            card.style.textAlign = "left";
+            if (!card.querySelector(".wtp-diagram-hint")) {
+              const hint = document.createElement("div");
+              hint.className = "wtp-diagram-hint";
+              hint.innerHTML = '<i class="bi bi-arrows-expand-vertical"></i> &harr; Geser horizontal untuk membaca detail diagram alur';
+              card.appendChild(hint);
+            }
+          }
+        }
+        svg.dataset.wtpTuned = "1";
+      }
+    });
+  }
+
+  tuneMermaidDiagrams();
+  setTimeout(tuneMermaidDiagrams, 400);
+  setTimeout(tuneMermaidDiagrams, 1200);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html" class="pagination-link" aria-label="Prinsip Pertukaran Ion, Klasifikasi &amp; Seleksi Resin, Kinetika &amp; Umur Pakai">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Prinsip Pertukaran Ion, Klasifikasi &amp; Seleksi Resin, Kinetika &amp; Umur Pakai</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../bab-5-demineralisasi-mbp/17-mbp-operation-regeneration.html" class="pagination-link" aria-label="Operasi, Regenerasi, Chemical Cleaning Resin &amp; Caustic Kill MBP (P1GB)">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Operasi, Regenerasi, Chemical Cleaning Resin &amp; Caustic Kill MBP (P1GB)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>WTP Technical &amp; Operational Handbook — CPS P1GB &amp; P1PU (1 × 660 MW)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Acuan: O&amp;M Manual • TDS Rev.1B • EPRI 1019635</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

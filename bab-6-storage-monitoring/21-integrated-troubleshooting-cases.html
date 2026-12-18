@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>21&nbsp; Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus – WTP Technical &amp; Operational Handbook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lampiran/app-a-controlled-limits.html" rel="next">
+<link href="../bab-6-storage-monitoring/20-performance-monitoring-kpi.html" rel="prev">
+<link href="../assets/wtp-logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-966fcc9e719f9e2dfd05d0d31508a28f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-db947ce84d4f8f5bdc07f2f1c2a50578.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-966fcc9e719f9e2dfd05d0d31508a28f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-06f2d4c77bf7dedee3d2769f08ea32fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-773d55906d5928bfb15c2184f26236eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-06f2d4c77bf7dedee3d2769f08ea32fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "Cari bab, KKS, topik...",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../bab-6-storage-monitoring/19-demin-storage-distribution.html">BAB VI — Penyimpanan, Monitoring Kinerja &amp; Troubleshooting Terpadu</a></li><li class="breadcrumb-item"><a href="../bab-6-storage-monitoring/21-integrated-troubleshooting-cases.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/wtp-logo.svg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/wtp-logo.svg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">WTP Technical &amp; Operational Handbook</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kata Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB I — Fondasi Air Baku &amp; Target Kemurnian WTP</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-1-fondasi/01-overview-makeup-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gambaran Umum WTP &amp; Target Kemurnian Makeup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-1-fondasi/02-seawater-characteristics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Karakteristik &amp; Dinamika Air Baku Air Laut</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB II — Sistem Hipoklorinasi &amp; Kontrol Biologis (P1PU)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/03-biocontrol-macrofouling-chemistry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mikroorganisme Biofouling, Macrofouling &amp; Kimia Klorinasi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/04-p1pu-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Desain Sistem Hipoklorinasi SEACLOR (P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/05-p1pu-operation-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Operasi, Manajemen Injeksi &amp; Acid Cleaning Hipoklorinasi (P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-2-hypochlorination/06-p1pu-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Troubleshooting dan Studi Kasus Hipoklorinasi (P1PU)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB III — Pre-Treatment: Koagulasi, Filtrasi Media &amp; Deklorinasi</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/07-pretreatment-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prinsip Koagulasi In-Line, Filtrasi Media, Deklorinasi &amp; Cartridge Filter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/08-pretreatment-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Desain Teknis Sistem Pre-Treatment CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/09-pretreatment-operation-maintenance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Operasi, Jar Test, Backwash &amp; Maintenance Pre-Treatment (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-3-pretreatment/10-pretreatment-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Troubleshooting dan Studi Kasus Pre-Treatment (P1GB)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB IV — Sistem Desalinasi Membran: SWRO &amp; BWRO</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/11-ro-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Prinsip Membran RO, Anatomi Modul Spiral Wound &amp; Two-Pass Desalinasi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/12-ro-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Desain Teknis Sistem Desalinasi SWRO, ERD, CIP &amp; BWRO CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/13-ro-operation-cip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Operasi, Data Monitoring &amp; Normalisasi, Flushing, CIP &amp; Lay-Up Membran RO (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-4-desalinasi-ro/14-ro-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Troubleshooting, Profiling, Probing, Membrane Autopsy &amp; Studi Kasus CS-04</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">BAB V — Sistem Demineralisasi: Mixed Bed Polisher (MBP)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/15-mbp-general-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Prinsip Pertukaran Ion, Klasifikasi &amp; Seleksi Resin, Kinetika &amp; Umur Pakai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/16-mbp-technical-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Desain Teknis Mixed Bed Polisher (MBP) &amp; Sistem Regenerasi CPS (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/17-mbp-operation-regeneration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Operasi, Regenerasi, Chemical Cleaning Resin &amp; Caustic Kill MBP (P1GB)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-5-demineralisasi-mbp/18-mbp-troubleshooting-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Troubleshooting Mixed Bed, Diagnosis Kerusakan Resin &amp; Studi Kasus CS-05</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">BAB VI — Penyimpanan, Monitoring Kinerja &amp; Troubleshooting Terpadu</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/19-demin-storage-distribution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Penyimpanan dan Distribusi Air Produk (Demin, Fresh &amp; Potable Water)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/20-performance-monitoring-kpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance Monitoring, Analitik dan KPI WTP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bab-6-storage-monitoring/21-integrated-troubleshooting-cases.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Lampiran — Technical References</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-a-controlled-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Register Batas Kontrol &amp; Klasifikasi Nilai Numerik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-b-kks-equipment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Register Equipment dan Tag KKS (P1GB dan P1PU)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-c-chemicals-media.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Spesifikasi Bahan Kimia, Media Filter, Resin dan Material Konstruksi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-d-verification-register.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Register Penyelarasan &amp; Verifikasi Teknis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-e-quick-ref-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Quick Reference Card Operator Lapangan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glosarium Istilah Teknis WTP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lampiran/app-g-source-register.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Register Sumber Dokumen &amp; Source Mapping Matrix</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">Daftar Isi Sub-bab</h2>
+   
+  <ul>
+  <li><a href="#metodologi-diagnostik-4-langkah" id="toc-metodologi-diagnostik-4-langkah" class="nav-link active" data-scroll-target="#metodologi-diagnostik-4-langkah"><span class="header-section-number">21.1</span> 1. Metodologi Diagnostik 4 Langkah</a></li>
+  <li><a href="#matriks-troubleshooting-lintas-unit-ringkasan-eksekutif" id="toc-matriks-troubleshooting-lintas-unit-ringkasan-eksekutif" class="nav-link" data-scroll-target="#matriks-troubleshooting-lintas-unit-ringkasan-eksekutif"><span class="header-section-number">21.2</span> 2. Matriks Troubleshooting Lintas Unit (Ringkasan Eksekutif)</a></li>
+  <li><a href="#katalog-lengkap-studi-kasus-operasional-cps-cs-01-cs-06" id="toc-katalog-lengkap-studi-kasus-operasional-cps-cs-01-cs-06" class="nav-link" data-scroll-target="#katalog-lengkap-studi-kasus-operasional-cps-cs-01-cs-06"><span class="header-section-number">21.3</span> 3. Katalog Lengkap Studi Kasus Operasional CPS (<code>CS-01</code> – <code>CS-06</code>)</a></li>
+  <li><a href="#sec-cs06-moh-lessons" id="toc-sec-cs06-moh-lessons" class="nav-link" data-scroll-target="#sec-cs06-moh-lessons"><span class="header-section-number">21.4</span> 4. Studi Kasus CS-06: Pembelajaran <em>Start-Up</em> WTP Pasca-<em>Major Overhaul</em> (MOH 2022 &amp; 2024)</a>
+  <ul class="collapse">
+  <li><a href="#cs-06a-start-up-swmp-kondisioning-sdi-moh-juni-2022" id="toc-cs-06a-start-up-swmp-kondisioning-sdi-moh-juni-2022" class="nav-link" data-scroll-target="#cs-06a-start-up-swmp-kondisioning-sdi-moh-juni-2022"><span class="header-section-number">21.4.1</span> 4.1 CS-06A — <em>Start-Up</em> SWMP &amp; Kondisioning SDI (MOH Juni 2022)</a></li>
+  <li><a href="#cs-06b-operasi-darurat-bwro-menggunakan-air-gunung-moh-juni-2022" id="toc-cs-06b-operasi-darurat-bwro-menggunakan-air-gunung-moh-juni-2022" class="nav-link" data-scroll-target="#cs-06b-operasi-darurat-bwro-menggunakan-air-gunung-moh-juni-2022"><span class="header-section-number">21.4.2</span> 4.2 CS-06B — Operasi Darurat BWRO Menggunakan Air Gunung (MOH Juni 2022)</a></li>
+  <li><a href="#cs-06c-start-up-manual-sistem-hipoklorinasi-p1pu-moh-juni-2024" id="toc-cs-06c-start-up-manual-sistem-hipoklorinasi-p1pu-moh-juni-2024" class="nav-link" data-scroll-target="#cs-06c-start-up-manual-sistem-hipoklorinasi-p1pu-moh-juni-2024"><span class="header-section-number">21.4.3</span> 4.3 CS-06C — <em>Start-Up</em> Manual Sistem Hipoklorinasi <code>P1PU</code> (MOH Juni 2024)</a></li>
+  <li><a href="#cs-06d-konduktivitas-tinggi-demin-water-tank-moh-juni-2024" id="toc-cs-06d-konduktivitas-tinggi-demin-water-tank-moh-juni-2024" class="nav-link" data-scroll-target="#cs-06d-konduktivitas-tinggi-demin-water-tank-moh-juni-2024"><span class="header-section-number">21.4.4</span> 4.4 CS-06D — Konduktivitas Tinggi <em>Demin Water Tank</em> (MOH Juni 2024)</a></li>
+  </ul></li>
+  <li><a href="#referensi" id="toc-referensi" class="nav-link" data-scroll-target="#referensi"><span class="header-section-number">21.5</span> Referensi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../bab-6-storage-monitoring/19-demin-storage-distribution.html">BAB VI — Penyimpanan, Monitoring Kinerja &amp; Troubleshooting Terpadu</a></li><li class="breadcrumb-item"><a href="../bab-6-storage-monitoring/21-integrated-troubleshooting-cases.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-integrated-troubleshooting" class="quarto-section-identifier"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya abrasi lapisan aktif membran SWRO akibat lonjakan SDI dari pre-treatment, atau serangan <em>macrofouling</em> di kondensor akibat terputusnya kontinuitas <em>normal dosing</em> <code>P1PU</code>. Bab ini menyatukan <strong>metodologi diagnostik 4 langkah</strong>, <strong>ringkasan matriks troubleshooting lintas unit</strong>, <strong>katalog lengkap Studi Kasus CPS (<code>CS-01</code> s.d. <code>CS-06</code>)</strong>, serta uraian rinci pembelajaran operasional <strong>CS-06 (<em>MOH 2022 &amp; 2024</em>)</strong>.</p>
+<hr>
+<section id="metodologi-diagnostik-4-langkah" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="metodologi-diagnostik-4-langkah"><span class="header-section-number">21.1</span> 1. Metodologi Diagnostik 4 Langkah</h2>
+<ol type="1">
+<li><strong>Verifikasi Instrumen &amp; Sampel</strong>: Pastikan pembacaan <em>analyzer online</em> (turbidity, ORP, konduktivitas, ΔP, aliran) tidak disebabkan oleh <em>fouling</em> sensor, <em>air-lock</em>, saturasi rentang ukur (misalnya <code>P1GBK06CQ001</code> pada <code>20 NTU</code>), atau <em>drift</em> kalibrasi — konfirmasi dengan <em>grab sample</em> laboratorium.</li>
+<li><strong>Isolasi Zona Hulu vs Hilir</strong>: Telusuri gejala secara runtut dari hulu ke hilir (<em>Intake/P1PU → Coagulation → DMF/PSF → FWB/SBS/CF → SWRO → BWRO → MBP → Storage</em>).</li>
+<li><strong>Cek Batas Proteksi &amp; Kondisi Stop Wajib</strong>: Prioritaskan keselamatan personel dan proteksi aset kritis:
+<ul>
+<li><strong>Klorin bebas lolos ke SWRO (<code>&gt; 0,00 mg/L</code>)</strong> → <strong>Stop umpan SWRO segera</strong> (<a href="../bab-3-pretreatment/10-pretreatment-troubleshooting-case.html" class="quarto-xref"><span>Bab 10</span></a>).</li>
+<li><strong>Turbidity air laut <code>&gt; 50 NTU</code> menembus DMF</strong> → <strong>Stop WTP segera</strong> (<a href="../bab-1-fondasi/02-seawater-characteristics.html#sec-cs02-high-turbidity" class="quarto-xref"><span>Bagian 2.3</span></a>).</li>
+<li><strong>Aliran air laut <code>P1PU</code> <code>&lt; 8,0 m³/h</code> atau suhu <code>&gt; 45 °C</code></strong> → <strong>Auto-trip + wajib <em>seawater flushing</em> ±5 mnt</strong> (<a href="../bab-2-hypochlorination/05-p1pu-operation-cleaning.html" class="quarto-xref"><span>Bab 5</span></a>).</li>
+</ul></li>
+<li><strong>Uji Hipotesis &amp; Dokumentasi</strong>: Terapkan tindakan korektif sesuai O&amp;M/SOP terverifikasi dan catat efektivitasnya; bila bersifat sistemik atau berulang, dokumentasikan sebagai studi kasus baru di <em>Second Brain</em> dan buku ini.</li>
+</ol>
+<hr>
+</section>
+<section id="matriks-troubleshooting-lintas-unit-ringkasan-eksekutif" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="matriks-troubleshooting-lintas-unit-ringkasan-eksekutif"><span class="header-section-number">21.2</span> 2. Matriks Troubleshooting Lintas Unit (Ringkasan Eksekutif)</h2>
+<p><em>(Detail troubleshooting masing-masing unit dibahas mendalam pada bab Troubleshooting &amp; Case Study di akhir tiap BAB proses.)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Gejala Utama</th>
+<th>Akar Masalah Khas</th>
+<th>Kondisi Stop / Rujukan Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intake &amp; SWSP</strong></td>
+<td>Turbidity <code>&gt; 14</code> hingga <code>&gt; 1.000 NTU</code> / ΔP <em>Y-strainer</em> naik</td>
+<td>Resuspensi sedimen laut dangkal, muara Kanci–Citemu, debris/<em>macrofouling</em></td>
+<td><strong>Stop WTP <code>&gt; 50 NTU</code></strong> tembus DMF (<a href="../bab-1-fondasi/02-seawater-characteristics.html" class="quarto-xref"><span>Bab 2</span></a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Hypo (<code>P1PU</code>)</strong></td>
+<td>Tegangan DC <code>&gt; 100 V</code> @ <code>800 A</code>, trip aliran/suhu, atau <em>plugging</em> pipa PVC</td>
+<td><em>Scaling</em> katoda / degradasi <code>DSA®</code>, kerak pipa <em>standby</em></td>
+<td><strong>Wajib <em>flush</em> <code>H₂</code> ±5 mnt</strong>; ganti gen bila <code>&gt; 100 V</code> pasca-<em>cleaning</em> (<a href="../bab-2-hypochlorination/06-p1pu-troubleshooting-case.html" class="quarto-xref"><span>Bab 6</span></a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Pre-Treatment (<code>P1GB</code>)</strong></td>
+<td>Turbidity outlet <code>&gt; 1–2 NTU</code>, SDI <code>&gt; 4</code>, ΔP DMF/CF naik, ORP/DPD positif</td>
+<td><em>Under/overdosing</em> <code>FeCl₃</code>–polymer, konflik rezim media <code>mesh 8×16</code>, <em>batch</em> SBS tua</td>
+<td><strong>Stop WTP <code>&gt; 50 NTU</code></strong>; <strong>Stop SWRO</strong> bila klorin bebas lolos (<a href="../bab-3-pretreatment/10-pretreatment-troubleshooting-case.html" class="quarto-xref"><span>Bab 10</span></a>)</td>
+</tr>
+<tr class="even">
+<td><strong>SWRO &amp; BWRO</strong></td>
+<td>Konduktivitas <em>permeate</em> naik / NPF turun / ΔP naik</td>
+<td>Abrasi poliamida (<code>SDI = 5</code>), <em>fouling/scaling</em>, oksidasi klorin, <em>O-ring</em> bocor</td>
+<td><em>Vessel probing</em> &amp; jadwalkan CIP (<a href="../bab-4-desalinasi-ro/14-ro-troubleshooting-case.html" class="quarto-xref"><span>Bab 14</span></a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>MBP &amp; Demin Tank</strong></td>
+<td><em>Throughput</em> resin turun / konduktivitas <code>&gt; 0,1 µS/cm</code> / pH <em>Neut Pit</em> di luar <code>6–8</code></td>
+<td>Umur resin anion <code>&gt; 5 thn</code>, <em>cross-contamination</em> regenerasi, ingresi <code>CO₂</code> / stagnasi tangki</td>
+<td>Uji resin &amp; pantau <code>SiO₂</code>; cek DM Tank tiap level pengisian &amp; resirkulasi (<a href="../bab-5-demineralisasi-mbp/18-mbp-troubleshooting-case.html" class="quarto-xref"><span>Bab 18</span></a>, <a href="19-demin-storage-distribution.html" class="quarto-xref"><span>Bab 19</span></a>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="katalog-lengkap-studi-kasus-operasional-cps-cs-01-cs-06" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="katalog-lengkap-studi-kasus-operasional-cps-cs-01-cs-06"><span class="header-section-number">21.3</span> 3. Katalog Lengkap Studi Kasus Operasional CPS (<code>CS-01</code> – <code>CS-06</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Periode</th>
+<th>Unit</th>
+<th>Judul Kasus &amp; Sumber (<code>~/notes/07-cases/</code>)</th>
+<th>Status &amp; Lokasi Pembahasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>CS-01</strong></td>
+<td>Jul 2020 (Eval. 2021–2024)</td>
+<td><code>P1PU</code></td>
+<td><strong>Serangan Kerang Hijau (<em>Perna viridis</em>, 1.250 kg, <em>derating</em> 2.252,4 MW / Rp 1,14 M) &amp; Modifikasi <em>Line Dosing C</em> + <em>Service Water Flushing</em></strong> (<code>2020-07-18-green-mussels-chlorination-normal-dosing-mod.md</code>)</td>
+<td><code>Resolved</code> — Uraian penuh pada <a href="../bab-2-hypochlorination/06-p1pu-troubleshooting-case.html#sec-cs01-green-mussels" class="quarto-xref"><span>Bagian 6.2</span></a></td>
+</tr>
+<tr class="even">
+<td><strong>CS-02</strong></td>
+<td>2016–2026</td>
+<td>Intake / DMF / SUF</td>
+<td><strong>Kenaikan Kekeruhan Air Laut (<code>+0,68 NTU/thn</code>, puncak <code>2.908 NTU</code>), Batas <em>Shutdown</em> <code>&gt; 50 NTU</code>, Lumpur DMF &amp; Trial Mini SUF (<code>185 → 0,308 NTU</code>)</strong> (<code>2026-12-16-high-turbidity-seawater-dmf-limit-suf-trial.md</code>)</td>
+<td><code>Open (Action in Progress)</code> — Uraian penuh pada <a href="../bab-1-fondasi/02-seawater-characteristics.html#sec-cs02-high-turbidity" class="quarto-xref"><span>Bagian 2.3</span></a></td>
+</tr>
+<tr class="odd">
+<td><strong>CS-03</strong></td>
+<td>2016–2026 (Event Sep 2020)</td>
+<td>DMF</td>
+<td><strong>Korelasi <em>Flow Inlet</em> vs ΔP DMF &amp; Dampak Pergantian Media <code>mesh 8×16</code></strong> (<code>2026-11-20-dmf-flow-dp-media-replacement.md</code>)</td>
+<td><code>Experience</code> — Uraian penuh pada <a href="../bab-3-pretreatment/10-pretreatment-troubleshooting-case.html#sec-cs03-dmf-media" class="quarto-xref"><span>Bagian 10.2</span></a></td>
+</tr>
+<tr class="even">
+<td><strong>CS-04</strong></td>
+<td>Des 2024 – Des 2026</td>
+<td>SWRO</td>
+<td><strong>Kerusakan <em>Salt Rejection</em> Membran <code>SWC5-LD</code> (<code>448 → 800 µS/cm</code>) akibat Lonjakan <code>SDI = 5</code> &amp; Evaluasi <code>TriLite SWHR</code></strong> (<code>2026-12-03-swro-swc5ld-sdi-spike-degradation.md</code>)</td>
+<td><code>Open</code> — Uraian penuh pada <a href="../bab-4-desalinasi-ro/14-ro-troubleshooting-case.html#sec-cs04-swro-sdi" class="quarto-xref"><span>Bagian 14.3</span></a></td>
+</tr>
+<tr class="odd">
+<td><strong>CS-05</strong></td>
+<td>2019 – Okt 2026</td>
+<td>MBP</td>
+<td><strong>Penurunan Kapasitas Resin MBP A/B (<code>Samyang</code> &amp; <code>Dow</code>): Pembuktian Neraca Massa vs Umur Resin Anion <code>&gt; 5 thn</code></strong> (<code>2026-10-13-mbp-resin-capacity-decline.md</code>)</td>
+<td><code>Investigating</code> — Uraian penuh pada <a href="../bab-5-demineralisasi-mbp/18-mbp-troubleshooting-case.html#sec-cs05-mbp-resin" class="quarto-xref"><span>Bagian 18.3</span></a></td>
+</tr>
+<tr class="even">
+<td><strong>CS-06</strong></td>
+<td>MOH Jun 2022 &amp; Jun 2024</td>
+<td>WTP / Hypo / RO / Demin</td>
+<td><strong>Pembelajaran <em>Start-Up</em> Pasca-<em>Major Overhaul</em> (<code>CS-06A</code>: SWMP/SDI, <code>CS-06B</code>: BWRO Air Gunung, <code>CS-06C</code>: Hypo Manual, <code>CS-06D</code>: <em>High Conductivity Demin</em>)</strong></td>
+<td><code>Lessons</code> — Uraian lengkap di bawah (<a href="#sec-cs06-moh-lessons" class="quarto-xref"><span>Bagian 21.4</span></a>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="sec-cs06-moh-lessons" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="sec-cs06-moh-lessons"><span class="header-section-number">21.4</span> 4. Studi Kasus CS-06: Pembelajaran <em>Start-Up</em> WTP Pasca-<em>Major Overhaul</em> (MOH 2022 &amp; 2024)</h2>
+<p>Masa <em>start-up</em> setelah <em>Major Overhaul</em> (MOH) merupakan periode paling rawan penyimpangan kualitas air karena sistem sempat berhenti lama (<em>stagnant</em>), perpipaan dan bejana dibuka/dibersihkan, serta kebutuhan <em>boiler makeup</em> melonjak serempak. Empat catatan pengalaman nyata dari MOH Juni 2022 dan Juni 2024 di CPS (<code>~/notes/07-cases/</code>) merangkum pelajaran kritis lintas unit dari <em>intake</em> hingga <em>Demin Water Storage Tank</em>.</p>
+<section id="cs-06a-start-up-swmp-kondisioning-sdi-moh-juni-2022" class="level3" data-number="21.4.1">
+<h3 data-number="21.4.1" class="anchored" data-anchor-id="cs-06a-start-up-swmp-kondisioning-sdi-moh-juni-2022"><span class="header-section-number">21.4.1</span> 4.1 CS-06A — <em>Start-Up</em> SWMP &amp; Kondisioning SDI (MOH Juni 2022)</h3>
+<ul>
+<li><strong>Kronologi &amp; Observasi Lapangan</strong> (<code>2022-06-swmp-sdi-conditioning.md</code>):
+<ol type="1">
+<li>Pada saat <em>start-up</em> awal <em>Sea Water Makeup Pump</em> (SWMP) setelah <em>flushing</em> pasca-MOH Juni 2022, kekeruhan air laut berada dalam kondisi sangat baik (<strong><code>&lt; 5 NTU</code></strong>, <em>Observed</em>).</li>
+<li>Namun, saat DMF dan PSF pertama kali masuk layanan (<em>in-service</em>), hasil uji <strong>SDI-15 tercatat sekitar <code>6</code></strong> (<em>Observed</em>) dengan <strong>kertas membran uji SDI berwarna kuning</strong>—jauh melampaui batas aman umpan SWRO (<code>SDI &lt; 4</code>, atau <code>&lt; 5</code> batas garansi).</li>
+<li>Untuk menurunkan dan menstabilkan kualitas <em>treated water</em> hingga mencapai <strong>SDI <code>&lt; 5</code></strong>, sistem pre-treatment membutuhkan waktu pengkondisian hampir <strong><code>16 jam</code></strong> (<em>Observed</em>).</li>
+</ol></li>
+<li><strong>Analisis Teknis</strong>: Warna kuning pada cakram membran SDI mengindikasikan akumulasi mikroorganisme, biofilm, dan residu organik/besi halus yang tertinggal di dalam bed DMF dan PSF selama periode <em>stagnant</em> MOH. Kasus ini memvalidasi secara empiris kaidah <code>Nalco 4th Ed., Ch. 6 (hal. 6.8)</code> bahwa kekeruhan air baku atau efluen yang rendah (<code>&lt; 5 NTU</code> maupun <code>&lt; 1 NTU</code>) <strong>tidak pernah menjamin nilai SDI rendah</strong>, karena partikel koloid dan biofilm berukuran <code>&lt; 1 µm</code> tidak terdeteksi oleh turbidimeter.</li>
+<li><strong>Tindakan &amp; Pelajaran</strong>: Jangan pernah langsung mengalirkan produk <em>start-up</em> awal DMF/PSF ke membran SWRO hanya berdasarkan pembacaan turbidity; wajib lakukan pembilasan (<em>flushing</em>) dan <em>backwash</em> berulang hingga <strong>SDI-15 benar-benar terkonfirmasi <code>&lt; 4</code></strong>. Keterlambatan pengkondisian SDI ini selanjutnya dipecahkan melalui prosedur pra-klorinasi air laut pada <strong>CS-06C</strong>.</li>
+</ul>
+</section>
+<section id="cs-06b-operasi-darurat-bwro-menggunakan-air-gunung-moh-juni-2022" class="level3" data-number="21.4.2">
+<h3 data-number="21.4.2" class="anchored" data-anchor-id="cs-06b-operasi-darurat-bwro-menggunakan-air-gunung-moh-juni-2022"><span class="header-section-number">21.4.2</span> 4.2 CS-06B — Operasi Darurat BWRO Menggunakan Air Gunung (MOH Juni 2022)</h3>
+<ul>
+<li><strong>Konteks &amp; Karakteristik Umpan Alternatif</strong> (<code>2022-06-bwro-mountain-water.md</code>): Pada kondisi kontingensi MOH Juni 2022 saat pasokan air laut / SWRO belum beroperasi penuh, unit BWRO dimanfaatkan untuk memproduksi <em>fresh water</em> dan <em>demin water</em> menggunakan sumber air tawar eksternal (<strong>air gunung</strong>). Secara operasional, terdapat dua karakteristik utama yang bertolak belakang:
+<ul>
+<li><strong>Kelebihan (<em>Dissolved Solids</em> Rendah)</strong>: Konduktivitas <em>permeate</em> BWRO mampu mencapai <strong><code>4–5 µS/cm</code></strong> (<em>Observed</em>), lebih murni dibanding operasi normal menggunakan <em>permeate</em> SWRO air laut yang umumnya berada di <strong><code>8–10 µS/cm</code></strong> (<em>Observed</em>).</li>
+<li><strong>Risiko (<em>Colloidal Load</em> Tinggi)</strong>: Kandungan padatan koloidal air gunung cukup tinggi sehingga membran BWRO (<code>ESPA2</code>) sangat rentan mengalami penyumbatan (<em>blocking/fouling</em>) bila tidak disertai kontrol filtrasi awal dan pemantauan ΔP yang ketat.</li>
+</ul></li>
+<li><strong>Data Analisis Air Teramati (Produksi <em>Fresh &amp; Demin Water</em> Berbasis Air Gunung — MOH Juni 2022)</strong>:</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Titik Sampling</th>
+<th>Parameter</th>
+<th>Nilai Teramati (<em>Observed</em>)</th>
+<th>Evaluasi Teknis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Inlet BWRO</strong></td>
+<td>Silica (<code>SiO₂</code>)</td>
+<td><strong><code>900 ppm</code></strong></td>
+<td>Beban silika umpan sangat tinggi (satuan <code>ppm</code> / <code>mg/L</code>), menuntut kewaspadaan <em>scaling/fouling</em> koloid silika di konsentrat BWRO.</td>
+</tr>
+<tr class="even">
+<td><strong>Outlet BWRO</strong></td>
+<td>pH</td>
+<td><strong><code>5,65</code></strong></td>
+<td>Cenderung asam karena gas <code>CO₂</code> terlarut lolos melewati membran RO.</td>
+</tr>
+<tr class="odd">
+<td><strong>Outlet BWRO</strong></td>
+<td><em>Specific Conductivity</em> (SC)</td>
+<td><strong><code>5,24 µS/cm</code></strong></td>
+<td>Sangat baik (lebih rendah dari operasi normal berbasis air laut <code>8–10 µS/cm</code> dan jauh di bawah batas trip <code>20 µS/cm</code>).</td>
+</tr>
+<tr class="even">
+<td><strong>Outlet BWRO</strong></td>
+<td>Silica (<code>SiO₂</code>)</td>
+<td><strong><code>1.191 ppb</code></strong> (<code>~1,191 ppm</code>)</td>
+<td>Menunjukkan rejeksi silika BWRO sangat efektif dari <code>900 ppm</code> menjadi <code>1.191 ppb</code> (<code>~99,87%</code> terhitung dari data sampel).</td>
+</tr>
+<tr class="odd">
+<td><strong>Outlet Mixed Bed (MBP)</strong></td>
+<td>pH</td>
+<td><strong><code>6,48</code></strong></td>
+<td>Berada di rentang netral aman (<code>6–8 pH</code> pada <code>P1GBK63CQ002</code>).</td>
+</tr>
+<tr class="even">
+<td><strong>Outlet Mixed Bed (MBP)</strong></td>
+<td><em>Specific Conductivity</em> (SC)</td>
+<td><strong><code>0,052 µS/cm</code></strong></td>
+<td>Memenuhi standar kemurnian tinggi <em>boiler makeup</em> (<code>&lt; 0,1 µS/cm</code>; mendekati batas teoretis air ultra-murni <code>0,055 µS/cm</code>).</td>
+</tr>
+<tr class="odd">
+<td><strong>Outlet Mixed Bed (MBP)</strong></td>
+<td>Silica (<code>SiO₂</code>)</td>
+<td><strong><code>2 ppb</code></strong></td>
+<td>Memenuhi jaminan desain (<code>&lt; 10 ppb</code>) dan berada di bawah setpoint alarm <em>online</em> (<code>5 ppb</code> pada <code>P1GBK63CQ001</code>).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Pelajaran Operasional</strong>: Rantai BWRO → MBP terbukti andal menghasilkan air demin sesuai spesifikasi <em>boiler makeup</em> (<code>0,052 µS/cm</code>, <code>SiO₂ = 2 ppb</code>) dari sumber alternatif air gunung dalam situasi darurat. Namun, operasi kontingensi ini wajib memantau tren ΔP BWRO secara ketat dan memastikan pra-filtrasi koloid memadai agar tidak memicu <em>blocking</em> dini pada elemen <code>ESPA2</code>.</li>
+</ul>
+</section>
+<section id="cs-06c-start-up-manual-sistem-hipoklorinasi-p1pu-moh-juni-2024" class="level3" data-number="21.4.3">
+<h3 data-number="21.4.3" class="anchored" data-anchor-id="cs-06c-start-up-manual-sistem-hipoklorinasi-p1pu-moh-juni-2024"><span class="header-section-number">21.4.3</span> 4.3 CS-06C — <em>Start-Up</em> Manual Sistem Hipoklorinasi <code>P1PU</code> (MOH Juni 2024)</h3>
+<ul>
+<li><strong>Kronologi &amp; Eksekusi <em>Start-Up</em> Manual</strong> (<code>2024-06-start-hypochlorination.md</code>):
+<ol type="1">
+<li>Saat <em>start-up</em> MOH Juni 2024, sistem hipoklorinasi <strong><code>P1PU</code></strong> tidak dapat di-<em>start</em> dalam mode otomatis karena <strong>Generator FCV tidak menerima sinyal <em>feedback</em> auto</strong>.</li>
+<li>Tim operasi menjalankan <em>start-up</em> secara manual terkendali dengan urutan:
+<ul>
+<li>Mengalirkan air laut secara normal melewati sel generator menuju <em>hypo storage tank</em> dengan mengatur debit inlet generator pada <strong><code>13 m³/jam</code></strong> (<em>Observed</em>) melalui <strong>valve bypass generator</strong> (menjaga aliran aman di atas batas trip minimum <code>8,0 m³/h</code> serta memastikan sel terendam penuh).</li>
+<li>Melakukan <em>start</em> elektrik generator dan menaikkan arus DC secara perlahan (<em>ramp-up</em>) hingga beban penuh <strong><code>800 A</code></strong> (<em>Observed</em>) sambil terus memverifikasi perendaman generator.</li>
+<li>Menjalankan injeksi manual menggunakan <strong>2 pompa <em>normal dosing</em></strong> menuju area <em>intake</em>.</li>
+</ul></li>
+</ol></li>
+<li><strong>Hasil Verifikasi Konsentrasi Klorin (Simulasi 2 Pompa <em>Normal Dosing</em> Aktif — MOH Juni 2024)</strong>:</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lokasi Sampling</th>
+<th style="text-align: right;"><em>Total Chlorine</em> (<em>Observed</em>)</th>
+<th style="text-align: right;"><em>Free Residual Chlorine</em> / FRC (<em>Observed</em>)</th>
+<th>Status &amp; Evaluasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intake Area</strong></td>
+<td style="text-align: right;"><strong><code>0,63 ppm</code></strong></td>
+<td style="text-align: right;"><strong><code>0,53 ppm</code></strong></td>
+<td>Residu aktif tercapai baik di sisi hulu <em>intake</em>.</td>
+</tr>
+<tr class="even">
+<td><strong>SWSP</strong> (<em>Sea Water Supply Pump</em>)</td>
+<td style="text-align: right;"><strong><code>0,63 ppm</code></strong></td>
+<td style="text-align: right;"><strong><code>0,46 ppm</code></strong></td>
+<td>Melampaui syarat minimum <strong><code>&gt; 0,2 ppm</code></strong> untuk pengkondisian biologis pra-filtrasi (wajib diimbangi verifikasi deklorinasi SBS <code>0,00 mg/L</code> sebelum SWRO).</td>
+</tr>
+<tr class="odd">
+<td><strong>Blowdown</strong></td>
+<td style="text-align: right;"><strong><code>0,65 ppm</code></strong></td>
+<td style="text-align: right;"><strong><code>0,51 ppm</code></strong></td>
+<td>Distribusi residu klorin merata hingga sisi hilir sistem air laut.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Perbaikan Prosedur (<em>Improvement</em>)</strong>: Revisi urutan <em>start-up</em> WTP pasca-MOH agar <strong>mengkondisikan air laut dengan klorinasi terlebih dahulu</strong>—memastikan residu klorin di <strong>SWSP minimal <code>&gt; 0,2 ppm</code></strong> sebelum men-servis penuh DMF/PSF. Langkah ini menekan pertumbuhan biologis di bed filter sehingga pengkondisian SDI pasca-MOH berlangsung jauh lebih cepat daripada <code>16 jam</code> seperti pengalaman <strong>CS-06A</strong>.</li>
+</ul>
+</section>
+<section id="cs-06d-konduktivitas-tinggi-demin-water-tank-moh-juni-2024" class="level3" data-number="21.4.4">
+<h3 data-number="21.4.4" class="anchored" data-anchor-id="cs-06d-konduktivitas-tinggi-demin-water-tank-moh-juni-2024"><span class="header-section-number">21.4.4</span> 4.4 CS-06D — Konduktivitas Tinggi <em>Demin Water Tank</em> (MOH Juni 2024)</h3>
+<ul>
+<li><strong>Kronologi &amp; Dampak Operasional</strong> (<code>2024-06-demin-water-high-conductivity.md</code>):
+<ol type="1">
+<li>Selama persiapan <em>start-up</em> MOH Juni 2024, <em>Demin Water Storage Tank</em> telah diisi hampir penuh <strong><code>~100%</code></strong> hingga ketinggian <strong>level <code>~11 m</code></strong> (<em>Observed</em>)—sangat mendekati batas atas desain As-Built <strong><code>H = 11.190 mm</code></strong> (<code>HH = 11.290 mm</code>) pada <em>Level Transmitter</em> <strong><code>P1GHC10CL001</code> / <code>P1GHC20CL001</code></strong> (<a href="19-demin-storage-distribution.html" class="quarto-xref"><span>Bab 19</span></a>).</li>
+<li>Sesaat sebelum air demin hendak dialirkan ke siklus unit, pemeriksaan kualitas menunjukkan konduktivitas air tangki mencapai <strong><code>25 µS/cm</code></strong> (<em>Observed</em>), jauh melampaui batas kemurnian <em>boiler makeup</em> (<code>&lt; 0,1 µS/cm</code>).</li>
+<li>Akibat kontaminasi baru terdeteksi ketika tangki sudah penuh <code>~11 m</code>, <strong>seluruh inventori air demin di dalam tangki terpaksa dibuang (<em>dump</em>)</strong>, menimbulkan kehilangan air produksi, tambahan konsumsi bahan kimia &amp; listrik, serta tekanan jadwal kesiapan <em>makeup</em> unit.</li>
+</ol></li>
+<li><strong>Perbaikan Prosedur (<em>Improvement</em>)</strong>: Ditetapkan aturan operasional baku bahwa <strong>pengecekan konduktivitas (dan verifikasi pH/silika) <em>Demin Water Storage Tank</em> wajib dilakukan pada setiap tahapan level pengisian</strong>—bukan hanya satu kali sesaat sebelum air digunakan. Apabila terdeteksi kenaikan konduktivitas sejak level awal (<code>1–2 m</code>), penyebab kontaminasi (sisa kotoran/air bilas <em>overhaul</em>, katup bocor, atau <em>drift</em> outlet MBP <code>P1GBF62/72CQ001</code>) dapat segera diisolasi sebelum membuang volume air penuh satu tangki.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Pengalaman Lapangan — CPS: 4 Prinsip Kunci Start-Up WTP Pasca-MOH (`CS-06A` s.d. `CS-06D`)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Pengalaman Lapangan — CPS: 4 Prinsip Kunci Start-Up WTP Pasca-MOH (<code>CS-06A</code> s.d. <code>CS-06D</code>)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Klorinasi Hulu Lebih Dahulu (<code>CS-06C</code>)</strong>: Pastikan sistem <code>P1PU</code> beroperasi (termasuk prosedur <em>bypass manual</em> <code>13 m³/jam</code> &amp; <em>ramp-up</em> <code>800 A</code> bila FCV auto bermasalah) hingga residu klorin di <strong>SWSP <code>&gt; 0,2 ppm</code></strong> sebelum mengkondisikan pre-treatment.</li>
+<li><strong>Jangan Percaya Turbidity Saja untuk Memasuki SWRO (<code>CS-06A</code>)</strong>: Meskipun air laut <code>&lt; 5 NTU</code>, bed DMF/PSF pasca-<em>outage</em> tetap menyimpan biofilm (<code>SDI ~6</code>, membran kuning) yang membutuhkan <em>flushing/backwash</em> hingga <strong><code>16 jam</code></strong>; pastikan <strong>SDI-15 <code>&lt; 4</code></strong> (dan DPD <code>0,00 mg/L</code>) sebelum SWRO beroperasi.</li>
+<li><strong>Siapkan Skenario Kontingensi Air Alternatif Terukur (<code>CS-06B</code>)</strong>: Jalur BWRO → MBP mampu memproduksi air demin ultra-murni (<code>0,052 µS/cm</code>, <code>SiO₂ = 2 ppb</code>) dari air gunung saat darurat, dengan syarat pengawasan ketat terhadap beban koloid dan ΔP membran <code>ESPA2</code>.</li>
+<li><strong>Verifikasi Kualitas <em>Demin Tank</em> di Setiap Level Pengisian (<code>CS-06D</code>)</strong>: Jangan pernah mengisi <em>Demin Water Storage Tank</em> hingga <code>~11 m</code> (<code>H = 11.190 mm</code>) tanpa verifikasi konduktivitas bertahap; deteksi dini pada level rendah mencegah kejadian <em>dump</em> satu tangki penuh (<code>25 µS/cm</code>).</li>
+</ol>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="referensi" class="level2" data-number="21.5">
+<h2 data-number="21.5" class="anchored" data-anchor-id="referensi"><span class="header-section-number">21.5</span> Referensi</h2>
+<ul>
+<li><code>CPS Notes</code> — <code>~/notes/07-cases/index.md</code> (<code>2022-06-swmp-sdi-conditioning.md</code>, <code>2022-06-bwro-mountain-water.md</code>, <code>2024-06-start-hypochlorination.md</code>, <code>2024-06-demin-water-high-conductivity.md</code>).</li>
+<li><code>Instrument Set Point &amp; Alarm List WTP (P1GB)</code> — <code>T07119-YL21-P1GB-120001</code> Rev.&nbsp;3 (<em>As-Built</em>), <code>P1GHC10/20CL001</code>, <code>P1GBF62/72CQ001</code>, <code>P1GBK63CQ001/002</code>.</li>
+<li><code>The Nalco Water Handbook</code> (4th Ed., Flynn, 2018) — Chapter 6 (hal. 6.8, keterbatasan turbidity terhadap koloid <code>&lt; 1 µm</code> &amp; SDI).</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<div id="wtp-reading-progress" aria-hidden="true">
+  <div id="wtp-reading-progress-bar"></div>
+</div>
+
+<button id="wtp-back-to-top" type="button" aria-label="Kembali ke atas halaman" title="Kembali ke atas">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const main = document.getElementById("quarto-document-content");
+  const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  const rootOffset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+
+  // 1. Enhance Sidebar Header with Plant Badge & Relative PDF Download Link
+  const sidebarHeader = document.querySelector("#quarto-sidebar .sidebar-header");
+  if (sidebarHeader && !sidebarHeader.querySelector(".wtp-sidebar-meta")) {
+    const metaRow = document.createElement("div");
+    metaRow.className = "wtp-sidebar-meta";
+    const pdfHref = rootOffset + "WTP-Technical---Operational-Handbook.pdf";
+    metaRow.innerHTML =
+      '<span class="wtp-plant-pill"><i class="bi bi-shield-check"></i> CPS P1GB &bull; 660 MW</span>' +
+      '<a class="wtp-pdf-btn" href="' + pdfHref + '" target="_blank" rel="noopener" title="Buka / Unduh Edisi PDF">' +
+      '<i class="bi bi-file-earmark-pdf"></i><span>PDF</span></a>';
+    sidebarHeader.appendChild(metaRow);
+  }
+
+  if (main) {
+    // 2. Wrap Content Tables in Responsive Card Containers
+    const tables = main.querySelectorAll("table");
+    tables.forEach(function (tbl) {
+      if (tbl.closest(".wtp-table-card")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "wtp-table-card";
+      tbl.parentNode.insertBefore(wrapper, tbl);
+      wrapper.appendChild(tbl);
+    });
+
+    // 3. Semantic Inline Code Badges (Citations, KKS Tags, Alignment IDs)
+    const inlineCodes = main.querySelectorAll(":not(pre) > code");
+    inlineCodes.forEach(function (codeEl) {
+      if (codeEl.closest("pre")) return;
+      const txt = (codeEl.textContent || "").trim();
+      if (/^\[.+\]$/.test(txt)) {
+        codeEl.classList.add("wtp-cite-chip");
+      } else if (/^ALIGN-\d+/i.test(txt) || /^GAP-\d+/i.test(txt)) {
+        codeEl.classList.add("wtp-align-chip");
+      } else if (/^P1[A-Z0-9–\-/]+/.test(txt)) {
+        codeEl.classList.add("wtp-kks-chip");
+      }
+    });
+
+    // 4. Add Reading Time & Document Badge on Chapter Headers
+    const titleHeader = main.querySelector("#title-block-header");
+    const isCoverPage = !!main.querySelector("#title-block-header .subtitle");
+    if (titleHeader) {
+      if (isCoverPage) {
+        titleHeader.classList.add("wtp-hero-cover");
+        const titleBox = titleHeader.querySelector(".quarto-title");
+        if (titleBox && !titleBox.querySelector(".wtp-cover-eyebrow")) {
+          const eyebrow = document.createElement("div");
+          eyebrow.className = "wtp-cover-eyebrow";
+          eyebrow.innerHTML =
+            '<span class="wtp-eyebrow-tag">DOKUMEN TEKNIS &amp; OPERASIONAL</span>' +
+            '<span class="wtp-eyebrow-sep">&bull;</span>' +
+            '<span class="wtp-eyebrow-plant">PLTU CIREBON UNIT 1 (1 &times; 660 MW) &mdash; KKS P1GB</span>';
+          titleBox.insertBefore(eyebrow, titleBox.firstChild);
+        }
+      } else {
+        titleHeader.classList.add("wtp-chapter-header");
+        const rawWords = (main.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+        const readMins = Math.max(1, Math.round(rawWords / 190));
+        if (rawWords > 80 && !titleHeader.querySelector(".wtp-reading-meta")) {
+          const readMeta = document.createElement("div");
+          readMeta.className = "wtp-reading-meta";
+          readMeta.innerHTML =
+            '<span><i class="bi bi-clock"></i> Estimasi baca ~' + readMins + ' menit</span>' +
+            '<span class="wtp-meta-dot">&bull;</span>' +
+            '<span><i class="bi bi-cpu"></i> Sistem WTP <code class="wtp-kks-chip">P1GB</code></span>';
+          titleHeader.appendChild(readMeta);
+        }
+      }
+    }
+  }
+
+  // 5. Enhance Bottom Previous / Next Chapter Pagination Cards
+  const prevLink = document.querySelector(".nav-page-previous .pagination-link");
+  if (prevLink && !prevLink.querySelector(".wtp-nav-eyebrow")) {
+    const label = document.createElement("span");
+    label.className = "wtp-nav-eyebrow";
+    label.innerHTML = '<i class="bi bi-arrow-left"></i> Bagian Sebelumnya';
+    prevLink.insertBefore(label, prevLink.firstChild);
+  }
+
+  const nextLink = document.querySelector(".nav-page-next .pagination-link");
+  if (nextLink && !nextLink.querySelector(".wtp-nav-eyebrow")) {
+    const label = document.createElement("span");
+    label.className = "wtp-nav-eyebrow";
+    label.innerHTML = 'Bagian Berikutnya <i class="bi bi-arrow-right"></i>';
+    nextLink.insertBefore(label, nextLink.firstChild);
+  }
+
+  // 6. Top Reading Progress Bar & Back-to-Top Button
+  const progressBar = document.getElementById("wtp-reading-progress-bar");
+  const backToTopBtn = document.getElementById("wtp-back-to-top");
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (progressBar) {
+      const pct = docHeight > 40 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(2) + "%";
+    }
+    if (backToTopBtn) {
+      if (scrollTop > 380) {
+        backToTopBtn.classList.add("is-visible");
+      } else {
+        backToTopBtn.classList.remove("is-visible");
+      }
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  window.addEventListener("resize", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 7. Preserve Legible Scale on Wide Multi-Unit Mermaid Process Flow Diagrams
+  function tuneMermaidDiagrams() {
+    if (!main) return;
+    const svgs = main.querySelectorAll(".cell-output-display svg");
+    svgs.forEach(function (svg) {
+      if (svg.dataset.wtpTuned) return;
+      const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/);
+      if (vb.length === 4) {
+        const vbWidth = parseFloat(vb[2]);
+        if (!isNaN(vbWidth) && vbWidth > 1050) {
+          const targetMin = Math.round(Math.min(vbWidth * 0.72, 1680));
+          svg.style.minWidth = targetMin + "px";
+          svg.style.maxWidth = "none";
+          const card = svg.closest(".cell-output-display");
+          if (card) {
+            card.style.textAlign = "left";
+            if (!card.querySelector(".wtp-diagram-hint")) {
+              const hint = document.createElement("div");
+              hint.className = "wtp-diagram-hint";
+              hint.innerHTML = '<i class="bi bi-arrows-expand-vertical"></i> &harr; Geser horizontal untuk membaca detail diagram alur';
+              card.appendChild(hint);
+            }
+          }
+        }
+        svg.dataset.wtpTuned = "1";
+      }
+    });
+  }
+
+  tuneMermaidDiagrams();
+  setTimeout(tuneMermaidDiagrams, 400);
+  setTimeout(tuneMermaidDiagrams, 1200);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../bab-6-storage-monitoring/20-performance-monitoring-kpi.html" class="pagination-link" aria-label="Performance Monitoring, Analitik dan KPI WTP">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance Monitoring, Analitik dan KPI WTP</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lampiran/app-a-controlled-limits.html" class="pagination-link" aria-label="Register Batas Kontrol &amp; Klasifikasi Nilai Numerik">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Register Batas Kontrol &amp; Klasifikasi Nilai Numerik</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>WTP Technical &amp; Operational Handbook — CPS P1GB &amp; P1PU (1 × 660 MW)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Acuan: O&amp;M Manual • TDS Rev.1B • EPRI 1019635</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
