@@ -62,6 +62,15 @@ Mengekstrak dokumen resmi konstruksi `P1GB` dari `/mnt/z/E&C DATA/18. COMMISSION
 
 Seluruh penyuntingan mengikuti prinsip integritas teknis `AGENTS.md` & `docs/WRITING_STANDARDS.md`: memisahkan 9 klasifikasi nilai numerik, mempertahankan 5 format *callout* standar, menghindari markup *italic/code* pada `# H1`, dan membedakan tegas basis desain konstruksi vs kondisi operasi aktual CPS.
 
+#### Invarian Arsitektur Wajib (Susunan BAB & 4 Lapisan Tidak Diubah)
+- **Dilarang mengubah susunan BAB, jumlah file, maupun urutan navigasi di `_quarto.yml`** (tetap persis 21 bab pada BAB I–VI + 7 Lampiran A–G sebagaimana kondisi saat ini).
+- **Struktur 4 lapisan pengetahuan pada setiap BAB proses wajib dipertahankan persis seperti sebelumnya:**
+  1. **Bab Lapisan 1 — General Knowledge** (teori dasar, mekanisme proses, dan standar industri `EPRI 1019635`, `Kucera 2015`, `Nalco 4th Ed.`).
+  2. **Bab Lapisan 2 — Technical Design Knowledge** (9 dimensi desain plant CPS + sub-bab *Benchmark* Desain CPS vs Aktual vs Standar Industri ditempatkan di dalam bab ini).
+  3. **Bab Lapisan 3 — Operation & Maintenance Knowledge** (*Start-up*, operasi normal & *performance monitoring*, *shutdown/standby/preservation*, serta *intermittent actions*: *acid cleaning*, *jar test*, *backwash*, CIP, regenerasi, *chemical cleaning*).
+  4. **Bab Lapisan 4 — Troubleshooting & Case Study** (matriks troubleshooting terpadu + studi kasus aktual CPS `CS-xx`).
+- Seluruh pengayaan (Tag KKS, setpoint/interlock PLC, proyeksi RO, kalkulasi MB, *worked examples*, dan tabel benchmark multi-standar) disisipkan **ke dalam lapisan/file yang sesuai** tanpa memecah, menggabungkan, atau menggeser urutan bab eksisting.
+
 #### 3.0 Kerangka Wajib: Benchmark Berimbang Lintas BAB (*CPS Design vs Aktual vs EPRI • Kucera • Nalco*)
 Agar buku tetap memiliki keseimbangan pedagogis antara **teori/standar industri** dan **realitas desain/operasi CPS** (melanjutkan model benchmark BAB I secara konsisten di seluruh tema proses yang sudah dibagi), setiap BAB proses (**BAB II–VI**) wajib memuat **sub-bab & tabel *Benchmark* Terstruktur** yang membandingkan secara konstruktif:
 1. **Basis Desain Konstruksi CPS** (`TDS Rev.1B`, `O&M Manual`, `Appendix S/Q/M`, `Setpoint Rev.3`),
