@@ -35,6 +35,8 @@ dengan:
 
 ### Arti Satuan & Contoh Perhitungan Produksi (`O&M P1PU hal. 6–9, 22, 54–55`)
 
+Perhitungan pada bagian ini menghubungkan beban listrik sel—yakni arus DC yang dikendalikan—dengan jumlah biosida yang dihasilkan, sehingga engineer dapat menerjemahkan setelan operasi menjadi keluaran `NaOCl` yang terukur. Hubungan yang sama menjadi dasar verifikasi kesehatan sel di lapangan melalui titrasi iodometri: penyimpangan hasil aktual terhadap kurva desain menunjukkan penurunan efisiensi sel atau indikasi *scaling*.
+
 ::: {.callout-tip title="Memahami Arti Satuan: kg/h Cl₂ av. vs mg/L (ppm)"}
 - **`Cl₂ av.` (*Available / Active Chlorine*)**: Istilah ini **bukan** berarti tangki berisi gas `Cl₂` bebas, melainkan **massa setara klorin (`Cl₂`) yang memiliki daya oksidasi sama dengan larutan `NaOCl` yang dihasilkan** saat diuji secara analitik standar (`O&M P1PU, hal. 6`).
 - **`kg/h Cl₂ av.` (*Laju Produksi / Mass Rate*)**: Menyatakan berapa kilogram setara klorin aktif yang dihasilkan generator tiap jam. O&M (`hal. 9`) menegaskan bahwa **laju produksi (`kg/h`) adalah parameter kendali utama**, bukan konsentrasi (`mg/L`), karena aliran air laut dijaga konstan (`10 m³/h`) untuk mencegah *scaling* elektroda.
@@ -133,7 +135,7 @@ Tabel berikut membandingkan basis desain dan realitas operasional sistem elektro
 | **Efisiensi Arus ($\eta$) & Konsumsi Energi** | $\eta_{\text{desain}} \approx \mathbf{78,7\%}$ (`20 kg/h` vs teoritis `25,40 kg/h` @ `800 A`); daya spesifik **`4,67 kWh AC / kg Cl₂`** @ `25 °C`, `12.749 mg/L Cl⁻` (kurva Cirebon **`~4,48–4,55 kWh/kg`**) `[O&M P1PU, hal. 9, 22]` | Umur elektroliser rata-rata **~7 tahun** (melampaui basis pabrikan **5 tahun**); degradasi $\eta$ akibat *scaling* katoda Ca–Mg dikendalikan dengan *acid cleaning* `HCl ~6%` rutin (@sec-hypo-operation) | Biaya listrik & pemeliharaan sel merupakan porsi OPEX utama elektrokhlorinasi *on-site* (`Nalco Ch. 19, hal. 19.17`); pemantauan $\eta$ melalui titrasi berkala menjadi indikator kunci kesehatan `DSA®` | ✅ **Kinerja energi & umur aset melampaui desain**, didukung konduktivitas/suhu tinggi air laut Cirebon dan disiplin *acid cleaning*. |
 | **Proteksi Nol Klorin Bebas Sebelum RO** | Residu klorin `P1PU` dinetralkan oleh injeksi **SBS (`NaHSO₃`, desain `4 ppm`)** di hulu SWRO dengan kontrol ORP (`P1GB`) `[Appendix M P1GB; O&M WTP Vol.1]` | Kontrol deklorinasi SBS ketat di hulu SWRO; klorinasi *potable water* (`P1GBN95BB001`) tidak dioperasikan (`ALIGN-08`) | Toleransi klorin bebas membran TFC PA = **`0 (< 0,02) mg/L`**; batas paparan kumulatif **`200–1.000 mg/L·jam`**; kontrol deklorinasi **`ORP < ~175 mV`** (`~2 mg SMBS / mg Cl₂`) (`Kucera Sec. 7.10, 8.2.3`; `Nalco Ch. 8, Table 8.6, 8.13–8.14`) | ⚠️ **Antarmuka kritis (`P1PU` → `P1GB`)**: setiap kenaikan dosis klorin di `P1PU` wajib dikoordinasikan langsung dengan tim operasi WTP (`P1GB`) untuk mencegah *chlorine breakthrough* ke SWRO. |
 
-Perbandingan di atas menegaskan posisi `P1PU` sebagai sistem yang selaras dengan praktik industri, dengan antarmuka paling kritis berada pada deklorinasi SBS sebelum SWRO (`P1GB`). Keandalan antarmuka itulah yang menjadi benang merah menuju operasi, pemeliharaan, dan studi kasus pada bab-bab berikutnya.
+Perbandingan di atas menegaskan posisi `P1PU` sebagai gerbang biologis pertama yang selaras dengan praktik industri, dengan antarmuka paling kritis berada pada deklorinasi SBS sebelum SWRO (`P1GB`). Keandalan antarmuka itulah yang menjadi benang merah menuju operasi, pemeliharaan, dan studi kasus pada bab-bab berikutnya.
 
 ---
 

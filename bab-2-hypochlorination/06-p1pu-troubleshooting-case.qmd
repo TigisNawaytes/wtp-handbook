@@ -55,7 +55,7 @@ Keandalan pengendalian *macrofouling* di pembangkit pesisir tropis tidak hanya b
 
 BAB II menutup satu rangkaian yang utuh. Air laut yang hangat dan kaya kehidupan dihentikan pertumbuhannya oleh kimia klorinasi (@sec-hypo-general), diwujudkan oleh sistem elektroklorinasi `P1PU` di tepi laut (@sec-hypo-design), dijaga melalui ritme *normal*/*shock dosing* serta pemeliharaan berkala (@sec-hypo-operation), dan diuji oleh pengalaman lapangan CS-01 yang menegaskan bahwa **kontinuitas CLDC** adalah penentu keandalan.
 
-Dengan kondisi biologis air laut yang telah terkendali, perjalanan air belum selesai. Air yang meninggalkan *intake* masih membawa kekeruhan, koloid, bahan organik, dan sisa klorin yang wajib disisihkan sebelum menyentuh membran. Tahap berikutnya—**Pre-Treatment**—mulai diuraikan pada @sec-pretreat-general.
+Dengan kondisi biologis air laut yang telah terkendali, gerbang pertama pertahanan berlapis telah terlampaui, tetapi perjalanan air belum selesai. Air yang meninggalkan *intake* masih membawa kekeruhan, koloid, bahan organik, dan sisa klorin yang wajib disisihkan sebelum menyentuh membran. Tahap berikutnya—**Pre-Treatment**—mulai diuraikan pada @sec-pretreat-general.
 
 ---
 

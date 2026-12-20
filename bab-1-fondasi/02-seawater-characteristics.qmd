@@ -20,6 +20,8 @@ Dengan basis nilai maksimum tersebut, parameter air baku berikut menjadi titik t
 
 Dari 56 parameter analisis air laut yang tercantum pada dokumen desain, berikut parameter kunci yang paling menentukan desain pre-treatment, *scaling*, *fouling*, dan *biofouling*. Parameter-parameter ini dapat dibaca sebagai daftar tantangan yang harus dijawab oleh tiap tahap hilir:
 
+Dari daftar tersebut, tiga karakter paling menentukan rancangan desain: **TDS tinggi (`30.367–35.872 mg/L`)** yang menentukan tekanan osmotik umpan SWRO, **klorida korosif (`14.165,58–16.526,79 mg/L`)** yang mengarahkan pemilihan material tahan korosi, dan **kekeruhan fluktuatif (`2–14 NTU` pada rentang desain)** yang menjadi beban utama pre-treatment.
+
 | Kelompok | Parameter | Satuan | Min (Desain) | Maks (Desain) | Implikasi Teknis pada WTP (`EPRI Table 2-2`) |
 |---|---|---|---:|---:|---|
 | **Fisik & Salinitas** | pH | — | 7,51 | 7,66 | Menentukan rasio `HOCl/OCl⁻` & potensi kerak karbonat |
