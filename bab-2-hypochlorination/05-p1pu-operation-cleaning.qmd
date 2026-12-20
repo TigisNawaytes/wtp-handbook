@@ -2,20 +2,28 @@
 
 Bab ini menyajikan panduan operasional sistem elektroklorinasi **SEACLOR® (`P1PU`)** mencakup operasi normal, manajemen siklus ***Normal Dosing* vs *Shock Dosing***, urutan *start-up/shut-down*, proteksi interlock hidrogen (`H₂`), prosedur ***in-situ acid cleaning* bulanan**, ***service water flushing* mingguan**, serta **kriteria penggantian generator**. Spesifikasi desain dan tag KKS lengkap diuraikan pada @sec-hypo-design, sedangkan troubleshooting & studi kasus modifikasi jalur *normal dosing* dibahas pada @sec-hypo-troubleshooting-case.
 
+Jika bab desain menggambarkan sistem `P1PU` sebagai rangkaian peralatan yang lengkap dengan kapasitas dan interlock-nya, bab ini menghidupkannya kembali sebagai denyut yang berulang. Sistem bekerja dalam dua irama yang bergantian: *normal dosing* yang mengalir terus-menerus untuk menjaga residu klorin rendah di sepanjang jalur *intake*, dan *shock dosing* yang datang berkala sebagai kejutan oksidan untuk menekan koloni *biofouling*. Di antara keduanya, tindakan pemeliharaan menjaga mesin tetap bernapas—*in-situ acid cleaning* bulanan untuk melarutkan kerak pada katoda, serta *service water flushing* mingguan untuk membersihkan pipa distribusi yang masuk mode *standby*.
+
 ---
 
 ## Operasi Normal & Manajemen Siklus *Normal* vs *Shock Dosing*
 
 Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijaga konstan pada **`10,0 ± 10% m³/h`** (*normal operating target*) sementara laju produksi klorin aktif diatur dengan mengubah setpoint arus DC rectifier (`110–800 A`; operasi normal aktual **`800 A`**) untuk mempertahankan target residu **`FRC > 0,2 ppm`** (`CLDC 0,2–0,4 mg/L`) di *intake* dan *cooling tower* `[O&M P1PU Vol.1, hal. 8–9, 12; WTP Operation.pptx, Slide 10; CPS Improvement Paper, hal. 5–6]`.
 
+Injeksi `NaOCl` diatur dalam dua mode yang menjalankan fungsi berbeda pada aliran air yang sama. Pada **Normal Dosing Mode** selama `60 menit`, **1 × Normal Dosing Pump** (`P1PUS29/30AP001`, `5 m³/h`) mempertahankan **CLDC `0,2–0,4 mg/L`** kontinyu di *Sea Water Intake*—dosis rendah yang cukup untuk mencegah larva *P. viridis* menempel dan menghambat *biofilm* (*exomotive chlorination*). Pada **Shock Dosing Mode** selama `9 menit`, **2 × Normal Dosing Pump** (`2 × 5 m³/h`) ditambah **1 × Shock Dosing Pump** (`P1PUS31/32AP001`, `100 m³/h`) mengirimkan kejutan oksidan ke *SW Intake* & *Circulating Water* (~`65.000 m³/h`) untuk menekan koloni *biofouling* di kondensor & *cooling tower*. Kedua mode bukan saling menggantikan, melainkan saling melengkapi; tabel berikut merangkum keduanya.
+
 | Mode Injeksi | Durasi Siklus | Pompa Beroperasi | Klasifikasi | Fungsi Utama |
 |---|---|---|---|---|
 | **Normal Dosing Mode** | **`60 menit`** | **1 × Normal Dosing Pump** (`P1PUS29/30AP001`, `5 m³/h`) | Normal operating mode | Menjaga **CLDC `0,2–0,4 mg/L`** kontinyu di *Sea Water Intake* guna mencegah *settlement* larva *P. viridis* (*exomotive chlorination*) & *biofilm* |
 | **Shock Dosing Mode** | **`9 menit`** | **2 × Normal Dosing Pump** (`2 × 5 m³/h`) + **1 × Shock Dosing Pump** (`P1PUS31/32AP001`, `100 m³/h`) | Normal operating mode | Memberikan kejutan oksidan ke *SW Intake* & *Circulating Water* (~`65.000 m³/h`) untuk menekan koloni *biofouling* di kondensor & *cooling tower* |
 
+Yang penting, kedua mode bekerja di atas aliran yang sama: aliran air laut ke generator tetap dijaga pada **`10,0 ± 10% m³/h`** dan arus DC mengatur berapa banyak `NaOCl` yang dihasilkan. Bila irama ini terganggu—misalnya aliran turun atau suhu keluar melewati batas—interlock keselamatan mengambil alih sebelum kerusakan meluas; itulah sebabnya urutan *start-up*, *shut-down*, dan interlock dibahas berikut.
+
 ---
 
 ## Prosedur *Start-Up*, *Shut-Down* & Interlock Keselamatan
+
+Ritme operasi hanya dapat dijalankan bila sistem berada dalam kondisi aman. Urutan berikut memastikan air laut sudah mengalir, gas `H₂` terbilas, dan seluruh permissive terpenuhi sebelum elektrolisis dimulai maupun setelah dihentikan.
 
 | Tahap | Urutan Langkah Terverifikasi (`O&M P1PU Vol.1, hal. 12–13`) |
 |---|---|
@@ -35,14 +43,18 @@ Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijag
 
 ## *In-Situ Acid Cleaning* Bulanan & *Service Water Flushing* Mingguan
 
+Seiring waktu, ritme harian saja tidak cukup. Kerak mineral pada katoda, garam pada pipa *standby*, dan penuaan lapisan anoda adalah jejak yang tertinggal dari operasi yang berjalan terus-menerus. Tindakan pemeliharaan berkala hadir untuk menjawab ketiganya, seperti diuraikan pada tiga sub-bagian berikut.
+
 ### 1. *In-Situ Acid Cleaning* Elektroliser (`HCl Free Fluoride ~6% w/w`)
 
-Untuk melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membongkar elektroliser `[O&M P1PU Vol.1, hal. 10–11; WTP Operation.pptx, Slides 10–11]`:
+Untuk melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membongkar elektroliser `[O&M P1PU Vol.1, hal. 10–11; WTP Operation.pptx, Slides 10–11]`. Kerak tersebut menambah hambatan listrik dan menurunkan efisiensi arus; bila dibiarkan, produksi `NaOCl` menurun dan tegangan yang dibutuhkan naik (@sec-hypo-design). Prosedur *in-situ acid cleaning* dijalankan secara terukur sebagai berikut:
 
 - **Frekuensi**: *Time-based* rutin **1 bulan sekali**.
 - **Bahan kimia wajib**: **`HCl Free Fluoride ~6% w/w`** (fluoride bebas merusak elektroda titanium/`DSA®`).
 - **Sirkulasi & kontrol *endpoint***: Sirkulasikan dari `P1PUS33BB001` menggunakan `P1PUS34/35AP001` (dengan *Fume Absorber* `P1PUS33BB002`). Lakukan **titrasi konsentrasi asam setiap 10–15 menit**; hentikan sirkulasi setelah konsentrasi asam **konstan** (kerak habis).
 - **Pembilasan & verifikasi**: Lakukan ***Seawater Flushing* ±15 menit** ke *Hypochlorine WWT Pond* / `P1PUS40BB001`, lalu catat **produksi `NaOCl` dan tegangan DC sebelum vs sesudah *cleaning***.
+
+Ketika *acid cleaning* tidak lagi memulihkan kinerja, penjelasan yang tersisa adalah penuaan lapisan aktif anoda `DSA®`—bukan lagi kerak yang bisa dilarutkan. Di titik itulah kriteria penggantian generator menjadi acuan keputusan.
 
 ### 2. Kriteria Penggantian Generator (`Generator Replacement`)
 
@@ -51,12 +63,16 @@ Untuk melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membong
 - **Umur Pakai Aktual CPS**: Rata-rata mencapai **~7 tahun** (melampaui *design life* pabrikan **5 tahun**; riwayat: Gen A rusak 3 Apr 2016 → pasang baru 8 Jun 2016; Gen B rusak 29 Okt 2016 → pasang baru 30 Okt 2016).
 :::
 
+Di sisi lain, pipa distribusi *normal dosing* menghadapi persoalan yang berbeda dari elektroliser. Ketika sebuah jalur masuk mode *standby*, campuran air laut dan `NaOCl` sempat tertinggal di dalamnya dan cenderung membentuk kerak; tanpa perawatan berkala, kerak itu dapat menyumbat aliran hingga kontinuitas CLDC terputus—persis kondisi yang berujung pada kasus CS-01 (@sec-cs01-green-mussels). Oleh karena itu, *service water flushing* dijadwalkan sebagai ritme mingguan.
+
 ### 3. *Service Water Flushing* Pipa Distribusi *Normal Dosing* (Prosedur PMR CPS)
 
 Untuk mencegah *scaling* campuran air laut + `NaOCl` (`~50.000 µS/cm`) pada pipa PVC *normal dosing* (±1.800 m) yang masuk mode *standby* di antara **Line A, B, dan C** `[CPS Improvement Paper, hal. 8–9]`:
 
 - Lakukan ***Service Water Flushing* rutin 1× per minggu** pada jalur yang akan *standby*.
 - **Kriteria selesai (*acceptance criterion*)**: **konduktivitas air keluaran *flushing* `< 1.000 µS/cm`**.
+
+Demikianlah ritme operasi `P1PU`: siklus `60 menit` dan `9 menit` menjaga air *intake* tetap terkendali, sementara *acid cleaning* bulanan, penggantian generator, dan *service water flushing* mingguan menjaga peralatan serta jalur distribusinya tetap mampu menjalankan ritme itu. Apabila salah satu denyut terhenti—aliran *normal dosing* tersumbat, residu klorin tidak tercapai, atau kerak menumpuk—gejala akan muncul di lapangan; bab berikutnya menguraikan bagaimana gejala tersebut dikenali dan ditelusuri hingga akar masalahnya pada @sec-hypo-troubleshooting-case.
 
 ---
 

@@ -2,9 +2,13 @@
 
 Bab ini melengkapi rangkaian **BAB II** dengan **matriks troubleshooting operasional** sistem elektroklorinasi SEACLOR® (`P1PU`) serta **Studi Kasus CS-01** mengenai serangan kerang hijau (*Perna viridis*) tahun 2020 dan modifikasi permanen jalur *normal dosing* di PLTU Cirebon (`1 × 660 MW`).
 
+Setelah bab sebelumnya menelusuri bagaimana `P1PU` dibangun (@sec-hypo-design) dan bagaimana ritme operasinya dijaga (@sec-hypo-operation), dua pertanyaan masih tersisa: apa yang terjadi ketika ritme itu terganggu, dan bagaimana jejak gangguannya dibaca dari lapangan? Bab ini menjawab keduanya—dimulai dari pengenalan gejala, lalu ditutup dengan pembelajaran dari peristiwa yang membuktikan betapa mahalnya kontinuitas CLDC yang terputus.
+
 ---
 
 ## Matriks Troubleshooting Sistem Hipoklorinasi (`P1PU`)
+
+Troubleshooting bukan sekadar mencari komponen yang rusak. Dalam alur operasi, gejala yang terlihat—tegangan DC naik, aliran *dosing* turun, atau ORP meningkat—adalah ujung dari rantai sebab yang harus ditelusuri kembali ke proses, kimia, atau peralatan (@sec-hypo-general, @sec-hypo-design, @sec-hypo-operation). Matriks berikut memetakan gejala menuju kemungkinan penyebab, langkah verifikasi lapangan, serta tindakan korektif yang tetap berada dalam batas operasi yang diizinkan.
 
 | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
 |---|---|---|---|
@@ -13,6 +17,8 @@ Bab ini melengkapi rangkaian **BAB II** dengan **matriks troubleshooting operasi
 | **Aliran *Normal Dosing* turun (`< 5 m³/h`) / tekanan discharge naik** | Kerak garam + `NaOCl` menyumbat pipa PVC (±1.800 m) pada jalur *standby* | Cek tren penurunan level `P1PUS28BB001` & tekanan `P1PUS29/30AP001` | Alihkan ke jalur cadangan (*Line A/B/C*) agar CLDC tetap kontinyu; jalankan ***Service Water Flushing* mingguan** hingga konduktivitas **`< 1.000 µS/cm`** (@sec-cs01-green-mussels). |
 | **Konsentrasi `NaOCl` di tangki `P1PUS28BB001` turun cepat** | Penguapan melalui ventilasi *open-top* (observasi `13–19%`), waktu simpan terlalu lama, atau penurunan efisiensi sel | Uji titrasi *available chlorine* outlet generator vs tangki `P1PUS28BB001` | Optimalkan sinkronisasi laju produksi vs konsumsi dosing; evaluasi kondisi sel bila outlet generator `< 1.800 mg/L`. |
 | **Kenaikan ORP / terdeteksi *free chlorine* mendekati SWRO** | Dosis klorin hulu berlebih atau gangguan pompa/stok deklorinasi SBS | Verifikasi ORP analyzer & uji *grab* DPD *free chlorine* sebelum *Cartridge Filter* | Pastikan injeksi SBS bekerja (`≥ 1,46 ppm NaHSO₃` per `1 ppm Cl₂`). **Hentikan umpan SWRO segera bila *free chlorine* lolos** (@sec-pretreat-troubleshooting-case, @sec-ro-troubleshooting-case). |
+
+Gejala yang tidak segera dikoreksi tidak berhenti di panel kontrol; dampaknya dapat merambat ke peralatan dan sistem di hilir. Kasus CS-01 berikut memperlihatkan bagaimana gangguan yang tampak kecil pada jalur distribusi *normal dosing*—kehilangan kontinuitas CLDC—berkembang menjadi serangan kerang hijau yang mengganggu kinerja unit. Kasus ini menjadi jembatan antara pengetahuan kimia-biologi pada @sec-hypo-general, desain @sec-hypo-design, dan ritme operasi @sec-hypo-operation.
 
 ---
 
@@ -42,6 +48,14 @@ Dua modifikasi permanen diterapkan melalui *Plant Modification Request (PMR)*: *
 ::: {.callout-important title="Pembelajaran Utama (Key Engineering Takeaway)"}
 Keandalan pengendalian *macrofouling* di pembangkit pesisir tropis tidak hanya bergantung pada kapasitas generator elektroklorinasi, melainkan pada **kontinuitas distribusi CLDC** tanpa jeda ke titik *intake*. Penambahan jalur redundan (*Line C*) dan disiplin ***Service Water Flushing* (`< 1.000 µS/cm`)** menjadi kunci eliminasi *scaling* pipa PVC jarak jauh.
 :::
+
+---
+
+## Rangkuman Tahap Biologis & Jembatan ke Pre-Treatment {#sec-hypo-to-pretreat}
+
+BAB II menutup satu rangkaian yang utuh. Air laut yang hangat dan kaya kehidupan dihentikan pertumbuhannya oleh kimia klorinasi (@sec-hypo-general), diwujudkan oleh sistem elektroklorinasi `P1PU` di tepi laut (@sec-hypo-design), dijaga melalui ritme *normal*/*shock dosing* serta pemeliharaan berkala (@sec-hypo-operation), dan diuji oleh pengalaman lapangan CS-01 yang menegaskan bahwa **kontinuitas CLDC** adalah penentu keandalan.
+
+Dengan kondisi biologis air laut yang telah terkendali, perjalanan air belum selesai. Air yang meninggalkan *intake* masih membawa kekeruhan, koloid, bahan organik, dan sisa klorin yang wajib disisihkan sebelum menyentuh membran. Tahap berikutnya—**Pre-Treatment**—mulai diuraikan pada @sec-pretreat-general.
 
 ---
 

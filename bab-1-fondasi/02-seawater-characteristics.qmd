@@ -1,6 +1,6 @@
 # Karakteristik & Dinamika Air Baku Air Laut {#sec-seawater}
 
-Kualitas air baku (*raw water*) merupakan titik awal yang menentukan seluruh konfigurasi proses, pemilihan material konstruksi, konsumsi bahan kimia, dan keandalan jangka panjang Water Treatment Plant (`P1GB`). PLTU Cirebon (1 × 660 MW) menggunakan **air laut pesisir** bersalinitas tinggi (`TDS 30.367–35.872 mg/L`) dan bersuhu hangat (`30–34 °C`) sebagai sumber air baku WTP `[O&M WTP Vol.1, hal. 5]`—berbeda dengan mayoritas pembangkit di Amerika Serikat (US) yang dalam survei EPRI masih dominan memanfaatkan air permukaan tawar (*freshwater*) maupun air tanah sementara penggunaan air bersalinitas tinggi masih terbatas `[EPRI 1019635, Sec. 2.2, Table 2-1, hal. 2-2..2-3]`. Karakteristik kimia-fisika air laut ini menghadirkan tiga tantangan utama di sisi hulu: **tekanan osmotik dan korosivitas klorida yang tinggi**, **beban padatan tersuspensi/kekeruhan yang fluktuatif menurut musim**, serta **potensi pertumbuhan biologis (*biofouling*) perairan hangat** yang selanjutnya dikendalikan pada sistem hipoklorinasi (**BAB II**).
+Setiap perjalanan air dimulai dari titik di mana air itu diambil. Kualitas air baku (*raw water*) merupakan titik awal yang menentukan seluruh konfigurasi proses, pemilihan material konstruksi, konsumsi bahan kimia, dan keandalan jangka panjang Water Treatment Plant (`P1GB`). PLTU Cirebon (1 × 660 MW) menggunakan **air laut pesisir** bersalinitas tinggi (`TDS 30.367–35.872 mg/L`) dan bersuhu hangat (`30–34 °C`) sebagai sumber air baku WTP `[O&M WTP Vol.1, hal. 5]`—berbeda dengan mayoritas pembangkit di Amerika Serikat (US) yang dalam survei EPRI masih dominan memanfaatkan air permukaan tawar (*freshwater*) maupun air tanah sementara penggunaan air bersalinitas tinggi masih terbatas `[EPRI 1019635, Sec. 2.2, Table 2-1, hal. 2-2..2-3]`. Karakteristik kimia-fisika air laut ini menghadirkan tiga tantangan utama di sisi hulu yang harus ditaklukkan sebelum air boleh melangkah ke tahap berikutnya: **tekanan osmotik dan korosivitas klorida yang tinggi**, **beban padatan tersuspensi/kekeruhan yang fluktuatif menurut musim**, serta **potensi pertumbuhan biologis (*biofouling*) perairan hangat** yang selanjutnya dikendalikan pada sistem hipoklorinasi (**BAB II**).
 
 ---
 
@@ -14,9 +14,11 @@ Seluruh unit WTP `P1GB` dirancang berdasarkan **nilai maksimum** parameter anali
 - **Suplai hulu**: dipasok oleh **2 × 100% Sea Water Supply Pumps** (`P1GBK02AP001` / `P1GBK03AP001`, Flowserve, 285 m³/h, head 32 mwc, 45 kW) yang mengambil dari *common header Sea Water Make-up Pumps*, dilengkapi *Y-strainer* dengan *differential pressure switch* (`DPSP1GBK02/03CP080`), serta transmitter aliran, suhu, dan *turbidity analyzer* pada header discharge `[TDS Rev.1B, hal. 3; O&M hal. 9, 12]`.
 :::
 
+Dengan basis nilai maksimum tersebut, parameter air baku berikut menjadi titik tolak perjalanan air di CPS. Rentangnya menunjukkan seberapa lebar variasi yang harus diantisipasi oleh pre-treatment hingga tahap pemolesan.
+
 ### Parameter Utama Air Laut Desain (`O&M Vol.1, hal. 5–7`)
 
-Dari 56 parameter analisis air laut yang tercantum pada dokumen desain, berikut parameter kunci yang paling menentukan desain pre-treatment, *scaling*, *fouling*, dan *biofouling*:
+Dari 56 parameter analisis air laut yang tercantum pada dokumen desain, berikut parameter kunci yang paling menentukan desain pre-treatment, *scaling*, *fouling*, dan *biofouling*. Parameter-parameter ini dapat dibaca sebagai daftar tantangan yang harus dijawab oleh tiap tahap hilir:
 
 | Kelompok | Parameter | Satuan | Min (Desain) | Maks (Desain) | Implikasi Teknis pada WTP (`EPRI Table 2-2`) |
 |---|---|---|---:|---:|---|
@@ -47,14 +49,15 @@ Dari 56 parameter analisis air laut yang tercantum pada dokumen desain, berikut 
 2. **Keseimbangan ionik tabel air laut (`ALIGN-06`)**: Pada tabel `O&M hal. 5`, kadar `Na⁺` tercatat `2.859–3.251 mg/L` sementara `Cl⁻` tercatat `14.166–16.527 mg/L` dan TDS `30.367–35.872 mg/L` (secara stoikiometri air laut 35.000 mg/L, kadar `Na⁺` lazimnya ~10.500–10.800 mg/L). O&M (`hal. 7`) telah mengantisipasi hal ini dengan ketentuan bahwa *supplier* menyeimbangkan komposisi ionik secara proporsional agar total TDS sesuai nilai maksimum **+ 10% margin** saat melakukan proyeksi desain RO.
 :::
 
+Catatan penyelarasan di atas menunjukkan bahwa angka desain bukan angka tunggal yang kaku; variasi suhu dan komposisi ionik tetap harus dipahami. Hal yang sama berlaku pada latar geografis tempat air ini diambil, karena di sanalah karakter air baku sesungguhnya terbentuk.
+
 ---
 
 ## Kondisi Geografis & Hidrologis Area *Intake* CPS
 
-Selain komposisi kimia pada tabel desain, dinamika kualitas air baku WTP `P1GB` sangat dipengaruhi oleh kondisi geografis perairan pesisir Cirebon `[Observasi Lapangan & Pemetaan Area Intake CPS]`:
+Selain komposisi kimia pada tabel desain, dinamika kualitas air baku WTP `P1GB` sangat dipengaruhi oleh kondisi geografis perairan pesisir Cirebon `[Observasi Lapangan & Pemetaan Area Intake CPS]`.
 
-- **Karakter perairan laut dangkal (*shallow coastal seawater*)**: meskipun titik pengambilan (*intake*) menjorok sekitar **±1,45 km** ke arah laut lepas (berdasarkan pengukuran peta citra satelit), kedalaman perairan pesisir Cirebon relatif dangkal sehingga energi ombak dan arus musiman mudah mengaduk kembali (*resuspension*) sedimen lumpur dasar laut.
-- **Pengaruh muara dua sungai (Sungai Kanci & Sungai Citemu)**: lokasi perairan *intake* berada tepat pada zona keluaran (*estuarine outflow*) **Sungai Kanci** dan **Sungai Citemu**. Pada periode curah hujan tinggi atau banjir hulu, limpasan air sungai membawa muatan padatan tersuspensi (*silt*/lumpur halus), bahan organik alami (menjelaskan puncak desain `TOC` hingga `21,8 mg/L` dan `COD` hingga `30,88 mg/L`), serta variasi lokal salinitas menuju area *intake*.
+Lokasi *intake* berada pada perairan laut dangkal (*shallow coastal seawater*): meskipun titik pengambilan menjorok sekitar **±1,45 km** ke arah laut lepas (berdasarkan pengukuran peta citra satelit), kedalaman perairan pesisir Cirebon relatif dangkal sehingga energi ombak dan arus musiman mudah mengaduk kembali (*resuspension*) sedimen lumpur dasar laut. Di sisi lain, perairan *intake* berada tepat pada zona keluaran (*estuarine outflow*) **Sungai Kanci** dan **Sungai Citemu**. Pada periode curah hujan tinggi atau banjir hulu, limpasan air sungai membawa muatan padatan tersuspensi (*silt*/lumpur halus), bahan organik alami (menjelaskan puncak desain `TOC` hingga `21,8 mg/L` dan `COD` hingga `30,88 mg/L`), serta variasi lokal salinitas menuju area *intake*.
 
 Kombinasi perairan laut dangkal dan pengaruh muara Sungai Kanci–Citemu ini menjadi latar belakang langsung dari tingginya fluktuasi kekeruhan aktual yang terekam pada data historis 10 tahun berikut.
 
@@ -70,11 +73,11 @@ Berbeda dari air laut lepas (*open ocean*) yang komposisinya relatif seragam (`T
 
 ## Realitas Lapangan: Tren Kekeruhan Air Laut Cirebon (2016–2026) {#sec-cs02-high-turbidity}
 
-Berdasarkan data pemantauan historis selama **10 tahun (2016–2026; 2.243 titik data)** pada keluaran *Sea Water Supply Pumps* (SWSP) di CPS, dinamika kualitas air laut aktual jauh lebih ekstrem dibanding rentang desain awal `2 – 14 NTU` `[CPS Note: seawater-turbidity-media-filter.md]`:
+Berdasarkan data pemantauan historis selama **10 tahun (2016–2026; 2.243 titik data)** pada keluaran *Sea Water Supply Pumps* (SWSP) di CPS, dinamika kualitas air laut aktual jauh lebih ekstrem dibanding rentang desain awal `2 – 14 NTU` `[CPS Note: seawater-turbidity-media-filter.md]`. Tren jangka panjang memperlihatkan kekeruhan yang terus meningkat: rata-rata kekeruhan air baku naik **`+0,68 NTU/tahun`** (*p-value* = `1,2 × 10⁻⁶`), dengan pergeseran *baseline* kekeruhan kondisi normal dari semula **`10–15 NTU`** menjadi **`15–30 NTU`** akibat pendangkalan bertahap sedimen sungai di sekitar *intake* `[CPS Training: WTP High Turbidity.pptx, Slides 2–3]`.
 
-- **Tren jangka panjang meningkat signifikan**: rata-rata kekeruhan air baku naik **`+0,68 NTU/tahun`** (*p-value* = `1,2 × 10⁻⁶`), dengan pergeseran *baseline* kekeruhan kondisi normal dari semula **`10–15 NTU`** menjadi **`15–30 NTU`** akibat pendangkalan bertahap sedimen sungai di sekitar *intake* `[CPS Training: WTP High Turbidity.pptx, Slides 2–3]`.
-- **Pola musiman & lonjakan ekstrem**: lonjakan kekeruhan tinggi umumnya terjadi pada **musim hujan (Desember – Maret)** dan **musim angin kencang (Agustus – September)**, dengan median `6,2 NTU`, namun pada musim puncak melampaui **`> 1.000 NTU`** hingga mendekati **`~3.000 NTU`** (tercatat **`2.908 NTU`** pada data historis) `[CPS Note: seawater-turbidity-media-filter.md; WTP High Turbidity.pptx, Slide 3]`.
-- **Dampak operasional pada pre-treatment CPS**: meskipun secara historis DMF dan PSF mampu mempertahankan rata-rata outlet rendah (DMF `1,42 NTU`, PSF `0,14 NTU`), kondisi kekeruhan tinggi berkepanjangan menyebabkan **PCF (*Pore Control Fiber*) tidak beroperasi sejak 2021** (batas desain `< 150 NTU`) serta akumulasi lumpur di dalam bed DMF hingga kedalaman **~1 meter**, sehingga kapasitas terima kekeruhan DMF menurun dari **`100 NTU` menjadi `50 NTU`** `[WTP High Turbidity.pptx, Slides 4, 6]`.
+Pola musimannya pun mencolok. Lonjakan kekeruhan tinggi umumnya terjadi pada **musim hujan (Desember – Maret)** dan **musim angin kencang (Agustus – September)**, dengan median `6,2 NTU`, namun pada musim puncak melampaui **`> 1.000 NTU`** hingga mendekati **`~3.000 NTU`** (tercatat **`2.908 NTU`** pada data historis) `[CPS Note: seawater-turbidity-media-filter.md; WTP High Turbidity.pptx, Slide 3]`.
+
+Dampaknya langsung terasa pada pre-treatment CPS. Meskipun secara historis DMF dan PSF mampu mempertahankan rata-rata outlet rendah (DMF `1,42 NTU`, PSF `0,14 NTU`), kondisi kekeruhan tinggi berkepanjangan menyebabkan **PCF (*Pore Control Fiber*) tidak beroperasi sejak 2021** (batas desain `< 150 NTU`) serta akumulasi lumpur di dalam bed DMF hingga kedalaman **~1 meter**, sehingga kapasitas terima kekeruhan DMF menurun dari **`100 NTU` menjadi `50 NTU`** `[WTP High Turbidity.pptx, Slides 4, 6]`. Kedua gambar berikut merekam jejak tren dan pola musiman tersebut.
 
 ![Tren rata-rata bulanan kekeruhan air laut (SWSP, 2016–2026) yang menunjukkan kecenderungan naik +0,68 NTU/tahun.](../assets/turbidity_swsp_trend.png)
 
@@ -94,7 +97,7 @@ Rentang kekeruhan air baku pada dokumen desain (`2 – 14 NTU`, `O&M hal. 5`) ti
 
 ### Benchmark Kualitas Air Laut Cirebon vs Pedoman Umpan RO (`Kucera Ch. 7` & `Nalco Ch. 8`)
 
-Untuk memetakan seberapa besar beban penyisihan yang harus ditanggung oleh tahap pre-treatment CPS (`P1GB`), tabel berikut membandingkan profil air laut Cirebon (desain dan aktual lapangan) terhadap pedoman baku mutu air umpan membran *Reverse Osmosis* poliamida (TFC) menurut **Kucera (2015, Ch. 7)** dan **Nalco (4th Ed., Ch. 8)**:
+Setelah melihat dinamika lapangan, pertanyaan berikutnya adalah seberapa besar beban penyisihan yang harus ditanggung oleh tahap pre-treatment CPS (`P1GB`). Tabel berikut membandingkan profil air laut Cirebon (desain dan aktual lapangan) terhadap pedoman baku mutu air umpan membran *Reverse Osmosis* poliamida (TFC) menurut **Kucera (2015, Ch. 7)** dan **Nalco (4th Ed., Ch. 8)**:
 
 | Parameter | Air Laut Cirebon (Desain & Aktual CPS) | Pedoman Umpan RO (`Kucera Ch. 7, Table 7.1` & `Nalco Ch. 8, Table 8.11–8.14`) | Implikasi Rekayasa pada Pre-Treatment CPS |
 |---|---|---|---|
@@ -105,14 +108,26 @@ Untuk memetakan seberapa besar beban penyisihan yang harus ditanggung oleh tahap
 | **Suhu Air (*Temperature*)** | Kontrak `25–31,5 °C` (desain `30 °C`), sampel aktual **`30–34 °C`** `[O&M hal. 5, 7]` | Membran PA (TFC): **`< 45 °C`** (membran CA: `< 35 °C`) | Aman di bawah batas integritas termal membran PA (`< 45 °C`), namun suhu tropis `> 25 °C` mempercepat *biofouling* dan menaikkan *salt passage* SWRO (`ALIGN-05`). |
 | **Klorin Bebas (*Free Chlorine*)** | Diinjeksikan di hulu *intake* oleh `P1PU` (`0,2–0,4 mg/L` CLDC) | **`0 (< 0,02) mg/L`** untuk membran PA (TFC) (`< 1,0 mg/L` untuk CA) | Wajib deklorinasi tuntas dengan `SBS` di hulu SWRO dengan kontrol ORP ketat (**BAB II** & **BAB III**). |
 
+Perbandingan tersebut menegaskan bahwa titik-titik kritis perjalanan air berada di hulu: kekeruhan, TOC, suhu, dan sisa klorin bebas menjadi penentu apakah air boleh melangkah ke membran atau harus dihentikan terlebih dahulu.
+
 ---
 
 ## Panduan Troubleshooting Hulu (Air Baku & Suplai Air Laut)
+
+Gejala-gejala pada tabel berikut merupakan sinyal awal bahwa kondisi air baku di titik awal perjalanan telah berubah dan memerlukan tindakan sebelum beban itu diteruskan ke pre-treatment.
 
 | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif |
 |---|---|---|---|
 | **Turbidity inlet SWSP melonjak (> 14 NTU hingga > 1.000 NTU pada musim puncak)** | Pengadukan sedimen laut dangkal akibat angin/ombak atau limpasan lumpur dari muara **Sungai Kanci & Sungai Citemu** saat hujan | Cek tren *turbidity analyzer* discharge SWSP & ΔP *Y-strainer* (`DPSP1GBK02/03CP080`) | Lakukan *jar test* ulang untuk penyesuaian dosis `FeCl₃`/polymer; siagakan siklus *backwash* DMF/PSF lebih ketat; pantau SDI outlet PSF. |
 | **ΔP *Y-strainer* pompa SWSP naik cepat** | Masuknya debris laut, cangkang/kerang (*macrofouling*), atau lumpur pekat | Cek switch ΔP `DPSP1GBK02/03CP080` & tekanan suction pompa `P1GBK02/03AP001` | Alihkan ke pompa *standby* (2 × 100%) dan bersihkan *Y-strainer*; koordinasikan pemeriksaan *intake screen* & sistem klorinasi *intake* (@sec-hypo-operation). |
+
+---
+
+## Titik Awal yang Menentukan Seluruh Perjalanan {#sec-seawater-journey}
+
+Air laut Cirebon yang tiba di *intake* bukan air baku yang seragam. Ia asin (TDS `30.367–35.872 mg/L`, dengan `Cl⁻` `14.165,58–16.526,79 mg/L`), hangat (`30–34 °C`), dan kekeruhannya berayun dari rentang desain `2–14 NTU` hingga tercatat `2.908 NTU` pada musim puncak; kandungan organiknya pun dapat melonjak hingga `TOC` `21,8 mg/L` saat limpasan Sungai Kanci–Citemu. Kombinasi ini menjelaskan mengapa WTP CPS tidak dapat mengandalkan satu perlakuan tunggal: setiap karakter menuntut gerbang pengolahan tersendiri.
+
+Karena itu, pemahaman karakteristik ini bukan sekadar deskripsi awal, melainkan dasar bagi seluruh konfigurasi hilir—mulai dari pemilihan material tahan klorida, penentuan beban koagulasi *in-line* dan filtrasi dua tahap, hingga kebutuhan pengendalian biologis di *intake*. Sebelum air masuk ke rangkaian penyaringan dan membran, pertahanan pertama yang dihadapi adalah kehidupan yang tumbuh subur di perairan hangat tersebut; tahap itulah yang dibahas pada @sec-hypo-general.
 
 ---
 

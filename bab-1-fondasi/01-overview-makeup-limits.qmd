@@ -1,10 +1,10 @@
 # Gambaran Umum WTP & Target Kemurnian Makeup {#sec-overview}
 
-**Water Treatment Plant (WTP — kode KKS `P1GB`)** pada PLTU Cirebon (1 × 660 MW) berfungsi mengolah air laut dengan salinitas tinggi (*Total Dissolved Solids* / TDS ~30.000–36.000 mg/L) menjadi air demineralisasi berkemurnian sangat tinggi (TDS < 0,05 mg/L; konduktivitas < 0,1 µS/cm) untuk keperluan pengisian siklus uap-air (*boiler makeup water*), sekaligus menyediakan air layanan (*service/fresh water*) dan air minum (*potable water*) bagi kebutuhan internal pembangkit `[O&M WTP Vol.1, hal. 5–10]`. Pengendalian kemurnian air *makeup* menjadi garis pertahanan pertama untuk mencegah deposisi kerak dan korosi pada boiler serta turbin uap.
+Bayangkan sejumlah air laut dari perairan pesisir Cirebon harus menempuh perjalanan panjang sebelum boleh menyentuh boiler 660 MW. Air itu dibawa masuk dari laut, dikendalikan kehidupan biologisnya, disaring dari lumpur dan koloid, diturunkan salinitasnya secara bertahap, lalu dipoles hingga nyaris bebas ion. Di ujung perjalanan itulah **Water Treatment Plant (WTP — kode KKS `P1GB`)** pada PLTU Cirebon (1 × 660 MW) berfungsi mengolah air laut dengan salinitas tinggi (*Total Dissolved Solids* / TDS ~30.000–36.000 mg/L) menjadi air demineralisasi berkemurnian sangat tinggi (TDS < 0,05 mg/L; konduktivitas < 0,1 µS/cm) untuk keperluan pengisian siklus uap-air (*boiler makeup water*), sekaligus menyediakan air layanan (*service/fresh water*) dan air minum (*potable water*) bagi kebutuhan internal pembangkit `[O&M WTP Vol.1, hal. 5–10]`. Pengendalian kemurnian air *makeup* menjadi garis pertahanan pertama untuk mencegah deposisi kerak dan korosi pada boiler serta turbin uap; setiap tahap dalam perjalanan ini hadir untuk menyiapkan air agar tahap berikutnya dapat bekerja andal.
 
 ## Mengapa Kemurnian *Makeup Water* Menentukan Keandalan PLTU?
 
-Dalam siklus uap-air (*steam/water cycle*) PLTU, sebagian kecil air/uap selalu hilang (melalui *sootblowing*, *blowdown*, kebocoran kecil, dan *sampling*) dan harus diganti dengan air penambah (**makeup water**). Pada unit pembangkit utilitas umumnya, laju kebutuhan *makeup* berkisar **< 2% dari laju aliran uap** `[EPRI 1019635, Sec. 1.3, hal. 1-10]`. Meskipun persentasenya kecil, kualitas *makeup* berdampak langsung terhadap kimia siklus keseluruhan.
+Dalam siklus uap-air (*steam/water cycle*) PLTU, sebagian kecil air/uap selalu hilang (melalui *sootblowing*, *blowdown*, kebocoran kecil, dan *sampling*) dan harus diganti dengan air penambah (**makeup water**). Pada unit pembangkit utilitas umumnya, laju kebutuhan *makeup* berkisar **< 2% dari laju aliran uap** `[EPRI 1019635, Sec. 1.3, hal. 1-10]`. Meskipun persentasenya kecil, kualitas *makeup* berdampak langsung terhadap kimia siklus keseluruhan. Sedikit saja pengotor yang lolos bersama *makeup* akan masuk ke siklus yang beroperasi pada tekanan dan suhu tinggi, lalu mengendap atau menyerang logam di sepanjang jalur uap-air.
 
 ::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.1 & Table 1-2)"}
 Menurut **EPRI 1019635**, kegagalan menjaga kemurnian air dan uap merupakan salah satu penyebab utama kehilangan ketersediaan unit (*availability loss*) melalui mekanisme **korosi** dan **deposisi** `[EPRI 1019635, Sec. 1.1, Table 1-1 & 1-2, hal. 1-2..1-3]`:
@@ -34,6 +34,8 @@ Secara garis besar, pengotor dalam air baku pembangkit dikelompokkan ke dalam **
 4. **Mikroorganisme & Bahan Organik (*Bioforms & Organic Matter*)**: Mencakup mikroorganisme hidup (*bioforms*: bakteri pembentuk *biofilm/slime*, alga, spora, serta larva biota laut/*macrofouling* pada air laut pesisir) dan bahan organik alami (*organic matter* seperti asam humat/fulvat yang dapat hadir sekaligus dalam bentuk terlarut, koloid, dan tersuspensi). Mikroorganisme memicu *biofouling* di seluruh jalur WTP, sedangkan bahan organik dapat mengotori membran/resin dan terurai secara termal di dalam boiler membentuk asam organik korosif.
 :::
 
+Keempat kategori pengotor tersebut tidak dapat disisihkan oleh satu mekanisme tunggal. Karena itu, perjalanan air di WTP CPS dipecah menjadi beberapa gerbang yang saling menopang: satu gerbang menyerahkan air dengan kondisi yang lebih baik kepada gerbang berikutnya, sehingga beban pengolahan di hilir tetap terkendali.
+
 ### Pemetaan Kategori Pengotor terhadap Rangkaian Unit Proses WTP CPS
 
 Pemahaman keempat kategori pengotor di atas menjadi dasar langsung bagi arsitektur pengolahan bertingkat pada WTP CPS (`P1GB` & `P1PU`):
@@ -60,6 +62,8 @@ WTP PLTU Cirebon (1 × 660 MW, sub-supplier **VA Tech WABAG Limited**) dirancang
 :::
 
 ### Diagram Alur Proses Besar (`P1GB`)
+
+Diagram berikut memetakan perjalanan air dari pengambilan di laut hingga tangki air demin. Pada pandangan pertama terlihat rangkaian peralatan; pada pembacaan yang lebih dalam, tampak bagaimana tiap unit menyiapkan air agar siap menerima beban pengolahan berikutnya.
 
 **1. Skematik Alur Proses Keseluruhan (PFD Bergaya P&ID)**
 
@@ -97,6 +101,8 @@ Menurut **EPRI 1019635 (`Sec. 4, hal. 4-6`)**, skema *in-line coagulation* umum 
 - **Ketergantungan tinggi pada efektivitas *air scour* & *backwash* DMF**: seluruh flok tertahan di dalam bed filter, sehingga kinerja pencucian balik sangat menentukan kestabilan operasi jangka panjang.
 :::
 
+Dengan peta alur tersebut, kapasitas desain tiap tahap dirancang sebagai rantai yang saling mengunci. Angka-angka pada tabel berikut bukan daftar terpisah, melainkan menunjukkan seberapa banyak air yang harus diteruskan tiap tahap agar tahap berikutnya—dan akhirnya boiler—tetap terlayani.
+
 ### Kapasitas Desain & Waktu Operasi per Tahap
 
 | No | Sub-Sistem WTP | Konfigurasi | Kapasitas Net Desain | Waktu Operasi | Catatan Desain & Sumber |
@@ -117,7 +123,7 @@ Menurut **EPRI 1019635 (`Sec. 4, hal. 4-6`)**, skema *in-line coagulation* umum 
 
 ## Target Kualitas Air Bertingkat (Plant Design Basis)
 
-Setiap tahap WTP memiliki tugas penyisihan bertahap agar beban tahap berikutnya terjaga. Berikut jaminan kualitas keluaran (*Outlet Water Quality*) per tahap menurut `O&M WTP Vol.1, hal. 8`:
+Setiap tahap WTP memiliki tugas penyisihan bertahap agar beban tahap berikutnya terjaga. Jaminan kualitas keluaran (*Outlet Water Quality*) per tahap menurut `O&M WTP Vol.1, hal. 8` dapat dibaca sebagai janji estafet: air yang meninggalkan satu tahap harus berada pada kondisi yang membuat tahap berikutnya mampu bekerja sesuai desain.
 
 | Tahap Proses | Parameter | Satuan | Batas Jaminan Plant (`O&M hal. 8`) | Fungsi Proteksi |
 |---|---|---|---|---|
@@ -134,9 +140,13 @@ Setiap tahap WTP memiliki tugas penyisihan bertahap agar beban tahap berikutnya 
 | | Sodium | mg/L as Na | **< 0,005** *(5 ppb)* | Membatasi deposisi NaOH di turbin |
 | | pH | — | **6,0 – 8,0** | Rentang netral air demin murni |
 
+Rantai jaminan ini memperlihatkan logika perjalanan air: PSF menyerahkan air dengan kekeruhan **< 2 NTU** agar *cartridge filter* dan SWRO terlindungi; SWRO menurunkan TDS menjadi **< 500 mg/L**; BWRO memolesnya menjadi **< 15 mg/L** agar siklus regenerasi MBP tetap panjang (**120 jam**); dan MBP akhirnya menyerahkan *demin water* dengan konduktivitas **< 0,1 µS/cm** beserta batas ion lainnya kepada boiler.
+
 ---
 
 ## Pedoman Kemurnian *Makeup Water* — Standar EPRI 1019635
+
+Setelah menetapkan janji kualitas tiap tahap, perjalanan air perlu dibandingkan dengan tolok ukur industri yang lebih ketat. **EPRI 1019635** memberi kerangka acuan bagaimana kemurnian *makeup* seharusnya dijaga pada unit bertekanan tinggi.
 
 ::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.3 & Table 1-4, hal. 1-6..1-10)"}
 EPRI menetapkan bahwa untuk unit pembangkit bertekanan operasi **≥ 6,89 MPa (1.000 psi)** — termasuk PLTU Cirebon 660 MW — batas kemurnian *treated makeup water* untuk ion utama disetarakan dengan **batas kemurnian uap (*steam purity limits*)**. Tujuannya agar unit tetap memenuhi batas kimia uap pada operasi normal tanpa bergantung terus-menerus pada *blowdown* atau *condensate polisher*, sehingga kapasitas proteksi penuh tetap tersedia saat kondisi *upset* (seperti kebocoran kondensor) `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-10]`.
@@ -157,6 +167,8 @@ EPRI menetapkan bahwa untuk unit pembangkit bertekanan operasi **≥ 6,89 MPa (1
 ::: {.callout-caution title="Peringatan Penting dari EPRI — Jebakan Specific Conductivity"}
 EPRI secara tegas memperingatkan bahwa **memenuhi Specific Conductivity ≤ 0,1 µS/cm TIDAK otomatis menjamin Sodium, Chloride, dan Sulfate berada di bawah 2 ppb** `[EPRI 1019635, Sec. 1.3, hal. 1-6]`. Ketiga ion tersebut dapat melewati batas 2 ppb sementara konduktivitas spesifik masih terbaca < 0,1 µS/cm. Oleh karena itu, pemantauan *silica*, *sodium* (online/grab), dan pemeriksaan berkala *Cl⁻/SO₄²⁻/TOC* tetap wajib dilakukan.
 :::
+
+Pedoman EPRI tersebut selanjutnya dihadapkan pada jaminan desain plant CPS. Perbandingan berikut menunjukkan di mana keduanya sudah sejalan dan di mana target EPRI menawarkan lapisan perlindungan tambahan bagi perjalanan air menuju boiler.
 
 ---
 
@@ -182,7 +194,7 @@ Spesifikasi O&M Manual (`hal. 8`) menetapkan jaminan desain peralatan (`Na < 5 p
 
 ## Peta Masalah Umum di Sistem WTP (Rujukan EPRI Table 1-5)
 
-Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering dijumpai pada unit proses WTP yang digunakan di CPS `[EPRI 1019635, Table 1-5, hal. 1-11]`:
+Perjalanan air tidak selalu berjalan mulus; setiap gerbang memiliki mode kegagalannya sendiri. Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering dijumpai pada unit proses WTP yang digunakan di CPS `[EPRI 1019635, Table 1-5, hal. 1-11]`:
 
 | Tahap di CPS (`P1GB` & `P1PU`) | Masalah Umum yang Harus Diwaspadai (`EPRI Table 1-5`) | Dibahas Detail di |
 |---|---|---|
@@ -194,8 +206,20 @@ Sebagai peta jalan menuju bab-bab berikutnya, berikut masalah yang paling sering
 
 ---
 
+## Benang Merah Perjalanan Air: Dari Laut ke Boiler {#sec-water-journey-overview}
+
+Perjalanan air di CPS dapat dibaca sebagai satu alur pertahanan berlapis yang saling bergantung. Air laut pesisir Cirebon yang hangat, asin, dan kekeruhannya berfluktuasi terlebih dahulu melewati pengendalian biologis di **P1PU** (@sec-hypo-general s.d. @sec-hypo-troubleshooting-case); klorinasi di *intake* mencegah mikroorganisme dan larva kerang hijau menempel sebelum air masuk ke sistem. Setelah air melewati tahap tersebut, kondisi biologisnya telah terkendali, namun air masih membawa kekeruhan, koloid, dan organik yang harus disisihkan.
+
+Air hasil pengolahan biologis kemudian dialirkan menuju **pre-treatment** (@sec-pretreat-general s.d. @sec-pretreat-operation): koagulasi *in-line* dengan koagulan dan polymer, filtrasi dua tahap DMF dan PSF, serta deklorinasi sebelum membran. Pada tahap ini kekeruhan ditekan hingga jaminan PSF **< 2 NTU** dan SDI umpan RO dijaga **< 4**, sehingga air siap menerima tekanan osmotik tinggi di SWRO.
+
+Pada tahap berikutnya, **SWRO (Pass 1)** menurunkan TDS air laut (~35.872 mg/L) menjadi **< 500 mg/L** dengan recovery desain **35%**, lalu **BWRO (Pass 2)** memolesnya menjadi **< 15 mg/L** dengan recovery **85%**. Sebelum memasuki proses pemolesan akhir, air telah kehilangan sebagian besar beban ion sehingga resin **MBP** tidak cepat jenuh dan siklus regenerasi **120 jam** dapat dipertahankan. Keluaran MBP—*demin water* dengan konduktivitas **< 0,1 µS/cm**—lalu disimpan dan diteruskan ke boiler.
+
+Kualitas air keluaran unit ini menjadi faktor penting bagi keandalan siklus uap-air: batas kemurnian *makeup* menentukan risiko deposisi, korosi, dan pembentukan kerak di boiler serta turbin. Dengan demikian, setiap gerbang dalam perjalanan air bukan berdiri sendiri, melainkan menyerahkan air dengan kondisi yang telah disiapkan bagi gerbang berikutnya. Peta masalah pada tabel di atas menunjukkan titik-titik yang paling perlu dijaga di sepanjang alur ini.
+
+---
+
 ## Referensi Bab
 - `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG), hal. 1–20.
 - `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.1–1.4, hal. 5–14.
 - `Appendix M P1GB` — Chemical Consumption List for Water Treatment System (`T07119-XL00-P1GB-120007`, Rev. 0, VA Tech WABAG), Table 1 (*Continuous WTP Chemical Dosing Systems*).
-- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-1..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); serta Section 4 (*In-Line Coagulation*, hal. 4-6).
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-1..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); Section 4 (*In-Line Coagulation*, hal. 4-6); serta Section 12 (*Gas Removal / Degasification*).
