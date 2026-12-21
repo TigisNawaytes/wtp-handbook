@@ -9,11 +9,11 @@ Kamu sedang menjalankan skill **Indonesian Engineering Editing** untuk MyBooks.
 
 Baca dan jalankan prosedur berikut sebelum menyunting:
 
-`/home/ssetyawan90/Work/apps/books/_agent-system/skills/indonesian-engineering-editing.md`
+`/home/clevraven90/books/_agent-system/skills/indonesian-engineering-editing.md`
 
 ## Konteks Wajib
 
-- Manifest buku target: `/home/ssetyawan90/Work/apps/books/_agent-system/books/<book_id>.md`
+- Manifest buku target: `/home/clevraven90/books/_agent-system/books/<book_id>.md`
 - Hanya berlaku untuk `wtp-handbook` (`original-indonesian-engineering-handbook`).
 - Jika target `ptw-rules` (`legal-translation`): jangan jalankan skill ini untuk editorial rewriting; gunakan `legal-translation-review`.
 

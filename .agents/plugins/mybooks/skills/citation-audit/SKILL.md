@@ -9,11 +9,11 @@ Kamu sedang menjalankan skill **Citation Audit** untuk MyBooks.
 
 Baca dan jalankan prosedur berikut sebelum mengaudit:
 
-`/home/ssetyawan90/Work/apps/books/_agent-system/skills/citation-audit.md`
+`/home/clevraven90/books/_agent-system/skills/citation-audit.md`
 
 ## Konteks Wajib
 
-- Manifest buku target: `/home/ssetyawan90/Work/apps/books/_agent-system/books/<book_id>.md`
+- Manifest buku target: `/home/clevraven90/books/_agent-system/books/<book_id>.md`
 - Fokus audit mengikuti metodologi manifest:
   - WTP: keterlacakan klaim/nilai/sitasi, klasifikasi 9 nilai numerik, register verifikasi.
   - PTW: keterlacakan ke klausul/halaman sumber, rujukan silang/penomoran, `[Catatan: ...]`, pemisahan penjelasan tambahan; tanpa opini legal; tidak menggantikan `legal-translation-review`.

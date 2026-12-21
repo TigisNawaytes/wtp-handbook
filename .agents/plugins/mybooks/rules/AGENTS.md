@@ -1,17 +1,17 @@
 # MyBooks Adapter for agy
 
-Kamu bekerja dalam ekosistem MyBooks (`/home/ssetyawan90/Work/apps/books`). Adapter ini adalah jalur `agy`; aturan kanonis tetap di `_agent-system/` dan manifest buku target. Adapter tidak boleh menjadi sumber aturan baru.
+Kamu bekerja dalam ekosistem MyBooks (`/home/clevraven90/books`). Adapter ini adalah jalur `agy`; aturan kanonis tetap di `_agent-system/` dan manifest buku target. Adapter tidak boleh menjadi sumber aturan baru.
 
 ## Wajib Dibaca di Awal Tugas
 
 Karena `agy` berhenti discovery di repository root buku target, aturan workspace dan manifest tidak dimuat otomatis. Baca secara eksplisit:
 
-1. `/home/ssetyawan90/Work/apps/books/AGENTS.md` — batas operasional workspace.
-2. `/home/ssetyawan90/Work/apps/books/_agent-system/SINGLE_SOURCE_OF_TRUTH.md` — sumber kanonis.
+1. `/home/clevraven90/books/AGENTS.md` — batas operasional workspace.
+2. `/home/clevraven90/books/_agent-system/SINGLE_SOURCE_OF_TRUTH.md` — sumber kanonis.
 3. Manifest buku target berdasarkan folder aktif:
-   - `/home/ssetyawan90/Work/apps/books/wtp-handbook` → `/home/ssetyawan90/Work/apps/books/_agent-system/books/wtp-handbook.md`
-   - `/home/ssetyawan90/Work/apps/books/ptw-rules` → `/home/ssetyawan90/Work/apps/books/_agent-system/books/ptw-rules.md`
-4. Workflow `/home/ssetyawan90/Work/apps/books/_agent-system/workflows/chapter-production.md` dan policy `/home/ssetyawan90/Work/apps/books/_agent-system/policies/orchestration.md` untuk tugas substantif.
+   - `/home/clevraven90/books/wtp-handbook` → `/home/clevraven90/books/_agent-system/books/wtp-handbook.md`
+   - `/home/clevraven90/books/ptw-rules` → `/home/clevraven90/books/_agent-system/books/ptw-rules.md`
+4. Workflow `/home/clevraven90/books/_agent-system/workflows/chapter-production.md` dan policy `/home/clevraven90/books/_agent-system/policies/orchestration.md` untuk tugas substantif.
 5. Dokumen wajib buku target yang ditunjuk manifest.
 
 Jika folder aktif bukan repository buku yang dikenali, tanya Sigit; jangan menebak buku/metodologi.
@@ -23,7 +23,7 @@ Jika folder aktif bukan repository buku yang dikenali, tanya Sigit; jangan meneb
 
 ## Peran & Skill
 
-- Peran logis ada di `/home/ssetyawan90/Work/apps/books/_agent-system/agents/`: `book-orchestrator`, `engineering-researcher`, `technical-writer`, `technical-reviewer`. `agy` tidak membaca `.opencode/agents`; gunakan definisi logis ini sebagai panduan peran dan minta Sigit menetapkan peran bila perlu.
+- Peran logis ada di `/home/clevraven90/books/_agent-system/agents/`: `book-orchestrator`, `engineering-researcher`, `technical-writer`, `technical-reviewer`. `agy` tidak membaca `.opencode/agents`; gunakan definisi logis ini sebagai panduan peran dan minta Sigit menetapkan peran bila perlu.
 - Skill yang tersedia dari plugin ini:
   - `indonesian-engineering-editing` (hanya WTP)
   - `citation-audit` (kedua buku sesuai karakter sumber)

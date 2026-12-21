@@ -9,11 +9,11 @@ Kamu sedang menjalankan skill **Legal Translation Review** untuk MyBooks.
 
 Baca dan jalankan prosedur berikut sebelum mereview:
 
-`/home/ssetyawan90/Work/apps/books/_agent-system/skills/legal-translation-review.md`
+`/home/clevraven90/books/_agent-system/skills/legal-translation-review.md`
 
 ## Konteks Wajib
 
-- Manifest buku target: `/home/ssetyawan90/Work/apps/books/_agent-system/books/<book_id>.md`
+- Manifest buku target: `/home/clevraven90/books/_agent-system/books/<book_id>.md`
 - Hanya berlaku untuk buku dengan `Metodologi editorial: legal-translation` (`ptw-rules`).
 - Konvensi kanonis: `ptw-rules/index.qmd` (callout "Panduan Membaca & Konvensi Terjemahan").
 - Teks/rujukan sumber asli yang tersedia; bila tidak tersedia tandai gap.
