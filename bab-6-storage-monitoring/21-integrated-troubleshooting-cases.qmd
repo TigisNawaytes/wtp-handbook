@@ -1,5 +1,7 @@
 # Metodologi Diagnostik, Troubleshooting Terpadu dan Katalog Studi Kasus {#sec-integrated-troubleshooting}
 
+Bab sebelumnya telah menunjukkan bahwa kualitas dan level tangki dapat dijaga melalui KPI dan jadwal pemantauan (@sec-monitoring-kpi), tetapi angka yang menyimpang jarang berdiri sendiri. Satu pembacaan konduktivitas tinggi di *Demin Tank* bisa berasal dari ingresi `CO₂`, katup yang bocor, atau kegagalan unit di hulunya; demikian pula lonjakan SDI yang merusak membran SWRO dimulai jauh di *intake* dan pre-treatment. Menjelang akhir buku, pembacaan gejala karena itu harus diubah menjadi metode diagnosis yang runtut dan lintas unit, dengan tetap berpegang pada batas penyimpanan dan distribusi yang telah diuraikan pada @sec-demin-storage.
+
 Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya abrasi lapisan aktif membran SWRO akibat lonjakan SDI dari pre-treatment, atau serangan *macrofouling* di kondensor akibat terputusnya kontinuitas *normal dosing* `P1PU`. Bab ini menyatukan **metodologi diagnostik 4 langkah**, **ringkasan matriks troubleshooting lintas unit**, **katalog lengkap Studi Kasus CPS (`CS-01` s.d. `CS-06`)**, serta uraian rinci pembelajaran operasional **CS-06 (*MOH 2022 & 2024*)**.
 
 ---
@@ -41,6 +43,8 @@ Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya 
 | **CS-05** | 2019 – Okt 2026 | MBP | **Penurunan Kapasitas Resin MBP A/B (`Samyang` & `Dow`): Pembuktian Neraca Massa vs Umur Resin Anion `> 5 thn`** (`2026-10-13-mbp-resin-capacity-decline.md`) | `Investigating` — Uraian penuh pada @sec-cs05-mbp-resin |
 | **CS-06** | MOH Jun 2022 & Jun 2024 | WTP / Hypo / RO / Demin | **Pembelajaran *Start-Up* Pasca-*Major Overhaul* (`CS-06A`: SWMP/SDI, `CS-06B`: BWRO Air Gunung, `CS-06C`: Hypo Manual, `CS-06D`: *High Conductivity Demin*)** | `Lessons` — Uraian lengkap di bawah (@sec-cs06-moh-lessons) |
 
+**Status verifikasi (`Perlu verifikasi`) — data *Observed* CS-06A–D:** Seluruh angka *Observed* pada studi kasus CS-06 (bagian 4)—antara lain kekeruhan `< 5 NTU`, `SDI ~6`, waktu pengkondisian `16 jam`, data air gunung, debit `13 m³/jam`, arus `800 A`, residu klorin, serta level `~11 m` dan konduktivitas `25 µS/cm` *Demin Tank*—bersumber dari CPS Notes `~/notes/07-cases/` yang belum tersedia di repositori ini. Nilai-nilai tersebut belum dimasukkan ke register verifikasi (@sec-app-verification) dan tidak boleh diperlakukan sebagai klaim final sampai catatan sumber serta data DCS/logsheet terkait diperiksa.
+
 ---
 
 ## 4. Studi Kasus CS-06: Pembelajaran *Start-Up* WTP Pasca-*Major Overhaul* (MOH 2022 & 2024) {#sec-cs06-moh-lessons}
@@ -48,6 +52,8 @@ Gangguan pada satu unit WTP sering kali berakar dari unit di hulunya—misalnya 
 Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan penyimpangan kualitas air karena sistem sempat berhenti lama (*stagnant*), perpipaan dan bejana dibuka/dibersihkan, serta kebutuhan *boiler makeup* melonjak serempak. Empat catatan pengalaman nyata dari MOH Juni 2022 dan Juni 2024 di CPS (`~/notes/07-cases/`) merangkum pelajaran kritis lintas unit dari *intake* hingga *Demin Water Storage Tank*.
 
 ### 4.1 CS-06A — *Start-Up* SWMP & Kondisioning SDI (MOH Juni 2022)
+
+**Catatan verifikasi:** seluruh angka *Observed* pada sub-bagian ini berstatus **Perlu verifikasi** (lihat catatan status verifikasi setelah tabel katalog §3).
 
 - **Kronologi & Observasi Lapangan** (`2022-06-swmp-sdi-conditioning.md`):
   1. Pada saat *start-up* awal *Sea Water Makeup Pump* (SWMP) setelah *flushing* pasca-MOH Juni 2022, kekeruhan air laut berada dalam kondisi sangat baik (**`< 5 NTU`**, *Observed*).
@@ -57,6 +63,8 @@ Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan pe
 - **Tindakan & Pelajaran**: Jangan pernah langsung mengalirkan produk *start-up* awal DMF/PSF ke membran SWRO hanya berdasarkan pembacaan turbidity; wajib lakukan pembilasan (*flushing*) dan *backwash* berulang hingga **SDI-15 benar-benar terkonfirmasi `< 4`**. Keterlambatan pengkondisian SDI ini selanjutnya dipecahkan melalui prosedur pra-klorinasi air laut pada **CS-06C**.
 
 ### 4.2 CS-06B — Operasi Darurat BWRO Menggunakan Air Gunung (MOH Juni 2022)
+
+**Catatan verifikasi:** seluruh angka *Observed* pada sub-bagian ini berstatus **Perlu verifikasi** (lihat catatan status verifikasi setelah tabel katalog §3).
 
 - **Konteks & Karakteristik Umpan Alternatif** (`2022-06-bwro-mountain-water.md`):
   Pada kondisi kontingensi MOH Juni 2022 saat pasokan air laut / SWRO belum beroperasi penuh, unit BWRO dimanfaatkan untuk memproduksi *fresh water* dan *demin water* menggunakan sumber air tawar eksternal (**air gunung**). Secara operasional, terdapat dua karakteristik utama yang bertolak belakang:
@@ -79,6 +87,8 @@ Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan pe
 
 ### 4.3 CS-06C — *Start-Up* Manual Sistem Hipoklorinasi `P1PU` (MOH Juni 2024)
 
+**Catatan verifikasi:** seluruh angka *Observed* pada sub-bagian ini berstatus **Perlu verifikasi** (lihat catatan status verifikasi setelah tabel katalog §3).
+
 - **Kronologi & Eksekusi *Start-Up* Manual** (`2024-06-start-hypochlorination.md`):
   1. Saat *start-up* MOH Juni 2024, sistem hipoklorinasi **`P1PU`** tidak dapat di-*start* dalam mode otomatis karena **Generator FCV tidak menerima sinyal *feedback* auto**.
   2. Tim operasi menjalankan *start-up* secara manual terkendali dengan urutan:
@@ -98,6 +108,8 @@ Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan pe
 
 ### 4.4 CS-06D — Konduktivitas Tinggi *Demin Water Tank* (MOH Juni 2024)
 
+**Catatan verifikasi:** seluruh angka *Observed* pada sub-bagian ini berstatus **Perlu verifikasi** (lihat catatan status verifikasi setelah tabel katalog §3).
+
 - **Kronologi & Dampak Operasional** (`2024-06-demin-water-high-conductivity.md`):
   1. Selama persiapan *start-up* MOH Juni 2024, *Demin Water Storage Tank* telah diisi hampir penuh **`~100%`** hingga ketinggian **level `~11 m`** (*Observed*)—sangat mendekati batas atas desain As-Built **`H = 11.190 mm`** (`HH = 11.290 mm`) pada *Level Transmitter* **`P1GHC10CL001` / `P1GHC20CL001`** (@sec-demin-storage).
   2. Sesaat sebelum air demin hendak dialirkan ke siklus unit, pemeriksaan kualitas menunjukkan konduktivitas air tangki mencapai **`25 µS/cm`** (*Observed*), jauh melampaui batas kemurnian *boiler makeup* (`< 0,1 µS/cm`).
@@ -110,6 +122,10 @@ Masa *start-up* setelah *Major Overhaul* (MOH) merupakan periode paling rawan pe
 3. **Siapkan Skenario Kontingensi Air Alternatif Terukur (`CS-06B`)**: Jalur BWRO → MBP mampu memproduksi air demin ultra-murni (`0,052 µS/cm`, `SiO₂ = 2 ppb`) dari air gunung saat darurat, dengan syarat pengawasan ketat terhadap beban koloid dan ΔP membran `ESPA2`.
 4. **Verifikasi Kualitas *Demin Tank* di Setiap Level Pengisian (`CS-06D`)**: Jangan pernah mengisi *Demin Water Storage Tank* hingga `~11 m` (`H = 11.190 mm`) tanpa verifikasi konduktivitas bertahap; deteksi dini pada level rendah mencegah kejadian *dump* satu tangki penuh (`25 µS/cm`).
 :::
+
+BAB VI menutup perjalanan panjang yang dimulai dari air laut di *intake* Cirebon. Setiap bab sebelumnya telah menyerahkan air pada kondisi yang membuat tahap berikutnya mampu bekerja: `P1PU` menahan pertumbuhan biologis (@sec-hypo-general), pre-treatment menyaring kekeruhan dan koloid (@sec-pretreat-general), SWRO–BWRO menurunkan salinitas (@sec-ro-general), dan MBP memoles sisa ion hingga `< 0,1 µS/cm` (@sec-mbp-general). Bab ini menambahkan dua penutup yang sama pentingnya: penyimpanan dan distribusi yang tidak merusak kemurnian yang telah dicapai (@sec-demin-storage), serta pemantauan yang mampu membuktikan bahwa setiap angka tetap di jalurnya (@sec-monitoring-kpi). Studi kasus CS-01 s.d. CS-06 memperlihatkan bahwa kehilangan kendali paling sering dimulai dari titik yang tampak kecil—pipa *standby* yang tersumbat, SDI yang lolos, atau tangki yang diisi tanpa verifikasi bertahap—lalu menjalar sepanjang rantai.
+
+Dengan demikian, benang merah laut→boiler bukan sekadar rangkaian peralatan, melainkan rangkaian janji kualitas antartahap. Membaca buku ini di lapangan berarti membaca setiap angka dalam konteks perjalanan air itu: nilai yang menyimpang di satu unit hampir selalu memiliki asal di unit hulunya atau konsekuensi di unit hilirnya. Item yang masih memerlukan konfirmasi dokumen lanjutan tercatat terbuka di @sec-app-verification, sedangkan ringkasan praktis untuk operator—batas kritis, tag analyzer, dan langkah awal saat gejala muncul—dirangkum pada @sec-app-quick-ref.
 
 ---
 

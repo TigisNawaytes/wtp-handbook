@@ -1,5 +1,7 @@
 # Troubleshooting Mixed Bed, Diagnosis Kerusakan Resin & Studi Kasus CS-05 {#sec-mbp-troubleshooting-case}
 
+Bab sebelumnya (@sec-mbp-operation) menutup ritme normal MBP: servis, regenerasi, pembersihan, dan pemulihan resin. Namun ritme normal tidak menjawab apa yang terjadi ketika angka di layar bergerak ke arah yang salah. Konduktivitas outlet yang naik perlahan, silika yang lolos lebih awal, atau *throughput* yang memendek tiba-tiba adalah sinyal yang harus dibaca dengan urutan yang benar—bukan ditebak. Bab ini menyediakan urutan pembacaan itu, mulai dari matriks gejala, diagnosis berbasis uji resin, hingga pelajaran dari studi kasus nyata.
+
 Bab ini melengkapi rangkaian **BAB V** dengan **matriks troubleshooting *Mixed Bed Polisher* (`EPRI Table 10-7`)**, **matriks diagnosis kerusakan spesifik resin berbasis hasil uji lab (`EPRI Table 10-8`)**, serta **Studi Kasus CS-05** mengenai pembuktian neraca massa vs umur resin pada penurunan kapasitas operasional MBP A (`Samyang`) dan MBP B (`Dow`) di PLTU Cirebon (`1 × 660 MW`).
 
 ---
@@ -21,7 +23,7 @@ Bab ini melengkapi rangkaian **BAB V** dengan **matriks troubleshooting *Mixed B
 | Temuan / Gejala pada Resin | Akar Masalah Khas (`EPRI Table 10-8; Nalco Ch. 7`) | Tindakan Korektif & Batas Ganti |
 |---|---|---|
 | ***Salt-Splitting Capacity* Anion turun `> 30–40%`** | Degradasi termal (`NaOH` `> 49–50 °C` Type I / `> 35 °C` Type II), penuaan alami (`> 3–5 thn`), atau *organic fouling* berat | Lakukan uji *alkaline brine cleaning*; bila kapasitas tetap **`< 65–70%` awal** → **ganti resin anion**. |
-| ***High Moisture Retention* (`WRC > 60%` pada kation vs baseline baru `46–56%` — *Swelled Resin*)** | **Serangan oksidatif (*decrosslinking*)** akibat klorin bebas, oksigen terlarut berkatalis besi, atau klorat tinggi dalam `NaOH` (`Nalco Ch. 7, hal. 7.45`) | Periksa deklorinasi hulu & mutu `NaOH` (*Rayon Grade*); waspadai produk pecahan kation yang ikut mengotori resin anion! |
+| ***High Moisture Retention* (`WRC > 60%` pada kation vs baseline baru `46–56%` — *Swelled Resin*)** | **Serangan oksidatif (*decrosslinking*)** akibat klorin bebas, oksigen terlarut berkatalis besi, atau klorat tinggi dalam `NaOH` (`EPRI Table 10-8, hal. 10-46`; `Nalco Ch. 7, hal. 7.45` — halaman Nalco **Perlu verifikasi** di ekstrak lokal) | Periksa deklorinasi hulu & mutu `NaOH` (*Rayon Grade*); waspadai produk pecahan kation yang ikut mengotori resin anion! |
 | ***Resin Attrition* (`% broken beads` tinggi; SAC normal `< 3%/thn`) & ΔP naik (`P1GBF62/72CP080 > 0,7–0,8 kg/cm²`)** | *Swelling* berlebih, *water hammer*, atau *osmotic shock* | Buang *resin fines* melalui *backwash* & bersihkan *resin trap `P1GBF60/70AT001` (`60 µm`)*; cegah *water hammer*. |
 | **Butiran resin utuh (*whole beads*) ditemukan di *Resin Trap* (`P1GBF60/70AT001`)** | **Kebocoran mekanis *bottom collector* / lateral strainer** | Segera isolasi vessel, keluarkan resin, dan perbaiki *bottom collector* sebelum terjadi kehilangan resin masif. |
 | ***Organic Fouling* berulang pada anion** | Lolosnya organik alami (TOC) atau *carryover* **polimer koagulan ionik** dari pre-treatment | Lakukan *alkaline brine cleaning*; perbaiki kontrol dosis koagulan/polymer di hulu (**BAB III**). |
@@ -33,8 +35,11 @@ Bab ini melengkapi rangkaian **BAB V** dengan **matriks troubleshooting *Mixed B
 - **Periode Evaluasi**: 2019 – Okt 2026 (`n = 169` siklus regenerasi) | **Status**: `Investigating` | **Severity**: `Medium`
 - **Catatan Second Brain**: `~/notes/07-cases/2026-10-13-mbp-resin-capacity-decline.md`
 
+**Status verifikasi (`Perlu verifikasi`):** Seluruh angka *Observed* pada bagian ini—kapasitas tahunan MBP A/B 2019–2026, `n = 169` siklus, koefisien korelasi `r = -0,446` dan `p = 1,2 × 10⁻⁹`, slope `−467` hingga `−752 m³` per `1 µS/cm`, usia resin `±5,4 tahun` (Okt 2026), tanggal pasang MBP A Jun 2021, *top-up* anion Sep 2026, kenaikan konduktivitas SWRO pasca-pemasangan `SWC5-LD` (Des 2024), serta nilai `~600–1.000 m³`—bersumber dari CPS Note `2026-10-13-mbp-resin-capacity-decline.md` yang belum tersedia di repositori ini. Nilai-nilai tersebut belum dimasukkan ke register verifikasi (@sec-app-verification) dan tidak boleh diperlakukan sebagai klaim final sampai catatan sumber serta data DCS/logsheet terkait diperiksa.
+
 ### 3.1 Observasi Data & Pembuktian Hipotesis (*Observed & Calculated*)
-Dugaan awal di lapangan mengira penurunan kapasitas operasional MBP A (**Samyang**, pasang Jun 2021) dan MBP B (**Dow**, lebih lama + *top-up* anion Sep 2026) dipicu langsung oleh kenaikan konduktivitas SWRO pasca-pemasangan `SWC5-LD` (Des 2024). Analisis data historis dan neraca massa membuktikan hasil yang jauh lebih tajam:
+
+Kronologi investigasi CS-05 bergerak dalam tiga langkah: hipotesis lapangan, pengujian hipotesis dengan data, lalu kesimpulan. Dugaan awal di lapangan mengira penurunan kapasitas operasional MBP A (**Samyang**, pasang Jun 2021) dan MBP B (**Dow**, lebih lama + *top-up* anion Sep 2026) dipicu langsung oleh kenaikan konduktivitas SWRO pasca-pemasangan `SWC5-LD` (Des 2024). Analisis data historis dan neraca massa membuktikan hasil yang jauh lebih tajam:
 
 | Tahun | Rata-rata Kapasitas MBP A — Samyang (`m³/siklus`) | Rata-rata Kapasitas MBP B — Dow (`m³/siklus`) |
 |---|---:|---:|
@@ -47,12 +52,16 @@ Dugaan awal di lapangan mengira penurunan kapasitas operasional MBP A (**Samyang
 
 ![Korelasi negatif signifikan antara konduktivitas inlet MBP dan kapasitas per siklus (n = 169 siklus).](../assets/capacity-vs-inlet-cond.png)
 
-1. **Korelasi Konduktivitas Nyata tetapi Bukan Penyebab Dominan**: Regresi dari `169` siklus menunjukkan korelasi negatif sangat signifikan ($r = -0{,}446$, $p = 1{,}2 \times 10^{-9}$; slope `−467` hingga `−752 m³` per `1 µS/cm`), tervalidasi oleh model neraca massa $Q = E/L$ (lihat dekomposisi langkah demi langkah pada *Worked Example 3* di @sec-mbp-operation serta model @sec-mbp-general). Namun karena **BWRO meredam lonjakan konduktivitas SWRO**, kenaikan aktual inlet MBP pada 2026 hanya **`~1,3 µS/cm`** (`6,5 → 7,8 µS/cm`), yang hanya menjelaskan **`~600–1.000 m³`** (~¼ dari penurunan total `~3.000 m³`; batas atas teoretis rasio proporsional `1.156 m³`).
-2. **Akar Masalah Dominan — Umur Resin & Degradasi *Salt-Splitting Capacity***: Sekitar ¾ penurunan kapasitas disebabkan oleh **penuaan/degradasi resin** — resin Samyang di MBP A berusia **±5,4 tahun** (Okt 2026), telah melampaui umur pakai tipikal resin anion SBA Type I (**`3–5 tahun`** menurut `Nalco 4th Ed., Ch. 7, hal. 7.30, 7.45`). Sesuai mekanisme kegagalan kimia SBA (`Nalco Ch. 7, hal. 7.49`), kehilangan *salt-splitting capacity* akan menampakkan **`SiO₂` breakthrough pada `85–95%` siklus** jauh sebelum konduktivitas melonjak di `100%` — sehingga *online silica analyzer* **`P1GBK63CQ001`** (`early alarm H = 5 ppb`) menjadi garda deteksi dini paling krusial di CPS.
+1. **Bukti Pertama — Korelasi Konduktivitas Nyata tetapi Bukan Penyebab Dominan**: Regresi dari `169` siklus menunjukkan korelasi negatif sangat signifikan ($r = -0{,}446$, $p = 1{,}2 \times 10^{-9}$; slope `−467` hingga `−752 m³` per `1 µS/cm`), tervalidasi oleh model neraca massa $Q = E/L$ (lihat dekomposisi langkah demi langkah pada *Worked Example 3* di @sec-mbp-operation serta model @sec-mbp-general). Namun karena **BWRO meredam lonjakan konduktivitas SWRO**, kenaikan aktual inlet MBP pada 2026 hanya **`~1,3 µS/cm`** (`6,5 → 7,8 µS/cm`), yang hanya menjelaskan **`~600–1.000 m³`** (~¼ dari penurunan total `~3.000 m³`; batas atas teoretis rasio proporsional `1.156 m³`).
+2. **Bukti Kedua — Akar Masalah Dominan: Umur Resin & Degradasi *Salt-Splitting Capacity***: Sekitar ¾ penurunan kapasitas disebabkan oleh **penuaan/degradasi resin** — resin Samyang di MBP A berusia **±5,4 tahun** (Okt 2026), telah melampaui umur pakai tipikal resin anion SBA Type I (**`3–5 tahun`** menurut `Nalco 4th Ed., Ch. 7, hal. 7.30, 7.45`). Sesuai mekanisme kegagalan kimia SBA (`Nalco Ch. 7, hal. 7.49`), kehilangan *salt-splitting capacity* akan menampakkan **`SiO₂` breakthrough pada `85–95%` siklus** jauh sebelum konduktivitas melonjak di `100%` — sehingga *online silica analyzer* **`P1GBK63CQ001`** (`early alarm H = 5 ppb`) menjadi garda deteksi dini paling krusial di CPS.
+
+Kedua bukti itu mengarah pada kesimpulan yang sama: kenaikan konduktivitas residual SWRO memang berkorelasi, tetapi porsi terbesar penurunan kapasitas dibebankan pada penuaan resin anion. Kesimpulan ini lalu dirumuskan menjadi pelajaran operasional berikut.
 
 ::: {.callout-important title="Pengalaman Lapangan — CPS: Pembelajaran Utama (CS-05)"}
 Evaluasi penurunan kapasitas MBP wajib memisahkan **efek beban ionik** vs **umur resin**: selalu verifikasi konduktivitas aktual *inlet* MBP (setelah diredam BWRO), periksa tanggal pasang resin, manfaatkan *early alarm* online silica analyzer **`P1GBK63CQ001` (`H = 5 ppb`)** sebagai *leading indicator* (`SiO₂` breakthrough di `85–95%` siklus sebelum konduktivitas di `100%`, `Nalco Ch. 7`), serta bakukan **annual 4-quadrant core sampling** (uji *salt-splitting capacity* & *water retention capacity*, hindari kerokan permukaan atas bed) dan **annual regeneration elution profile** (`Nalco Ch. 7, hal. 7.39–7.47`) mulai usia resin `> 3 tahun`.
 :::
+
+Studi kasus CS-05 menutup rangkaian BAB V: air yang telah dipoles hingga `< 0,1 µS/cm` dan silika `< 10 ppb` kini tinggal menempuh perjalanan terakhirnya—disimpan dan didistribusikan (@sec-demin-storage), dipantau kinerjanya melalui KPI (@sec-monitoring-kpi), dan dibaca secara terpadu lintas unit ketika gejala muncul (@sec-integrated-troubleshooting). Ketiga topik itu dibahas pada BAB VI.
 
 ---
 

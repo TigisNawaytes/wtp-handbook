@@ -2,11 +2,13 @@
 
 Bab ini melengkapi rangkaian **BAB IV** dengan **matriks diagnostik 8 pola berbasis data ternormalisasi** (dilengkapi referensi **Hydranautics `TSB107.18` Table 1**), **teknik investigasi lapangan (*Mass Balance*, *Vacuum Decay*, *Vessel Profiling & Element Probing* beserta tag KKS *needle sample valve* resmi CPS)**, **metode *Membrane Autopsy* (*Visual*, *Rhodamine B*, *Methylene Blue*, *Fujiwara Test*)** menurut **Kucera (2015, Ch. 14)**, **EPRI 1019635 (`Tables 8-15 & 8-16`)**, dan **Nalco 4th Ed. (`Ch. 8`)**, serta **Studi Kasus CS-04** mengenai kerusakan *salt rejection* membran SWRO `SWC5-LD` di PLTU Cirebon (`1 × 660 MW`).
 
+Bab sebelumnya menutup ritme operasi dengan pertanda bahwa ritme itu bisa terputus: kebocoran *O-ring*, *scaling* yang telat terdeteksi, atau lonjakan SDI akibat gangguan hulu (@sec-ro-operation). Bab ini menjawab pertanyaan berikutnya: ketika gejala muncul—NPF turun, konduktivitas *permeate* naik, atau ΔP bergerak—bagaimana jejak itu dibaca, dilokalisasi ke vessel atau elemen tertentu, lalu dipastikan penyebabnya? Jawabannya bergerak dari meja data ke lapangan: matriks 8 pola mempersempit kemungkinan, *vessel profiling* dan *element probing* menunjuk lokasi, dan *membrane autopsy* memastikan akar masalah.
+
 ---
 
 ## 1. Matriks Diagnostik 8 Pola Berbasis Data Ternormalisasi (`Kucera Table 14.1, hal. 337`)
 
-Dengan menggabungkan tren **NPF**, **NSP**, **ΔP**, dan **lokasi kejadian** (*1st stage*, *last stage*, *all stages*, atau *random*), akar masalah RO dapat dipetakan secara presisi:
+Dengan menggabungkan tren **NPF**, **NSP**, **ΔP**, dan **lokasi kejadian** (*1st stage*, *last stage*, *all stages*, atau *random*), akar masalah RO dapat dipetakan secara presisi. Pembacaan matriks ini bertumpu pada nilai **ternormalisasi** (@sec-ro-operation), bukan angka mentah DCS yang berfluktuasi mengikuti suhu:
 
 | Kasus | *Normalized Permeate Flow* (NPF) | *Normalized Salt Passage* (NSP) | *Normalized* ΔP | Lokasi Khas | Akar Masalah Utama & Tindakan |
 |---|---|---|---|---|---|
@@ -20,6 +22,7 @@ Dengan menggabungkan tren **NPF**, **NSP**, **ΔP**, dan **lokasi kejadian** (*1
 | **8** | **Turun tajam** | **Turun tajam** | Stabil | Seluruh *stage* | ***Membrane Compaction*** (tekanan/suhu tinggi atau *water hammer*, umumnya dalam `200 jam` pertama) — tidak dapat dipulihkan CIP. |
 
 *\*Dapat ikut naik sebagai efek sekunder bila lapisan foulant mengganggu aliran cross-flow dan menaikkan concentration polarization.*
+*Catatan terminologi: `Na-DSS` (istilah `Kucera`) adalah surfaktan anionik dodecylsulfate—setara `SDS` pada Sol. 6 `TSB107.18` (@sec-ro-operation)—sedangkan `Na-DDBS` pada Sol. 3 `TSB107.18` adalah surfaktan anionik yang berbeda; keduanya tidak boleh dipertukarkan.*
 
 ::: {.callout-note title="Standar & Teori — Sidik Jari Diagnostik Tambahan (Hydranautics TSB107.18, Appendix N1 Table 1)"}
 Buletin teknis resmi pabrikan membran terpasang (**Hydranautics `TSB107.18`, Table 1**) membedakan beberapa pola halus yang melengkapi matriks 8 pola di atas:
@@ -50,6 +53,8 @@ Digunakan segera saat konduktivitas *permeate* train naik:
 
 #### Daftar Resmi *Needle Sample Valve* untuk *Vessel Profiling* CPS (`Valve List Rev. 3`, hal. 16)
 
+*Vessel profiling* dan *element probing* saling melengkapi: profiling memakai *needle sample valve* untuk memetakan vessel mana yang menonjol, lalu probing menelusuri di dalam vessel tersebut setiap `20 inci` (`0,5 m`) untuk menemukan titik lonjakan. Daftar resmi port sampling CPS berikut menjadi dasar pelaksanaan profiling di lapangan.
+
 | Unit RO (KKS) | Tag KKS *Needle Sample Valve* | Jumlah Port | Spesifikasi Teknis (`T07119-XN00-P1GB-120001 Rev. 3`) |
 |---|---|---:|---|
 | **SWRO Unit A** (`P1GBF10BB001`) | `P1GBF10AA601` s/d `P1GBF10AA610` | `10` (1/vessel) | *Needle Valve* `800#`, *BDK*, `ASTM A276 Gr. SS316L`, `6 × 6 mm` *Threaded NPT*, desain `3,00 kg/cm²(a)` / `45 °C` |
@@ -74,7 +79,11 @@ Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**eleme
 ## 3. Studi Kasus CS-04: Kerusakan *Salt Rejection* Membran SWRO `SWC5-LD` Akibat Lonjakan SDI {#sec-cs04-swro-sdi}
 
 - **Periode**: Des 2024 – Des 2026 | **Status**: `Open` | **Severity**: `Medium`
-- **Catatan Second Brain**: `~/notes/07-cases/2026-12-03-swro-swc5ld-sdi-spike-degradation.md`
+- **CPS Note**: `2026-12-03-swro-swc5ld-sdi-spike-degradation.md`
+
+**Status verifikasi (`Perlu verifikasi`):** Seluruh angka *Observed* pada bagian ini—pergantian ke `SWC5-LD` Desember 2024, ΔP `1,74 → 0,91 kg/cm²`, konduktivitas `340 → 448 → ~800 µS/cm`, `SDI = 5`, evaluasi `TriLite SWHR`, serta turbidity `< 0,5 NTU`—bersumber dari CPS Note `2026-12-03-swro-swc5ld-sdi-spike-degradation.md` yang belum tersedia di repositori ini. Nilai-nilai tersebut tidak boleh diperlakukan sebagai klaim final sampai catatan sumber dan data DCS/logsheet terkait diperiksa.
+
+Urutan peristiwanya penting dibaca sebagai rantai sebab, bukan sebagai tiga kejadian terpisah. Keputusan mengganti membran ke tipe *Low Differential* mengubah karakter hidrolik array; pada 2026, gangguan pre-treatment yang meloloskan `SDI = 5` menguji ketahanan lapisan aktif terhadap partikel yang tidak lagi tertahan. *Vessel profiling* menjadi langkah yang memisahkan apakah kenaikan konduktivitas berasal dari satu titik bocor atau dari seluruh permukaan membran.
 
 ### 3.1 Kronologi & Gejala (*Observed*)
 1. **Desember 2024**: Membran SWRO diganti dari tipe *High Rejection* (`SWC3+`) ke tipe *Low Differential* (**`SWC5-LD`**, *feed spacer* `34 mil`). *Baseline* awal menunjukkan penurunan ΔP drastis dari `1,74 → 0,91 kg/cm²` (`−48%`), dengan *trade-off* kenaikan konduktivitas *permeate* dari `340 → 448 µS/cm` (`+32%`).
@@ -88,6 +97,8 @@ Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**eleme
 
 ### 3.3 Evaluasi Penggantian ke `Samyang TriLite SWHR-8040`
 
+Pertanyaan teknis berikutnya adalah apakah penggantian ke membran tipe *Ultra-High Rejection* dapat memulihkan kemurnian *permeate* tanpa mengorbankan hidrolika array. Tabel berikut membandingkan kondisi `SWC5-LD` yang terdegradasi dengan proyeksi `TriLite SWHR-8040` menurut data CS-04 (`Perlu verifikasi`).
+
 | Parameter | `SWC5-LD` (Kondisi Rusak) | `TriLite SWHR-8040` (Proyeksi Baru) | Dampak Operasional |
 |---|---|---|---|
 | **Salt Rejection Nominal** | `~99,7%` (terdegradasi ke `~97,7%`) | **`99,8% – 99,85%`** | Kemurnian *permeate* pulih |
@@ -99,6 +110,8 @@ Jika penyebab kegagalan masih belum tuntas, kirim **minimal 2 elemen**—**eleme
 ::: {.callout-important title="Pembelajaran Utama (CS-04)"}
 Membran SWRO **bukan filter pengorbanan** saat pre-treatment terganggu. Disiplin pre-treatment (`SDI < 3`, turbidity `< 0,5 NTU`, dan *free chlorine* `0,00 mg/L`) adalah penentu mutlak umur membran—spacer lebar (`34 mil`) hanya menahan kenaikan ΔP, bukan mencegah abrasi lapisan aktif poliamida.
 :::
+
+Pelajaran CS-04 menutup BAB IV: keandalan membran SWRO tidak dimulai di dalam vessel, melainkan di hulu—pada disiplin koagulasi, filtrasi, deklorinasi, dan pengendalian SDI yang dibahas pada BAB III (@sec-pretreat-operation). Ketika pre-treatment gagal sesaat, membranlah yang menanggung akibatnya bertahun-tahun. Dengan *permeate* SWRO/BWRO yang telah mencapai target `< 15 mg/L`, air kini siap melangkah ke tahap pemurnian terakhir: pertukaran ion pada *Mixed Bed Polisher* (BAB V) yang dibuka pada @sec-mbp-general.
 
 ---
 

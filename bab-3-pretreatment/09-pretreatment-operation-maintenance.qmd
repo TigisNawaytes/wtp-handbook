@@ -2,6 +2,8 @@
 
 Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** seluruh rangkaian pre-treatment WTP CPS (`P1GB`): optimasi dosis koagulasi melalui ***Jar Test***, operasi normal dan urutan ***Backwash* & *Air Scour* DMF/PSF**, persiapan serta batas umur *batch* **larutan deklorinasi SBS**, hingga prosedur forensik **penggantian elemen *SWRO Micron Cartridge Filter***.
 
+Jika @sec-pretreat-design menggambarkan pre-treatment sebagai rangkaian peralatan berkapasitas dan berinterlock, bab ini menghidupkannya sebagai denyut yang berulang. Air laut yang masuk tidak berhenti bergerak: dosis koagulan dikalibrasi ulang mengikuti kekeruhan yang berubah, bed media menahan padatan sampai ΔP atau waktu memaksa *backwash*, larutan SBS menua dan harus dihabiskan sebelum kehilangan daya reduksinya, dan elemen *cartridge* menyumbat sampai saatnya diganti. Bab ini menyajikan ritme-ritme itu—mulai dari *jar test*, siklus pembersihan DMF/PSF, manajemen *batch* SBS, prosedur penggantian elemen, hingga verifikasi perhitungan dosing—dengan dasar desain yang tetap merujuk pada @sec-pretreat-design.
+
 ---
 
 ## 1. Optimasi Koagulasi *In-Line*: Prosedur *Jar Test* (`O&M Vol.1, hal. 13–14`)
@@ -14,14 +16,18 @@ Karena pre-treatment CPS memakai skema *in-line coagulation* tanpa bak *clarifie
 4. Lakukan ***flash mixing* pada `80–100 rpm` selama `1 menit`**, dilanjutkan ***slow mix* selama `30–60 detik`**.
 5. Amati dan catat: kecepatan & ukuran pembentukan flok, laju pengendapan, kejernihan supernatan, serta **turbidity supernatan** guna menetapkan dosis kerja pompa `P1GBN54AP001/002` & `P1GBN62AP001/002`.
 
+Dosis yang dihasilkan *jar test* hanya berlaku sebagai setelan sampai kualitas air baku berubah lagi. Sementara itu, di hilir *Static Mixer*, beban padatan terus masuk dan setiap flok yang tertahan menumpuk di bed DMF dan PSF; ritme operasi berikutnya adalah siklus pembersihan yang terencana.
+
 ---
 
-## 2. Operasi Normal & *Backwash* DMF / PSF (`O&M Vol.1, hal. 100–101, 2187–2190`)
+## 2. Operasi Normal & *Backwash* DMF / PSF (`O&M Vol.1, hal. 88, 100–101`)
 
 ### 2.1 Operasi Normal & Monitoring Kinerja Filter Media
 - **Keseimbangan Beban Aliran**: Operasikan `3 Duty + 1 Standby/BW` agar kecepatan filtrasi tiap vessel tetap di kisaran desain **`≤ 10 m/h`** (`≤ 90 m³/h`). Pantau aliran total pada *common outlet header* PSF (`FT-P1GBK14CF001`) dan turbidity outlet (`AT-P1GBK14CQ001`).
-- **Syarat Pengaliran ke *Filtered Water Basin*** (`O&M hal. 2187–2190`): Air keluaran PSF hanya diizinkan masuk ke `P1GBK14BB001` setelah turbidity outlet mencapai **`< 1 NTU`**.
+- **Syarat Pengaliran ke *Filtered Water Basin*** (`O&M hal. 88`): Air keluaran PSF hanya diizinkan masuk ke `P1GBK14BB001` setelah turbidity outlet mencapai **`< 1 NTU`**.
 - **Pemantauan Harian**: Catat tren ΔP tiap vessel DMF (`P1GBB12–42CP001`) & PSF, turbidity outlet per vessel, serta **SDI-15** harian; lakukan normalisasi ΔP terhadap aliran (ΔP/flow) untuk memisahkan efek kenaikan debit dari *fouling* murni.
+
+Operasi normal ini hanya dapat dijaga bila media yang menahan beban dapat dikembalikan ke kondisi bersih secara rutin. Urutan *backwash* di PLC adalah jembatan antara kedua keadaan itu—dari *service* yang menumpuk padatan kembali ke *service* yang bersih dan terventilasi.
 
 ### 2.2 Urutan *Backwash*, *Air Scour* & *Forward Rinse* (`Logic Diagram Rev. 1, Sheets 1–5 & 9–16`)
 - **Pemicu *Backwash***: Tercapainya waktu operasi **`24 jam`** ATAU **ΔP tinggi (Alarm H = `1,0 kg/cm²` pada `P1GBB12–82CP001`)**, mana yang tercapai lebih dulu.
@@ -38,6 +44,8 @@ Berdasarkan verifikasi `Control Loop & Logic Diagram Rev. 1` (Sheets 1–5 untuk
 | **`ServiceModeStep` 2 — Forward Rinse** | *Service Inlet* tetap buka; tutup *Air Outlet*; buka ***Drain/Rinse Valve*** (**`P1GBB14–44AA051`** DMF / **`P1GBB54–84AA051`** PSF) sementara *Service Outlet* tetap tertutup | Membuang lonjakan kekeruhan awal (*filter ripening*); basis `TDS Rev. 1B`: **`10 m/h` (`90 m³/h`) × `5 menit` = `7,5 m³`** *(verifikasi timer aktual pada HMI)* | Desain **`5 menit`** |
 | **`ServiceModeStep` 3 — Normal Service** | Tutup *Drain/Rinse Valve*; buka ***Service Outlet*** (**`P1GBB13–43AA051`** DMF / **`P1GBB53–83AA051`** PSF) | Aliran kembali normal menuju tahap berikutnya / FWB (`P1GBK14CQ001 < 1 NTU`) | Kontinu (`≤ 24 jam`) |
 
+Urutan di atas menetapkan *apa* yang dilakukan setiap langkah. Pertanyaan berikutnya adalah *seberapa kuat* langkah pencucian dijalankan—dan di sinilah data lapangan menunjukkan bahwa laju aktual belum selalu sejajar dengan desain.
+
 ### 2.3 Evaluasi Laju *Backwash* Aktual vs Desain & EPRI
 
 | Skenario Operasi | Laju (`m/h`) | Debit (`m³/h`) | % Pompa (`286 m³/h`) | Evaluasi |
@@ -46,6 +54,8 @@ Berdasarkan verifikasi `Control Loop & Logic Diagram Rev. 1` (Sheets 1–5 untuk
 | Praktik aktual terakhir | `22,0` | `200` | `70%` | Di bawah batas bawah EPRI (`24,5 m/h`) & TDS (`30 m/h`) |
 | **Desain Resmi (`TDS Rev.1B`)** | **`30,0`** | **`271`** | **`95%`** | **Sesuai envelope EPRI (`24–37 m/h`)** |
 | Rated *Filter Backwash Pump* | `31,7` | `286` | `100%` | Sesuai envelope EPRI |
+
+Laju *backwash* yang terlalu rendah tidak dapat memfluidisasi seluruh ukuran butiran; media yang tidak terfluidisasi menyimpan lumpur di dalam bed dan mempercepat naiknya ΔP. Namun media bukan satu-satunya yang menua: di sisi lain pre-treatment, larutan deklorinasi juga memiliki batas umur yang tidak dapat diabaikan.
 
 ---
 
@@ -60,7 +70,9 @@ Larutan Sodium Bisulphite (`NaHSO₃`) **tidak stabil terhadap udara** karena be
 :::
 
 - **Verifikasi Silang ORP vs *Grab Sample* DPD**: Jangan bergantung semata pada pembacaan *online* ORP (`+300 mV`, `AE-P1GBK32CQ001`) karena elektroda ORP dapat mengalami *fouling* atau *drift*. Lakukan uji *grab sample* **DPD *Free Chlorine*** secara rutin di hilir *Cartridge Filter* dengan target mutlak **`0,00 mg/L`**.
-- **Aplikasi Khusus SBS (`O&M Vol.1, hal. 2400`)**: Selain deklorinasi kontinyu, SBS juga dapat dipakai secara khusus sebagai inhibitor pertumbuhan biologis (*shock*) pada `500 ppm` selama `30–60 menit`, atau *preservation* membran pada konsentrasi `1%`.
+- **Aplikasi Khusus SBS (`O&M Vol.1, hal. 96`)**: Selain deklorinasi kontinyu, SBS juga dapat dipakai secara khusus sebagai inhibitor pertumbuhan biologis (*shock*) pada `500 ppm` selama `30–60 menit`, atau *preservation* membran pada konsentrasi `1%`.
+
+Deklorinasi yang benar hanya bermakna bila air yang akan dikirim ke SWRO memang sudah bersih dari partikel. Sebelum membran menerima air, *SWRO Micron Cartridge Filter* memainkan peran terakhirnya—dan penumpukan di elemennya juga memiliki ritme penggantian tersendiri.
 
 ---
 
@@ -75,6 +87,8 @@ Dilaksanakan segera saat ΔP mencapai **`0,5 kg/cm²`** (`DPS-P1GBK25CP080` alar
    - *Lendir berbau* = *biofouling* di FWB
    - *Lumpur abu-abu* = *breakthrough* DMF/PSF
 3. Bilas bagian dalam housing, pasang 22 elemen baru dengan kedudukan *seat/O-ring* rapat (mencegah *bypass*), tutup housing, lakukan *filling* & *venting* udara perlahan sebelum kembali *online*, lalu verifikasi **SDI-15 `< 4`** pada sampel outlet.
+
+Penggantian elemen pada dasarnya adalah tindakan diagnosis sekaligus pemulihan: warna dan tekstur deposit pada elemen lama menunjuk balik ke arah mana kendali hulu harus diperbaiki. Agar tindakan koreksi di hulu—khususnya dosis kimia—tidak dilakukan dengan perkiraan, bagian berikutnya menunjukkan cara menghitung laju pompa dosing secara eksplisit.
 
 ---
 
@@ -135,11 +149,13 @@ dengan:
 Ketiga nilai hitungan di atas (*Calculated value*) cocok 100% terhadap dokumen desain `Appendix M P1GB` (`32,15`, `133,94`, dan `10,40 kg/h`) dan menunjukkan seluruh pompa dosing memiliki cadangan kapasitas operasi **`~19–36%`** pada kondisi desain. Dalam operasi rutin di lapangan, operator tetap wajib memverifikasi debit volumetrik nyata (`L/h`) menggunakan ***calibration column*** (*calibration pot*) pada tiap skid pompa karena *specific gravity* aktual larutan `10%` (`> 1,0`), viskositas larutan polymer, serta *backpressure* titik injeksi memengaruhi kurva aktual diafragma.
 :::
 
+Hitungan di atas menutup gambaran operasi pre-treatment: dari kalibrasi dosis, siklus *backwash*, pengelolaan larutan SBS, hingga penggantian elemen *cartridge*, semuanya bertumpu pada besaran yang dapat diverifikasi. Namun operasi yang telah tertata tetap menghadapi gangguan di lapangan—kekeruhan air baku yang ekstrem, media yang tidak terfluidisasi, atau *carryover* kimia. Bagaimana gejala-gejala itu dikenali dan ditelusuri diuraikan pada matriks troubleshooting serta studi kasus CS-03 di @sec-pretreat-troubleshooting-case; dasar desainnya tetap merujuk pada @sec-pretreat-design.
+
 ---
 
 ## Referensi
 - `Control Loop & Logic Diagram Rev. 1` — `T07119-YF00-P1GB-120001` (Sheets 1–5, 9–17, 25, 58).
 - `Appendix M — Chemical Consumption List P1GB Rev. 0` — `T07119-XL00-P1GB-120007` (`P122-B0001-004`).
-- `O&M Manual WTP Vol. 1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–14, 16–17, 100–101, 125–126, 2187–2190, 2400.
+- `O&M Manual WTP Vol. 1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–14, 16–17, 88, 96, 100–101, 125–126.
 - `TDS Rev. 1B` — `T07119-YT01-P1GB-120001`, hal. 6–11.
-- `CPS Note` — `media-filter-backwash-standard.md`.
+- `CPS Note` — `CPS Note: media-filter-backwash-standard.md`.

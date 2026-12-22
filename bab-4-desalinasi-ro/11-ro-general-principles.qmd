@@ -1,12 +1,14 @@
 # Prinsip Membran RO, Anatomi Modul Spiral Wound & Two-Pass Desalinasi {#sec-ro-general}
 
-Setelah padatan tersuspensi dan sisa klorin bebas disisihkan pada tahap pre-treatment (**BAB III**), air laut masih memiliki salinitas sangat tinggi (`TDS ~30.000–36.000 mg/L`). Untuk menurunkan salinitas tersebut hingga tingkat air tawar berkemurnian tinggi (`TDS < 15 mg/L`) sebelum dipoles pada *Mixed Bed Polisher* (**BAB V**), WTP CPS (`P1GB`) menerapkan teknologi **Two-Pass Reverse Osmosis (SWRO → BWRO)**. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** secara mendalam: prinsip transport membran, parameter fundamental, anatomi modul *spiral wound*, mekanisme *fouling/scaling/degradasi*, serta rasional *two-pass RO* menurut **EPRI 1019635 (`Sec. 8`, `Sec. 16`, `Appendix F`)**, **Jane Kucera (2015, *Reverse Osmosis*, Ch. 2–5)**, dan **The Nalco Water Handbook (4th Ed., Ch. 8)**.
+Air laut yang telah lolos *SWRO Micron Cartridge Filter* di ujung BAB III (@sec-pretreat-operation) memang sudah jernih—turbidity `< 1 NTU`, SDI `< 4`, dan klorin bebas `0,00 mg/L`—tetapi jernih tidak berarti tawar. Di dalam air yang tampak bening itu masih terlarut garam dengan TDS `~30.000–36.000 mg/L`. Rangkaian pre-treatment telah menyingkirkan padatan, koloid, dan oksidan; yang belum tersentuh adalah beban ionik air laut itu sendiri. Di titik inilah tekanan dan membran mengambil alih pekerjaan yang tidak dapat diselesaikan oleh filtrasi.
+
+Untuk menurunkan salinitas tersebut hingga tingkat air tawar berkemurnian tinggi (`TDS < 15 mg/L`) sebelum dipoles pada *Mixed Bed Polisher* (**BAB V**), WTP CPS (`P1GB`) menerapkan teknologi **Two-Pass Reverse Osmosis (SWRO → BWRO)**. Bab ini membahas **lapisan pengetahuan dasar (*General Knowledge*)** secara mendalam: prinsip transport membran, parameter fundamental, anatomi modul *spiral wound*, mekanisme *fouling/scaling/degradasi*, serta rasional *two-pass RO* menurut **EPRI 1019635 (`Sec. 8`, `Sec. 16`, `Appendix F`)**, **Jane Kucera (2015, *Reverse Osmosis*, Ch. 2–5)**, dan **The Nalco Water Handbook (4th Ed., Ch. 8)**.
 
 ---
 
 ## 1. Prinsip *Reverse Osmosis* & *Cross-Flow Filtration*
 
-Pada fenomena **osmosis alami**, air murni mengalir melintasi membran semipermeabel dari larutan berkonsentrasi rendah menuju larutan berkonsentrasi tinggi hingga tercapai kesetimbangan **tekanan osmotik ($\Pi$)**. Pada **Reverse Osmosis (RO)**, tekanan hidrolik eksternal ($P$) diberikan jauh melampaui tekanan osmotik alami air laut (`~25–28 bar` pada TDS `35.000 mg/L`) sehingga arah aliran berbalik: air murni terdorong menembus membran (*permeate*), sementara > 99% ion garam tertolak pada sisi *concentrate/reject* `[Kucera (2015), Ch. 2, hal. 19–24]`.
+Pada fenomena **osmosis alami**, air murni mengalir melintasi membran semipermeabel dari larutan berkonsentrasi rendah menuju larutan berkonsentrasi tinggi hingga tercapai kesetimbangan **tekanan osmotik ($\Pi$)**. Pada **Reverse Osmosis (RO)**, tekanan hidrolik eksternal ($P$) diberikan jauh melampaui tekanan osmotik alami air laut (`~24–28 bar` pada TDS `35.000 mg/L`: kisaran `~25–28 bar` pada `Kucera (2015), Ch. 2, hal. 19–24`, dan `2,4 MPa ≈ 24 bar` pada `Nalco Ch. 8, hal. 8.27`) sehingga arah aliran berbalik: air murni terdorong menembus membran (*permeate*), sementara > 99% ion garam tertolak pada sisi *concentrate/reject* `[Kucera (2015), Ch. 2, hal. 19–24]`.
 
 Berbeda dari filtrasi media (*dead-end filtration* pada DMF/PSF) di mana seluruh aliran menembus media secara tegak lurus, RO beroperasi secara ***cross-flow filtration***: aliran umpan mengalir sejajar permukaan membran untuk menyapu (*scour*) garam dan partikel terakumulasi keluar melalui aliran *concentrate*, sehingga ketebalan lapisan batas tetap terkendali.
 
@@ -24,16 +26,20 @@ Implikasi operasionalnya sangat penting: **menaikkan tekanan operasi akan mening
 
 ## 2. Parameter Fundamental & Istilah Kunci RO (`Kucera Ch. 3, hal. 25–47; Nalco 4th Ed., Ch. 8`)
 
+Tabel berikut merangkum parameter fundamental yang dipakai untuk menilai dan mengendalikan kinerja RO; istilah-istilah ini akan muncul berulang pada lapisan desain, operasi, dan troubleshooting.
+
 | Parameter | Persamaan / Definisi | Makna Teknis & Implikasi Operasi |
 |---|---|---|
 | ***Recovery* ($Y$)** | $Y = \frac{Q_p}{Q_f} \times 100\%$ | Persentase air umpan yang menjadi *permeate*. Makin tinggi *recovery*, makin pekat aliran *reject* dan makin tinggi risiko *scaling* (`SWRO CPS ≥ 35%`; `BWRO CPS 85%`; rentang industri umum `50–90%` — `Nalco Ch. 8, hal. 8.4–8.5`). |
 | ***Salt Rejection* ($\%R$) & *Salt Passage* ($\%SP$)** | $\%R = \left(1 - \frac{C_p}{C_f}\right) \times 100\%$; $\%SP = 100\% - \%R$ | Ukuran kemampuan membran menolak garam. Secara tipikal membran RO menolak ion divalen (`Ca²⁺, Mg²⁺`) **`98–99%`**, ion monovalen (`Na⁺, Cl⁻`) **`96–99%`**, dan gas terlarut (`O₂, Cl₂, CO₂`) **`0%`** (`Nalco Ch. 8, Table 8.5`). Penurunan *rejection* menandakan *scaling* parah, degradasi oksidatif/abrasi, atau kebocoran mekanis (*O-ring*). |
 | ***Flux* ($J$)** | $J = \frac{Q_p}{A_{\text{membran}}}$ (`LMH` = $\text{L/m}^2\cdot\text{h}$ atau `gfd`) | Laju produksi per satuan luas permukaan membran. *Flux* terlalu tinggi mempercepat *fouling* dan *concentration polarization* (`EPRI Table 8-7`; `Nalco Table 8.8–8.9`). |
 | ***Concentration Polarization* & Faktor Beta ($\beta$)** | $\beta = \frac{C_m}{C_b}$ (rasio konsentrasi permukaan membran vs aliran *bulk*) | Akibat air menembus membran sementara garam tertahan, terbentuk lapisan batas garam sangat pekat tepat di permukaan membran. Bila $\beta$ terlalu tinggi (`> 1,2` untuk air umpan baku), kelarutan garam terlampaui di permukaan meski konsentrasi *bulk* tampak aman (`Kucera Ch. 9.6`; `EPRI Sec. 8`). |
-| **Tekanan Osmotik ($\Pi$)** | Proporsional terhadap TDS & suhu (`~4 kPa` / `0,6–1,1 psi` per `100 mg/L TDS`, atau `~0,75–0,8 bar` per `1.000 mg/L NaCl`) | Air payau `1.500 mg/L` memiliki $\Pi \approx 103\ \text{kPa}\ (\sim 15\ \text{psi})$, sedangkan air laut `35.000–39.500 mg/L` memiliki $\Pi \approx 2,4–3,0\ \text{MPa}\ (24–30\ \text{bar})$, sehingga SWRO membutuhkan tekanan umpan `~55–70 bar` (di CPS desain `68,4 kg/cm²a`) `[Nalco Ch. 8, hal. 8.27]`. |
+| **Tekanan Osmotik ($\Pi$)** | Proporsional terhadap TDS & suhu (`~4 kPa` / `0,6–1,1 psi` per `100 mg/L TDS`, atau `~0,75–0,8 bar` per `1.000 mg/L NaCl`) | Air payau `1.500 mg/L` memiliki $\Pi \approx 103\ \text{kPa}\ (\sim 15\ \text{psi})$, sedangkan air laut `35.000–39.500 mg/L` memiliki $\Pi \approx 2,4–3,0\ \text{MPa}\ (24–30\ \text{bar})$ `[Nalco Ch. 8, hal. 8.27]`. Karena itu SWRO umumnya membutuhkan tekanan umpan `~55–70 bar` (nilai umum rentang operasi; di CPS desain `68,4 kg/cm²a`). |
 | **Indeks *Scaling* (`LSI` & `S&DSI`)** | *Langelier Saturation Index* (`LSI`) & *Stiff–Davis Saturation Index* (`S&DSI`) | Indikator kecenderungan presipitasi kerak `CaCO₃` pada aliran konsentrat. Batas konsentrat RO: **`LSI < 0,0`** tanpa *antiscalant* atau **`LSI < +2,5`** dengan *antiscalant*. Untuk air laut / *brine* ber-TDS tinggi (`> 10.000 mg/L`), digunakan **`S&DSI`** (rentang efektif **`-2,0` s/d `+2,0`**) yang memperhitungkan kekuatan ionik tinggi `[Nalco Ch. 8, Tables 8.12 & 8.14; Ch. 15, hal. 15.18; Ch. 34, hal. 34.22]`. |
 | **Silt Density Index (`SDI₁₅`)** | Uji penyumbatan filter `0,45 µm` pada `30 psig` selama `15 menit` (`ASTM D4189`) | Indikator utama potensi *colloidal/particulate fouling* umpan RO (syarat garansi umum `< 5`; target mutlak CPS `SDI < 4`, *best practice* **`< 3`** untuk membran *High Rejection* — `Nalco Table 8.11 & 8.14`). |
 | **Normalisasi Kinerja (`ASTM D4516-00`)** | Konversi data aktual ($Q_p$, $\%SP$, $\Delta P$) ke kondisi standar *baseline* | Standar industri untuk menetralkan variasi suhu, tekanan, dan salinitas air umpan agar tren *fouling/scaling/degradasi* terdeteksi objektif. Pada suhu setara, tekanan operasi dan aliran *permeate* aktual seharusnya berada dalam **`±15%`** dari proyeksi desain pabrikan `[Nalco Ch. 8, hal. 8.36–8.37, 8.53; EPRI Eq. 8-11 & 8-14]`. |
+
+Parameter di atas saling mengunci: *recovery* menentukan seberapa pekat konsentrat, *flux* menentukan laju produksi per luas membran, dan indeks saturasi memperingatkan kapan garam mulai mengendap. Karena itu, sebelum parameter-parameter ini dapat dikendalikan di lapangan, harus dipahami lebih dulu bagaimana membran disusun dan dari bahan apa ia dibuat.
 
 ---
 
@@ -74,6 +80,8 @@ Pada modul *spiral wound* (`8" × 40"`, luas membran tipikal **`32–41 m²`** a
 - **Membran SWRO** (mis. `SWC3+`, `SWC5-LD`, `TriLite SWHR-8040`): Dirancang untuk tekanan tinggi (`hingga 80 bar`) dan *salt rejection* sangat ketat (`99,7–99,85%`). Tipe *Ultra-High Rejection* (`SWC3+`/`TriLite SWHR`) memiliki *cross-linking* poliamida lebih padat dan tahan abrasi dibanding tipe *High-Flux / Low-Energy* (`SWC5-LD`).
 - **Membran BWRO** (mis. `ESPA2`): Dirancang untuk salinitas rendah (`< 2.000 mg/L`) pada tekanan operasi jauh lebih rendah (`~10–15 bar`) dengan *recovery* tinggi (`75–85%`).
 
+Perbedaan membran SWRO dan BWRO tersebut menjelaskan mengapa pompa tekanan tinggi dan konfigurasi tiap pass dirancang berbeda. Pertanyaannya kini bukan lagi apakah RO dapat menolak garam, melainkan mengapa CPS memerlukan dua pass.
+
 ---
 
 ## 4. Mengapa *Two-Pass RO*, Pengendalian `CO₂` & ERD? (`EPRI Sec. 8 & Appendix F`)
@@ -82,7 +90,7 @@ Pada modul *spiral wound* (`8" × 40"`, luas membran tipikal **`32–41 m²`** a
 2. **Perilaku Gas `CO₂` Terlarut & Injeksi Kaustik Antar-Pass**: Gas tak bermuatan seperti **`CO₂`** lolos 100% melalui membran SWRO—inilah sebabnya **pH *permeate* RO selalu lebih rendah daripada pH umpan** `[Kucera Ch. 17.1.6, hal. 421]`. Dengan menginjeksikan kaustik (`NaOH`) di keluaran SWRO (antar-pass), pH dinaikkan sehingga `CO₂` terkonversi menjadi ion bikarbonat (`HCO₃⁻`) yang ditolak oleh membran BWRO hingga > 98%, sekaligus mengurangi beban resin anion MBP.
 3. **Efisiensi Air & Energi**: *Reject* BWRO bersalinitas rendah diresirkulasi kembali ke *Filtered Water Basin* (`P1GBK14BB001`), sedangkan energi tekanan tinggi pada *reject* SWRO (`~64 kg/cm²`) dipulihkan menggunakan ***Energy Recovery Device* (ERD / Turbocharger)** untuk memangkas konsumsi daya listrik *High Pressure Pump*.
 
-*(Lapisan berikutnya dalam BAB IV: Desain Teknis SWRO, ERD, CIP & BWRO CPS pada @sec-ro-design, Operasi, Data Normalization, CIP & Lay-Up pada @sec-ro-operation, serta Troubleshooting, Profiling/Probing, Autopsy & Studi Kasus CS-04 pada @sec-ro-troubleshooting-case.)*
+Rangkaian alasan itu menutup lapisan dasar BAB IV: tekanan osmotik air laut menjelaskan mengapa SWRO membutuhkan tekanan tinggi, sementara kualitas *permeate* yang belum memadai untuk MBP menjelaskan mengapa satu pass tidak cukup dan Pass 2 (BWRO) diperlukan. Di antara keduanya, `CO₂` yang lolos membran dan injeksi kaustik menentukan beban BWRO, sedangkan energi tekanan tinggi pada *reject* SWRO baru dapat dimanfaatkan melalui *Energy Recovery Device*. Semua keputusan ini—dari konfigurasi `10 × 6`, ERD Turbocharger, dosis kaustik antar-pass, hingga CIP—baru berwujud ketika diterjemahkan ke dalam peralatan, kapasitas, material, dan interlock pada lapisan desain teknis di @sec-ro-design.
 
 ---
 

@@ -2,9 +2,13 @@
 
 Bab ini melengkapi rangkaian **BAB III** dengan **matriks troubleshooting terpadu Pre-Treatment** (Koagulasi *In-Line*, DMF/PSF, FWB/SBS, dan *SWRO Cartridge Filter*) serta **Studi Kasus CS-03** mengenai korelasi *flow inlet* vs ΔP DMF dan dampak pergantian media `mesh 8×16` di PLTU Cirebon (`1 × 660 MW`).
 
+Setelah bab sebelumnya menelusuri bagaimana pre-treatment dirancang (@sec-pretreat-design) dan bagaimana ritme operasinya dijaga (@sec-pretreat-operation), dua pertanyaan masih tersisa: apa yang terjadi ketika ritme itu terganggu, dan bagaimana jejak gangguannya dibaca dari lapangan? Bab ini menjawab keduanya—dimulai dari pengenalan gejala dalam matriks troubleshooting, lalu ditutup dengan pembelajaran dari peristiwa yang memperlihatkan bagaimana media baru dan laju *backwash* yang belum selaras mengubah wajah ΔP selama bertahun-tahun.
+
 ---
 
 ## 1. Matriks Troubleshooting Sistem Pre-Treatment (`EPRI Tables 5-4 & 6-10`, CPS)
+
+Troubleshooting pre-treatment tidak dimulai dari daftar kerusakan alat, melainkan dari membaca gejala sebagai ujung rantai yang menembus koagulasi, filtrasi, deklorinasi, hingga penyaringan pengaman. Gejala yang tampak di outlet—kekeruhan naik, ΔP melonjak, atau ORP menyeberang batas—selalu dapat ditelusuri balik ke salah satu tahap di @sec-pretreat-design dan ritme operasinya di @sec-pretreat-operation. Matriks berikut memetakan gejala menuju kemungkinan penyebab, langkah verifikasi lapangan, serta tindakan korektif yang tetap berada dalam batas operasi.
 
 | Sub-Unit | Gejala (*Symptom*) | Kemungkinan Penyebab | Verifikasi Lapangan | Tindakan Korektif & Kondisi Stop |
 |---|---|---|---|---|
@@ -14,17 +18,21 @@ Bab ini melengkapi rangkaian **BAB III** dengan **matriks troubleshooting terpad
 | **DMF & PSF** | **Turbidity air laut tinggi menembus DMF (`> 50 NTU`)** | Akumulasi lumpur ~1 m di bed DMF menurunkan kapasitas terima kekeruhan dari `100` → `50 NTU` | Cek turbidity SWSP & outlet DMF/PSF (`AT-P1GBK14CQ001`) | **Stop WTP segera bila turbidity air laut `> 50 NTU` menembus DMF** guna melindungi membran SWRO (@sec-cs02-high-turbidity). |
 | **DMF & PSF** | **Antrasit/pasir keluar di buangan *backwash* (*media loss*)** | Laju *backwash* melebihi batas *over-fluidization* butiran halus (Rezim A `0,5 mm`) atau *nozzle* pecah | Cek tangkapan *media trap* `40 µm` & lakukan *sieve analysis* media | Sesuaikan laju *backwash* dengan kurva fluidisasi ukuran media aktual & perbaiki *nozzle* (@sec-pretreat-design). |
 | **DMF & PSF** | **Pembacaan ΔP di logsheet `> 2,0 kg/cm²`** | Kesalahan entri/parsing data (transmitter `P1GBB12–42CP001` ber-range maksimum `0–2 kg/cm²`) | Cek pembacaan lokal/HMI transmitter ΔP | Validasi instrumen & bersihkan data *out-of-bound* sebelum evaluasi tren *fouling*. |
-| **Deklorinasi (SBS)** | **ORP naik di atas `+300 mV` / alarm `+400 mV` atau DPD *free chlorine* terdeteksi (`> 0,00 mg/L`)** | Dosis `P1PU` naik, pompa `P1GBN70AP001/002` *air-lock*/trip, larutan SBS lewat batas umur *batch*, atau `P1GBK32CQ001` *drift* | Uji *grab* DPD *free chlorine* segera, cek aliran pompa SBS, umur *batch* `P1GBN69BB002`, & status katup divert `P1GBK32/33AA051` | Pulihkan/naikkan injeksi SBS atau siapkan *batch* segar. Pada **`ORP H = +400 mV`** (`P1GBK32CQ001`), PLC otomatis **menutup `P1GBK32AA051`**, **membuka katup buang `P1GBK33AA051`** ke *outfall*, serta **men-trip *SWRO HPP* (`P1GBK34–36AP001`)** & *SWSP* (`Logic Sh. 19–20, 56`); bila DPD positif sebelum interlock aktif, hentikan umpan SWRO secara manual segera (`O&M hal. 542–544`). |
+| **Deklorinasi (SBS)** | **ORP naik di atas `+300 mV` / alarm `+400 mV` atau DPD *free chlorine* terdeteksi (`> 0,00 mg/L`)** | Dosis `P1PU` naik, pompa `P1GBN70AP001/002` *air-lock*/trip, larutan SBS lewat batas umur *batch*, atau `P1GBK32CQ001` *drift* | Uji *grab* DPD *free chlorine* segera, cek aliran pompa SBS, umur *batch* `P1GBN69BB002`, & status katup divert `P1GBK32/33AA051` | Pulihkan/naikkan injeksi SBS atau siapkan *batch* segar. Pada **`ORP H = +400 mV`** (`P1GBK32CQ001`), PLC otomatis **menutup `P1GBK32AA051`**, **membuka katup buang `P1GBK33AA051`** ke *outfall*, serta **men-trip *SWRO HPP* (`P1GBK34–36AP001`)** & *SWSP* (`Logic Sh. 19–20, 56`); bila DPD positif sebelum interlock aktif, hentikan umpan SWRO secara manual segera (`O&M WTP Vol.1, hal. 17`). |
 | **Cartridge Filter** | **ΔP *Cartridge Filter* naik cepat (`≥ 0,5 kg/cm²`)** | *Breakthrough* lumpur DMF/PSF, *overdosing* `FeCl₃`/polymer (*post-flocculation*), atau *biofouling* FWB | Inspeksi forensik 22 elemen lama (karat = Fe; gel = polymer; lendir = bio; lumpur = DMF) | Ganti 22 elemen PP `5 µm`; koreksi akar masalah di hulu (koagulasi / *backwash* DMF). |
 | **Cartridge Filter** | **SDI outlet tinggi (`> 4`) meski ΔP masih rendah (`~0,21 kg/cm²`)** | *Bypass* internal elemen (dudukan/*seal* tidak rapat) atau koloid `< 5 µm` lolos koagulasi | Bandingkan turbidity outlet PSF vs outlet *Cartridge Filter* & cek *seating* elemen | Periksa dudukan elemen *cartridge* & optimasi ulang dosis koagulasi *in-line*. |
+
+Gejala pada matriks di atas memperlihatkan satu pola: hampir semua gangguan pre-treatment bermuara pada kualitas air yang diserahkan kepada SWRO. Lonjakan kekeruhan ekstrem, misalnya, bukan hanya persoalan musiman—ia menyingkap batas kapasitas bed yang telah terisi lumpur, sebagaimana diuraikan pada @sec-cs02-high-turbidity. Kasus CS-03 berikut menarik pola itu ke dalam data sepuluh tahun.
 
 ---
 
 ## 2. Studi Kasus CS-03: Korelasi *Flow Inlet* vs ΔP DMF & Dampak Pergantian Media (Sep 2020) {#sec-cs03-dmf-media}
 
 - **Periode Data**: 2016–2026 (`19.607` titik data bersih dari 131 file bulanan `WTP.xlsx`, sheet `DMF`) | **Status**: `Experience`
-- **Catatan Second Brain**: `~/notes/07-cases/2026-11-20-dmf-flow-dp-media-replacement.md`
+- **Catatan Second Brain**: `CPS Note: 2026-11-20-dmf-flow-dp-media-replacement.md`
 - **Studi Kasus Terkait**: **CS-02** (*High Turbidity > 50 NTU Shutdown WTP, Penetrasi Lumpur DMF ~1 m & Trial Mini SUF*) dibahas lengkap pada @sec-cs02-high-turbidity.
+
+Kasus ini bukan tentang satu kegagalan mendadak, melainkan tentang perubahan diam-diam yang terekam dalam tren ΔP setelah media diganti. Dengan membaca korelasi antara beban aliran dan tekanan diferensial, terlihat bagaimana keputusan desain dan ritme operasi—atau ketiadaan penyesuaiannya—saling bertemu di lapangan.
 
 ### 2.1 Observasi & Temuan Utama (*Observed*)
 
@@ -40,6 +48,8 @@ Bab ini melengkapi rangkaian **BAB III** dengan **matriks troubleshooting terpad
 | **2021** | Naik `~220–230 m³/h` | Melonjak ke **`~1,5–1,7 kg/cm²`** | *Ripening/settling* bed baru + kenaikan beban operasi |
 | **2022 – 2026** | `~200–260 m³/h` (naik bertahap) | Osilasi **`~0,6–1,1 kg/cm²`** | Baseline ΔP permanen lebih tinggi dibanding pra-2020 |
 
+Angka-angka tersebut menunjukkan bahwa lonjakan pasca-September 2020 bukan sekadar kenaikan beban operasi, melainkan pergeseran *baseline* yang bertahan bertahun-tahun. Penjelasan yang paling konsisten adalah ketidakselarasan antara karakteristik media terpasang dan parameter pencuciannya.
+
 ### 2.2 Pembelajaran Teknik (*Key Engineering Takeaway*)
 
 ::: {.callout-important title="Pembelajaran Utama — Sinkronisasi Media, Backwash & Rinse"}
@@ -48,10 +58,12 @@ Perubahan karakteristik bed media baru (`mesh 8×16 = 1,18–2,36 mm`) tanpa pen
 **Status `VER-03` (Resolved):** `Control Loop & Logic Diagram Rev. 1` (Sheets 5 & 14) membuktikan step *forward rinse* **sudah terprogram di PLC** sebagai **Step 2 (`2 RINSE MODE`) di dalam `ServiceModeStep`** — *Drain/Rinse Valve* (`P1GBB14–44AA051` DMF / `P1GBB54–84AA051` PSF) dibuka sebelum *Service Outlet Valve* (`P1GBB13–43AA051` / `P1GBB53–83AA051`) terbuka pada Step 3 (@sec-pretreat-design). Dengan demikian, verifikasi lapangan cukup difokuskan pada **durasi timer rinse aktual di HMI** dan apakah step tersebut pernah di-*bypass* secara manual pasca-penggantian media.
 :::
 
+Pelajaran CS-03 menutup BAB III dengan satu benang merah: pre-treatment adalah sistem yang keandalannya ditentukan oleh kesesuaian antara media, laju pencucian, dan verifikasi—bukan oleh besaran desain semata. Apabila salah satu tidak selaras, beban yang lolos akan diteruskan ke hilir, dan di situlah membran SWRO harus menanggung konsekuensinya. Bagaimana sistem desalinasi membran menghadapi air yang telah lolos gerbang kedua ini—prinsip osmotik, konfigurasi *two-pass*, hingga risiko *scaling* dan *fouling*—dibuka pada @sec-ro-general.
+
 ---
 
 ## Referensi
-- `CPS Notes` — `2026-11-20-dmf-flow-dp-media-replacement.md` & `media-filter-backwash-standard.md`.
+- `CPS Notes` — `CPS Note: 2026-11-20-dmf-flow-dp-media-replacement.md` & `CPS Note: media-filter-backwash-standard.md`.
 - `EPRI 1019635` — `Table 5-4` (*Troubleshooting Granular Media Filtration*) & `Table 6-10` (*Troubleshooting Chemical Reducing Agent Systems*).
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–17, 100–101, 538–555.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 13–17, 100–101.
 - `Control Loop & Logic Diagram Rev. 1` — `T07119-YF00-P1GB-120001` (Sheets 5, 14, 19–20, 56).

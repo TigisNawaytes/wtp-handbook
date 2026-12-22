@@ -17,7 +17,7 @@ Menurut **EPRI 1019635**, kegagalan menjaga kemurnian air dan uap merupakan sala
 Sebagai gambaran risiko finansial, penggantian komponen utama akibat kerusakan terkait kimia siklus (seperti *boiler waterwalls* atau *turbine rotor*) membutuhkan waktu *outage* **6–32 minggu** dengan biaya penggantian mencapai jutaan dolar AS `[EPRI 1019635, Table 1-3, hal. 1-3]`.
 :::
 
-Pada unit bertekanan tinggi seperti PLTU Cirebon (660 MW), kemurnian *makeup* yang buruk akan memaksa **Condensate Polishing Plant (CPP — `P1LD`)** bekerja jauh lebih berat (memperpendek siklus regenerasi resin dan mengurangi cadangan kapasitas saat terjadi *condenser tube leak*) atau meningkatkan risiko *excursion* kimia uap `[EPRI 1019635, Sec. 1.3, hal. 1-7..1-8]`.
+Pada unit bertekanan tinggi seperti PLTU Cirebon (660 MW), kemurnian *makeup* yang buruk akan memaksa **Condensate Polishing Plant (CPP — `P1LD`)** bekerja jauh lebih berat (memperpendek siklus regenerasi resin dan mengurangi cadangan kapasitas saat terjadi *condenser tube leak*) atau meningkatkan risiko *excursion* kimia uap `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-8]`.
 
 ---
 
@@ -149,12 +149,12 @@ Rantai jaminan ini memperlihatkan logika perjalanan air: PSF menyerahkan air den
 Setelah menetapkan janji kualitas tiap tahap, perjalanan air perlu dibandingkan dengan tolok ukur industri yang lebih ketat. **EPRI 1019635** memberi kerangka acuan bagaimana kemurnian *makeup* seharusnya dijaga pada unit bertekanan tinggi.
 
 ::: {.callout-tip title="Standar & Teori — EPRI 1019635 (Sec. 1.3 & Table 1-4, hal. 1-6..1-10)"}
-EPRI menetapkan bahwa untuk unit pembangkit bertekanan operasi **≥ 6,89 MPa (1.000 psi)** — termasuk PLTU Cirebon 660 MW — batas kemurnian *treated makeup water* untuk ion utama disetarakan dengan **batas kemurnian uap (*steam purity limits*)**. Tujuannya agar unit tetap memenuhi batas kimia uap pada operasi normal tanpa bergantung terus-menerus pada *blowdown* atau *condensate polisher*, sehingga kapasitas proteksi penuh tetap tersedia saat kondisi *upset* (seperti kebocoran kondensor) `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-10]`.
+EPRI menetapkan bahwa untuk unit pembangkit bertekanan operasi **≥ 6,89 MPa (1.000 psi)** — termasuk PLTU Cirebon 660 MW — batas kemurnian *treated makeup water* untuk ion utama disetarakan dengan **batas kemurnian uap (*steam purity limits*)**. Tujuannya agar unit tetap memenuhi batas kimia uap pada operasi normal tanpa bergantung terus-menerus pada *blowdown* atau *condensate polisher*, sehingga kapasitas proteksi penuh tetap tersedia saat kondisi *upset* (seperti kebocoran kondensor) `[EPRI 1019635, Sec. 1.3, hal. 1-6, 1-8, 1-10]`.
 :::
 
 ### Tabel Batas Kemurnian EPRI 1019635 (Table 1-4) & Rasional Teknisnya
 
-| Parameter | Batas EPRI (AVT / OT / Phosphate Low / Caustic) | Batas EPRI (Phosphate High) | Mengapa Parameter Ini Kritis? `[EPRI 1019635, hal. 1-8..1-10]` |
+| Parameter | Batas EPRI (AVT / OT / Phosphate Low / Caustic) | Batas EPRI (Phosphate High) | Mengapa Parameter Ini Kritis? `[EPRI 1019635, hal. 1-8..1-9]` |
 |---|---|---|---|
 | **Sodium (`Na`)** | **≤ 2 ppb** | ≤ 3 ppb | Mencegah deposisi kaustik (**NaOH**) pada sudu LP turbine yang memicu korosi dan *stress corrosion cracking*. |
 | **Chloride (`Cl⁻`)** | **≤ 2 ppb** | ≤ 3 ppb | Deposisi klorida di LP turbine memicu *corrosion fatigue*, *stress corrosion cracking*, dan *pitting*. |
@@ -214,7 +214,7 @@ Air hasil pengolahan biologis kemudian dialirkan menuju **pre-treatment** (@sec-
 
 Pada tahap berikutnya, **SWRO (Pass 1)** menurunkan TDS air laut (~35.872 mg/L) menjadi **< 500 mg/L** dengan recovery desain **35%**, lalu **BWRO (Pass 2)** memolesnya menjadi **< 15 mg/L** dengan recovery **85%**. Sebelum memasuki proses pemolesan akhir, air telah kehilangan sebagian besar beban ion sehingga resin **MBP** tidak cepat jenuh dan siklus regenerasi **120 jam** dapat dipertahankan. Keluaran MBP—*demin water* dengan konduktivitas **< 0,1 µS/cm**—lalu disimpan dan diteruskan ke boiler.
 
-Kualitas air keluaran unit ini menjadi faktor penting bagi keandalan siklus uap-air: batas kemurnian *makeup* menentukan risiko deposisi, korosi, dan pembentukan kerak di boiler serta turbin. Dengan demikian, setiap gerbang dalam perjalanan air bukan berdiri sendiri, melainkan menyerahkan air dengan kondisi yang telah disiapkan bagi gerbang berikutnya. Peta masalah pada tabel di atas menunjukkan titik-titik yang paling perlu dijaga di sepanjang alur ini.
+Kualitas air keluaran unit ini menjadi faktor penting bagi keandalan siklus uap-air: batas kemurnian *makeup* menentukan risiko deposisi, korosi, dan pembentukan kerak di boiler serta turbin. Dengan demikian, setiap gerbang dalam perjalanan air bukan berdiri sendiri, melainkan menyerahkan air dengan kondisi yang telah disiapkan bagi gerbang berikutnya. Peta masalah pada tabel di atas menunjukkan titik-titik yang paling perlu dijaga di sepanjang alur ini. Namun sebelum menelusuri setiap gerbang tersebut, perlu dipahami karakter air baku di titik awal alur, yaitu air laut Cirebon yang karakteristik dan dinamikanya diuraikan pada @sec-seawater.
 
 ---
 
@@ -222,4 +222,4 @@ Kualitas air keluaran unit ini menjadi faktor penting bagi keandalan siklus uap-
 - `TDS Rev.1B` — Technical Data Sheet for Water Treatment System (`T07119-YT01-P1GB-120001`, VA Tech WABAG), hal. 1–20.
 - `O&M Manual WTP Vol.1` — Operation and Maintenance Manual WTP System (`T07119-CQ02-P1GB-120001`, Rev. 0), Sec. 1.1–1.4, hal. 5–14.
 - `Appendix M P1GB` — Chemical Consumption List for Water Treatment System (`T07119-XL00-P1GB-120007`, Rev. 0, VA Tech WABAG), Table 1 (*Continuous WTP Chemical Dosing Systems*).
-- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-1..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); Section 4 (*In-Line Coagulation*, hal. 4-6); serta Section 12 (*Gas Removal / Degasification*).
+- `EPRI 1019635` — *Guidelines for Makeup Water Treatment* (December 2010), Section 1 (*Makeup Limits and Guideline Overview*, Tables 1-1 s/d 1-5, hal. 1-2..1-11); Section 2 (*Supply Water Characterization*, Sec. 2.2, Table 2-2, hal. 2-2..2-5); Section 4 (*In-Line Coagulation*, hal. 4-6); serta Section 12 (*Gas Removal / Degasification*).

@@ -8,7 +8,7 @@ Jika bab desain menggambarkan sistem `P1PU` sebagai rangkaian peralatan yang len
 
 ## Operasi Normal & Manajemen Siklus *Normal* vs *Shock Dosing*
 
-Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijaga konstan pada **`10,0 ± 10% m³/h`** (*normal operating target*) sementara laju produksi klorin aktif diatur dengan mengubah setpoint arus DC rectifier (`110–800 A`; operasi normal aktual **`800 A`**) untuk mempertahankan target residu **`FRC > 0,2 ppm`** (`CLDC 0,2–0,4 mg/L`) di *intake* dan *cooling tower* `[O&M P1PU Vol.1, hal. 8–9, 12; WTP Operation.pptx, Slide 10; CPS Improvement Paper, hal. 5–6]`.
+Dalam operasi normal (mode `Auto`), aliran air laut melalui tiap generator dijaga konstan pada **`10,0 ± 10% m³/h`** (*normal operating target*) sementara laju produksi klorin aktif diatur dengan mengubah setpoint arus DC rectifier (`110–800 A`; operasi normal aktual **`800 A`**) untuk mempertahankan target residu **`FRC > 0,2 ppm`** (`CLDC 0,2–0,4 mg/L`) di *intake* dan *cooling tower* `[O&M P1PU Vol.1, hal. 8–9, 12]` (**Perlu verifikasi** untuk nilai aktual `800 A`, `FRC > 0,2 ppm`, dan periode siklus yang bersumber dari `WTP Operation.pptx, Slide 10` & `CPS Improvement Paper, hal. 5–6` — `VER-09`, @sec-app-verification).
 
 Injeksi `NaOCl` diatur dalam dua mode yang menjalankan fungsi berbeda pada aliran air yang sama. Pada **Normal Dosing Mode** selama `60 menit`, **1 × Normal Dosing Pump** (`P1PUS29/30AP001`, `5 m³/h`) mempertahankan **CLDC `0,2–0,4 mg/L`** kontinyu di *Sea Water Intake*—dosis rendah yang cukup untuk mencegah larva *P. viridis* menempel dan menghambat *biofilm* (*exomotive chlorination*). Pada **Shock Dosing Mode** selama `9 menit`, **2 × Normal Dosing Pump** (`2 × 5 m³/h`) ditambah **1 × Shock Dosing Pump** (`P1PUS31/32AP001`, `100 m³/h`) mengirimkan kejutan oksidan ke *SW Intake* & *Circulating Water* (~`65.000 m³/h`) untuk menekan koloni *biofouling* di kondensor & *cooling tower*. Kedua mode bukan saling menggantikan, melainkan saling melengkapi; tabel berikut merangkum keduanya.
 
@@ -18,6 +18,8 @@ Injeksi `NaOCl` diatur dalam dua mode yang menjalankan fungsi berbeda pada alira
 | **Shock Dosing Mode** | **`9 menit`** | **2 × Normal Dosing Pump** (`2 × 5 m³/h`) + **1 × Shock Dosing Pump** (`P1PUS31/32AP001`, `100 m³/h`) | Normal operating mode | Memberikan kejutan oksidan ke *SW Intake* & *Circulating Water* (~`65.000 m³/h`) untuk menekan koloni *biofouling* di kondensor & *cooling tower* |
 
 Yang penting, kedua mode bekerja di atas aliran yang sama: aliran air laut ke generator tetap dijaga pada **`10,0 ± 10% m³/h`** dan arus DC mengatur berapa banyak `NaOCl` yang dihasilkan. Bila irama ini terganggu—misalnya aliran turun atau suhu keluar melewati batas—interlock keselamatan mengambil alih sebelum kerusakan meluas; itulah sebabnya urutan *start-up*, *shut-down*, dan interlock dibahas berikut.
+
+**Status verifikasi (`Perlu verifikasi`) — parameter siklus *normal/shock dosing*:** durasi `60 menit`/`9 menit`, komposisi pompa yang beroperasi, laju aliran `~65.000 m³/h`, serta target `CLDC 0,2–0,4 mg/L` dan *exomotive chlorination* bersumber dari `WTP Operation.pptx` dan `CPS Improvement Paper` yang belum tersedia di repositori ini (`VER-09`, @sec-app-verification). Angka-angkanya dipertahankan tanpa perubahan; nilai desain dari `O&M P1PU` tetap menjadi rujukan terverifikasi.
 
 ---
 
@@ -36,7 +38,7 @@ Ritme operasi hanya dapat dijalankan bila sistem berada dalam kondisi aman. Urut
    - **High Outlet Temperature**: **`> 45 °C`** → *auto-trip*
    - **Rectifier Trip / ESD**: *auto-trip* seluruh rectifier diikuti *time delay* 0–5 menit untuk pembilasan `H₂` (**LEL = 4,0% vol**).
 2. **K3 Pemeliharaan (`O&M P1PU Vol.3, hal. 67`)**: Wajib **LOTO** *main breaker* AC/DC, uji nol tegangan dengan voltmeter terkalibrasi, dan pastikan area bebas akumulasi gas `H₂` sebelum membuka panel atau elektroliser.
-3. **Proteksi Hilir Membran SWRO (`O&M WTP Vol.1, hal. 538–544`)**: Membran SWRO TFC *polyamide* memiliki **nol toleransi terhadap klorin bebas**. Koordinasikan perubahan dosis `P1PU` dengan pemantauan ORP dan injeksi deklorinasi **SBS** di hulu SWRO (@sec-pretreat-operation, @sec-ro-operation).
+3. **Proteksi Hilir Membran SWRO (`O&M WTP Vol.1, hal. 17`)**: Membran SWRO TFC *polyamide* memiliki **nol toleransi terhadap klorin bebas**. Koordinasikan perubahan dosis `P1PU` dengan pemantauan ORP dan injeksi deklorinasi **SBS** di hulu SWRO (@sec-pretreat-operation, @sec-ro-operation).
 :::
 
 ---
@@ -47,12 +49,12 @@ Seiring waktu, ritme harian saja tidak cukup. Kerak mineral pada katoda, garam p
 
 ### 1. *In-Situ Acid Cleaning* Elektroliser (`HCl Free Fluoride ~6% w/w`)
 
-Untuk melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membongkar elektroliser `[O&M P1PU Vol.1, hal. 10–11; WTP Operation.pptx, Slides 10–11]`. Kerak tersebut menambah hambatan listrik dan menurunkan efisiensi arus; bila dibiarkan, produksi `NaOCl` menurun dan tegangan yang dibutuhkan naik (@sec-hypo-design). Prosedur *in-situ acid cleaning* dijalankan secara terukur sebagai berikut:
+Prosedur *in-situ acid cleaning* berfungsi melarutkan kerak hidroksida dan karbonat `Ca/Mg` pada katoda tanpa membongkar elektroliser `[O&M P1PU Vol.1, hal. 10–11; WTP Operation.pptx, Slides 10–11 — **Perlu verifikasi**]`. Kerak tersebut menambah hambatan listrik dan menurunkan efisiensi arus; bila dibiarkan, produksi `NaOCl` menurun dan tegangan yang dibutuhkan naik (@sec-hypo-design). Prosedur *in-situ acid cleaning* dijalankan secara terukur sebagai berikut:
 
 - **Frekuensi**: *Time-based* rutin **1 bulan sekali**.
 - **Bahan kimia wajib**: **`HCl Free Fluoride ~6% w/w`** (fluoride bebas merusak elektroda titanium/`DSA®`).
 - **Sirkulasi & kontrol *endpoint***: Sirkulasikan dari `P1PUS33BB001` menggunakan `P1PUS34/35AP001` (dengan *Fume Absorber* `P1PUS33BB002`). Lakukan **titrasi konsentrasi asam setiap 10–15 menit**; hentikan sirkulasi setelah konsentrasi asam **konstan** (kerak habis).
-- **Pembilasan & verifikasi**: Lakukan ***Seawater Flushing* ±15 menit** ke *Hypochlorine WWT Pond* / `P1PUS40BB001`, lalu catat **produksi `NaOCl` dan tegangan DC sebelum vs sesudah *cleaning***.
+- **Pembilasan & verifikasi**: Lakukan ***Seawater Flushing* ±15 menit** ke *Hypochlorine WWT Pond* / `P1PUS40BB001`, lalu catat **produksi `NaOCl` dan tegangan DC sebelum vs sesudah *cleaning***. *(Catatan sumber: `O&M P1PU` menyebut limbah sistem menuju *Waste Water Pit* `P1PUS40BB001` dan *flushing* generator dialirkan ke *drain*; nama destinasi *Hypochlorine WWT Pond* **Perlu verifikasi** terhadap dokumen/praktik lapangan.)*
 
 Ketika *acid cleaning* tidak lagi memulihkan kinerja, penjelasan yang tersisa adalah penuaan lapisan aktif anoda `DSA®`—bukan lagi kerak yang bisa dilarutkan. Di titik itulah kriteria penggantian generator menjadi acuan keputusan.
 
@@ -61,6 +63,8 @@ Ketika *acid cleaning* tidak lagi memulihkan kinerja, penjelasan yang tersisa ad
 ::: {.callout-important title="Pengalaman Lapangan — CPS: Indikator & Umur Pakai Generator (WTP Operation.pptx, Slide 12)"}
 - **Kriteria Penggantian (*Replacement Trigger*)**: Apabila **tegangan DC naik melampaui `100 V`** pada arus kerja tetap (**`800 A`**) **meskipun *acid cleaning* telah dilaksanakan**, hal ini menandakan lapisan aktif anoda `DSA®` telah menipis dan **generator harus dijadwalkan untuk diganti**.
 - **Umur Pakai Aktual CPS**: Rata-rata mencapai **~7 tahun** (melampaui *design life* pabrikan **5 tahun**; riwayat: Gen A rusak 3 Apr 2016 → pasang baru 8 Jun 2016; Gen B rusak 29 Okt 2016 → pasang baru 30 Okt 2016).
+
+*(**Perlu verifikasi** — angka kriteria `> 100 V`, umur aktual `~7 tahun`, dan riwayat tanggal generator bersumber dari `WTP Operation.pptx, Slide 12` yang belum tersedia di repositori ini; nilai tidak diubah sampai berkas sumber diperiksa.)*
 :::
 
 Di sisi lain, pipa distribusi *normal dosing* menghadapi persoalan yang berbeda dari elektroliser. Ketika sebuah jalur masuk mode *standby*, campuran air laut dan `NaOCl` sempat tertinggal di dalamnya dan cenderung membentuk kerak; tanpa perawatan berkala, kerak itu dapat menyumbat aliran hingga kontinuitas CLDC terputus—persis kondisi yang berujung pada kasus CS-01 (@sec-cs01-green-mussels). Oleh karena itu, *service water flushing* dijadwalkan sebagai ritme mingguan.
@@ -72,6 +76,8 @@ Untuk mencegah *scaling* campuran air laut + `NaOCl` (`~50.000 µS/cm`) pada pip
 - Lakukan ***Service Water Flushing* rutin 1× per minggu** pada jalur yang akan *standby*.
 - **Kriteria selesai (*acceptance criterion*)**: **konduktivitas air keluaran *flushing* `< 1.000 µS/cm`**.
 
+**Status verifikasi (`Perlu verifikasi`) — program *Service Water Flushing*:** konduktivitas campuran `~50.000 µS/cm`, panjang pipa `±1.800 m`, konfigurasi `Line A/B/C`, frekuensi mingguan, dan ambang penyelesaian `< 1.000 µS/cm` bersumber dari `CPS Improvement Paper, hal. 8–9` yang belum tersedia di repositori ini (`VER-09`, @sec-app-verification). Nilai-nilai tersebut dipertahankan tanpa perubahan dan menunggu pemeriksaan dokumen sumber.
+
 Demikianlah ritme operasi `P1PU`: siklus `60 menit` dan `9 menit` menjaga air *intake* tetap terkendali, sementara *acid cleaning* bulanan, penggantian generator, dan *service water flushing* mingguan menjaga peralatan serta jalur distribusinya tetap mampu menjalankan ritme itu. Apabila salah satu denyut terhenti—aliran *normal dosing* tersumbat, residu klorin tidak tercapai, atau kerak menumpuk—gejala akan muncul di lapangan; bab berikutnya menguraikan bagaimana gejala tersebut dikenali dan ditelusuri hingga akar masalahnya pada @sec-hypo-troubleshooting-case.
 
 ---
@@ -80,4 +86,4 @@ Demikianlah ritme operasi `P1PU`: siklus `60 menit` dan `9 menit` menjaga air *i
 - `O&M Manual Hypochlorination P1PU` — `T07119-CQ02-P1PU-120001`, Vol. 1 & 2 Rev. 3 (`hal. 8–13`), Vol. 3 Rev. 2 (`hal. 67`).
 - `CPS Training — WTP Operation` — `WTP Operation.pptx`, Slides 10–13.
 - `CPS Improvement Paper (2024)` — Setyawan, S. et al., hal. 5–9.
-- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 538–561.
+- `O&M Manual WTP Vol.1` — `T07119-CQ02-P1GB-120001` Rev. 0, hal. 17–18.

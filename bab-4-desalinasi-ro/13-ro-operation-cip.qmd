@@ -1,13 +1,15 @@
 # Operasi, Data Monitoring & Normalisasi, Flushing, CIP & Lay-Up Membran RO (P1GB) {#sec-ro-operation}
 
+Seorang operator di ruang kontrol melihat SWRO sebagai deretan angka yang bergerak pelan: debit *permeate* yang dijaga di sekitar `30,3 m³/h` per train, tekanan umpan yang perlahan menyesuaikan diri terhadap suhu air laut, dan konduktivitas yang sesekali berkedip. Di balik layar DCS itu, membran bekerja dalam ritme yang berulang—dibasahi saat *start-up*, dijaga pada tekanan dan aliran tertentu sepanjang operasi normal, dibersihkan ketika kinerjanya menyimpang, dan dilindungi ketika berhenti. Ritme itulah yang menjadi pokok bab ini.
+
 Bab ini menyajikan **lapisan operasi dan pemeliharaan (*Operation & Maintenance Knowledge*)** sistem desalinasi **SWRO (Pass 1)** dan **BWRO (Pass 2)** di WTP CPS (`P1GB`) secara mendalam: *start-up* & *soft ramp-up*, **metodologi Data Monitoring & Normalisasi Kinerja RO** (mengapa data mentah menyesatkan, rumus lengkap NPF/NSP/ΔP, dan *Worked Example 2*), **tiga mode *System Flush***, **prosedur *Clean-In-Place* (CIP) terstandar beserta matriks formulasi kimia, batas suhu/pH resmi Hydranautics `TSB107.18` (`Appendix N1`), dan takaran kimia per siklus CPS (`Appendix M P1GB`)**, serta protokol ***Short-Term* & *Long-Term Lay-Up*** berdasarkan **Kucera (2015, Ch. 11–13)**, **EPRI 1019635 (`Sec. 8`)**, **Nalco 4th Ed. (`Ch. 8`)**, dan **O&M WTP**.
 
 ---
 
 ## 1. *Start-Up* & *Soft Ramp-Up* SWRO dan BWRO
 
-1. **Verifikasi Prasyarat Mutlak Pre-Treatment**: Pastikan *free chlorine* outlet *Cartridge Filter* = **`0,00 mg/L`** (uji DPD manual), ORP stabil sekitar **`+300 mV`**, turbidity `< 1 NTU`, dan **SDI-15 `< 4`** (idealnya **`< 3`** untuk membran *High Rejection* seperti `TriLite SWHR` — @sec-cs04-swro-sdi).
-2. **Verifikasi Dosis Kimia**: Pastikan pompa **SBS** (`P1GBN70AP001/002`), **Antiscalant** (`P1GBN78AP001/002`, dosis desain `4,50 ppm` `SHMP`), **Caustic antar-pass** (`P1GBN42AP001/002`, `4 ppm` / `1,7 L/h` untuk BWRO), serta **Acid Dosing SWRO** (`P1GBN16AP001/002`, bila aktif — lihat `ALIGN-10` di @sec-ro-design) dalam status *ready/auto*.
+1. **Verifikasi Prasyarat Mutlak Pre-Treatment**: Pastikan *free chlorine* outlet *Cartridge Filter* = **`0,00 mg/L`** (uji DPD manual), ORP stabil sekitar **`+300 mV`**, turbidity `< 1 NTU` (target operasi SWRO yang lebih ketat daripada jaminan outlet PSF `< 2 NTU`; capaian aktualnya bergantung pada kinerja DMF/PSF dan *cartridge filter* — @sec-pretreat-operation), dan **SDI-15 `< 4`** (idealnya **`< 3`** untuk membran *High Rejection* seperti `TriLite SWHR` — @sec-cs04-swro-sdi).
+2. **Verifikasi Dosis Kimia**: Pastikan pompa **SBS** (`P1GBN70AP001/002`), **Antiscalant** (`P1GBN78AP001/002`, dosis desain `4,50 ppm` `SHMP`), **Caustic antar-pass** (`P1GBN42AP001/002`, dosis desain `4 ppm` untuk BWRO atau `0,76 kg/h` / `18,24 kg/hari`; kapasitas pompa rated `1,7 L/h`), serta **Acid Dosing SWRO** (`P1GBN16AP001/002`, bila aktif — lihat `ALIGN-10` di @sec-ro-design) dalam status *ready/auto*.
 3. ***Low-Pressure Flushing* & *Venting* Udara**: Bilas vessel pada tekanan rendah dengan valve *permeate* **terbuka penuh ke *drain*** untuk membuang seluruh kantong udara—mencegah ***water hammer*** yang dapat meretakkan *permeate tube* dan memicu *compaction* dini (`Kucera Ch. 12.1.1.3, hal. 306`).
 4. ***Soft Ramp-Up* Tekanan**: Naikkan tekanan umpan secara bertahap; arahkan *permeate* awal ke *dump/drain* (*Return-to-Service Flush*) hingga konduktivitas stabil memenuhi spesifikasi (`SWRO < 500 mg/L`, `BWRO < 15 mg/L`). *(Catatan: membran baru umumnya mengalami penurunan fluks awal ringan dalam **`200 jam` pertama** akibat **membrane compaction** di bawah tekanan tinggi `> 500 psig` — `Kucera hal. 307, 336`.)*
 
@@ -47,6 +49,8 @@ Catat secara konsisten setiap shift/hari: **Tanggal & waktu**, **Aliran** (*Feed
 
 > **Klasifikasi:** *Calculated value* (skenario ilustratif berbasis proyeksi desain **`Appendix S`** pada `30,0 °C` dan kenaikan suhu air laut aktual musim kemarau ke **`34,0 °C`** sesuai **`ALIGN-05`**).
 > **Asumsi Persamaan:** Mengikuti **`ASTM D4516-00`** (`EPRI Eq. 8-11`; `Kucera Eq. 11.1–11.5`) dengan faktor koreksi suhu standar $\text{TCF} = \text{STCF} = 1,03^{(T - 25)}$ ($T$ dalam $^\circ\text{C}$), tekanan osmotik rata-rata *feed–concentrate* $\bar{\Pi}_{fc}$ diskalakan proporsional terhadap suhu absolut $T(\text{K})$, serta debit umpan ($Q_f = 86,7\ \text{m}^3/\text{h}$), *recovery* ($Y = 35,0\%$), dan salinitas air laut ($C_f = 42.754\ \text{mg/L}$) dijaga sama.
+
+**Catatan basis:** nilai $C_f = 42.754\ \text{mg/L}$ pada contoh ini adalah TDS *feed* terasidifikasi menurut proyeksi `Appendix S` (TDS air baku `42.732,7 mg/L` menjadi `42.754,2 mg/L` setelah injeksi asam, bukan inkonsistensi). Nilai ini berbeda dari rentang O&M/BAB I `30.367–35.872 mg/L`, sehingga penyelarasan basis proyeksi masih **Perlu verifikasi** dan tidak mengubah sifat ilustratif perhitungan.
 
 **Skenario Operasional (1 Train SWRO `10 × 6 = 60` Elemen):**
 Tiga bulan setelah *baseline* bersih pada suhu desain **`30,0 °C`**, suhu air laut Cirebon menghangat ke **`34,0 °C`**. Di layar DCS, operator melihat debit *permeate* tetap stabil tepat pada **`30,33 m³/h`**, tekanan umpan hanya naik sedikit dari `62,0 → 62,8 bar` (`+0,8 bar`), dan ΔP hanya naik `1,3 → 1,5 bar`—sehingga secara kasat mata train tampak "sehat", sementara TDS *permeate* mentah tampak melonjak `355,8 → 415 mg/L` (`+16,6%`).
@@ -91,15 +95,21 @@ Mengandalkan log tekanan dan debit mentah di DCS pada perairan tropis yang suhun
 Selama seluruh proses *flushing*, **valve jalur *permeate* WAJIB terbuka penuh ke *drain***. Jangan pernah menutup seluruh valve *permeate* saat ada aliran umpan/flush, karena jika tekanan sisi *permeate* melebihi tekanan sisi *concentrate* sebesar **`> 10–15 psi` (`0,7–1,0 bar`)**, lem penyegel amplop (*glue line*) akan pecah dan membran mengalami ***delamination*** permanen `[Kucera hal. 313–314, 343–345]`.
 :::
 
+Tiga mode *flush* di bawah ini berbeda dalam kapan dipakai, air yang digunakan, dan tujuannya; ketiganya berbagi satu aturan keselamatan yang sama—jalur *permeate* tetap terbuka ke *drain* agar tekanan balik tidak merobek *glue line*.
+
 | Mode *Flush* | Kapan Dilakukan | Air & Tekanan | Durasi & Tujuan |
 |---|---|---|---|
 | **1. *Off-Line Flush*** | Setiap kali RO berhenti (*shutdown*) | **Air *permeate*** (dari tangki `4,07 m³`), tekanan minimal, **hentikan injeksi kimia sebelum flush** | **`3–5 menit`** — mendorong air laut pekat keluar vessel agar tidak terjadi *scaling* statis; tutup seluruh valve setelah selesai (cegah *siphoning*/masuk udara). |
 | **2. *Return-to-Service Flush*** | Saat RO kembali *start-up* | Air umpan terfiltrasi, tekanan nominal; *permeate* ke *drain* | Hingga konduktivitas *permeate* turun ke batas operasi — membilas partikel/garam yang mengendap saat *standby*. |
 | **3. *Stand-By Flush*** | Periodik saat RO *standby* | Air *permeate* (prioritas), tekanan minimal | **`3–5 menit`** setiap beberapa jam hingga 24 jam (air bersuhu hangat & TDS tinggi butuh interval lebih pendek). |
 
+Ketika *flushing* tidak lagi memulihkan kinerja—karena *fouling* atau *scaling* sudah terbentuk—tindakan berikutnya adalah pembersihan kimia. Kapan CIP wajib dilakukan dan bagaimana urutannya diuraikan berikut.
+
 ---
 
 ## 4. Prosedur *Clean-In-Place* (CIP) Membran RO (`Kucera Ch. 13.2; EPRI Tables 8-10..8-14`)
+
+Jika *flushing* memulihkan kondisi tanpa bahan kimia, CIP dipakai ketika *fouling* atau *scaling* sudah terbentuk. Bagian ini menguraikan pemicu, urutan, batas kimia, dan takaran CIP yang berlaku di CPS.
 
 ### 4.1 Kapan Wajib Melaksanakan CIP? (`Kucera Ch. 13.2.1; Hydranautics TSB107.18; Nalco Ch. 8`)
 - Jangan menjadwalkan CIP semata berdasarkan kalender tetap; jadwalkan CIP saat terjadi perubahan **`10%`** dan **wajib tuntas sebelum mencapai `15%`** dibanding *baseline* bersih (`Hydranautics TSB107.18` menetapkan pemicu: **NPF turun `> 10%`**, **NSP naik `> 10%`**, atau **ΔP naik `> 15%`**; `Nalco Ch. 8, hal. 8.49` menetapkan batas **`15%`** pada NPF/ΔP dengan *rule of thumb* frekuensi sehat sekitar **`4×/tahun`** atau **`12×`** sepanjang umur membran):
@@ -119,7 +129,7 @@ Menggunakan RO Cleaning Skid CPS (**Tank `P1GBP20BB001` `4,07 m³` + Heater `P1G
 
 1. **Persiapan Larutan CIP**: Larutkan bahan kimia menggunakan **air *permeate* RO** (jangan pakai air umpan!), sesuaikan pH dan panaskan sesuai batas suhu/pH membran (Tabel 4.4 di bawah; minimal `21 °C` / `70 °F`, maksimum *interlock* heater CPS `40 °C`). **Ganti elemen *RO Cleaning Filter* (`P1GBP40AT001`, `5 µm`) setiap ganti jenis larutan kimia**.
 2. ***Low-Flow Introduction* (`3–5 gpm` ≈ `0,7–1,1 m³/h` per vessel 8") & *3-Stage Flow Ramp***: Alirkan perlahan untuk mendorong air lama keluar ke *drain* agar larutan tidak terencerkan, lalu **buang hingga `20%` volume awal larutan CIP yang paling keruh/kotor ke *drain*** sebelum mengembalikan aliran ke tangki (`TSB107.18`). Naikkan laju alir bertahap dalam 3 tingkat (**`5 menit` pada `1/3` laju desain → `5 menit` pada `2/3` laju desain → laju penuh**) untuk mencegah penyumbatan mendadak oleh kerak terlepas.
-3. ***Recirculation* (`24–40 gpm` ≈ `5,5–9,1 m³/h` per vessel 8"; di CPS `8,5 m³/h` = `37,4 gpm/vessel` selama `45–60 menit`)**: Sirkulasikan pada **tekanan masuk maksimum `≤ 60 psi` (`4 bar`; pompa CIP CPS `~3,5 bar`)** serendah mungkin agar tidak terbentuk *permeate*. Pantau dan koreksi pH setiap **15 menit** bila bergeser **`> 0,5` unit pH** dari target (`TSB107.18`).
+3. ***Recirculation* (`24–40 gpm` ≈ `5,5–9,1 m³/h` per vessel 8" menurut rentang `Hydranautics TSB107.18`; acuan `Kucera (2015)` `~35 gpm/vessel`; di CPS `8,5 m³/h` = `37,4 gpm/vessel` selama `45–60 menit`)**: Sirkulasikan pada **tekanan masuk maksimum `≤ 60 psi` (`4 bar`; pompa CIP CPS `~3,5 bar`)** serendah mungkin agar tidak terbentuk *permeate*. Pantau dan koreksi pH setiap **15 menit** bila bergeser **`> 0,5` unit pH** dari target (`TSB107.18`).
 4. ***Soaking* (`1–8 jam` hingga semalam `12 jam`)**: Rendam membran untuk melunakkan *biofilm*/kerak sambil menjaga pH dan suhu tetap di dalam batas aman membran. Pada *soak* panjang, sirkulasikan ~10% aliran secara berkala untuk menjaga suhu (*catatan: memperpanjang waktu rendam meningkatkan paparan kimia terhadap polimer*).
 5. ***High-Flow Recirculation / Scour* (`40–45 gpm` ≈ `9–10 m³/h` per vessel 8", selama `45 menit`, tekanan `≤ 50–60 psig`)**: Laju tinggi menyapu lepas kotoran dari *feed spacer* tanpa melebihi batas ΔP.
 6. ***Permeate Flush* (`suhu ≥ 20 °C`) & *Clean-Up Flush***: Kuras dan bilas tangki CIP, isi ulang dengan **air *permeate* RO**, lalu bilas vessel ke *drain* hingga pH netral (`< 8,5` sebelum tahap asam) dan bebas busa (*shake-flask check*); ulangi Langkah 1–6 untuk tahapan kimia kedua. Akhiri dengan bilas umpan terfiltrasi bertekanan rendah (`15–60 menit`, `< 4 bar`, jalur *permeate* tetap terbuka ke *drain*) hingga konduktivitas dalam `10–20%` umpan (`TSB107.18`). *(Total durasi CIP 2-tahap umumnya `10–12 jam`.)*
@@ -136,6 +146,8 @@ Menggunakan RO Cleaning Skid CPS (**Tank `P1GBP20BB001` `4,07 m³` + Heater `P1G
 
 #### B. Formulasi Larutan CIP Standar (`Hydranautics TSB107.18, Tables 2–3`, per `379 L` / `100 US gal` Air *Permeate*)
 
+Setelah suhu dan pH dibatasi pada Tabel A, pertanyaan berikutnya adalah bahan kimia apa yang boleh bersentuhan dengan membran. Tabel berikut merangkum formulasi standar `TSB107.18` yang menjadi acuan resep CIP.
+
 | No. Larutan | Target *Foulant / Scale* (`Table 2`) | Bahan Aktif & Konsentrasi `%(w)` | Takaran per `379 L` | Target pH & Suhu | Catatan Penting |
 |---:|---|---|---|---|---|
 | **Sol. 1** *(Gentle)* | Kerak `CaCO₃`, oksida logam (`Fe/Mn/Al`), koloid anorganik | `2,0% Citric Acid` (`C₆H₈O₇`, 100% serbuk) | `7,7 kg` (`17,0 lb`) | pH alami (rendah), **`40 °C`** | Tidak perlu penyesuaian pH; alternatif aman pengganti HCl |
@@ -147,6 +159,8 @@ Menggunakan RO Cleaning Skid CPS (**Tank `P1GBP20BB001` `4,07 m³` + Heater `P1G
 | **Sol. 7** *(Harsher)* | Lapisan silika terpolimerisasi (*polymerized silica*) | `0,1% NaOH` | `0,38 kg` (100%) / `0,49 L` (50%) | **`pH 11,5`** (patuhi Table 4!), **`30 °C`** | Pencegahan tetap utama karena silika terpolimerisasi sangat sulit dilepas |
 
 #### C. Takaran Bahan Kimia CIP Resmi per 1 Siklus 1 Train CPS (`Appendix M P1GB — T07119-XL00-P1GB-120007 Rev. 0`)
+
+Formulasi pada Tabel B dinyatakan per `379 L` air *permeate*; untuk skid CIP CPS, `Appendix M P1GB` menerjemahkannya menjadi kebutuhan nyata satu siklus satu train.
 
 Takaran berikut disiapkan untuk 1 siklus pembersihan 1 train pada tangki CIP `P1GBP20BB001` (`4,07 m³`, setara ~`10×` basis resep `379 L` / `~3,8 m³` volume kerja efektif):
 
@@ -165,10 +179,22 @@ Takaran berikut disiapkan untuk 1 siklus pembersihan 1 train pada tangki CIP `P1
 
 ## 5. Protokol *Membrane Lay-Up* / *Preservation* (`Kucera Ch. 13.3, hal. 326–328`)
 
-| Durasi *Shutdown* | Prosedur Standar (`Kucera Ch. 13.3; O&M WTP hal. 2400`) |
+Ketika train RO berhenti lebih lama dari sekadar *shutdown* singkat, membran tidak boleh dibiarkan kering atau terpapar udara. Dua rujukan yang tersedia—rekomendasi Kucera dan prosedur O&M WTP—sama-sama menekankan pentingnya pengawet, tetapi keduanya belum disatukan menjadi satu prosedur resmi tunggal di CPS.
+
+**Rekomendasi Kucera (`Kucera Ch. 13.3, hal. 326–328`):**
+
+| Durasi *Shutdown* | Rekomendasi Kucera (`Kucera Ch. 13.3, hal. 326–328`) |
 |---|---|
 | ***Short-Term Lay-Up* (`< 2 minggu`)** | 1. Lakukan *Off-Line Flush* dengan air *permeate* sambil *venting* udara.<br>2. Tutup rapat seluruh valve agar udara tidak masuk.<br>3. **Ulangi *flush* setiap `5–7 hari`**. |
-| ***Long-Term Lay-Up* (`≥ 2 minggu`)** | 1. Lakukan **CIP** terlebih dahulu lalu bilas dengan air *permeate*.<br>2. Isi penuh vessel dengan larutan pengawet **`SBS (Na₂S₂O₅) 1,0–1,5% w/w`** (*non-cobalt-catalyzed*) hingga meluap dari titik tertinggi untuk memastikan nol udara, lalu tutup rapat seluruh valve.<br>3. Pantau pH larutan pengawet: **ganti larutan bila `pH ≤ 3`** (atau setiap 15 hari pada suhu `> 27 °C` / `80 °F` seperti iklim Cirebon).<br>4. Sebelum kembali *online*: lakukan *low-pressure flush* **~1 jam** ke *drain* dan pastikan tidak ada sisa pengawet pada *permeate*. |
+| ***Long-Term Lay-Up* (`≥ 2 minggu`)** | 1. Lakukan **CIP** terlebih dahulu lalu bilas dengan air *permeate*.<br>2. Isi penuh vessel dengan larutan pengawet **`SBS (Na₂S₂O₅) 1,0–1,5% w/w`** (*non-cobalt-catalyzed*) hingga meluap dari titik tertinggi untuk memastikan nol udara, lalu tutup rapat seluruh valve.<br>3. Pantau pH larutan pengawet: **ganti larutan SBS bila `pH ≤ 3`**; untuk *biocide* lain (non-SBS), ganti setiap 15 hari pada suhu `> 27 °C` / `80 °F` seperti iklim Cirebon.<br>4. Sebelum kembali *online*: lakukan *low-pressure flush* **~1 jam** ke *drain* dan pastikan tidak ada sisa pengawet pada *permeate*. |
+
+**Prosedur O&M WTP Vol.1 (`hal. 95–96`):** `O&M WTP Vol.1` hal. 95–96 mendokumentasikan pengawetan membran dengan **formaldehida `0,1–1,0%`** atau **SBS `1%`** sebagai preservatif. Rincian tahapan lengkap pada halaman tersebut masih **Perlu verifikasi** sebelum diadopsi sebagai SOP; prosedur ini tidak boleh digabungkan dengan tabel rekomendasi Kucera di atas seolah-olah merupakan satu urutan yang sama.
+
+::: {.callout-note title="Catatan Penyelarasan & Verifikasi Teknis — Perbedaan Prosedur Lay-Up (O&M vs Kucera)"}
+Prosedur O&M WTP (`hal. 95–96`) menyebut **formaldehida `0,1–1,0%`** atau **SBS `1%`** sebagai preservatif, sedangkan rekomendasi `Kucera Ch. 13.3` memakai **`SBS (Na₂S₂O₅) 1,0–1,5% w/w`** (*non-cobalt-catalyzed*). Keduanya belum diputuskan menjadi satu prosedur resmi CPS; status **Perlu verifikasi** terhadap konfirmasi pemilik buku dan O&M.
+:::
+
+Demikianlah seluruh ritme operasi RO: *start-up* yang lembut, data yang dinormalisasi, *flushing* yang menjaga, CIP yang memulihkan, dan *lay-up* yang mengawetkan. Namun ritme ini pun bisa terputus—kebocoran *O-ring*, *scaling* yang telat terdeteksi, atau lonjakan SDI dapat mengubah angka di layar menjadi gejala. Cara membaca gejala itu, melokalisasi sumbernya, dan menarik pelajaran dari peristiwa nyata dibahas pada @sec-ro-troubleshooting-case, termasuk studi kasus CS-04.
 
 ---
 
@@ -180,4 +206,4 @@ Takaran berikut disiapkan untuk 1 siklus pembersihan 1 train pada tangki CIP `P1
 - `Appendix N1` — *Hydranautics Technical Service Bulletin `TSB107.18`* (*Membrane Cleaning Procedure*, March 2010, Tables 2–6, *O&M WTP Rev. 0*).
 - `Appendix M P1GB` — `T07119-XL00-P1GB-120007 Rev. 0` (*Chemical Consumption List for WTP*, Table 2: *Chemicals for RO Cleaning*, *O&M WTP Rev. 0*).
 - `Appendix S` — *Hydranautics RO Projections* (`Cirebon SWRO 30,0 °C`) & `Instrument Set Point List Rev. 3 As-Built` (`T07119-YL21-P1GB-120001`).
-- `TDS Rev.1B` (`hal. 11–14`) & `O&M Manual WTP Vol.1` (`hal. 8–10, 2400`).
+- `TDS Rev.1B` (`hal. 11–14`) & `O&M Manual WTP Vol.1` (`hal. 8–10, 95–96`).
